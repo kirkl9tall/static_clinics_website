@@ -13,10 +13,10 @@
   },
   "home": {
     "hero": {
-      "badge": "Ihr Gesundheitspartner in der Schweiz",
-      "title": "Praxen Jerumed – Ihr Hausarzt-Netzwerk in",
-      "titleHighlight": "Zürich, Dübendorf, Winterthur & Wald",
-      "subtitle": "Praxen Jerumed ist ein Netzwerk spezialisierter Fachpraxen, das sich durch hohe Qualität, Vertrauen und patientenorientierte Betreuung auszeichnet.",
+      "badge": "Ihr Hausarzt- & Notfall-Netzwerk in der Schweiz",
+      "title": "Praxen Jerumed – Hausarztpraxen, Walk-in & Eisenzentrum in",
+      "titleHighlight": "Zürich, Dübendorf, Winterthur, Wald & Zug",
+      "subtitle": "Erstklassige Grundversorgung, Walk-in Notfall ohne Termin, spezialisiertes Eisenzentrum, Kardiologie, Urologie & Ästhetik. Erfahrene FMH-Fachärzte für die ganze Familie.",
       "ctaPrimary": "Termin vereinbaren",
       "ctaSecondary": "Unsere Praxen entdecken"
     },
@@ -306,7 +306,8 @@
       "pharmacy": "Apotheke",
       "preventive": "Prävention",
       "emergency": "Notfall",
-      "longevity": "Longevity"
+      "longevity": "Longevity",
+      "urology": "Urologie"
     },
     "cta": {
       "title": "Nicht gefunden, was Sie suchen?",
@@ -400,41 +401,57 @@
         ]
       },
       "emergency": {
-        "name": "Notfallbehandlung",
-        "shortDescription": "Walk-in-Notfallversorgung für akute Erkrankungen ohne lange Wartezeiten.",
-        "longDescription": "Unsere Praxen bieten Notfallversorgung für akute Erkrankungen. Unser erfahrenes Team behandelt ein breites Spektrum an Notfällen mit Professionalität und Fürsorge.",
+        "name": "Notfall & Walk-in ohne Termin",
+        "shortDescription": "Arzt ohne Termin in Dübendorf, Altstetten & Winterthur – schnelle Walk-in Notfallversorgung für akute Beschwerden.",
+        "longDescription": "Benötigen Sie rasch einen Arzt ohne Voranmeldung? Unsere Walk-in-Praxen in Dübendorf, Zürich Altstetten und Winterthur bieten zeitnahe Notfallbehandlung für akute Erkrankungen, Wundversorgung, Infektionen und kleinere Verletzungen ohne lange Wartezeiten.",
         "features": [
-          "Walk-in Notfall",
-          "Wundversorgung",
-          "Akute Erkrankungen",
-          "Kleinere Verletzungen"
+          "Arzt ohne Termin",
+          "Walk-in Praxis Dübendorf & Zürich",
+          "Wundversorgung & Nähte",
+          "Akute Erkrankungen & Infekte",
+          "Schnelllabor vor Ort"
         ]
       },
       "ironTherapy": {
-        "name": "Eisenmangel-Therapie",
-        "shortDescription": "Spezialisierte Eiseninfusionen bei Erschöpfung und Eisenmangel – schnell und wirksam.",
-        "longDescription": "Unsere Eiseninfusionstherapie behandelt Müdigkeit und Erschöpfung durch Eisenmangel. Unter ärztlicher Aufsicht erhalten Sie eine wirksame intravenöse Eisenbehandlung.",
+        "name": "Eisenzentrum & Eiseninfusionen",
+        "shortDescription": "Spezialisiertes Eisenzentrum in Zürich, Dübendorf & Seefeld – rasche Eiseninfusionen bei Müdigkeit, Erschöpfung und Eisenmangel.",
+        "longDescription": "Das Eisenzentrum von Praxen Jerumed ist Ihre erste Adresse für fundierte Diagnostik und rasche intravenöse Therapie von Eisenmangel (Ferinject) in Zürich Altstetten, Dübendorf und Seefeld. Schnelle Laborbefunde und wirksame Behandlung gegen chronische Erschöpfung.",
         "features": [
-          "Eiseninfusionen",
-          "Blutuntersuchung",
-          "Müdigkeitsbehandlung",
-          "Nachsorge"
+          "Eisenzentrum Zürich & Dübendorf",
+          "Ärztliche Eiseninfusion (Ferinject)",
+          "Ferritin & Labor Sofortanalyse",
+          "Behandlung chronischer Müdigkeit",
+          "Krankenkassen-anerkannt (KVG)"
         ]
       },
       "earCleaning": {
-        "name": "Ohrenspülung",
-        "shortDescription": "Professionelle Ohrenreinigung durch erfahrene Fachkräfte.",
-        "longDescription": "Unsere professionelle Ohrenspülung entfernt Cerumen-Pfropfen und stellt die optimale Hörfunktion wieder her – schnell, sicher und schmerzfrei.",
+        "name": "Professionelle Ohrenreinigung & Ear Wax Removal",
+        "shortDescription": "Sanfte Ohrenspülung und professionelle Cerumen-Entfernung in Zürich, Dübendorf und Altstetten (Ear Wax Removal Zurich).",
+        "longDescription": "Verstopftes Ohr oder Hörminderung? Unsere Praxen in Dübendorf und Altstetten bieten professionelle Ohrenreinigung und schonende Ohrenspülung (Ear irrigation & wax removal) – schnell, schmerzfrei und hygienisch nach höchsten medizinischen Standards.",
         "features": [
-          "Cerumen-Entfernung",
-          "Schmerzfrei",
-          "Kurze Behandlungszeit",
-          "Nachkontrolle"
+          "Ear Wax Removal Zurich",
+          "Sanfte Ohrenspülung & Reinigung",
+          "Sofortige Hörbefreiung",
+          "Schmerzfrei & sicher",
+          "Für Erwachsene & Kinder"
+        ]
+      },
+      "urology": {
+        "name": "Urologie & Männergesundheit",
+        "shortDescription": "Spezialisierte Urologie in Dübendorf & Zug – UroHealth Center unter Leitung von Dr. med. Jamil Alsaaydeh.",
+        "longDescription": "Unser Urologie-Zentrum (UroHealth) unter der Leitung von Dr. med. Jamil Alsaaydeh bietet erstklassige Diagnostik und Therapie bei Prostataerkrankungen, Nierensteinen, Blasenbeschwerden, Kinderurologie und Vorsorge in Dübendorf, Zürich und Zug.",
+        "features": [
+          "Urologische Vorsorge",
+          "Prostatabehandlung & Check-up",
+          "Nierensteinbehandlung",
+          "Blasen- & Beckenbodengesundheit",
+          "Kinderurologie",
+          "Männergesundheit"
         ]
       },
       "drivingFitness": {
         "name": "Fahreignungsabklärung",
-        "shortDescription": "Medizinische Beurteilung der Fahreignung nach gesetzlichen Anforderungen der Schweiz.",
+        "shortDescription": "Medizinische Beurteilung der Fahreignung nach gesetzlichen Anforderungen der Schweiz (StVA).",
         "longDescription": "Wir führen die medizinische Fahreignungsabklärung gemäss den Anforderungen des Strassenverkehrsamtes durch – zuverlässig und termingerecht.",
         "features": [
           "Sehtest",
@@ -448,11 +465,11 @@
         "shortDescription": "Präventive Vitalitätstherapien für Langlebigkeit – IV-Infusionen, NAD+, Ozon-Therapie, Peptide, Rotlicht, PEMF und Hormonoptimierung.",
         "longDescription": "Unser Longevity- und Naturheilprogramm kombiniert evidenzbasierte Präventivmedizin mit modernen Vitalitätstherapien. Wir bieten: hochdosierte Vitamin-C-Infusionen, NAD+-Infusionen, Glutathion, Aminosäuren, Vitamin-Shots (B12, D3, B-Komplex), Ozon-Autohämotherapie, PRP-Eigenbluttherapie, Peptidtherapie, Rotlichttherapie, PEMF-Therapie und Mikronährstofftherapie. Ergänzend bieten wir spezialisierte Programme für Stress & Burnout, Long-Covid, Hormonoptimierung sowie individuelle Ernährungs- und Lebensstilberatung.",
         "features": [
-          "NAD+-Infusionen",
+          "NAD+-Infusionen & Glutathion",
+          "Peptidtherapie Schweiz",
           "Ozon-Autohämotherapie",
           "Hochdosis Vitamin C",
           "PRP-Eigenbluttherapie",
-          "Peptidtherapie",
           "Rotlichttherapie",
           "PEMF-Therapie",
           "Hormonoptimierung",

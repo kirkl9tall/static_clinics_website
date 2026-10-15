@@ -86,7 +86,8 @@ export type ServiceCategory =
   | "pharmacy"
   | "preventive"
   | "emergency"
-  | "longevity";
+  | "longevity"
+  | "urology";
 
 // ─── Article ───────────────────────────────────────────────
 export interface Article {

@@ -18,10 +18,23 @@ export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "MedicalOrganization",
   name: "Praxen Jerumed",
+  alternateName: ["Jerumed Praxen", "Jerumed AG", "Praxengruppe Jerumed"],
   url: BASE_URL,
-  logo: `${BASE_URL}/praxen-jerumed.png`,
+  logo: `${BASE_URL}/praxen-jerumed.webp`,
   description:
-    "Praxen Jerumed ist ein Netzwerk von Fachpraxen in der Schweiz – Hausarztmedizin, ästhetische Medizin, Labor und mehr.",
+    "Praxen Jerumed ist ein führendes Schweizer Ärztenetzwerk – Hausarztpraxen in Zürich, Dübendorf, Winterthur, Wald & Zug. Walk-in ohne Termin, Eisenzentrum, Kardiologie, Urologie & Ästhetik.",
+  medicalSpecialty: [
+    "GeneralPractice",
+    "Emergency",
+    "Urology",
+    "Cardiovascular",
+    "CommunityHealth",
+  ],
+  areaServed: [
+    { "@type": "Country", name: "Switzerland" },
+    { "@type": "AdministrativeArea", name: "Kanton Zürich" },
+    { "@type": "AdministrativeArea", name: "Kanton Zug" },
+  ],
   address: {
     "@type": "PostalAddress",
     addressCountry: "CH",
@@ -31,9 +44,17 @@ export const organizationSchema = {
     "@type": "ContactPoint",
     telephone: "+41-44-244-09-90",
     contactType: "customer service",
-    availableLanguage: ["German", "English", "Arabic"],
+    availableLanguage: ["German", "English", "Arabic", "Spanish", "French", "Romanian"],
   },
-  sameAs: ["https://praxen-jerumed.ch"],
+  sameAs: [
+    "https://praxen-jerumed.ch",
+    "https://praxis-altstetten.ch/",
+    "https://www.praxis-seefeld.ch/",
+    "https://www.hausarztpraxis-duebendorf.ch/",
+    "https://www.hausarztpraxis-winterthur.ch/",
+    "https://praxis-felsenau.ch/",
+    "https://swissurohealth.ch/",
+  ],
 };
 
 /** LocalBusiness / MedicalClinic schema for a single clinic. */
@@ -61,7 +82,11 @@ export function clinicSchema(clinic: {
     description: clinic.description,
     telephone: clinic.phone,
     email: clinic.email,
-    image: `${BASE_URL}/praxen-jerumed.png`,
+    image: `${BASE_URL}/praxen-jerumed.webp`,
+    isAcceptingNewPatients: true,
+    currenciesAccepted: "CHF",
+    paymentAccepted: "KVG Grundversicherung, Zusatzversicherung, TWINT, Kreditkarte, Bar",
+    priceRange: "$$",
     address: {
       "@type": "PostalAddress",
       streetAddress: clinic.address,
@@ -107,6 +132,7 @@ export function doctorSchema(doctor: {
   image: string;
   email: string;
   phone: string;
+  languages?: string[];
 }) {
   return {
     "@context": "https://schema.org",
@@ -119,6 +145,8 @@ export function doctorSchema(doctor: {
     image: doctor.image,
     email: doctor.email,
     telephone: doctor.phone,
+    knowsLanguage: doctor.languages ?? ["German"],
+    isAcceptingNewPatients: true,
     worksFor: { "@type": "MedicalOrganization", name: "Praxen Jerumed" },
   };
 }
@@ -136,6 +164,22 @@ export function breadcrumbSchema(
       position: i + 1,
       name: crumb.name,
       item: `${BASE_URL}/${locale}${crumb.path}`,
+    })),
+  };
+}
+
+/** FAQPage schema for rich snippet accordions in Google SERP. */
+export function faqPageSchema(faqs: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
     })),
   };
 }

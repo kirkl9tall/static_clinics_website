@@ -1,5 +1,3 @@
-"use client";
-
 import { Link } from "@/navigation";
 import ScrollReveal from "@/components/shared/scroll-reveal";
 import SectionHeader from "@/components/shared/section-header";
@@ -32,7 +30,7 @@ export default function AboutPreview() {
               />
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-primary-600 dark:text-primary-400 border-2 border-primary-200 dark:border-primary-700 rounded-2xl hover:bg-primary-50 dark:hover:bg-primary-500/10 transition-all mt-6"
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-primary-700 dark:text-primary-300 border-2 border-primary-200 dark:border-primary-700 rounded-2xl hover:bg-primary-50 dark:hover:bg-primary-500/10 transition-all mt-6 min-h-[44px]"
               >
                 {t("cta")}
               </Link>

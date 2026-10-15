@@ -1,8 +1,5 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { MapPin, Phone, ArrowRight, ExternalLink } from "lucide-react";
 import { Clinic } from "@/types";
 
@@ -12,15 +9,9 @@ interface ClinicCardProps {
   descriptionOverride?: string;
 }
 
-export default function ClinicCard({ clinic, index = 0, descriptionOverride }: ClinicCardProps) {
+export default function ClinicCard({ clinic, descriptionOverride }: ClinicCardProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.07, duration: 0.5 }}
-      whileHover={{ y: -4 }}
-      className="group relative rounded-2xl border border-border-light dark:border-border-dark bg-white dark:bg-surface-dark-dim overflow-hidden shadow-card hover:shadow-card-hover transition-shadow"
-    >
+    <div className="group relative rounded-2xl border border-border-light dark:border-border-dark bg-white dark:bg-surface-dark-dim overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1">
       {/* Accent bar */}
       <div className="h-1 w-full" style={{ backgroundColor: clinic.accentColor }} />
 
@@ -93,16 +84,18 @@ export default function ClinicCard({ clinic, index = 0, descriptionOverride }: C
         <div className="flex gap-2">
           <Link
             href={`/clinics/${clinic.slug}`}
-            className="flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-semibold text-white gradient-primary rounded-xl hover:shadow-lg hover:shadow-primary-500/20 transition-all"
+            className="flex-1 flex items-center justify-center gap-2 py-3 text-sm font-semibold text-white gradient-primary rounded-xl hover:shadow-lg hover:shadow-primary-500/20 transition-all min-h-[44px]"
           >
-            Learn More <ArrowRight className="w-4 h-4" />
+            <span aria-hidden="true">Learn More</span>
+            <span className="sr-only">Learn more about {clinic.name}</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
           {clinic.website && clinic.website !== "#" && (
             <a
               href={clinic.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3 py-2.5 text-sm font-semibold rounded-xl border border-border-light dark:border-border-dark text-text-secondary dark:text-text-dark-secondary hover:border-primary-300 dark:hover:border-primary-700 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-500/10 transition-all"
+              className="flex items-center gap-1.5 px-3.5 py-3 text-sm font-semibold rounded-xl border border-border-light dark:border-border-dark text-text-secondary dark:text-text-dark-secondary hover:border-primary-300 dark:hover:border-primary-700 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-500/10 transition-all min-h-[44px]"
               aria-label={`Visit ${clinic.name} website`}
             >
               <ExternalLink className="w-4 h-4" />
@@ -110,6 +103,6 @@ export default function ClinicCard({ clinic, index = 0, descriptionOverride }: C
           )}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

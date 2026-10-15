@@ -1,14 +1,14 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { CheckCircle, MapPin, Phone, Calendar, ArrowRight, Stethoscope, Heart, FlaskConical, Wind, ScanLine, Sparkles, Pill, Shield, Siren, Droplets } from "lucide-react";
+import { CheckCircle, MapPin, Phone, Calendar, ArrowRight, Stethoscope, Heart, FlaskConical, Wind, ScanLine, Sparkles, Pill, Shield, Siren, Droplets, Leaf, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { services, getServiceBySlug } from "@/data/services";
 import { clinics } from "@/data/clinics";
 
 export const dynamic = 'force-dynamic';
 
-const iconMap: Record<string, LucideIcon> = { Stethoscope, Heart, FlaskConical, Wind, ScanLine, Sparkles, Pill, Shield, Siren, Droplets };
+const iconMap: Record<string, LucideIcon> = { Stethoscope, Heart, FlaskConical, Wind, ScanLine, Sparkles, Pill, Shield, Siren, Droplets, Leaf, Zap };
 
 export async function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));

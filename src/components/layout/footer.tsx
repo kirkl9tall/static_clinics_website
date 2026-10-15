@@ -18,7 +18,7 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <Link href="/" className="inline-flex mb-6">
               <Image
-                src="/praxen-jerumed.png"
+                src="/praxen-jerumed.webp"
                 alt="Praxen Jerumed – Ihr Gesundheitsnetzwerk in der Schweiz"
                 width={180}
                 height={54}
@@ -45,7 +45,7 @@ export default function Footer() {
             <ul className="space-y-3">
               {clinics.slice(0, 7).map((clinic) => (
                 <li key={clinic.id}>
-                  <Link href={`/clinics/${clinic.slug}` as "/clinics/[slug]"} className="text-sm hover:text-primary-400 transition-colors inline-flex items-center gap-1 group">
+                  <Link href={`/clinics/${clinic.slug}` as "/clinics/[slug]"} className="text-sm text-gray-300 hover:text-primary-400 transition-colors inline-flex items-center gap-1 group py-1">
                     {clinic.shortName}
                     {clinic.isComingSoon && <span className="text-[10px] px-1.5 py-0.5 bg-emerald-500/20 text-emerald-400 rounded-full">Soon</span>}
                     <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -66,7 +66,7 @@ export default function Footer() {
                 { key: "contact", href: "/contact" },
               ] as const).map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm hover:text-primary-400 transition-colors">
+                  <Link href={link.href} className="text-sm text-gray-300 hover:text-primary-400 transition-colors py-1 inline-block">
                     {tNav(link.key)}
                   </Link>
                 </li>
@@ -88,7 +88,8 @@ export default function Footer() {
               <input
                 type="email"
                 placeholder={t("newsletter.placeholder")}
-                className="flex-1 px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-primary-500 transition-colors"
+                aria-label={t("newsletter.placeholder")}
+                className="flex-1 px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-sm text-white placeholder:text-gray-400 focus:outline-none focus:border-primary-500 transition-colors"
               />
               <button type="submit" className="px-4 py-2.5 gradient-primary text-white text-sm font-medium rounded-xl hover:shadow-lg hover:shadow-primary-500/25 transition-all">
                 {t("newsletter.subscribe")}
@@ -99,11 +100,11 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-gray-800">
-        <div className="container-wide py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+        <div className="container-wide py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-300">
           <p>Designed by Jerumed Nexus</p>
           <div className="flex items-center gap-6">
-            <Link href="/" className="hover:text-gray-300 transition-colors">{t("privacy")}</Link>
-            <Link href="/" className="hover:text-gray-300 transition-colors">{t("imprint")}</Link>
+            <Link href="/privacy" className="py-2 hover:text-white transition-colors">{t("privacy")}</Link>
+            <Link href="/imprint" className="py-2 hover:text-white transition-colors">{t("imprint")}</Link>
           </div>
         </div>
       </div>

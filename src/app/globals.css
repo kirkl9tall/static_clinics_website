@@ -5,6 +5,10 @@
 /* Enable class-based dark mode so the ThemeToggle (.dark on <html>) works */
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --font-inter: 'Inter', sans-serif;
+}
+
 /* ─── Custom Theme ──────────────────────────────────────────── */
 @theme {
   /* Professional Medical Blue */
@@ -38,11 +42,11 @@
   --color-surface-dark-bright: #334155;
 
   --color-text-primary: #0f172a;
-  --color-text-secondary: #475569;
-  --color-text-muted: #94a3b8;
+  --color-text-secondary: #334155;
+  --color-text-muted: #475569;
   --color-text-dark-primary: #f8fafc;
-  --color-text-dark-secondary: #cbd5e1;
-  --color-text-dark-muted: #64748b;
+  --color-text-dark-secondary: #e2e8f0;
+  --color-text-dark-muted: #94a3b8;
 
   --color-border-light: #e2e8f0;
   --color-border-dark: #334155;
@@ -71,29 +75,63 @@
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
 }
 
 @keyframes pulse-soft {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
+
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 @keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 @keyframes slide-up {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 /* ─── Base Styles ───────────────────────────────────────────── */
@@ -137,13 +175,16 @@
   ::-webkit-scrollbar {
     width: 6px;
   }
+
   ::-webkit-scrollbar-track {
     background: transparent;
   }
+
   ::-webkit-scrollbar-thumb {
     background: var(--color-text-muted);
     border-radius: 999px;
   }
+
   ::-webkit-scrollbar-thumb:hover {
     background: var(--color-text-secondary);
   }

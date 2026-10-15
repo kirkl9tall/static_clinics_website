@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { ArrowRight, CheckCircle, Stethoscope, Heart, FlaskConical, Wind, ScanLine, Sparkles, Pill, Shield, Siren, Droplets, Leaf, Zap } from "lucide-react";
 import { Service } from "@/types";
@@ -31,7 +28,7 @@ interface ServiceCardProps {
   readonly index?: number;
 }
 
-export default function ServiceCard({ service, index = 0 }: ServiceCardProps) {
+export default function ServiceCard({ service }: ServiceCardProps) {
   const t = useTranslations("services");
   const td = useTranslations("services.detail");
   const Icon = iconMap[service.icon] ?? Stethoscope;
@@ -42,13 +39,7 @@ export default function ServiceCard({ service, index = 0 }: ServiceCardProps) {
   const features = t.raw(`items.${key}.features`) as string[];
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.07, duration: 0.5 }}
-      whileHover={{ y: -4 }}
-      className="group rounded-2xl p-6 bg-white dark:bg-surface-dark-dim border border-border-light dark:border-border-dark shadow-card hover:shadow-card-hover transition-shadow flex flex-col"
-    >
+    <div className="group rounded-2xl p-6 bg-white dark:bg-surface-dark-dim border border-border-light dark:border-border-dark shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1 flex flex-col">
       {/* Icon */}
       <div className="w-12 h-12 rounded-xl bg-primary-50 dark:bg-primary-500/10 flex items-center justify-center mb-4 group-hover:bg-primary-100 dark:group-hover:bg-primary-500/20 transition-colors">
         <Icon className="w-6 h-6 text-primary-600 dark:text-primary-400" />
@@ -90,10 +81,12 @@ export default function ServiceCard({ service, index = 0 }: ServiceCardProps) {
       {/* CTA */}
       <Link
         href={`/services/${service.slug}`}
-        className="flex items-center justify-center gap-2 py-2.5 text-sm font-semibold text-white gradient-primary rounded-xl hover:shadow-lg hover:shadow-primary-500/20 transition-all"
+        className="flex items-center justify-center gap-2 py-3 text-sm font-semibold text-white gradient-primary rounded-xl hover:shadow-lg hover:shadow-primary-500/20 transition-all min-h-[44px]"
       >
-        {td("learnMore")} <ArrowRight className="w-4 h-4" />
+        <span aria-hidden="true">{td("learnMore")}</span>
+        <span className="sr-only">{td("learnMore")} {name}</span>
+        <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </Link>
-    </motion.div>
+    </div>
   );
 }

@@ -1,32 +1,44 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
-
-const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-  variable: "--font-inter",
-});
+import Script from "next/script";
 
 const BASE_URL = "https://praxen-jerumed.ch";
 const OG_IMAGE = `${BASE_URL}/praxen-jerumed.png`;
 
 const siteMeta = {
   de: {
-    title: "Praxen Jerumed – Ihr Hausarzt-Netzwerk in Zürich, Dübendorf & Winterthur",
-    description: "Das Jerumed-Ärztenetzwerk: Allgemeinmedizin, Urologie & Ästhetik in Zürich, Dübendorf, Winterthur & Wald. Neue Patienten willkommen. Jetzt Praxis finden!",
-    keywords: ["Hausarzt Zürich", "Hausarzt Dübendorf", "Hausarzt Winterthur", "Hausarzt Wald", "Praxen Jerumed", "Arztpraxis Schweiz", "Urologie Zug", "Ästhetische Medizin Zürich", "Allgemeinmedizin", "Felsenau Wald"],
+    title: "Praxen Jerumed – Hausarzt-Netzwerk, Walk-in Praxen, Eisenzentrum & Urologie | Zürich, Dübendorf, Winterthur, Wald & Zug",
+    description: "Ihr Schweizer Ärztenetzwerk: Praxen Jerumed in Zürich (Altstetten & Seefeld), Dübendorf, Winterthur, Wald ZH & Zug. Hausarztpraxen, Walk-in ohne Termin, Eisenzentrum, Kardiologie, Urologie & Ästhetik. Alle Krankenkassen (KVG) willkommen – jetzt Termin buchen!",
+    keywords: [
+      "Praxen Jerumed", "Jerumed", "Jerumed AG",
+      "Hausarzt Zürich", "Hausarzt Dübendorf", "Hausarzt Altstetten", "Hausarzt Seefeld", "Hausarzt Winterthur", "Hausarzt Wald ZH", "Hausarzt Schweiz",
+      "Arzt ohne Termin Dübendorf", "Walk-in Praxis Zürich", "Notfallpraxis Dübendorf", "Notfallarzt Zürich", "Permanence Dübendorf",
+      "Eisenzentrum Zürich", "Eiseninfusion Zürich", "Eisenzentrum Schweiz", "Eisenklinik", "Eisenmangel Spezialist", "Ferinject Infusion",
+      "Ear cleaning Zurich", "Ear wax removal Zurich", "Professionelle Ohrenreinigung Zürich", "Ohrenspülung Dübendorf",
+      "Urologe Dübendorf", "Urologe Zug", "Urologie Seefeld", "UroHealth Center", "Dr med Jamil Alsaaydeh",
+      "Ärztezentrum Altstetten", "Praxis Altstetten", "Badenerstrasse 621", "Hausarztpraxis Seefeld", "Seefeldstrasse 187", "Praxis Felsenau Wald", "Eichgutpraxis Winterthur", "Leepuntstrasse Dübendorf",
+      "Dipl Arzt Awad Abuawad", "Dr Saskia Rodriguez", "Dr Amin Zahran", "PD Dr Mohammad Kassar", "Dr Christos Bachtsetzis", "Fiknete Demaili", "الدكتور عواد",
+      "Ästhetische Medizin Zürich", "MedEsthec", "Botox Seefeld", "Longevity Medizin", "Peptide therapy Switzerland",
+      "Fahreignungsabklärung Zürich", "Arzt Arabisch Zürich", "Zweisprachige Ärzte Zürich", "Allgemeinmedizin FMH"
+    ],
     ogLocale: "de_CH",
   },
   en: {
-    title: "Praxen Jerumed – Your Family Doctor Network in Zurich, Dübendorf & Winterthur",
-    description: "The Jerumed physician network: general medicine, urology & aesthetic medicine in Zurich, Dübendorf, Winterthur & Wald. New patients welcome – find your practice today!",
-    keywords: ["family doctor Zurich", "GP Dübendorf", "doctor Winterthur", "doctor Wald", "Praxen Jerumed", "medical practice Switzerland", "urology", "aesthetic medicine Zurich", "general medicine", "English speaking doctor Zurich"],
+    title: "Praxen Jerumed – Swiss Family Doctor Network, Walk-in Clinics, Iron Centre & Urology | Zurich, Dübendorf, Winterthur & Zug",
+    description: "Top Swiss physician network Praxen Jerumed: English-speaking family doctors, walk-in clinics without appointment in Zurich (Altstetten & Seefeld), Dübendorf, Winterthur, Wald & Zug. General medicine, iron infusions, ear wax removal & urology. New patients welcome!",
+    keywords: [
+      "Praxen Jerumed", "Family doctor Zurich", "Doctor Switzerland", "GP Dübendorf", "Doctor Winterthur", "Doctor Wald",
+      "Doctor without appointment Zurich", "Doctor without appointment Winterthur", "Walk in clinic Zurich", "Emergency room alternative Zurich",
+      "Iron infusion Zurich", "Iron deficiency clinic Switzerland", "Ear wax removal Zurich", "Ear cleaning Zurich", "Blocked ear treatment Zurich",
+      "Urologist Zurich", "Urology Zug", "UroHealth Switzerland",
+      "English speaking doctor Zurich", "General practitioner Zurich", "Medical center Altstetten", "Family clinic Seefeld",
+      "Dr Awad Abuawad", "Dr Saskia Rodriguez", "Dr Amin Zahran", "Dr Mohammad Kassar", "Dr Jamil Alsaaydeh", "Dr Christos Bachtsetzis"
+    ],
     ogLocale: "en_US",
   },
 } as const;
@@ -75,6 +87,14 @@ export async function generateMetadata({
   };
 }
 
+import { Inter } from "next/font/google";
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
 export default async function LocaleLayout({
   children,
   params,
@@ -95,7 +115,9 @@ export default async function LocaleLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();`,
+            __html: `
+              (function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();
+            `,
           }}
         />
       </head>
@@ -105,6 +127,24 @@ export default async function LocaleLayout({
           <main className="min-h-screen">{children}</main>
           <Footer />
         </NextIntlClientProvider>
+        <Script
+          strategy="lazyOnload"
+          src="https://www.googletagmanager.com/gtag/js?id=G-KPC0BHN8ZE"
+        />
+        <Script
+          id="google-analytics-init"
+          strategy="lazyOnload"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-KPC0BHN8ZE', {
+                page_path: window.location.pathname,
+              });
+            `,
+          }}
+        />
       </body>
     </html>
   );

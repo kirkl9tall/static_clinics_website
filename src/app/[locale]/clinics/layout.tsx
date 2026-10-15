@@ -2,12 +2,12 @@ import { createLayoutMetadata } from "@/lib/metadata";
 
 export const generateMetadata = createLayoutMetadata("/clinics", {
   de: {
-    title: "Unsere Praxen",
-    description: "Entdecken Sie alle Praxen im Jerumed-Netzwerk – Hausarztpraxen in Zürich, Dübendorf, Winterthur und Wald sowie Spezialpraxen für Urologie und ästhetische Medizin.",
+    title: "Hausarztpraxen & Ärztezentren in Zürich, Dübendorf, Winterthur, Wald & Zug",
+    description: "Entdecken Sie die Jerumed-Praxisstandorte: Hausarztpraxis Altstetten (Badenerstrasse 621), Seefeld (Seefeldstrasse 187), Dübendorf (Walk-in Notfall ohne Termin), Winterthur (Eichgutpraxis), Praxis Felsenau Wald und UroHealth Zug. Neue Patienten willkommen!",
   },
   en: {
-    title: "Our Clinics",
-    description: "Explore all clinics in the Jerumed network – GP practices in Zürich, Dübendorf, Winterthur and Wald, plus specialist centres for urology and aesthetic medicine.",
+    title: "Medical Clinics & Family Doctor Practices in Zurich, Dübendorf, Winterthur & Zug",
+    description: "Explore Praxen Jerumed clinics: General practice in Zurich Altstetten & Seefeld, Dübendorf walk-in clinic without appointment, Winterthur, Wald, and UroHealth Center Zug. English-speaking staff.",
   },
 });
 

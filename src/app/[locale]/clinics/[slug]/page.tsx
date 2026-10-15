@@ -13,21 +13,117 @@ export async function generateStaticParams() {
   return clinics.map((c) => ({ slug: c.slug }));
 }
 
+const clinicMetaOverrides: Record<string, {
+  de: { title: string; description: string; keywords: string[] };
+  en: { title: string; description: string; keywords: string[] };
+}> = {
+  duebendorf: {
+    de: {
+      title: "Hausarzt Dübendorf & Notfall ohne Termin – Hausarztpraxis Dübendorf",
+      description: "Hausarztpraxis Dübendorf an der Leepuntstrasse 5 (Nähe Bahnhof & Stettbach): Walk-in Praxis ohne Voranmeldung, Eisenzentrum, Ohrenspülung & Urologie. Neue Patienten willkommen!",
+      keywords: ["Hausarzt Dübendorf", "Arzt ohne Termin Dübendorf", "Arzt Dübendorf", "Ärzte Dübendorf", "Notfallpraxis Dübendorf", "Eisenzentrum Dübendorf", "Leepuntstrasse 5 Dübendorf", "Permanence Dübendorf"]
+    },
+    en: {
+      title: "Family Doctor Dübendorf & Walk-In Urgent Care – Clinic Dübendorf",
+      description: "Medical Practice Dübendorf at Leepuntstrasse 5: Walk-in consultations without appointment, English-speaking GP, Iron Centre & urology. New patients welcome!",
+      keywords: ["GP Dübendorf", "Doctor without appointment Dübendorf", "Walk in clinic Dübendorf", "Emergency doctor Dübendorf"]
+    }
+  },
+  altstetten: {
+    de: {
+      title: "Hausarzt Altstetten – Ärztezentrum & Hausarztpraxis Badenerstrasse 621",
+      description: "Hausarztpraxis Zürich Altstetten an der Badenerstrasse 621: Allgemeinmedizin, Kardiologie FMH, Walk-in Notfall, Eisenzentrum, Digitales Röntgen & eigene Apotheke vor Ort.",
+      keywords: ["Hausarzt Altstetten", "Ärztezentrum Altstetten", "Arzt Altstetten", "Badenerstrasse 621", "Hausarztpraxis Zürich Altstetten", "Praxis Altstetten"]
+    },
+    en: {
+      title: "Family Doctor Altstetten – Medical Center Badenerstrasse 621 Zurich",
+      description: "Family Practice Zurich Altstetten at Badenerstrasse 621: English-speaking doctors, cardiology, walk-in urgent care, iron therapy, X-ray & in-house pharmacy.",
+      keywords: ["Family doctor Altstetten", "Medical center Altstetten", "GP Zurich Altstetten", "Doctor Badenerstrasse Zurich"]
+    }
+  },
+  seefeld: {
+    de: {
+      title: "Hausarzt Zürich Seefeld (8008) – Hausarztpraxis Seefeldstrasse 187",
+      description: "Hausarztpraxis Seefeld an der Seefeldstrasse 187 im Kreis 8 (8008 Zürich): Umfassende Grundversorgung, Eisenzentrum, Frauengesundheit & Vorsorge. Jetzt online buchen!",
+      keywords: ["Hausarzt Seefeld", "Hausarzt Seefeld Zürich", "Praxis Seefeld", "Hausarzt 8008 Zürich", "Seefeldstrasse 187", "Ärzte Seefeld"]
+    },
+    en: {
+      title: "Family Doctor Zurich Seefeld (8008) – Practice Seefeldstrasse 187",
+      description: "Family practice in Zurich Seefeld at Seefeldstrasse 187: English-speaking physicians, comprehensive healthcare, iron infusions & women's health.",
+      keywords: ["Family doctor Seefeld", "GP Zurich Seefeld", "Doctor 8008 Zurich", "Medical clinic Seefeldstrasse"]
+    }
+  },
+  winterthur: {
+    de: {
+      title: "Hausarzt Winterthur – Hausarztpraxis Eichgutstrasse 1 (Walk-in Notfall)",
+      description: "Hausarztpraxis Winterthur (Eichgutpraxis, Eichgutstrasse 1): Familienmedizin im Zentrum von Winterthur, Walk-in ohne Voranmeldung, Vorsorge & Labor. Neue Patienten willkommen!",
+      keywords: ["Hausarzt Winterthur", "Arzt Winterthur", "Eichgutpraxis Winterthur", "Eichgutstrasse 1", "Doctor without appointment Winterthur", "Gemeinschaftspraxis Winterthur"]
+    },
+    en: {
+      title: "Family Doctor Winterthur – Practice Eichgutstrasse 1 (Walk-In)",
+      description: "Family medical clinic in central Winterthur at Eichgutstrasse 1: Walk-in consultations without appointment, check-ups & lab tests. English-speaking doctor.",
+      keywords: ["Family doctor Winterthur", "GP Winterthur", "Doctor without appointment Winterthur", "Walk in clinic Winterthur"]
+    }
+  },
+  wald: {
+    de: {
+      title: "Hausarzt Wald ZH – Praxis Felsenau (Rosenthalstrasse 7A)",
+      description: "Praxis Felsenau an der Rosenthalstrasse 7A in Wald ZH: Ihre vertraute Hausarztpraxis für Wald und Umgebung. Allgemeine Innere Medizin, Vorsorge & Akutbehandlung.",
+      keywords: ["Praxis Felsenau Wald", "Hausarzt Wald ZH", "Arzt Wald", "Ärzte Wald ZH", "Felsenau Wald", "Rosenthalstrasse 7A Wald"]
+    },
+    en: {
+      title: "Family Doctor Wald ZH – Practice Felsenau (Rosenthalstrasse 7A)",
+      description: "Medical practice Felsenau in Wald ZH at Rosenthalstrasse 7A: Comprehensive general practice, preventive check-ups, and urgent care for Wald and surrounding areas.",
+      keywords: ["Doctor Wald ZH", "Family doctor Wald", "GP Wald Zurich", "Practice Felsenau"]
+    }
+  },
+  urohealth: {
+    de: {
+      title: "Urologie Zug & Dübendorf – UroHealth Center (Dr. med. Jamil Alsaaydeh)",
+      description: "UroHealth Center an der Baarerstrasse 82 in Zug und in Dübendorf: Spezialisierte Urologie für Männer & Frauen, Prostatavorsorge, Nierensteintherapie & Kinderurologie.",
+      keywords: ["Urologe Dübendorf", "Urologe Zug", "Urologie Zug", "UroHealth Center", "Dr med Jamil Alsaaydeh", "Männergesundheit Zug"]
+    },
+    en: {
+      title: "Urology Center Zug & Dübendorf – Swiss UroHealth Center",
+      description: "UroHealth Center at Baarerstrasse 82 in Zug and Dübendorf: Specialized urology for men and women, prostate care, kidney stones & pediatric urology.",
+      keywords: ["Urologist Zug", "Urologist Dübendorf", "Urology Switzerland", "Swiss UroHealth", "Prostate check Zug"]
+    }
+  },
+  medesthec: {
+    de: {
+      title: "MedEsthec Zürich – Ästhetische Medizin, Botox, Filler & Longevity Seefeld",
+      description: "MedEsthec an der Seefeldstrasse 187 in Zürich: Ärztliche Ästhetische Medizin, Botox, Hyaluronsäure-Filler, RF-Microneedling & Longevity IV-Drips.",
+      keywords: ["Ästhetische Medizin Zürich", "Botox Seefeld", "MedEsthec", "Hyaluron Filler Zürich", "Longevity Infusionen"]
+    },
+    en: {
+      title: "MedEsthec Zurich – Aesthetic Medicine, Botox, Fillers & Longevity Seefeld",
+      description: "MedEsthec at Seefeldstrasse 187 in Zurich: Physician-supervised aesthetic treatments, Botox, hyaluronic acid fillers, RF microneedling & longevity drips.",
+      keywords: ["Aesthetic medicine Zurich", "Botox Zurich Seefeld", "Dermal fillers Zurich", "MedEsthec"]
+    }
+  }
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string; locale: string }> }): Promise<Metadata> {
   const { slug, locale } = await params;
   const clinic = getClinicBySlug(slug);
   if (!clinic) return { title: "Clinic" };
+  const loc = locale === "en" ? "en" : "de";
+  const override = clinicMetaOverrides[clinic.id]?.[loc];
   const t = await getTranslations({ locale, namespace: "clinics" });
-  const description = t(`descriptions.${clinic.id}` as Parameters<typeof t>[0]);
+  const title = override?.title ?? clinic.name;
+  const description = override?.description ?? t(`descriptions.${clinic.id}` as Parameters<typeof t>[0]);
+  const keywords = override?.keywords ?? [clinic.name, clinic.city, "Hausarzt", "Praxis Schweiz"];
+
   return {
-    title: clinic.name,
+    title,
     description,
+    keywords,
     openGraph: {
-      title: `${clinic.name} | Praxen Jerumed`,
+      title: `${title} | Praxen Jerumed`,
       description,
       images: [{ url: clinic.logo || "/praxen-jerumed.png", width: 1200, height: 630 }],
     },
-    alternates: { canonical: `https://praxen-jerumed.ch/de/clinics/${slug}` },
+    alternates: { canonical: `https://praxen-jerumed.ch/${locale}/clinics/${slug}` },
   };
 }
 

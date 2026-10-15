@@ -26,7 +26,7 @@ export default function SectionHeader({
           "inline-block mb-4 px-4 py-1.5 text-sm font-medium rounded-full",
           dark
             ? "bg-primary-500/20 text-primary-300"
-            : "bg-primary-50 text-primary-600 dark:bg-primary-500/20 dark:text-primary-300"
+            : "bg-primary-50 text-primary-700 dark:bg-primary-500/20 dark:text-primary-300 font-semibold"
         )}>
           {badge}
         </span>

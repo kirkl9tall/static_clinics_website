@@ -1,7 +1,4 @@
-"use client";
-
 import { Link } from "@/navigation";
-import { motion } from "framer-motion";
 import Image from "next/image";
 import ScrollReveal from "@/components/shared/scroll-reveal";
 import SectionHeader from "@/components/shared/section-header";
@@ -30,10 +27,9 @@ export default function NetworkGrid() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {clinics.map((clinic, i) => (
             <ScrollReveal key={clinic.id} delay={i * 0.05}>
-              <motion.div
-                whileHover={{ y: -4 }}
+              <div
                 className={cn(
-                  "group relative bg-white dark:bg-surface-dark rounded-2xl border border-border-light dark:border-border-dark overflow-hidden transition-all duration-300",
+                  "group relative bg-white dark:bg-surface-dark rounded-2xl border border-border-light dark:border-border-dark overflow-hidden transition-all duration-300 hover:-translate-y-1",
                   "hover:shadow-card-hover hover:border-primary-200 dark:hover:border-primary-700"
                 )}
               >
@@ -66,7 +62,7 @@ export default function NetworkGrid() {
                       </div>
                     </div>
                     {clinic.isComingSoon && (
-                      <span className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full">
+                      <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 rounded-full">
                         {tc("comingSoon")}
                       </span>
                     )}
@@ -92,24 +88,26 @@ export default function NetworkGrid() {
                   <div className="flex items-center gap-2 pt-4 border-t border-border-light dark:border-border-dark">
                     <Link
                       href={`/clinics/${clinic.slug}`}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-500/10 rounded-xl hover:bg-primary-100 dark:hover:bg-primary-500/20 transition-colors"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-3 text-xs font-semibold text-primary-700 dark:text-primary-300 bg-primary-50 dark:bg-primary-500/10 rounded-xl hover:bg-primary-100 dark:hover:bg-primary-500/20 transition-colors min-h-[44px]"
                     >
-                      {tc("learnMore")} <ArrowUpRight className="w-3.5 h-3.5" />
+                      <span>{tc("learnMore")}</span>
+                      <span className="sr-only"> über {clinic.name}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </Link>
                     {clinic.website && clinic.website !== "#" && (
                       <a
                         href={clinic.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-semibold rounded-xl border border-border-light dark:border-border-dark text-text-secondary dark:text-text-dark-secondary hover:border-primary-300 dark:hover:border-primary-700 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-500/10 transition-all whitespace-nowrap"
-                        aria-label={`Visit ${clinic.name} website`}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-3 text-xs font-semibold rounded-xl border border-border-light dark:border-border-dark text-text-secondary dark:text-text-dark-secondary hover:border-primary-300 dark:hover:border-primary-700 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-500/10 transition-all whitespace-nowrap min-h-[44px]"
+                        aria-label={`Website von ${clinic.name} besuchen`}
                       >
-                        <ExternalLink className="w-3.5 h-3.5" /> Website
+                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" /> Website
                       </a>
                     )}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </ScrollReveal>
           ))}
         </div>

@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { Calendar, User, ArrowRight, Tag } from "lucide-react";
 import { Article } from "@/types";
 import { cn } from "@/lib/utils";
@@ -31,10 +28,8 @@ function RegularCard({ article }: { article: Article }) {
 
   return (
     <Link href={`/news/${article.slug}`} className="block h-full">
-      <motion.article
-        whileHover={{ y: -4 }}
-        transition={{ duration: 0.2 }}
-        className="group h-full flex flex-col rounded-2xl border border-border-light dark:border-border-dark bg-white dark:bg-surface-dark overflow-hidden shadow-card hover:shadow-card-hover transition-shadow"
+      <article
+        className="group h-full flex flex-col rounded-2xl border border-border-light dark:border-border-dark bg-white dark:bg-surface-dark overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300"
       >
         {/* Image placeholder */}
         <div className={cn("h-48 bg-gradient-to-br flex items-center justify-center relative overflow-hidden flex-shrink-0", cat.gradientFrom, cat.gradientTo)}>
@@ -78,7 +73,7 @@ function RegularCard({ article }: { article: Article }) {
             Read More <ArrowRight className="w-4 h-4" />
           </div>
         </div>
-      </motion.article>
+      </article>
     </Link>
   );
 }
@@ -89,10 +84,8 @@ function FeaturedCard({ article }: { article: Article }) {
 
   return (
     <Link href={`/news/${article.slug}`} className="block">
-      <motion.article
-        whileHover={{ scale: 1.005 }}
-        transition={{ duration: 0.2 }}
-        className="group flex flex-col md:flex-row rounded-3xl border border-border-light dark:border-border-dark bg-white dark:bg-surface-dark overflow-hidden shadow-elevated hover:shadow-card-hover transition-shadow"
+      <article
+        className="group flex flex-col md:flex-row rounded-3xl border border-border-light dark:border-border-dark bg-white dark:bg-surface-dark overflow-hidden shadow-elevated hover:shadow-card-hover hover:scale-[1.005] transition-all duration-300"
       >
         <div className={cn("md:w-2/5 min-h-60 md:min-h-80 bg-gradient-to-br flex items-center justify-center relative overflow-hidden", cat.gradientFrom, cat.gradientTo)}>
           <div className="absolute -top-12 -right-12 w-64 h-64 rounded-full bg-white/20" />
@@ -128,21 +121,16 @@ function FeaturedCard({ article }: { article: Article }) {
             Read Full Article <ArrowRight className="w-4 h-4" />
           </div>
         </div>
-      </motion.article>
+      </article>
     </Link>
   );
 }
 
-export default function NewsCard({ article, index = 0, featured = false }: NewsCardProps) {
+export default function NewsCard({ article, featured = false }: NewsCardProps) {
   if (featured) return <FeaturedCard article={article} />;
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.07, duration: 0.5 }}
-      className="h-full"
-    >
+    <div className="h-full">
       <RegularCard article={article} />
-    </motion.div>
+    </div>
   );
 }

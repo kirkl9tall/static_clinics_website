@@ -14,19 +14,62 @@ export async function generateStaticParams() {
   return doctors.map((d) => ({ slug: d.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
+const doctorMetaOverrides: Record<string, {
+  title: string;
+  description: string;
+  keywords: string[];
+}> = {
+  abuawad: {
+    title: "Dipl. Arzt Awad Abuawad – Hausarzt & Praxenleitung Altstetten & Dübendorf | طبيب عام عربي",
+    description: "Dipl. Arzt Awad Abuawad (Allgemeinmedizin FMH): Leitender Arzt bei Praxen Jerumed in Zürich Altstetten, Dübendorf und Winterthur. Hausärztliche Grundversorgung, Notfall ohne Termin & mehrsprachige Betreuung.",
+    keywords: ["Awad Abuawad", "Abuawad Awad", "Dr Abuawad", "الدكتور عواد", "Dr Awad", "Hausarzt Altstetten", "Hausarzt Dübendorf", "Arzt Arabisch Zürich", "طبيب عربي في سويسرا"]
+  },
+  rodriguez: {
+    title: "Dr. med. (RO) Saskia Rodriguez – Hausärztin Seefeld & Altstetten | Doctora en Zúrich",
+    description: "Dr. med. (RO) Saskia Rodriguez: Hausärztin bei Praxen Jerumed in Zürich Seefeld und Altstetten. Frauengesundheit, Präventivmedizin & mehrsprachige Sprechstunden (Spanisch, Deutsch, Englisch).",
+    keywords: ["Saskia Rodriguez", "Dr Rodriguez", "Frau Dr Rodriguez", "Doctora Rodriguez", "Saskia Rodriguez Dübendorf", "Hausarzt Seefeld", "Doctora en Zurich", "Hausärztin Zürich"]
+  },
+  zahran: {
+    title: "Dr. med. Amin Zahran – Facharzt für Allgemeinmedizin & Lehrarzt Winterthur & Wald",
+    description: "Dr. med. Amin Zahran (Facharzt Allgemeinmedizin & Lehrarzt): Ärztliche Betreuung in der Hausarztpraxis Winterthur (Eichgutpraxis) und Praxis Felsenau in Wald ZH.",
+    keywords: ["Amin Zahran", "Zahran Amin", "Dr Zahran", "Dr Amin Zahran", "Dr Zahran Winterthur", "Amin Zahran Winterthur", "Arzt Wald ZH", "Praxis Felsenau Wald"]
+  },
+  alsaaydeh: {
+    title: "Dr. med. Jamil Alsaaydeh – Facharzt für Urologie & Belegarzt Zug & Dübendorf",
+    description: "Dr. med. Jamil Alsaaydeh (Facharzt für Urologie & Kinderurologie): Praxis für Urologie am UroHealth Center Zug und in Dübendorf. Vorsorge, Prostata, Nierensteine.",
+    keywords: ["Jamil Alsaaydeh", "Dr med Jamil Alsaaydeh", "Urologe Dübendorf", "Urologe Zug", "Praxis für Urologie", "Dr Jamil Winterthur", "UroHealth"]
+  },
+  kassar: {
+    title: "PD Dr. med. Mohammad Kassar – Facharzt Kardiologie FMH & Innere Medizin Altstetten",
+    description: "PD Dr. med. Mohammad Kassar: Kardiologe FMH & Facharzt für Allgemeine Innere Medizin in Zürich Altstetten (Badenerstrasse 621). Herzuntersuchungen, EKG, Hypertonie.",
+    keywords: ["Mohammad Kassar", "Dr Kassar", "Mohammed Kassar", "Kardiologe Altstetten", "Facharzt Kardiologie Zürich", "Herzuntersuchung Altstetten"]
+  },
+  bachtsetzis: {
+    title: "Dr. med. (CY) Christos Bachtsetzis – Longevity Medizin, Biohacking & Prävention",
+    description: "Dr. med. (CY) Christos Sergios Bachtsetzis: Spezialist für Allgemeinmedizin, Longevity-Medizin, IV-Infusionen und Biohacking in Zürich Seefeld und Dübendorf.",
+    keywords: ["Christos Bachtsetzis", "Chris Bachtsetzis", "Longevity Medizin Zürich", "Biohacking Schweiz", "Präventivmedizin Dübendorf"]
+  }
+};
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string; locale?: string }> }): Promise<Metadata> {
+  const { slug, locale = "de" } = await params;
   const doctor = getDoctorBySlug(slug);
   if (!doctor) return { title: "Doctor" };
+  const override = doctorMetaOverrides[doctor.id];
+  const title = override?.title ?? doctor.name;
+  const description = override?.description ?? doctor.bio;
+  const keywords = override?.keywords ?? [doctor.name, doctor.specialty, "Hausarzt", "Praxen Jerumed"];
+
   return {
-    title: doctor.name,
-    description: doctor.bio,
+    title,
+    description,
+    keywords,
     openGraph: {
-      title: `${doctor.name} | Praxen Jerumed`,
-      description: doctor.bio,
+      title: `${title} | Praxen Jerumed`,
+      description,
       images: doctor.image ? [{ url: doctor.image, width: 800, height: 1000 }] : [{ url: "/praxen-jerumed.png" }],
     },
-    alternates: { canonical: `https://praxen-jerumed.ch/de/team/${slug}` },
+    alternates: { canonical: `https://praxen-jerumed.ch/${locale}/team/${slug}` },
   };
 }
 
