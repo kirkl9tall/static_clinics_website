@@ -51,7 +51,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -109,7 +109,7 @@ export default function Navbar() {
           isScrolled ? "glass-strong shadow-lg" : "bg-white/95 dark:bg-surface-dark/95 lg:backdrop-blur-sm"
         )}
       >
-        <nav className="container-wide flex items-center justify-between h-16 lg:h-20">
+        <nav className="container-wide flex items-center justify-between h-16 lg:h-20" aria-label="Hauptnavigation">
           {/* Logo */}
           <Link href="/" className="flex items-center group">
             <Image

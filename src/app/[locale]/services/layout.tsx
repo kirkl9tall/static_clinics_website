@@ -11,6 +11,25 @@ export const generateMetadata = createLayoutMetadata("/services", {
   },
 });
 
-export default function ServicesLayout({ children }: { children: React.ReactNode }) {
-  return children;
+import { JsonLd, breadcrumbSchema } from "@/components/seo/JsonLd";
+
+export default async function ServicesLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbSchema(locale, [
+          { name: "Home", path: "" },
+          { name: locale === "en" ? "Services" : "Leistungen", path: "/services" },
+        ])}
+      />
+      {children}
+    </>
+  );
 }

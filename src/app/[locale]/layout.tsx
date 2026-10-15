@@ -124,7 +124,7 @@ export default async function LocaleLayout({
       <body className="font-sans antialiased">
         <NextIntlClientProvider messages={messages}>
           <Navbar />
-          <main className="min-h-screen">{children}</main>
+          <main role="main" className="min-h-screen">{children}</main>
           <Footer />
         </NextIntlClientProvider>
         <Script

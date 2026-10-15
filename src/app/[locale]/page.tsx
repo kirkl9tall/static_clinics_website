@@ -63,6 +63,16 @@ const homeFaqsEn = [
   }
 ];
 
+const webSiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://praxen-jerumed.ch/#website",
+  name: "Praxen Jerumed",
+  url: "https://praxen-jerumed.ch",
+  inLanguage: ["de-CH", "en-US"],
+  publisher: { "@id": "https://praxen-jerumed.ch/#organization" },
+};
+
 export default async function Home({ params }: { readonly params?: Promise<{ locale: string }> }) {
   const resolvedParams = params ? await params : undefined;
   const locale = resolvedParams?.locale ?? "de";
@@ -71,6 +81,7 @@ export default async function Home({ params }: { readonly params?: Promise<{ loc
   return (
     <>
       <JsonLd data={organizationSchema} />
+      <JsonLd data={webSiteSchema} />
       <JsonLd data={faqPageSchema(faqs)} />
       <Hero />
       <StatsSection />

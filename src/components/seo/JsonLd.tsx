@@ -17,6 +17,8 @@ const BASE_URL = "https://praxen-jerumed.ch";
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "MedicalOrganization",
+  "@id": `${BASE_URL}/#organization`,
+  mainEntityOfPage: BASE_URL,
   name: "Praxen Jerumed",
   alternateName: ["Jerumed Praxen", "Jerumed AG", "Praxengruppe Jerumed"],
   url: BASE_URL,
@@ -77,6 +79,7 @@ export function clinicSchema(clinic: {
   return {
     "@context": "https://schema.org",
     "@type": "MedicalClinic",
+    "@id": `${BASE_URL}/de/clinics/${clinic.slug}#clinic`,
     name: clinic.name,
     url: `${BASE_URL}/de/clinics/${clinic.slug}`,
     description: clinic.description,
@@ -100,7 +103,11 @@ export function clinicSchema(clinic: {
       longitude: clinic.coordinates.lng,
     },
     openingHours: hours,
-    parentOrganization: { "@type": "MedicalOrganization", name: "Praxen Jerumed" },
+    parentOrganization: {
+      "@type": "MedicalOrganization",
+      "@id": `${BASE_URL}/#organization`,
+      name: "Praxen Jerumed",
+    },
   };
 }
 
@@ -114,11 +121,16 @@ export function serviceSchema(service: {
   return {
     "@context": "https://schema.org",
     "@type": "MedicalProcedure",
+    "@id": `${BASE_URL}/de/services/${service.slug}#procedure`,
     name: service.name,
     url: `${BASE_URL}/de/services/${service.slug}`,
     description: service.longDescription,
     howPerformed: service.features.join(", "),
-    provider: { "@type": "MedicalOrganization", name: "Praxen Jerumed" },
+    provider: {
+      "@type": "MedicalOrganization",
+      "@id": `${BASE_URL}/#organization`,
+      name: "Praxen Jerumed",
+    },
   };
 }
 
@@ -137,6 +149,7 @@ export function doctorSchema(doctor: {
   return {
     "@context": "https://schema.org",
     "@type": "Physician",
+    "@id": `${BASE_URL}/de/team/${doctor.slug}#physician`,
     name: doctor.name,
     url: `${BASE_URL}/de/team/${doctor.slug}`,
     jobTitle: doctor.title,
@@ -147,7 +160,11 @@ export function doctorSchema(doctor: {
     telephone: doctor.phone,
     knowsLanguage: doctor.languages ?? ["German"],
     isAcceptingNewPatients: true,
-    worksFor: { "@type": "MedicalOrganization", name: "Praxen Jerumed" },
+    worksFor: {
+      "@type": "MedicalOrganization",
+      "@id": `${BASE_URL}/#organization`,
+      name: "Praxen Jerumed",
+    },
   };
 }
 
@@ -159,6 +176,7 @@ export function breadcrumbSchema(
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${BASE_URL}/${locale}${crumbs[crumbs.length - 1]?.path || ""}#breadcrumb`,
     itemListElement: crumbs.map((crumb, i) => ({
       "@type": "ListItem",
       position: i + 1,
