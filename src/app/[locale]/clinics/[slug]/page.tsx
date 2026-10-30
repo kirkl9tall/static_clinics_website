@@ -123,7 +123,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description,
       images: [{ url: clinic.logo || "/praxen-jerumed.png", width: 1200, height: 630 }],
     },
-    alternates: { canonical: `https://praxen-jerumed.ch/${locale}/clinics/${slug}` },
+    alternates: {
+      canonical: `https://praxen-jerumed.ch/${locale}/clinics/${slug}`,
+      languages: {
+        "de-CH": `https://praxen-jerumed.ch/de/clinics/${slug}`,
+        en: `https://praxen-jerumed.ch/en/clinics/${slug}`,
+      },
+    },
   };
 }
 

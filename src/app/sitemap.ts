@@ -6,7 +6,11 @@ import { doctors } from "@/data/doctors";
 const BASE_URL = "https://praxen-jerumed.ch";
 const LOCALES = ["de", "en"] as const;
 
-function urls(path: string, priority: number, changeFreq: MetadataRoute.Sitemap[number]["changeFrequency"]) {
+function urls(
+  path: string,
+  priority: number,
+  changeFreq: MetadataRoute.Sitemap[number]["changeFrequency"]
+) {
   return LOCALES.map((locale) => ({
     url: `${BASE_URL}/${locale}${path}`,
     lastModified: new Date(),
@@ -17,13 +21,25 @@ function urls(path: string, priority: number, changeFreq: MetadataRoute.Sitemap[
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
-    ...urls("",            1.0,  "weekly"),
-    ...urls("/about",      0.8,  "monthly"),
-    ...urls("/services",   0.9,  "weekly"),
-    ...urls("/clinics",    0.9,  "weekly"),
-    ...urls("/team",       0.8,  "monthly"),
-    ...urls("/contact",    0.7,  "monthly"),
-    ...urls("/gallery",    0.6,  "monthly"),
+    ...urls("", 1.0, "weekly"),
+    ...urls("/about", 0.8, "monthly"),
+    ...urls("/services", 0.9, "weekly"),
+    ...urls("/clinics", 0.9, "weekly"),
+    ...urls("/team", 0.8, "monthly"),
+    ...urls("/contact", 0.7, "monthly"),
+    ...urls("/gallery", 0.6, "monthly"),
+    ...urls("/imprint", 0.4, "monthly"),
+    ...urls("/privacy", 0.4, "monthly"),
+  ];
+
+  // High-Intent Specialty + Location Landing Pages
+  const specializedLandingPages = [
+    ...urls("/hausarzt-zuerich-altstetten", 0.95, "weekly"),
+    ...urls("/arzt-ohne-termin-duebendorf", 0.95, "weekly"),
+    ...urls("/eisenzentrum-zuerich", 0.95, "weekly"),
+    ...urls("/ohrenreinigung-zuerich", 0.95, "weekly"),
+    ...urls("/urologie-duebendorf-zug", 0.95, "weekly"),
+    ...urls("/hausarzt-zuerich-seefeld", 0.95, "weekly"),
   ];
 
   const clinicPages = clinics
@@ -38,5 +54,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     urls(`/team/${d.slug}`, 0.7, "monthly")
   );
 
-  return [...staticPages, ...clinicPages, ...servicePages, ...doctorPages];
+  return [
+    ...staticPages,
+    ...specializedLandingPages,
+    ...clinicPages,
+    ...servicePages,
+    ...doctorPages,
+  ];
 }

@@ -99,6 +99,35 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* Regional Practice Hubs & Specialized Care Links */}
+      <div className="border-t border-gray-900 bg-gray-950/80 py-6">
+        <div className="container-wide">
+          <p className="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-3">
+            Schwerpunkte & Standorte
+          </p>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-gray-400">
+            <Link href={"/hausarzt-zuerich-altstetten" as string} className="hover:text-primary-400 transition-colors">
+              Hausarzt Zürich Altstetten
+            </Link>
+            <Link href={"/arzt-ohne-termin-duebendorf" as string} className="hover:text-primary-400 transition-colors">
+              Arzt ohne Termin Dübendorf
+            </Link>
+            <Link href={"/eisenzentrum-zuerich" as string} className="hover:text-primary-400 transition-colors">
+              Eisenzentrum Zürich & Dübendorf
+            </Link>
+            <Link href={"/ohrenreinigung-zuerich" as string} className="hover:text-primary-400 transition-colors">
+              Ohrenreinigung & Ohrenspülung (Ear Wax Removal)
+            </Link>
+            <Link href={"/urologie-duebendorf-zug" as string} className="hover:text-primary-400 transition-colors">
+              Urologie Dübendorf & Zug
+            </Link>
+            <Link href={"/hausarzt-zuerich-seefeld" as string} className="hover:text-primary-400 transition-colors">
+              Hausarzt Zürich Seefeld
+            </Link>
+          </div>
+        </div>
+      </div>
+
       <div className="border-t border-gray-800">
         <div className="container-wide py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-300">
           <p className="flex items-center gap-3 flex-wrap">

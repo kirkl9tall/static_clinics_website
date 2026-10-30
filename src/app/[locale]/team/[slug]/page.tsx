@@ -69,7 +69,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description,
       images: doctor.image ? [{ url: doctor.image, width: 800, height: 1000 }] : [{ url: "/praxen-jerumed.png" }],
     },
-    alternates: { canonical: `https://praxen-jerumed.ch/${locale}/team/${slug}` },
+    alternates: {
+      canonical: `https://praxen-jerumed.ch/${locale}/team/${slug}`,
+      languages: {
+        "de-CH": `https://praxen-jerumed.ch/de/team/${slug}`,
+        en: `https://praxen-jerumed.ch/en/team/${slug}`,
+      },
+    },
   };
 }
 
