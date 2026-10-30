@@ -22,7 +22,7 @@ const siteMeta = {
       "Ear cleaning Zurich", "Ear wax removal Zurich", "Professionelle Ohrenreinigung Zürich", "Ohrenspülung Dübendorf",
       "Urologe Dübendorf", "Urologe Zug", "Urologie Seefeld", "UroHealth Center", "Dr med Jamil Alsaaydeh",
       "Ärztezentrum Altstetten", "Praxis Altstetten", "Badenerstrasse 621", "Hausarztpraxis Seefeld", "Seefeldstrasse 187", "Praxis Felsenau Wald", "Eichgutpraxis Winterthur", "Leepuntstrasse Dübendorf",
-      "Dipl Arzt Awad Abuawad", "Dr Saskia Rodriguez", "Dr Amin Zahran", "PD Dr Mohammad Kassar", "Dr Christos Bachtsetzis", "Fiknete Demaili", "الدكتور عواد",
+      "Dipl Arzt Awad Abuawad", "Dr Saskia Rodriguez", "Dr Amin Zahran", "PD Dr Mohammad Kassar", "Dr Christos Bachtsetzis", "الدكتور عواد",
       "Ästhetische Medizin Zürich", "MedEsthec", "Botox Seefeld", "Longevity Medizin", "Peptide therapy Switzerland",
       "Fahreignungsabklärung Zürich", "Arzt Arabisch Zürich", "Zweisprachige Ärzte Zürich", "Allgemeinmedizin FMH"
     ],

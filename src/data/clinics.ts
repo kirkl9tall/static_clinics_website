@@ -81,7 +81,7 @@ export const clinics: Clinic[] = [
     zip: "8600",
     phone: "044 820 10 20",
     email: "praxis-duebendorf@hin.ch",
-    website: "https://www.hausarztpraxis-duebendorf.ch/",
+    website: "https://hausarztpraxis-duebendorf.ch/",
     image: "/images/clinic-duebendorf.webp",
     logo: "/jeru2.webp",
     services: ["Allgemeinmedizin", "Arzt ohne Termin (Walk-in)", "Eisenzentrum", "Ohrenreinigung & Spülung", "Urologie", "Präventivmedizin", "Labor", "EKG & Spirometrie"],

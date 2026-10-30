@@ -101,7 +101,13 @@ export default function Footer() {
 
       <div className="border-t border-gray-800">
         <div className="container-wide py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-300">
-          <p>Designed by Jerumed Nexus</p>
+          <p className="flex items-center gap-3 flex-wrap">
+            <a href="https://jerumed-nexus.ch" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Designed by Jerumed Nexus</a>
+            <span>·</span>
+            <a href="https://spitex-jerumed.ch" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Spitex Jerumed</a>
+            <span>·</span>
+            <a href="https://www.jerumed.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Jerumed Shop</a>
+          </p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="py-2 hover:text-white transition-colors">{t("privacy")}</Link>
             <Link href="/imprint" className="py-2 hover:text-white transition-colors">{t("imprint")}</Link>
