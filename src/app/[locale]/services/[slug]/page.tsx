@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { CheckCircle, MapPin, Phone, ArrowRight, Stethoscope, Heart, FlaskConical, Wind, ScanLine, Sparkles, Pill, Shield, Siren, Droplets, Leaf, Zap } from "lucide-react";
+import { CheckCircle, MapPin, Phone, ArrowRight, Stethoscope, Heart, FlaskConical, Wind, ScanLine, Sparkles, Pill, Shield, Siren, Droplets, Leaf, Zap, Building2 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { services, getServiceBySlug } from "@/data/services";
 import { clinics } from "@/data/clinics";
@@ -62,14 +62,14 @@ const serviceMetaOverrides: Record<string, {
   },
   "urologie": {
     de: {
-      title: "Urologie Dübendorf & Zug – UroHealth Center (Dr. med. Jamil Alsaaydeh)",
-      description: "Spezialisierte Urologie in Dübendorf, Zürich und Zug: Umfassende Diagnostik und Therapie bei Prostataerkrankungen, Nierensteinen, Blasenbeschwerden & Kinderurologie.",
-      keywords: ["Urologe Dübendorf", "Urologe Zug", "Urologie Dübendorf", "UroHealth", "Dr med Jamil Alsaaydeh", "Männergesundheit"]
+      title: "Urologische Leistungen & Behandlungen – Diagnostik, Prostata & Vorsorge",
+      description: "Urologische Leistungen bei Praxen Jerumed: Umfassende Diagnostik & Therapie bei Prostataerkrankungen, Nierensteinen, Blasenleiden, Männergesundheit & Kinderurologie.",
+      keywords: ["Urologie Leistungen", "Urologische Behandlungen", "Prostatavorsorge", "Nierensteine Therapie", "Blasenbeschwerden", "Kinderurologie Schweiz"]
     },
     en: {
-      title: "Urology Clinic Zurich, Dübendorf & Zug – UroHealth Center",
-      description: "Specialized urological care in Dübendorf and Zug by Dr. med. Jamil Alsaaydeh: Prostate health, kidney stone treatment, bladder disorders and pediatric urology.",
-      keywords: ["Urologist Zurich", "Urology Zug", "Urologist Dübendorf", "Swiss UroHealth"]
+      title: "Urological Services & Treatments – Diagnostics, Prostate Care & Screenings",
+      description: "Comprehensive urological medical services at Praxen Jerumed: Prostate diagnostics, kidney stone therapy, bladder health, men's vitality, and pediatric urology.",
+      keywords: ["Urology services", "Urological treatments", "Prostate screening", "Kidney stone care", "Urologist Switzerland"]
     }
   },
   "longevity-naturheilmedizin": {
@@ -124,6 +124,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       languages: {
         "de-CH": `https://praxen-jerumed.ch/de/services/${slug}`,
         en: `https://praxen-jerumed.ch/en/services/${slug}`,
+        "x-default": `https://praxen-jerumed.ch/de/services/${slug}`,
       },
     },
   };
@@ -200,6 +201,35 @@ export default async function ServicePage({ params }: { readonly params: Promise
                   ))}
                 </div>
               </div>
+
+              {/* Internal link from service page to location landing page for urology */}
+              {service.slug === "urologie" && (
+                <div className="p-6 rounded-2xl bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-indigo-950/40 dark:to-blue-950/20 border border-indigo-200 dark:border-indigo-800/60 shadow-sm">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <div className="flex items-center gap-2 text-indigo-700 dark:text-indigo-400 font-semibold text-sm mb-1">
+                        <Building2 className="w-4 h-4" />
+                        <span>{locale === "en" ? "Practice Locations" : "Praxis-Standorte"}</span>
+                      </div>
+                      <h3 className="text-xl font-bold text-text-primary dark:text-text-dark-primary">
+                        {locale === "en" ? "Urology Clinics Dübendorf & Zug (UroHealth Center)" : "Urologie-Praxis Dübendorf & Zug (UroHealth Center)"}
+                      </h3>
+                      <p className="text-sm text-text-secondary dark:text-text-dark-secondary mt-1 max-w-xl">
+                        {locale === "en"
+                          ? "Looking for our specialized urology practice locations in Dübendorf and Zug? Visit our dedicated centers led by FMH specialist Dr. med. Jamil Alsaaydeh."
+                          : "Suchen Sie unsere spezialisierten Urologie-Praxisstandorte in Dübendorf und Zug? Besuchen Sie unsere Zentren unter der Leitung von Dr. med. Jamil Alsaaydeh."}
+                      </p>
+                    </div>
+                    <Link
+                      href={`/${locale}/urologie-duebendorf-zug`}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors whitespace-nowrap shadow-sm"
+                    >
+                      <span>{locale === "en" ? "View Practice Locations" : "Zu den Praxis-Standorten"}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Sidebar */}
@@ -220,6 +250,27 @@ export default async function ServicePage({ params }: { readonly params: Promise
                   ))}
                 </div>
               </div>
+
+              {service.slug === "urologie" && (
+                <div className="p-6 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/50 shadow-card">
+                  <h3 className="font-bold text-text-primary dark:text-text-dark-primary mb-2 flex items-center gap-2">
+                    <Building2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                    {locale === "en" ? "Urology Centers" : "UroHealth Standorte"}
+                  </h3>
+                  <p className="text-xs text-text-secondary dark:text-text-dark-secondary mb-3 leading-relaxed">
+                    {locale === "en"
+                      ? "Specialized urological clinics in Dübendorf and Zug with Dr. med. Jamil Alsaaydeh."
+                      : "Spezialisierte urologische Praxen in Dübendorf und Zug mit Dr. med. Jamil Alsaaydeh."}
+                  </p>
+                  <Link
+                    href={`/${locale}/urologie-duebendorf-zug`}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
+                  >
+                    <span>{locale === "en" ? "View Dübendorf & Zug Centers" : "Standorte Dübendorf & Zug ansehen"}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
         </div>

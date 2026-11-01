@@ -128,6 +128,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       languages: {
         "de-CH": `https://praxen-jerumed.ch/de/clinics/${slug}`,
         en: `https://praxen-jerumed.ch/en/clinics/${slug}`,
+        "x-default": `https://praxen-jerumed.ch/de/clinics/${slug}`,
       },
     },
   };

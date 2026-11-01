@@ -30,8 +30,8 @@ export async function generateMetadata({
   const isEn = locale === "en";
 
   const title = isEn
-    ? "Urologist Dübendorf & Zug | Specialized Urology Center (Dr. Jamil Alsaaydeh)"
-    : "Urologie Dübendorf & Zug – UroHealth Center (Dr. med. Jamil Alsaaydeh)";
+    ? "Urology Practice Dübendorf & Zug | Specialized Practice (Dr. Jamil Alsaaydeh)"
+    : "Urologie Praxis Dübendorf & Zug – UroHealth Center (Dr. med. Jamil Alsaaydeh)";
 
   const description = isEn
     ? "Specialized urological center in Dübendorf and Zug (Baarerstrasse 82). Comprehensive care by FMH urologist Dr. med. Jamil Alsaaydeh: prostate health, kidney stones, bladder disorders, men's health & pediatric urology. All Swiss health insurances (KVG) accepted."
@@ -67,6 +67,7 @@ export async function generateMetadata({
       languages: {
         "de-CH": `${BASE_URL}/de/${SLUG}`,
         en: `${BASE_URL}/en/${SLUG}`,
+        "x-default": `${BASE_URL}/de/${SLUG}`,
       },
     },
   };

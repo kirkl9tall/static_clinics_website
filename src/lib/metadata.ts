@@ -53,10 +53,11 @@ export function createMetadata(
       images: [OG_IMAGE],
     },
     alternates: {
-      canonical: url,
+      canonical: `${BASE_URL}/${locale}${path}`,
       languages: {
-        [locale === "de" ? "de-CH" : "en"]: url,
-        [altLocale === "de" ? "de-CH" : "en"]: altUrl,
+        "de-CH": `${BASE_URL}/de${path}`,
+        en: `${BASE_URL}/en${path}`,
+        "x-default": `${BASE_URL}/de${path}`,
       },
     },
   };

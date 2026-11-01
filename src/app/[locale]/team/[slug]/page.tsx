@@ -15,39 +15,80 @@ export async function generateStaticParams() {
 }
 
 const doctorMetaOverrides: Record<string, {
-  title: string;
-  description: string;
-  keywords: string[];
+  de: { title: string; description: string; keywords: string[] };
+  en: { title: string; description: string; keywords: string[] };
 }> = {
   abuawad: {
-    title: "Dipl. Arzt Awad Abuawad – Hausarzt & Praxenleitung Altstetten & Dübendorf | طبيب عام عربي",
-    description: "Dipl. Arzt Awad Abuawad (Allgemeinmedizin FMH): Leitender Arzt bei Praxen Jerumed in Zürich Altstetten, Dübendorf und Winterthur. Hausärztliche Grundversorgung, Notfall ohne Termin & mehrsprachige Betreuung.",
-    keywords: ["Awad Abuawad", "Abuawad Awad", "Dr Abuawad", "الدكتور عواد", "Dr Awad", "Hausarzt Altstetten", "Hausarzt Dübendorf", "Arzt Arabisch Zürich", "طبيب عربي في سويسرا"]
+    de: {
+      title: "Dipl. Arzt Awad Abuawad – Hausarzt & Praxenleitung Altstetten & Dübendorf | طبيب عام عربي",
+      description: "Dipl. Arzt Awad Abuawad (Allgemeinmedizin FMH): Leitender Arzt bei Praxen Jerumed in Zürich Altstetten, Dübendorf und Winterthur. Hausärztliche Grundversorgung, Notfall ohne Termin & mehrsprachige Betreuung.",
+      keywords: ["Awad Abuawad", "Abuawad Awad", "Dr Abuawad", "الدكتور عواد", "Dr Awad", "Hausarzt Altstetten", "Hausarzt Dübendorf", "Arzt Arabisch Zürich", "طبيب عربي في سويسرا"]
+    },
+    en: {
+      title: "Dipl. Arzt Awad Abuawad – Family Doctor & Medical Director Altstetten & Dübendorf | طبيب عام عربي",
+      description: "Dipl. Arzt Awad Abuawad (FMH General Medicine): Medical Director at Praxen Jerumed in Zurich Altstetten, Dübendorf & Winterthur. Primary care, walk-in urgent care & multilingual medical consultations.",
+      keywords: ["Awad Abuawad", "Dr Abuawad", "Family doctor Zurich", "GP Dübendorf", "Walk-in clinic Zurich", "Arabic doctor Switzerland", "English speaking GP Zurich"]
+    }
   },
   rodriguez: {
-    title: "Dr. med. (RO) Saskia Rodriguez – Hausärztin Seefeld & Altstetten | Doctora en Zúrich",
-    description: "Dr. med. (RO) Saskia Rodriguez: Hausärztin bei Praxen Jerumed in Zürich Seefeld und Altstetten. Frauengesundheit, Präventivmedizin & mehrsprachige Sprechstunden (Spanisch, Deutsch, Englisch).",
-    keywords: ["Saskia Rodriguez", "Dr Rodriguez", "Frau Dr Rodriguez", "Doctora Rodriguez", "Saskia Rodriguez Dübendorf", "Hausarzt Seefeld", "Doctora en Zurich", "Hausärztin Zürich"]
+    de: {
+      title: "Dr. med. (RO) Saskia Rodriguez – Hausärztin Seefeld & Altstetten | Doctora en Zúrich",
+      description: "Dr. med. (RO) Saskia Rodriguez: Hausärztin bei Praxen Jerumed in Zürich Seefeld und Altstetten. Frauengesundheit, Präventivmedizin & mehrsprachige Sprechstunden (Spanisch, Deutsch, Englisch).",
+      keywords: ["Saskia Rodriguez", "Dr Rodriguez", "Frau Dr Rodriguez", "Doctora Rodriguez", "Saskia Rodriguez Dübendorf", "Hausarzt Seefeld", "Doctora en Zurich", "Hausärztin Zürich"]
+    },
+    en: {
+      title: "Dr. med. (RO) Saskia Rodriguez – Family Doctor Zurich Seefeld & Altstetten | Doctora en Zúrich",
+      description: "Dr. med. (RO) Saskia Rodriguez: English and Spanish speaking family physician at Praxen Jerumed in Zurich Seefeld & Altstetten. Women's health, preventive check-ups & primary healthcare.",
+      keywords: ["Saskia Rodriguez", "Dr Rodriguez", "English speaking doctor Zurich", "Female doctor Zurich", "Family doctor Seefeld", "Doctora en Zurich", "GP Zurich"]
+    }
   },
   zahran: {
-    title: "Dr. med. Amin Zahran – Facharzt für Allgemeinmedizin & Lehrarzt Winterthur & Wald",
-    description: "Dr. med. Amin Zahran (Facharzt Allgemeinmedizin & Lehrarzt): Ärztliche Betreuung in der Hausarztpraxis Winterthur (Eichgutpraxis) und Praxis Felsenau in Wald ZH.",
-    keywords: ["Amin Zahran", "Zahran Amin", "Dr Zahran", "Dr Amin Zahran", "Dr Zahran Winterthur", "Amin Zahran Winterthur", "Arzt Wald ZH", "Praxis Felsenau Wald"]
+    de: {
+      title: "Dr. med. Amin Zahran – Facharzt für Allgemeinmedizin & Lehrarzt Winterthur & Wald",
+      description: "Dr. med. Amin Zahran (Facharzt Allgemeinmedizin & Lehrarzt): Ärztliche Betreuung in der Hausarztpraxis Winterthur (Eichgutpraxis) und Praxis Felsenau in Wald ZH.",
+      keywords: ["Amin Zahran", "Zahran Amin", "Dr Zahran", "Dr Amin Zahran", "Dr Zahran Winterthur", "Amin Zahran Winterthur", "Arzt Wald ZH", "Praxis Felsenau Wald"]
+    },
+    en: {
+      title: "Dr. med. Amin Zahran – General Practitioner & Academic Teaching Physician Winterthur & Wald",
+      description: "Dr. med. Amin Zahran: Board-certified specialist in general medicine and academic teaching physician at Hausarztpraxis Winterthur and Praxis Felsenau in Wald ZH.",
+      keywords: ["Amin Zahran", "Dr Zahran", "Family doctor Winterthur", "General practitioner Winterthur", "GP Wald ZH", "English speaking doctor Winterthur"]
+    }
   },
   alsaaydeh: {
-    title: "Dr. med. Jamil Alsaaydeh – Facharzt für Urologie & Belegarzt Zug & Dübendorf",
-    description: "Dr. med. Jamil Alsaaydeh (Facharzt für Urologie & Kinderurologie): Praxis für Urologie am UroHealth Center Zug und in Dübendorf. Vorsorge, Prostata, Nierensteine.",
-    keywords: ["Jamil Alsaaydeh", "Dr med Jamil Alsaaydeh", "Urologe Dübendorf", "Urologe Zug", "Praxis für Urologie", "Dr Jamil Winterthur", "UroHealth"]
+    de: {
+      title: "Dr. med. Jamil Alsaaydeh – Facharzt für Urologie & Belegarzt Zug & Dübendorf",
+      description: "Dr. med. Jamil Alsaaydeh (Facharzt für Urologie & Kinderurologie): Praxis für Urologie am UroHealth Center Zug und in Dübendorf. Vorsorge, Prostata, Nierensteine.",
+      keywords: ["Jamil Alsaaydeh", "Dr med Jamil Alsaaydeh", "Urologe Dübendorf", "Urologe Zug", "Praxis für Urologie", "Dr Jamil Winterthur", "UroHealth"]
+    },
+    en: {
+      title: "Dr. med. Jamil Alsaaydeh – Urology Specialist & Attending Physician Zug & Dübendorf",
+      description: "Dr. med. Jamil Alsaaydeh (FMH Urologist & Pediatric Urology): Specialized urological care at UroHealth Center Zug and in Dübendorf. Prostate health, kidney stones, bladder health.",
+      keywords: ["Jamil Alsaaydeh", "Dr Jamil Alsaaydeh", "Urologist Zug", "Urologist Dübendorf", "Urologist Zurich", "UroHealth Zug", "English speaking urologist Switzerland"]
+    }
   },
   kassar: {
-    title: "PD Dr. med. Mohammad Kassar – Facharzt Kardiologie FMH & Innere Medizin Altstetten",
-    description: "PD Dr. med. Mohammad Kassar: Kardiologe FMH & Facharzt für Allgemeine Innere Medizin in Zürich Altstetten (Badenerstrasse 621). Herzuntersuchungen, EKG, Hypertonie.",
-    keywords: ["Mohammad Kassar", "Dr Kassar", "Mohammed Kassar", "Kardiologe Altstetten", "Facharzt Kardiologie Zürich", "Herzuntersuchung Altstetten"]
+    de: {
+      title: "PD Dr. med. Mohammad Kassar – Facharzt Kardiologie FMH & Innere Medizin Altstetten",
+      description: "PD Dr. med. Mohammad Kassar: Kardiologe FMH & Facharzt für Allgemeine Innere Medizin in Zürich Altstetten (Badenerstrasse 621). Herzuntersuchungen, EKG, Hypertonie.",
+      keywords: ["Mohammad Kassar", "Dr Kassar", "Mohammed Kassar", "Kardiologe Altstetten", "Facharzt Kardiologie Zürich", "Herzuntersuchung Altstetten"]
+    },
+    en: {
+      title: "PD Dr. med. Mohammad Kassar – Cardiologist & Internal Medicine Specialist Zurich Altstetten",
+      description: "PD Dr. med. Mohammad Kassar: Renowned FMH Cardiologist & General Internal Medicine specialist in Zurich Altstetten (Badenerstrasse 621). Cardiac evaluations, ECG & hypertension care.",
+      keywords: ["Mohammad Kassar", "Dr Kassar", "Cardiologist Zurich", "Heart specialist Altstetten", "Internal medicine Zurich", "English speaking cardiologist Zurich"]
+    }
   },
   bachtsetzis: {
-    title: "Dr. med. (CY) Christos Bachtsetzis – Longevity Medizin, Biohacking & Prävention",
-    description: "Dr. med. (CY) Christos Sergios Bachtsetzis: Spezialist für Allgemeinmedizin, Longevity-Medizin, IV-Infusionen und Biohacking in Zürich Seefeld und Dübendorf.",
-    keywords: ["Christos Bachtsetzis", "Chris Bachtsetzis", "Longevity Medizin Zürich", "Biohacking Schweiz", "Präventivmedizin Dübendorf"]
+    de: {
+      title: "Dr. med. (CY) Christos Bachtsetzis – Longevity Medizin, Biohacking & Prävention",
+      description: "Dr. med. (CY) Christos Sergios Bachtsetzis: Spezialist für Allgemeinmedizin, Longevity-Medizin, IV-Infusionen und Biohacking in Zürich Seefeld und Dübendorf.",
+      keywords: ["Christos Bachtsetzis", "Chris Bachtsetzis", "Longevity Medizin Zürich", "Biohacking Schweiz", "Präventivmedizin Dübendorf"]
+    },
+    en: {
+      title: "Dr. med. (CY) Christos Bachtsetzis – Longevity Medicine, Biohacking & Prevention Zurich",
+      description: "Dr. med. (CY) Christos Sergios Bachtsetzis: Specialist in general medicine, longevity medicine, IV infusions, and biohacking in Zurich Seefeld and Dübendorf.",
+      keywords: ["Christos Bachtsetzis", "Chris Bachtsetzis", "Longevity medicine Zurich", "Biohacking Switzerland", "Preventive medicine Zurich", "IV therapy Zurich"]
+    }
   }
 };
 
@@ -55,7 +96,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug, locale = "de" } = await params;
   const doctor = getDoctorBySlug(slug);
   if (!doctor) return { title: "Doctor" };
-  const override = doctorMetaOverrides[doctor.id];
+  const loc = locale === "en" ? "en" : "de";
+  const override = doctorMetaOverrides[doctor.id]?.[loc];
   const title = override?.title ?? doctor.name;
   const description = override?.description ?? doctor.bio;
   const keywords = override?.keywords ?? [doctor.name, doctor.specialty, "Hausarzt", "Praxen Jerumed"];
@@ -74,6 +116,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       languages: {
         "de-CH": `https://praxen-jerumed.ch/de/team/${slug}`,
         en: `https://praxen-jerumed.ch/en/team/${slug}`,
+        "x-default": `https://praxen-jerumed.ch/de/team/${slug}`,
       },
     },
   };

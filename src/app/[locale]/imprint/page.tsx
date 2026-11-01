@@ -33,6 +33,7 @@ export async function generateMetadata({
       languages: {
         "de-CH": "https://praxen-jerumed.ch/de/imprint",
         en: "https://praxen-jerumed.ch/en/imprint",
+        "x-default": "https://praxen-jerumed.ch/de/imprint",
       },
     },
   };

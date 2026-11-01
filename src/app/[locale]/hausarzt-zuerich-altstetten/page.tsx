@@ -73,6 +73,7 @@ export async function generateMetadata({
       languages: {
         "de-CH": `${BASE_URL}/de/${SLUG}`,
         en: `${BASE_URL}/en/${SLUG}`,
+        "x-default": `${BASE_URL}/de/${SLUG}`,
       },
     },
   };

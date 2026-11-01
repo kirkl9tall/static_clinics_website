@@ -33,6 +33,7 @@ export async function generateMetadata({
       languages: {
         "de-CH": "https://praxen-jerumed.ch/de/privacy",
         en: "https://praxen-jerumed.ch/en/privacy",
+        "x-default": "https://praxen-jerumed.ch/de/privacy",
       },
     },
   };
