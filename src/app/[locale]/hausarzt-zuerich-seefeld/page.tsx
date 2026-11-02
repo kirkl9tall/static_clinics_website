@@ -31,12 +31,12 @@ export async function generateMetadata({
   const isEn = locale === "en";
 
   const title = isEn
-    ? "Family Doctor Zurich Seefeld (8008) | Practice Seefeldstrasse 187 (Dr. Rodriguez)"
-    : "Hausarzt Zürich Seefeld (8008) – Hausarztpraxis Seefeldstrasse 187 | Dr. Rodriguez";
+    ? "Family Doctor Zurich Seefeld – Practice Seefeld"
+    : "Hausarzt Zürich Seefeld – Praxis Seefeldstrasse";
 
   const description = isEn
-    ? "Experienced, caring family medicine in Zurich Seefeld (Seefeldstrasse 187, Kreis 8). General practitioner Dr. med. Saskia Rodriguez provides primary care, women's health, check-ups, iron infusions & multilingual care (English, Spanish, German). All Swiss health insurances (KVG) accepted."
-    : "Ihre vertraute Hausarztpraxis in Zürich Seefeld an der Seefeldstrasse 187 im Kreis 8 (8008 Zürich). Umfassende Grundversorgung durch Dr. med. (RO) Saskia Rodriguez: Allgemeinmedizin, Frauengesundheit, Vorsorge, Eisenzentrum & mehrsprachige Betreuung (Deutsch, Spanisch, Englisch). Alle KVG-Krankenkassen.";
+    ? "Family doctor in Zurich Seefeld (Seefeldstrasse 187): Dr. Saskia Rodriguez. Primary care, women's health, iron therapy & KVG insurance."
+    : "Hausarztpraxis Zürich Seefeld (Seefeldstrasse 187): Dr. Saskia Rodriguez. Grundversorgung, Frauengesundheit, Eisenzentrum & KVG.";
 
   const keywords = [
     "Hausarzt Seefeld",
@@ -57,7 +57,7 @@ export async function generateMetadata({
     description,
     keywords,
     openGraph: {
-      title: `${title} | Praxen Jerumed`,
+      title: `${title} | Jerumed`,
       description,
       url: `${BASE_URL}/${locale}/${SLUG}`,
       siteName: "Praxen Jerumed",
@@ -67,6 +67,7 @@ export async function generateMetadata({
     alternates: {
       canonical: `${BASE_URL}/${locale}/${SLUG}`,
       languages: {
+        de: `${BASE_URL}/de/${SLUG}`,
         "de-CH": `${BASE_URL}/de/${SLUG}`,
         en: `${BASE_URL}/en/${SLUG}`,
         "x-default": `${BASE_URL}/de/${SLUG}`,

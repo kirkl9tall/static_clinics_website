@@ -33,12 +33,12 @@ export async function generateMetadata({
   const isEn = locale === "en";
 
   const title = isEn
-    ? "Family Doctor Zurich Altstetten | General Practice & Walk-In Clinic Badenerstrasse 621"
-    : "Hausarzt Zürich Altstetten – Hausarztpraxis & Notfall ohne Termin | Badenerstrasse 621";
+    ? "Family Doctor Zurich Altstetten – Badenerstrasse"
+    : "Hausarzt Zürich Altstetten – Praxis Badenerstrasse";
 
   const description = isEn
-    ? "Top-rated family practice & walk-in clinic in Zurich Altstetten (Badenerstrasse 621). Experienced FMH physicians, in-house pharmacy, digital X-ray, cardiology & same-day emergency appointments. All Swiss health insurances (KVG) accepted."
-    : "Ihre zentrale Hausarztpraxis in Zürich Altstetten an der Badenerstrasse 621 (Kreis 9). Erfahrene FMH-Fachärzte (Dipl. Arzt Abuawad, PD Dr. Kassar), Walk-in Notfall ohne Voranmeldung, Kardiologie, Praxislabor, Digitalröntgen & hauseigene Apotheke vor Ort. Alle Krankenkassen (KVG).";
+    ? "Family doctor in Zurich Altstetten (Badenerstrasse 621): Walk-in urgent care, cardiology, lab & pharmacy. Swiss health insurance (KVG)."
+    : "Hausarztpraxis Zürich Altstetten (Badenerstrasse 621): Walk-in ohne Termin, Kardiologie FMH, Labor, Röntgen & Hausapotheke. KVG.";
 
   const keywords = [
     "Hausarzt Altstetten",
@@ -61,7 +61,7 @@ export async function generateMetadata({
     description,
     keywords,
     openGraph: {
-      title: `${title} | Praxen Jerumed`,
+      title: `${title} | Jerumed`,
       description,
       url: `${BASE_URL}/${locale}/${SLUG}`,
       siteName: "Praxen Jerumed",
@@ -71,6 +71,7 @@ export async function generateMetadata({
     alternates: {
       canonical: `${BASE_URL}/${locale}/${SLUG}`,
       languages: {
+        de: `${BASE_URL}/de/${SLUG}`,
         "de-CH": `${BASE_URL}/de/${SLUG}`,
         en: `${BASE_URL}/en/${SLUG}`,
         "x-default": `${BASE_URL}/de/${SLUG}`,

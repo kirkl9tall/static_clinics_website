@@ -12,8 +12,8 @@ const OG_IMAGE = `${BASE_URL}/praxen-jerumed.png`;
 
 const siteMeta = {
   de: {
-    title: "Praxen Jerumed – Hausarzt-Netzwerk, Walk-in Praxen, Eisenzentrum & Urologie | Zürich, Dübendorf, Winterthur, Wald & Zug",
-    description: "Ihr Schweizer Ärztenetzwerk: Praxen Jerumed in Zürich (Altstetten & Seefeld), Dübendorf, Winterthur, Wald ZH & Zug. Hausarztpraxen, Walk-in ohne Termin, Eisenzentrum, Kardiologie, Urologie & Ästhetik. Alle Krankenkassen (KVG) willkommen – jetzt Termin buchen!",
+    title: "Praxen Jerumed – Hausarzt-Netzwerk & Walk-in",
+    description: "Schweizer Ärztenetzwerk Praxen Jerumed in Zürich, Dübendorf, Winterthur, Wald & Zug. Hausarztpraxis, Walk-in & KVG. Jetzt Termin vereinbaren!",
     keywords: [
       "Praxen Jerumed", "Jerumed", "Jerumed AG",
       "Hausarzt Zürich", "Hausarzt Dübendorf", "Hausarzt Altstetten", "Hausarzt Seefeld", "Hausarzt Winterthur", "Hausarzt Wald ZH", "Hausarzt Schweiz",
@@ -29,8 +29,8 @@ const siteMeta = {
     ogLocale: "de_CH",
   },
   en: {
-    title: "Praxen Jerumed – Swiss Family Doctor Network, Walk-in Clinics, Iron Centre & Urology | Zurich, Dübendorf, Winterthur & Zug",
-    description: "Top Swiss physician network Praxen Jerumed: English-speaking family doctors, walk-in clinics without appointment in Zurich (Altstetten & Seefeld), Dübendorf, Winterthur, Wald & Zug. General medicine, iron infusions, ear wax removal & urology. New patients welcome!",
+    title: "Praxen Jerumed – Swiss Family Doctor Network & Walk-in",
+    description: "Top Swiss physician network: English-speaking family doctors & walk-in clinics in Zurich, Dübendorf, Winterthur & Zug. Book appointment online!",
     keywords: [
       "Praxen Jerumed", "Family doctor Zurich", "Doctor Switzerland", "GP Dübendorf", "Doctor Winterthur", "Doctor Wald",
       "Doctor without appointment Zurich", "Doctor without appointment Winterthur", "Walk in clinic Zurich", "Emergency room alternative Zurich",
@@ -53,11 +53,9 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(BASE_URL),
-    // The suffix is applied here only — the root layout deliberately defines no
-    // template, otherwise every sub-page title got the site name twice.
     title: {
       default: m.title,
-      template: "%s | Praxen Jerumed",
+      template: "%s | Jerumed",
     },
     description: m.description,
     keywords: [...m.keywords],
@@ -80,6 +78,7 @@ export async function generateMetadata({
     alternates: {
       canonical: `${BASE_URL}/${locale}`,
       languages: {
+        de: `${BASE_URL}/de`,
         "de-CH": `${BASE_URL}/de`,
         en: `${BASE_URL}/en`,
         "x-default": `${BASE_URL}/de`,

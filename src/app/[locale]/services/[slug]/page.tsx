@@ -26,73 +26,73 @@ const serviceMetaOverrides: Record<string, {
 }> = {
   "eisenmangel": {
     de: {
-      title: "Eisenzentrum Zürich & Dübendorf – Eiseninfusionen & Eisenmangeltherapie",
-      description: "Spezialisiertes Eisenzentrum in Zürich Altstetten, Dübendorf & Seefeld: Rasche Ferritin-Blutanalyse und ärztlich überwachte Eiseninfusionen (Ferinject) gegen chronische Erschöpfung. KVG-anerkannt.",
+      title: "Eisenzentrum & Eiseninfusionen",
+      description: "Eisenzentrum Zürich Altstetten, Dübendorf & Seefeld: Ferritin-Schnelltest und Ferinject-Eiseninfusionen bei chronischer Erschöpfung. KVG.",
       keywords: ["Eiseninfusion Zürich", "Eisenzentrum", "Eisenzentrum Zürich", "Eisenklinik Schweiz", "Eisenmangel Spezialist", "Ferinject Infusion", "Eisenzentrum in der Nähe", "Eisenzentrum Schweiz"]
     },
     en: {
-      title: "Iron Deficiency Clinic Zurich – Iron Infusions & Therapy | Praxen Jerumed",
-      description: "Specialized Iron Centre in Zurich (Altstetten & Seefeld) and Dübendorf: Same-day ferritin blood tests and intravenous iron infusions for fatigue & exhaustion.",
+      title: "Iron Centre & Iron Infusions",
+      description: "Specialized Iron Centre in Zurich & Dübendorf: Same-day ferritin blood tests & Ferinject iron infusions for chronic fatigue. KVG covered.",
       keywords: ["Iron infusion Zurich", "Iron deficiency clinic Switzerland", "Iron clinic Zurich", "Ferinject Switzerland"]
     }
   },
   "ohrenspuelung": {
     de: {
-      title: "Professionelle Ohrenreinigung & Ohrenspülung (Ear Wax Removal Zurich)",
-      description: "Sanfte Ohrenspülung & professionelle Cerumen-Entfernung in Zürich, Dübendorf & Altstetten: Schnelle, schmerzfreie Behandlung bei verstopftem Ohr. Für Erwachsene & Kinder.",
+      title: "Ohrenreinigung & Ohrenspülung",
+      description: "Sanfte Ohrenspülung & professionelle Cerumen-Entfernung in Zürich, Dübendorf & Altstetten: Schmerzfrei & rasch bei verstopftem Ohr.",
       keywords: ["Ear wax removal Zurich", "Ear cleaning Zurich", "Professionelle Ohrenreinigung", "Ohrenspülung Zürich", "Ear syringing Zurich", "Blocked ear treatment Zurich", "Ohrenschmalz entfernen"]
     },
     en: {
-      title: "Professional Ear Wax Removal & Ear Cleaning Zurich | Praxen Jerumed",
-      description: "Gentle ear irrigation and professional ear wax removal clinic in Zurich and Dübendorf. Fast, painless relief for blocked ears by experienced medical practitioners.",
+      title: "Ear Wax Removal & Ear Cleaning",
+      description: "Gentle ear irrigation and professional ear wax removal clinic in Zurich and Dübendorf. Fast, painless relief for blocked ears.",
       keywords: ["Ear wax removal Zurich", "Ear cleaning Zurich", "Ear irrigation Zurich", "Ear syringing Zurich", "Blocked ear treatment Zurich"]
     }
   },
   "notfall": {
     de: {
-      title: "Walk-in Praxis & Arzt ohne Termin Dübendorf, Altstetten & Winterthur",
-      description: "Arzt ohne Voranmeldung: Walk-in Notfallpraxen in Dübendorf (Leepuntstrasse 5), Zürich Altstetten & Winterthur. Schnelle Akutbehandlung, Wundversorgung & Schnelllabor ohne lange Wartezeiten.",
+      title: "Walk-in Notfall & Arzt ohne Termin",
+      description: "Walk-in Notfallpraxis ohne Voranmeldung in Dübendorf, Zürich Altstetten & Winterthur. Rasche Akutbehandlung & Wundversorgung. KVG.",
       keywords: ["Arzt ohne Termin Dübendorf", "Walk in Praxis Zürich", "Notfallpraxis Dübendorf", "Doctor without appointment", "Notfallarzt Dübendorf", "Permanence Dübendorf"]
     },
     en: {
-      title: "Walk-In Clinic & Doctor Without Appointment Zurich & Dübendorf",
-      description: "Need to see a doctor without appointment? Walk-in emergency medical clinics in Dübendorf, Zurich Altstetten & Winterthur. Fast urgent care & English-speaking physicians.",
+      title: "Walk-In Clinic & Urgent Care",
+      description: "Walk-in medical clinics in Dübendorf, Zurich Altstetten & Winterthur without appointment. Fast urgent care & English-speaking doctors.",
       keywords: ["Doctor without appointment Zurich", "Doctor without appointment Winterthur", "Walk in clinic Zurich", "Emergency room alternative Zurich", "Urgent care Zurich"]
     }
   },
   "urologie": {
     de: {
-      title: "Urologische Leistungen & Behandlungen – Diagnostik, Prostata & Vorsorge",
-      description: "Urologische Leistungen bei Praxen Jerumed: Umfassende Diagnostik & Therapie bei Prostataerkrankungen, Nierensteinen, Blasenleiden, Männergesundheit & Kinderurologie.",
+      title: "Urologie & Männergesundheit",
+      description: "Urologische Abklärungen & Vorsorge bei Praxen Jerumed: Diagnostik von Prostata, Blase, Nieren & Männergesundheit. Termin vereinbaren.",
       keywords: ["Urologie Leistungen", "Urologische Behandlungen", "Prostatavorsorge", "Nierensteine Therapie", "Blasenbeschwerden", "Kinderurologie Schweiz"]
     },
     en: {
-      title: "Urological Services & Treatments – Diagnostics, Prostate Care & Screenings",
-      description: "Comprehensive urological medical services at Praxen Jerumed: Prostate diagnostics, kidney stone therapy, bladder health, men's vitality, and pediatric urology.",
+      title: "Urology & Men's Health Care",
+      description: "Comprehensive urological services at Praxen Jerumed: Prostate diagnostics, kidney stones, bladder health & men's health consultations.",
       keywords: ["Urology services", "Urological treatments", "Prostate screening", "Kidney stone care", "Urologist Switzerland"]
     }
   },
   "longevity-naturheilmedizin": {
     de: {
-      title: "Natural Medicine & Longevity – Peptidtherapie, NAD+ & Glutathion Infusionen",
-      description: "Longevity- und Naturheilprogramm in Zürich Altstetten: Vitalitätstherapien, Peptidtherapie, NAD+- & Glutathion-Infusionen, Ozon-Therapie, PRP und Hormonoptimierung.",
+      title: "Longevity & Vitalitätstherapien",
+      description: "Longevity- und Naturheilprogramm in Zürich Altstetten: Vitalitätstherapien, Peptidtherapie, NAD+- & Glutathion-Infusionen. Jetzt buchen!",
       keywords: ["Peptide therapy Switzerland", "Glutathione drip Zurich", "NAD+ Infusion Zürich", "Biorevitalisation Schweiz", "Longevity Medizin", "Naturheilmedizin Zürich"]
     },
     en: {
-      title: "Longevity & Natural Medicine Zurich – Peptide Therapy, NAD+ & IV Drips",
-      description: "Longevity and natural medicine program in Zurich: Vitality therapies, peptide therapy, NAD+ & glutathione IV drips, ozone therapy, and hormone optimization.",
+      title: "Longevity & Natural Medicine",
+      description: "Longevity program in Zurich: Vitality therapies, peptide therapy, NAD+ & glutathione IV drips for proactive health optimization.",
       keywords: ["Peptide therapy Switzerland", "Glutathione drip Zurich", "NAD+ infusion Zurich", "Longevity medicine Switzerland"]
     }
   },
   "fahreignung": {
     de: {
-      title: "Fahreignungsabklärung StVA Zürich – Fahrtauglichkeitsprüfung | Praxen Jerumed",
-      description: "Medizinische Fahreignungsabklärung für das Strassenverkehrsamt (StVA) in Dübendorf & Altstetten: Zuverlässige Untersuchung für alle Stufen (1, 2 und Senioren).",
+      title: "Fahreignungsabklärung StVA Zürich",
+      description: "Medizinische Fahreignungsabklärung für das Strassenverkehrsamt (StVA) in Dübendorf & Altstetten: Stufen 1, 2 und Senioren. Jetzt buchen!",
       keywords: ["Fahreignungsabklärung", "Fahrtauglichkeitsprüfung Zürich", "StVA Fahreignung", "Strassenverkehrsamt Arzt Untersuchung"]
     },
     en: {
-      title: "Driving Fitness Assessment Zurich – Official Medical Evaluation (StVA)",
-      description: "Official medical assessment of fitness to drive for the Swiss Road Traffic Office (StVA) in Dübendorf & Zurich. Fast, compliant examinations for all levels.",
+      title: "Driving Fitness Assessment StVA",
+      description: "Official medical driving fitness assessments for the Road Traffic Office (StVA) in Dübendorf & Zurich. Fast, compliant evaluations.",
       keywords: ["Driving fitness assessment Zurich", "Medical fitness to drive Switzerland", "StVA examination"]
     }
   }
@@ -115,13 +115,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description,
     keywords,
     openGraph: {
-      title: `${name} | Praxen Jerumed`,
+      title: `${name} | Jerumed`,
       description,
       images: [{ url: "/praxen-jerumed.png", width: 1200, height: 630 }],
     },
     alternates: {
       canonical: `https://praxen-jerumed.ch/${locale}/services/${slug}`,
       languages: {
+        de: `https://praxen-jerumed.ch/de/services/${slug}`,
         "de-CH": `https://praxen-jerumed.ch/de/services/${slug}`,
         en: `https://praxen-jerumed.ch/en/services/${slug}`,
         "x-default": `https://praxen-jerumed.ch/de/services/${slug}`,
@@ -151,7 +152,7 @@ export default async function ServicePage({ params }: { readonly params: Promise
 
   return (
     <div className="min-h-screen">
-      <JsonLd data={serviceSchema({ name, slug: service.slug, longDescription, features })} />
+      <JsonLd data={serviceSchema({ name, slug: service.slug, longDescription, features }, locale)} />
       <JsonLd data={breadcrumbSchema(locale, [
         { name: "Home", path: "" },
         { name: t("hero.titleHighlight"), path: "/services" },

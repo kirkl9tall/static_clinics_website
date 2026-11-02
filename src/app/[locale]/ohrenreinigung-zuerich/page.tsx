@@ -30,12 +30,12 @@ export async function generateMetadata({
   const isEn = locale === "en";
 
   const title = isEn
-    ? "Ear Wax Removal Zurich & Dübendorf | Professional Ear Cleaning & Syringing Clinic"
-    : "Ohrenreinigung & Ohrenspülung Zürich & Dübendorf (Ear Wax Removal Zurich)";
+    ? "Ear Wax Removal Zurich & Dübendorf – Ear Cleaning"
+    : "Ohrenreinigung & Ohrenspülung Zürich & Dübendorf";
 
   const description = isEn
-    ? "Blocked ear or sudden hearing loss? Professional ear wax removal (ear syringing & irrigation) in Zurich (Altstetten) and Dübendorf. Fast, gentle, painless cerumen removal by medical physicians. Same-day appointments available."
-    : "Verstopftes Ohr, dumpfes Hören oder Ohrendruck? Professionelle Ohrenreinigung & sanfte Ohrenspülung in Zürich Altstetten und Dübendorf. Schonende Cerumen-Entfernung nach ärztlicher Otoskopie. Schnell, schmerzfrei und hygienisch. Jetzt Termin buchen.";
+    ? "Professional ear wax removal & gentle ear cleaning in Zurich & Dübendorf. Fast, painless medical relief for blocked ears. Book online!"
+    : "Professionelle Ohrenreinigung & sanfte Ohrenspülung in Zürich Altstetten & Dübendorf. Schnelle, schmerzfreie Cerumen-Entfernung. Jetzt buchen!";
 
   const keywords = [
     "Ohrenreinigung Zürich",
@@ -55,7 +55,7 @@ export async function generateMetadata({
     description,
     keywords,
     openGraph: {
-      title: `${title} | Praxen Jerumed`,
+      title: `${title} | Jerumed`,
       description,
       url: `${BASE_URL}/${locale}/${SLUG}`,
       siteName: "Praxen Jerumed",
@@ -65,6 +65,7 @@ export async function generateMetadata({
     alternates: {
       canonical: `${BASE_URL}/${locale}/${SLUG}`,
       languages: {
+        de: `${BASE_URL}/de/${SLUG}`,
         "de-CH": `${BASE_URL}/de/${SLUG}`,
         en: `${BASE_URL}/en/${SLUG}`,
         "x-default": `${BASE_URL}/de/${SLUG}`,

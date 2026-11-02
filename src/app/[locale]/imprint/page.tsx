@@ -14,23 +14,24 @@ export async function generateMetadata({
   const isEn = locale === "en";
 
   const title = isEn
-    ? "Imprint & Legal Notice | Praxen Jerumed"
-    : "Impressum & Rechtliche Hinweise | Praxen Jerumed";
+    ? "Imprint & Legal Notice"
+    : "Impressum & Rechtliche Hinweise";
   const description = isEn
-    ? "Legal notice, operator details, and regulatory supervisory authorities of Praxen Jerumed AG in Switzerland."
-    : "Impressum, Angaben gemäss Art. 3 UWG, Vertretungsberechtigte und Aufsichtsbehörden der Praxen Jerumed AG in der Schweiz.";
+    ? "Legal notice, corporate details and regulatory supervisory authorities of Praxen Jerumed AG in Switzerland."
+    : "Impressum der Praxen Jerumed AG: Vertretungsberechtigte, Aufsichtsbehörden BAG / GD ZH & ZG und Angaben nach Art. 3 UWG.";
 
   return {
     title,
     description,
     openGraph: {
-      title: `${title} | Praxen Jerumed`,
+      title: `${title} | Jerumed`,
       description,
       images: [{ url: "/praxen-jerumed.png", width: 1200, height: 630 }],
     },
     alternates: {
       canonical: `https://praxen-jerumed.ch/${locale}/imprint`,
       languages: {
+        de: "https://praxen-jerumed.ch/de/imprint",
         "de-CH": "https://praxen-jerumed.ch/de/imprint",
         en: "https://praxen-jerumed.ch/en/imprint",
         "x-default": "https://praxen-jerumed.ch/de/imprint",

@@ -30,12 +30,12 @@ export async function generateMetadata({
   const isEn = locale === "en";
 
   const title = isEn
-    ? "Urology Practice Dübendorf & Zug | Specialized Practice (Dr. Jamil Alsaaydeh)"
-    : "Urologie Praxis Dübendorf & Zug – UroHealth Center (Dr. med. Jamil Alsaaydeh)";
+    ? "Urologist Dübendorf & Zug – UroHealth Center"
+    : "Urologe Dübendorf & Zug – UroHealth Center";
 
   const description = isEn
-    ? "Specialized urological center in Dübendorf and Zug (Baarerstrasse 82). Comprehensive care by FMH urologist Dr. med. Jamil Alsaaydeh: prostate health, kidney stones, bladder disorders, men's health & pediatric urology. All Swiss health insurances (KVG) accepted."
-    : "Spezialisierte Urologie-Praxis in Dübendorf und Zug (UroHealth Center Baarerstrasse 82). Fachärztliche Betreuung durch Dr. med. Jamil Alsaaydeh (Facharzt für Urologie & Kinderurologie, Belegarzt): Prostatavorsorge, Nierensteine, Blasenleiden, Männergesundheit. KVG-Grundversicherung anerkannt.";
+    ? "Urology clinic in Dübendorf and Zug led by Dr. med. Jamil Alsaaydeh: Prostate diagnostics, kidney stones, bladder & men's health. KVG."
+    : "Urologische Praxis in Dübendorf & Zug (Baarerstrasse 82): Dr. med. Jamil Alsaaydeh. Prostatavorsorge, Nierensteine & Männergesundheit. KVG.";
 
   const keywords = [
     "Urologe Dübendorf",
@@ -55,7 +55,7 @@ export async function generateMetadata({
     description,
     keywords,
     openGraph: {
-      title: `${title} | Praxen Jerumed`,
+      title: `${title} | Jerumed`,
       description,
       url: `${BASE_URL}/${locale}/${SLUG}`,
       siteName: "Praxen Jerumed",
@@ -65,6 +65,7 @@ export async function generateMetadata({
     alternates: {
       canonical: `${BASE_URL}/${locale}/${SLUG}`,
       languages: {
+        de: `${BASE_URL}/de/${SLUG}`,
         "de-CH": `${BASE_URL}/de/${SLUG}`,
         en: `${BASE_URL}/en/${SLUG}`,
         "x-default": `${BASE_URL}/de/${SLUG}`,

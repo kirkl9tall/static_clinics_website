@@ -32,12 +32,12 @@ export async function generateMetadata({
   const isEn = locale === "en";
 
   const title = isEn
-    ? "Doctor Without Appointment Dübendorf | Walk-In Clinic & Urgent Care Leepuntstrasse 5"
-    : "Arzt ohne Termin Dübendorf – Walk-in Notfallpraxis & Hausarzt | Leepuntstrasse 5";
+    ? "Doctor Without Appointment Dübendorf – Walk-In"
+    : "Arzt ohne Termin Dübendorf – Walk-in Notfallpraxis";
 
   const description = isEn
-    ? "Need to see a doctor immediately in Dübendorf? Walk-in urgent care and family practice at Leepuntstrasse 5 (near Stettbach/station). On-site rapid laboratory, acute wound care, iron infusions, ear cleaning & urology. All Swiss health insurances (KVG) accepted."
-    : "Sofort einen Arzt ohne Termin in Dübendorf aufsuchen: Unsere zentrale Walk-in Notfallpraxis an der Leepuntstrasse 5 bietet rasche Hilfe bei akuten Beschwerden, Schnittwunden, Infekten & Schmerzen. Mit Praxislabor, Eisenzentrum, Ohrenspülung und Urologie. Alle Krankenkassen (KVG).";
+    ? "Walk-in medical clinic in Dübendorf (Leepuntstrasse 5): Urgent consultations without appointment, wound care & lab. All KVG insurances."
+    : "Arzt ohne Termin in Dübendorf (Leepuntstrasse 5): Rasche Akutbehandlung, Wundversorgung, Notfall-Labor & Eisenzentrum. KVG-Abrechnung.";
 
   const keywords = [
     "Arzt ohne Termin Dübendorf",
@@ -58,7 +58,7 @@ export async function generateMetadata({
     description,
     keywords,
     openGraph: {
-      title: `${title} | Praxen Jerumed`,
+      title: `${title} | Jerumed`,
       description,
       url: `${BASE_URL}/${locale}/${SLUG}`,
       siteName: "Praxen Jerumed",
@@ -68,6 +68,7 @@ export async function generateMetadata({
     alternates: {
       canonical: `${BASE_URL}/${locale}/${SLUG}`,
       languages: {
+        de: `${BASE_URL}/de/${SLUG}`,
         "de-CH": `${BASE_URL}/de/${SLUG}`,
         en: `${BASE_URL}/en/${SLUG}`,
         "x-default": `${BASE_URL}/de/${SLUG}`,

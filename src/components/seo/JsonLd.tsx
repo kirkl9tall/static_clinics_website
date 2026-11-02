@@ -64,18 +64,21 @@ export const organizationSchema = {
 };
 
 /** LocalBusiness / MedicalClinic schema for a single clinic. */
-export function clinicSchema(clinic: {
-  name: string;
-  slug: string;
-  description: string;
-  address: string;
-  city: string;
-  zip: string;
-  phone: string;
-  email: string;
-  coordinates: { lat: number; lng: number };
-  openingHours: { day: string; open: string; close: string; isClosed?: boolean }[];
-}) {
+export function clinicSchema(
+  clinic: {
+    name: string;
+    slug: string;
+    description: string;
+    address: string;
+    city: string;
+    zip: string;
+    phone: string;
+    email: string;
+    coordinates: { lat: number; lng: number };
+    openingHours: { day: string; open: string; close: string; isClosed?: boolean }[];
+  },
+  locale: string = "de"
+) {
   const hours = clinic.openingHours
     .filter((h) => !h.isClosed && h.open && h.close)
     .map((h) => `${h.day.slice(0, 2)} ${h.open}-${h.close}`);
@@ -83,9 +86,9 @@ export function clinicSchema(clinic: {
   return {
     "@context": "https://schema.org",
     "@type": "MedicalClinic",
-    "@id": `${BASE_URL}/de/clinics/${clinic.slug}#clinic`,
+    "@id": `${BASE_URL}/${locale}/clinics/${clinic.slug}#clinic`,
     name: clinic.name,
-    url: `${BASE_URL}/de/clinics/${clinic.slug}`,
+    url: `${BASE_URL}/${locale}/clinics/${clinic.slug}`,
     description: clinic.description,
     telephone: clinic.phone,
     email: clinic.email,
@@ -116,18 +119,21 @@ export function clinicSchema(clinic: {
 }
 
 /** MedicalProcedure schema for a single service. */
-export function serviceSchema(service: {
-  name: string;
-  slug: string;
-  longDescription: string;
-  features: string[];
-}) {
+export function serviceSchema(
+  service: {
+    name: string;
+    slug: string;
+    longDescription: string;
+    features: string[];
+  },
+  locale: string = "de"
+) {
   return {
     "@context": "https://schema.org",
     "@type": "MedicalProcedure",
-    "@id": `${BASE_URL}/de/services/${service.slug}#procedure`,
+    "@id": `${BASE_URL}/${locale}/services/${service.slug}#procedure`,
     name: service.name,
-    url: `${BASE_URL}/de/services/${service.slug}`,
+    url: `${BASE_URL}/${locale}/services/${service.slug}`,
     description: service.longDescription,
     howPerformed: service.features.join(", "),
     provider: {
@@ -139,30 +145,39 @@ export function serviceSchema(service: {
 }
 
 /** Person schema for a doctor profile. */
-export function doctorSchema(doctor: {
-  name: string;
-  slug: string;
-  title: string;
-  specialty: string;
-  bio: string;
-  image: string;
-  email: string;
-  phone: string;
-  languages?: string[];
-}) {
+export function doctorSchema(
+  doctor: {
+    name: string;
+    slug: string;
+    title: string;
+    specialty: string;
+    bio: string;
+    image: string;
+    email: string;
+    phone: string;
+    languages?: string[];
+  },
+  locale: string = "de",
+  overrides?: {
+    title?: string;
+    specialty?: string;
+    bio?: string;
+    languages?: string[];
+  }
+) {
   return {
     "@context": "https://schema.org",
     "@type": "Physician",
-    "@id": `${BASE_URL}/de/team/${doctor.slug}#physician`,
+    "@id": `${BASE_URL}/${locale}/team/${doctor.slug}#physician`,
     name: doctor.name,
-    url: `${BASE_URL}/de/team/${doctor.slug}`,
-    jobTitle: doctor.title,
-    medicalSpecialty: doctor.specialty,
-    description: doctor.bio,
+    url: `${BASE_URL}/${locale}/team/${doctor.slug}`,
+    jobTitle: overrides?.title || doctor.title,
+    medicalSpecialty: overrides?.specialty || doctor.specialty,
+    description: overrides?.bio || doctor.bio,
     image: doctor.image,
     email: doctor.email,
     telephone: doctor.phone,
-    knowsLanguage: doctor.languages ?? ["German"],
+    knowsLanguage: overrides?.languages ?? doctor.languages ?? ["German"],
     isAcceptingNewPatients: true,
     worksFor: {
       "@type": "MedicalOrganization",

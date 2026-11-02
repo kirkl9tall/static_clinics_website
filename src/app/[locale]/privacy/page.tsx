@@ -14,23 +14,24 @@ export async function generateMetadata({
   const isEn = locale === "en";
 
   const title = isEn
-    ? "Privacy Policy (Datenschutz) | Praxen Jerumed"
-    : "Datenschutzerklärung (nDSG & DSGVO) | Praxen Jerumed";
+    ? "Privacy Policy – Data Protection"
+    : "Datenschutzerklärung nDSG";
   const description = isEn
-    ? "Information on the processing of personal data, medical secrecy, and data protection rights under Swiss law at Praxen Jerumed."
-    : "Informationen zur Bearbeitung von Personendaten, ärztlicher Schweigepflicht und Datenschutzrechten gemäss Schweizer Datenschutzgesetz (nDSG) bei Praxen Jerumed.";
+    ? "Privacy policy and patient confidentiality at Praxen Jerumed according to the Swiss Federal Data Protection Act (nDSG) and EU GDPR standards."
+    : "Datenschutzerklärung Praxen Jerumed: Bearbeitung von Patientendaten, ärztliche Schweigepflicht und Datenschutzrechte nach revidiertem nDSG & DSGVO.";
 
   return {
     title,
     description,
     openGraph: {
-      title: `${title} | Praxen Jerumed`,
+      title: `${title} | Jerumed`,
       description,
       images: [{ url: "/praxen-jerumed.png", width: 1200, height: 630 }],
     },
     alternates: {
       canonical: `https://praxen-jerumed.ch/${locale}/privacy`,
       languages: {
+        de: "https://praxen-jerumed.ch/de/privacy",
         "de-CH": "https://praxen-jerumed.ch/de/privacy",
         en: "https://praxen-jerumed.ch/en/privacy",
         "x-default": "https://praxen-jerumed.ch/de/privacy",

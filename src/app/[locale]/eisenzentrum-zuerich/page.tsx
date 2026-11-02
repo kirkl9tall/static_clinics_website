@@ -31,12 +31,12 @@ export async function generateMetadata({
   const isEn = locale === "en";
 
   const title = isEn
-    ? "Iron Infusion Center Zurich & Dübendorf | Specialized Iron Deficiency Clinic (Ferinject)"
-    : "Eisenzentrum Zürich & Dübendorf – Eiseninfusionen (Ferinject) & Ferritin-Sofortlabor";
+    ? "Iron Infusion Center Zurich – Ferinject Therapy"
+    : "Eisenzentrum Zürich & Dübendorf – Eiseninfusionen";
 
   const description = isEn
-    ? "Specialized iron deficiency clinic in Zurich (Altstetten & Seefeld) and Dübendorf. Rapid ferritin blood analysis, medically monitored Ferinject iron infusions for chronic fatigue, low energy, and iron deficiency anemia. Fully covered by Swiss health insurance (KVG)."
-    : "Spezialisiertes Eisenzentrum der Praxen Jerumed in Zürich (Altstetten, Seefeld) & Dübendorf: Sofortige Ferritin-Blutanalyse im Praxislabor und ärztlich überwachte intravenöse Eiseninfusionen (Ferinject) gegen chronische Erschöpfung, Müdigkeit & Haarausfall. KVG-Grundversicherung anerkannt.";
+    ? "Specialized iron center in Zurich & Dübendorf: Rapid ferritin blood test & Ferinject iron infusions for fatigue. Covered by Swiss KVG insurance."
+    : "Eisenzentrum Zürich (Altstetten, Seefeld) & Dübendorf: Ferritin-Schnelltest & ärztliche Ferinject-Eiseninfusionen bei Müdigkeit. KVG-gedeckt.";
 
   const keywords = [
     "Eisenzentrum Zürich",
@@ -56,7 +56,7 @@ export async function generateMetadata({
     description,
     keywords,
     openGraph: {
-      title: `${title} | Praxen Jerumed`,
+      title: `${title} | Jerumed`,
       description,
       url: `${BASE_URL}/${locale}/${SLUG}`,
       siteName: "Praxen Jerumed",
@@ -66,6 +66,7 @@ export async function generateMetadata({
     alternates: {
       canonical: `${BASE_URL}/${locale}/${SLUG}`,
       languages: {
+        de: `${BASE_URL}/de/${SLUG}`,
         "de-CH": `${BASE_URL}/de/${SLUG}`,
         en: `${BASE_URL}/en/${SLUG}`,
         "x-default": `${BASE_URL}/de/${SLUG}`,
