@@ -56,7 +56,7 @@ export const organizationSchema = {
     "https://hausarztpraxis-winterthur.ch/",
     "https://spitex-jerumed.ch/",
     "https://www.med-esthec.ch/",
-    "https://www.jerumed.com/",
+    "https://jerumed.com",
     "https://jerumed-nexus.ch/",
     "https://praxis-felsenau.ch/",
     "https://swissurohealth.ch/",
@@ -141,6 +141,70 @@ export function serviceSchema(
       "@id": `${BASE_URL}/#organization`,
       name: "Praxen Jerumed",
     },
+    ...(service.slug === "fahreignung"
+      ? {
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "Verkehrsmedizinische Untersuchungen & Fahreignung (Stufen 1–3)",
+            itemListElement: [
+              {
+                "@type": "Offer",
+                name: "Verkehrsmedizinische Untersuchung Stufe 1",
+                description:
+                  "Gesetzlich vorgeschriebene verkehrsmedizinische Kontrolluntersuchung alle 2 Jahre für Senioren ab 75 Jahren (Kat. A, A1, B, B1, F, G, M) gemäss SVG.",
+                category: "Verkehrsmedizin",
+                url: `${BASE_URL}/${locale}/services/${service.slug}`,
+                priceCurrency: "CHF",
+              },
+              {
+                "@type": "Offer",
+                name: "Verkehrsmedizinische Untersuchung Stufe 2",
+                description:
+                  "Periodische verkehrsmedizinische Eignungsprüfung der 2. medizinischen Gruppe für Berufschauffeure (LKW Kat. C/C1, Bus Kat. D/D1, Taxi BPT, Ambulanz) gemäss SVG.",
+                category: "Verkehrsmedizin",
+                url: `${BASE_URL}/${locale}/services/${service.slug}`,
+                priceCurrency: "CHF",
+              },
+              {
+                "@type": "Offer",
+                name: "Verkehrsmedizinische Untersuchung Stufe 3",
+                description:
+                  "Spezialisierte verkehrsmedizinische Abklärung bei Vorerkrankungen (Herz, Diabetes, Schlaganfall, Epilepsie) und behördliche Auflagen nach Führerausweisentzug.",
+                category: "Verkehrsmedizin",
+                url: `${BASE_URL}/${locale}/services/${service.slug}`,
+                priceCurrency: "CHF",
+              },
+              {
+                "@type": "Offer",
+                name: "Fahreignungsuntersuchung",
+                description:
+                  "Amtlich anerkannte Beurteilung der Fahreignung nach den Richtlinien des Strassenverkehrsamtes (StVA) und der Schweizerischen Gesellschaft für Rechtsmedizin (SGRM).",
+                category: "Verkehrsmedizin",
+                url: `${BASE_URL}/${locale}/services/${service.slug}`,
+                priceCurrency: "CHF",
+              },
+              {
+                "@type": "Offer",
+                name: "Strassenverkehrsuntersuchung",
+                description:
+                  "Behördliche Kontrolluntersuchung für das Strassenverkehrsamt (StVA Zürich & Schweiz) mit Sehtest, Hörtest, kognitiver Prüfung und Attestausstellung.",
+                category: "Verkehrsmedizin",
+                url: `${BASE_URL}/${locale}/services/${service.slug}`,
+                priceCurrency: "CHF",
+              },
+              {
+                "@type": "Offer",
+                name: "Ärztliche Untersuchung für den Führerausweis",
+                description:
+                  "Offizielle ärztliche Eignungsuntersuchung zur Erteilung, Verlängerung oder Wiedererteilung des Führerausweises bei anerkannten Vertrauensärzten (Dr. Abuawad & Frau Dr. Rodrigues).",
+                category: "Verkehrsmedizin",
+                url: `${BASE_URL}/${locale}/services/${service.slug}`,
+                priceCurrency: "CHF",
+              },
+            ],
+          },
+        }
+      : {}),
   };
 }
 
