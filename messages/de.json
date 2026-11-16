@@ -450,14 +450,15 @@
         ]
       },
       "drivingFitness": {
-        "name": "Fahreignungsabklärung",
-        "shortDescription": "Medizinische Beurteilung der Fahreignung nach gesetzlichen Anforderungen der Schweiz (StVA).",
-        "longDescription": "Wir führen die medizinische Fahreignungsabklärung gemäss den Anforderungen des Strassenverkehrsamtes durch – zuverlässig und termingerecht.",
+        "name": "Verkehrsmedizinische Untersuchungen – Stufe 1, 2 und 3",
+        "shortDescription": "Offizielle verkehrsmedizinische Fahreignungsuntersuchungen der Stufen 1, 2 und 3 für das Strassenverkehrsamt (StVA) an allen Jerumed-Standorten.",
+        "longDescription": "Die Jerumed-Praxen bieten verkehrsmedizinische Fahreignungsuntersuchungen der Stufen 1, 2 und 3 in Zürich-Altstetten, Zürich-Seefeld, Winterthur, Felsenau und Dübendorf an. Die Untersuchungen erfolgen durch entsprechend anerkannte Ärzte, darunter Dr. Awad Abuawad und Frau Dr. Rodrigues. Patientinnen und Patienten können ihren Termin am gewünschten Standort vereinbaren.",
         "features": [
-          "Sehtest",
-          "Reaktionstest",
-          "Ärztliches Attest",
-          "Strassenverkehrsamt-konform"
+          "Stufe 1: Senioren ab 75 Jahren (Kat. A, B)",
+          "Stufe 2: Berufschauffeure (LKW, Bus, Taxi)",
+          "Stufe 3: Besondere Fragestellungen & Auflagen",
+          "Anerkannte Verkehrsmediziner (Dr. Abuawad & Dr. Rodrigues)",
+          "Direktes StVA-Zeugnis & schnelle Termine"
         ]
       },
       "naturalMedicineLongevity": {
@@ -560,7 +561,7 @@
       "duebendorf": "Eine moderne Hausarztpraxis in Dübendorf mit Schwerpunkt auf Allgemeinmedizin, Notfallbehandlung und Prävention.",
       "altstetten": "Umfassende Grundversorgung in Zürich Altstetten mit erweiterten Dienstleistungen wie Röntgen und hauseigener Apotheke.",
       "winterthur": "Qualitätsvolle Allgemeinmedizin im Herzen von Winterthur mit individualisierter Betreuung und moderner Diagnostik.",
-      "wald": "Gemeinschaftsorientierte Hausarztpraxis in Wald, die zugängliche und einfühlsame Gesundheitsversorgung bietet.",
+      "wald": "Praxis Felsenau in Wald ZH – Moderne Hausarztpraxis mit Walk-in Notfallpraxis, digitalem Röntgen, Praxislabor & KVG.",
       "medesthec": "Premium-Ästhetikmedizin und Schönheitsbehandlungen in Zürich, die Wissenschaft mit Kunst für natürliche Ergebnisse verbindet.",
       "beauty-altstetten": "Ästhetik- und Beauty-Center in Zürich Altstetten mit umfassendem Angebot an kosmetischen und Verjüngungsbehandlungen.",
       "naturheilmedizin": "Ganzheitliches Naturheilzentrum mit komplementären Therapien und integrativen Gesundheitsansätzen.",
@@ -572,7 +573,7 @@
       "duebendorf": "Unsere Praxis in Dübendorf verbindet langjährige medizinische Erfahrung mit modernster Technologie. Wir sind spezialisiert auf Familienmedizin und bieten ein breites Leistungsspektrum – von Routineuntersuchungen bis zur Notfallversorgung.",
       "altstetten": "Im dynamischen Quartier Altstetten bieten wir umfassende Grundversorgung mit erweiterten diagnostischen Möglichkeiten. Unsere Apotheke und Röntgenanlage vor Ort ermöglichen eine schnelle und effiziente Patientenversorgung.",
       "winterthur": "Unsere Praxis in Winterthur bietet hochwertige Familienmedizin in einer herzlichen, professionellen Atmosphäre. Wir legen grossen Wert auf langfristige Patientenbeziehungen und eine auf den Einzelnen abgestimmte Betreuung.",
-      "wald": "Die Praxis Felsenau in Wald bietet einen persönlichen Ansatz in der Gesundheitsversorgung in entspannter, gemeinschaftsorientierter Atmosphäre. Unser Team legt den Fokus auf Prävention und das Wohlbefinden jedes einzelnen Patienten.",
+      "wald": "Die Praxis Felsenau an der Rosenthalstrasse 7a in Wald ZH bietet umfassende medizinische Grundversorgung für das gesamte Zürcher Oberland. Unter der Leitung von Dipl. Arzt Awad Abuawad und Dr. med. (RO) Saskia Rodriguez verbinden wir modernste Praxisausstattung (digitales Röntgen, Praxislabor, EKG) mit menschlicher und persönlicher Betreuung.",
       "medesthec": "MedEsthec ist unser Premium-Zentrum für ästhetische Medizin mit modernsten Behandlungen zur Schönheit und Verjüngung. Unser Spezialistenteam verbindet medizinische Expertise mit künstlerischem Blick für natürliche, stilvolle Resultate.",
       "beauty-altstetten": "Unsere Schönheitspraxis in Altstetten bietet ein umfangreiches Portfolio ästhetischer Behandlungen in luxuriöser, entspannter Atmosphäre – von nicht-invasiven Hautbehandlungen bis zu fortgeschrittenen kosmetischen Verfahren.",
       "naturheilmedizin": "Unser Naturheilzentrum verbindet traditionelle Heilmethoden mit modernem medizinischem Wissen. Wir bieten ein umfassendes Angebot komplementärer Therapien zur Unterstützung der natürlichen Selbstheilungskräfte und ganzheitlichen Gesundheitsförderung.",
