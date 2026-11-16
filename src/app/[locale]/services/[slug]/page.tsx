@@ -86,9 +86,21 @@ const serviceMetaOverrides: Record<string, {
   },
   "fahreignung": {
     de: {
-      title: "Verkehrsmedizinische Untersuchungen – Stufe 1, 2 und 3",
-      description: "Verkehrsmedizinische Untersuchungen Stufen 1–3 in Zürich-Altstetten, Zürich-Seefeld, Winterthur, Felsenau & Dübendorf. Dr. Abuawad & Frau Dr. Rodrigues.",
-      keywords: ["Verkehrsmedizinische Untersuchungen Stufe 1 2 und 3", "Verkehrsmedizin Zürich", "Fahreignungsuntersuchung StVA", "Dr. Awad Abuawad", "Frau Dr. Rodrigues", "Verkehrsmedizin Altstetten", "Verkehrsmedizin Seefeld", "Verkehrsmedizin Dübendorf", "Verkehrsmedizin Winterthur", "Verkehrsmedizin Felsenau"]
+      title: "Strassenverkehrsuntersuchung Zürich & Verkehrsmedizin Stufen 1–3 | Jerumed",
+      description: "Amtlich anerkannte Strassenverkehrsuntersuchung Zürich, Stufe 2 & Stufe 3 in Altstetten, Seefeld, Dübendorf, Winterthur & Felsenau. Fahreignungsuntersuchung online buchen!",
+      keywords: [
+        "Strassenverkehrsuntersuchung Zürich",
+        "Strassenverkehrsuntersuchung Stufe 2 Zürich",
+        "Strassenverkehrsuntersuchung Stufe 3 Zürich",
+        "Verkehrsmedizinische Untersuchung Zürich",
+        "Fahreignungsuntersuchung Zürich",
+        "Verkehrsmedizin Stufe 3 Altstetten",
+        "Verkehrsmedizin Stufe 3 Seefeld",
+        "Verkehrsmedizin Stufe 3 felsenau",
+        "Strassenverkehrsuntersuchung Dübendorf",
+        "Strassenverkehrsuntersuchung winterthur",
+        "Verkehrsmedizinische Untersuchung in meiner Nähe"
+      ]
     },
     en: {
       title: "Traffic Medicine Assessments – Levels 1, 2 and 3",
@@ -213,13 +225,20 @@ export default async function ServicePage({ params }: { readonly params: Promise
                       <span>Offizielle StVA Untersuchungsstelle</span>
                     </div>
                     <h2 className="text-2xl sm:text-3xl font-extrabold text-text-primary dark:text-text-dark-primary tracking-tight mb-4">
-                      Verkehrsmedizinische Untersuchungen – Stufe 1, 2 und 3
+                      Strassenverkehrsuntersuchung Zürich &amp; Verkehrsmedizinische Untersuchung (Stufen 1–3)
                     </h2>
                     <p className="text-base sm:text-lg text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-4">
-                      Die Jerumed-Praxen bieten verkehrsmedizinische Fahreignungsuntersuchungen der Stufen 1, 2 und 3 in <strong>Zürich-Altstetten</strong>, <strong>Zürich-Seefeld</strong>, <strong>Winterthur</strong>, <strong>Felsenau</strong> und <strong>Dübendorf</strong> an.
+                      Die Jerumed-Praxen bieten verkehrsmedizinische Fahreignungsuntersuchungen und amtliche Strassenverkehrsuntersuchungen der Stufen 1, 2 und 3 an fünf Standorten im Kanton Zürich an:
                     </p>
+                    <ul className="text-sm sm:text-base space-y-1.5 text-text-secondary dark:text-text-dark-secondary mb-4 list-disc pl-5">
+                      <li><strong>Verkehrsmedizin Stufe 3 Altstetten</strong> – Badenerstrasse 621, 8048 Zürich</li>
+                      <li><strong>Verkehrsmedizin Stufe 3 Seefeld</strong> – Seefeldstrasse 187, 8008 Zürich</li>
+                      <li><strong>Verkehrsmedizin Stufe 3 felsenau</strong> – Rosenthalstrasse 7a, 8636 Wald ZH</li>
+                      <li><strong>Strassenverkehrsuntersuchung Dübendorf</strong> – Leepüntstrasse 5, 8600 Dübendorf</li>
+                      <li><strong>Strassenverkehrsuntersuchung winterthur</strong> – Eichgutstrasse 1, 8400 Winterthur</li>
+                    </ul>
                     <p className="text-base sm:text-lg text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-4">
-                      Die Untersuchungen erfolgen durch entsprechend anerkannte Ärzte, darunter <strong>Dr. Awad Abuawad</strong> und <strong>Frau Dr. Rodrigues</strong>.
+                      Die Untersuchungen erfolgen durch entsprechend anerkannte Ärzte, darunter <strong>Dipl. Arzt Awad Abuawad</strong> und <strong>Frau Dr. med. (RO) Saskia Rodriguez</strong>.
                     </p>
                     <p className="text-base sm:text-lg text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-6">
                       Patientinnen und Patienten können ihren Termin am gewünschten Standort vereinbaren.
@@ -268,10 +287,10 @@ export default async function ServicePage({ params }: { readonly params: Promise
                           Stufe 2
                         </div>
                         <h4 className="text-lg font-bold text-text-primary dark:text-text-dark-primary mb-2">
-                          Berufschauffeure
+                          Strassenverkehrsuntersuchung Stufe 2 Zürich (Berufschauffeure)
                         </h4>
                         <p className="text-sm text-text-secondary dark:text-text-dark-secondary mb-3 leading-relaxed">
-                          Periodische Abklärung der 2. medizinischen Gruppe für Lastwagen (C, C1), Busse (D, D1), Taxis (BPT) und Ambulanz.
+                          Periodische Abklärung der 2. medizinischen Gruppe für Lastwagen (C, C1), Busse (D, D1), Taxis (BPT) und Ambulanz im Rahmen der Strassenverkehrsuntersuchung Stufe 2 Zürich.
                         </p>
                         <ul className="text-xs space-y-1.5 text-text-muted dark:text-text-dark-muted">
                           <li className="flex items-center gap-1.5">✓ Strenge Sehanforderungen & Urin-Check</li>
@@ -285,10 +304,10 @@ export default async function ServicePage({ params }: { readonly params: Promise
                           Stufe 3
                         </div>
                         <h4 className="text-lg font-bold text-text-primary dark:text-text-dark-primary mb-2">
-                          Spezifische Abklärungen
+                          Strassenverkehrsuntersuchung Stufe 3 Zürich (Spezifische Auflagen)
                         </h4>
                         <p className="text-sm text-text-secondary dark:text-text-dark-secondary mb-3 leading-relaxed">
-                          Untersuchungen bei Vorerkrankungen (Diabetes, Herzinfarkt, Schlaganfall) oder behördlichen Auflagen nach Entzug.
+                          Untersuchungen bei Vorerkrankungen (Diabetes, Herzinfarkt, Schlaganfall) oder behördlichen Auflagen nach Entzug im Rahmen der Strassenverkehrsuntersuchung Stufe 3 Zürich.
                         </p>
                         <ul className="text-xs space-y-1.5 text-text-muted dark:text-text-dark-muted">
                           <li className="flex items-center gap-1.5">✓ Fachärztliche Begutachtung</li>
@@ -401,13 +420,13 @@ export default async function ServicePage({ params }: { readonly params: Promise
                       Standorte für Ihre verkehrsmedizinische Untersuchung
                     </h3>
                     <p className="text-sm text-text-secondary dark:text-text-dark-secondary">
-                      Wählen Sie Ihren gewünschten Standort – alle Standorte verfügen über amtlich anerkannte Verkehrsmediziner (Dr. Awad Abuawad & Frau Dr. Rodrigues):
+                      Sie suchen eine verkehrsmedizinische Untersuchung in meiner Nähe oder eine Fahreignungsuntersuchung Zürich? Wählen Sie Ihren gewünschten Standort im Kanton Zürich – alle Praxen verfügen über amtlich anerkannte Verkehrsmediziner (Dipl. Arzt Awad Abuawad &amp; Frau Dr. Saskia Rodriguez):
                     </p>
                     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
                       <div className="p-5 rounded-2xl bg-white dark:bg-surface-dark-dim border border-border-light dark:border-border-dark shadow-sm flex flex-col justify-between">
                         <div>
-                          <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase">Zürich</span>
-                          <h4 className="font-bold text-text-primary dark:text-text-dark-primary text-base mt-1">Hausarztpraxis Altstetten</h4>
+                          <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase">Zürich Altstetten</span>
+                          <h4 className="font-bold text-text-primary dark:text-text-dark-primary text-base mt-1">Verkehrsmedizin Stufe 3 Altstetten (Hausarztpraxis Altstetten)</h4>
                           <p className="text-xs text-text-muted dark:text-text-dark-muted mt-1">Badenerstrasse 621, 8048 Zürich</p>
                           <p className="text-xs text-text-secondary dark:text-text-dark-secondary mt-1">Tel: <a href="tel:+41442440999" className="hover:underline">044 244 09 99</a></p>
                         </div>
@@ -423,8 +442,8 @@ export default async function ServicePage({ params }: { readonly params: Promise
 
                       <div className="p-5 rounded-2xl bg-white dark:bg-surface-dark-dim border border-border-light dark:border-border-dark shadow-sm flex flex-col justify-between">
                         <div>
-                          <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase">Zürich</span>
-                          <h4 className="font-bold text-text-primary dark:text-text-dark-primary text-base mt-1">Praxis Seefeld</h4>
+                          <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase">Zürich Seefeld</span>
+                          <h4 className="font-bold text-text-primary dark:text-text-dark-primary text-base mt-1">Verkehrsmedizin Stufe 3 Seefeld (Praxis Seefeld)</h4>
                           <p className="text-xs text-text-muted dark:text-text-dark-muted mt-1">Seefeldstrasse 187, 8008 Zürich</p>
                           <p className="text-xs text-text-secondary dark:text-text-dark-secondary mt-1">Tel: <a href="tel:+41444222413" className="hover:underline">044 422 24 13</a></p>
                         </div>
@@ -440,8 +459,8 @@ export default async function ServicePage({ params }: { readonly params: Promise
 
                       <div className="p-5 rounded-2xl bg-white dark:bg-surface-dark-dim border border-border-light dark:border-border-dark shadow-sm flex flex-col justify-between">
                         <div>
-                          <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase">Zürcher Oberland</span>
-                          <h4 className="font-bold text-text-primary dark:text-text-dark-primary text-base mt-1">Hausarztpraxis Dübendorf</h4>
+                          <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase">Dübendorf</span>
+                          <h4 className="font-bold text-text-primary dark:text-text-dark-primary text-base mt-1">Strassenverkehrsuntersuchung Dübendorf (Hausarztpraxis Dübendorf)</h4>
                           <p className="text-xs text-text-muted dark:text-text-dark-muted mt-1">Leepuntstrasse 5, 8600 Dübendorf</p>
                           <p className="text-xs text-text-secondary dark:text-text-dark-secondary mt-1">Tel: <a href="tel:+41448201020" className="hover:underline">044 820 10 20</a></p>
                         </div>
@@ -458,7 +477,7 @@ export default async function ServicePage({ params }: { readonly params: Promise
                       <div className="p-5 rounded-2xl bg-white dark:bg-surface-dark-dim border border-border-light dark:border-border-dark shadow-sm flex flex-col justify-between">
                         <div>
                           <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase">Winterthur</span>
-                          <h4 className="font-bold text-text-primary dark:text-text-dark-primary text-base mt-1">Hausarztpraxis Winterthur</h4>
+                          <h4 className="font-bold text-text-primary dark:text-text-dark-primary text-base mt-1">Strassenverkehrsuntersuchung winterthur (Hausarztpraxis Winterthur)</h4>
                           <p className="text-xs text-text-muted dark:text-text-dark-muted mt-1">Eichgutstrasse 1, 8400 Winterthur</p>
                           <p className="text-xs text-text-secondary dark:text-text-dark-secondary mt-1">Tel: <a href="tel:+41522123536" className="hover:underline">052 212 35 36</a></p>
                         </div>
@@ -474,8 +493,8 @@ export default async function ServicePage({ params }: { readonly params: Promise
 
                       <div className="p-5 rounded-2xl bg-white dark:bg-surface-dark-dim border border-border-light dark:border-border-dark shadow-sm flex flex-col justify-between">
                         <div>
-                          <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase">Zürcher Oberland</span>
-                          <h4 className="font-bold text-text-primary dark:text-text-dark-primary text-base mt-1">Praxis Felsenau (Wald ZH)</h4>
+                          <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase">Felsenau &amp; Wald ZH</span>
+                          <h4 className="font-bold text-text-primary dark:text-text-dark-primary text-base mt-1">Verkehrsmedizin Stufe 3 felsenau (Praxis Felsenau Wald ZH)</h4>
                           <p className="text-xs text-text-muted dark:text-text-dark-muted mt-1">Rosenthalstrasse 7A, 8636 Wald ZH</p>
                           <p className="text-xs text-text-secondary dark:text-text-dark-secondary mt-1">Tel: <a href="tel:+41552461855" className="hover:underline">055 246 18 55</a></p>
                         </div>
