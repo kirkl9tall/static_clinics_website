@@ -7,6 +7,7 @@ import { doctors, getDoctorBySlug } from "@/data/doctors";
 import { clinics } from "@/data/clinics";
 import { JsonLd, doctorSchema, breadcrumbSchema } from "@/components/seo/JsonLd";
 import { getTranslations } from "next-intl/server";
+import { translateTerm } from "@/i18n/glossary";
 
 export const dynamic = 'force-dynamic';
 
@@ -49,6 +50,8 @@ export default async function DoctorPage({ params }: { readonly params: Promise<
 
   const t = await getTranslations("team.profile");
   const td = await getTranslations("doctors");
+  const tc = await getTranslations("common");
+  const term = (s: string) => translateTerm(s, locale);
 
   const titleMap: Record<string, string> = {
     abuawad: td("abuawad.title"), rodriguez: td("rodriguez.title"), kassar: td("kassar.title"),
@@ -97,7 +100,7 @@ export default async function DoctorPage({ params }: { readonly params: Promise<
                 {doctor.image ? (
                   <Image
                     src={doctor.image}
-                    alt={`Profilfoto – ${doctor.name}, ${doctorTitle}`}
+                    alt={tc("profilePhoto", { name: `${doctor.name}, ${doctorSpecialty}` })}
                     fill
                     className="object-cover object-top"
                     sizes="(max-width: 768px) 192px, 280px"
@@ -137,7 +140,7 @@ export default async function DoctorPage({ params }: { readonly params: Promise<
               <div className="flex flex-wrap gap-2 mb-4">
                 {doctor.languages.map((lang) => (
                   <span key={lang} className="flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full bg-white dark:bg-surface-dark-dim border border-border-light dark:border-border-dark text-text-secondary dark:text-text-dark-secondary">
-                    <Globe className="w-3 h-3" />{lang}
+                    <Globe className="w-3 h-3" />{term(lang)}
                   </span>
                 ))}
               </div>
@@ -176,7 +179,7 @@ export default async function DoctorPage({ params }: { readonly params: Promise<
                     {doctor.education.map((item) => (
                       <div key={item} className="flex items-start gap-2 text-sm text-text-secondary dark:text-text-dark-secondary">
                         <div className="w-1.5 h-1.5 rounded-full bg-primary-400 mt-2 flex-shrink-0" />
-                        {item}
+                        {term(item)}
                       </div>
                     ))}
                   </div>
@@ -190,7 +193,7 @@ export default async function DoctorPage({ params }: { readonly params: Promise<
                     {doctor.certifications.map((cert) => (
                       <div key={cert} className="flex items-start gap-2 text-sm text-text-secondary dark:text-text-dark-secondary">
                         <BadgeCheck className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
-                        {cert}
+                        {term(cert)}
                       </div>
                     ))}
                   </div>
@@ -236,7 +239,7 @@ export default async function DoctorPage({ params }: { readonly params: Promise<
                 <Link key={d.id} href={`/team/${d.slug}`} className="group flex items-center gap-4 p-5 rounded-2xl border border-border-light dark:border-border-dark bg-surface-dim dark:bg-surface-dark-dim hover:border-primary-300 dark:hover:border-primary-700 hover:shadow-card transition-all">
                   <div className="relative w-12 h-12 rounded-2xl overflow-hidden bg-gradient-to-br from-primary-100 to-emerald-100 dark:from-primary-900/30 dark:to-emerald-900/30 flex-shrink-0">
                     {d.image ? (
-                      <Image src={d.image} alt={`Profilfoto – ${d.name}`} fill className="object-cover object-top" sizes="48px" />
+                      <Image src={d.image} alt={tc("profilePhoto", { name: d.name })} fill className="object-cover object-top" sizes="48px" />
                     ) : (
                       <span className="w-full h-full flex items-center justify-center text-sm font-bold text-primary-600">{getInitials(d.name)}</span>
                     )}

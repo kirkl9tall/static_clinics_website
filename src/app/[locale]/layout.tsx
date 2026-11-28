@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
+import InsuranceTeaser from "@/components/layout/insurance-teaser";
 
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
@@ -102,6 +103,7 @@ export default async function LocaleLayout({
       <body className="font-sans antialiased">
         <NextIntlClientProvider messages={messages}>
           <Navbar />
+          <InsuranceTeaser />
           <main className="min-h-screen">{children}</main>
           <Footer />
         </NextIntlClientProvider>

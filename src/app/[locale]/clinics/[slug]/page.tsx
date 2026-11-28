@@ -6,6 +6,7 @@ import { clinics, getClinicBySlug } from "@/data/clinics";
 import { getDoctorsByClinic } from "@/data/doctors";
 import { JsonLd, clinicSchema, breadcrumbSchema } from "@/components/seo/JsonLd";
 import { getTranslations } from "next-intl/server";
+import { translateTerm } from "@/i18n/glossary";
 
 export const dynamic = 'force-dynamic';
 
@@ -42,6 +43,7 @@ export default async function ClinicPage({ params }: { readonly params: Promise<
 
   const t = await getTranslations("clinics");
   const tc = await getTranslations("common");
+  const term = (s: string) => translateTerm(s, locale);
 
   const description = t(`descriptions.${clinic.id}` as Parameters<typeof t>[0]);
   const longDescription = t(`longDescriptions.${clinic.id}` as Parameters<typeof t>[0]);
@@ -104,7 +106,7 @@ export default async function ClinicPage({ params }: { readonly params: Promise<
                       style={{ borderColor: clinic.accentColor + "40" }}
                     >
                       <CheckCircle className="w-3.5 h-3.5" />
-                      {service}
+                      {term(service)}
                     </span>
                   ))}
                 </div>
@@ -119,7 +121,7 @@ export default async function ClinicPage({ params }: { readonly params: Promise<
                 <div className="rounded-2xl border border-border-light dark:border-border-dark overflow-hidden">
                   {clinic.openingHours.map((hours) => (
                     <div key={hours.day} className="flex justify-between items-center px-5 py-3 border-b border-border-light dark:border-border-dark last:border-0 odd:bg-surface-dim dark:odd:bg-surface-dark-dim">
-                      <span className="text-sm font-medium text-text-secondary dark:text-text-dark-secondary w-28">{hours.day}</span>
+                      <span className="text-sm font-medium text-text-secondary dark:text-text-dark-secondary w-28">{tc(`days.${hours.day}` as Parameters<typeof tc>[0])}</span>
                       {hours.isClosed ? (
                         <span className="text-sm text-rose-500 font-medium">{t("detail.closed")}</span>
                       ) : (
@@ -180,7 +182,7 @@ export default async function ClinicPage({ params }: { readonly params: Promise<
                     {getInitials(doctor.name)}
                   </div>
                   <p className="font-semibold text-text-primary dark:text-text-dark-primary group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors text-sm leading-tight">{doctor.name}</p>
-                  <p className="text-xs text-text-muted dark:text-text-dark-muted mt-1">{doctor.specialty}</p>
+                  <p className="text-xs text-text-muted dark:text-text-dark-muted mt-1">{term(doctor.specialty)}</p>
                   {(() => {
                     const avail = doctor.availability;
                     let cls = "bg-gray-100 text-gray-500";

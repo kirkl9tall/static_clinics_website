@@ -15,7 +15,7 @@ const navRoutes = [
   {
     key: "clinics", href: "/clinics",
     children: [
-      { href: "/clinics", labelKey: "allClinics", desc: "Zürich · Dübendorf · Winterthur · Wald" },
+      { href: "/clinics", labelKey: "nav:allClinics", desc: "Zürich · Dübendorf · Winterthur · Wald" },
       { href: "/clinics/hausarztpraxis-seefeld", labelKey: "Hausarztpraxis Seefeld", desc: "Seefeldstrasse 187, Zürich" },
       { href: "/clinics/hausarztpraxis-duebendorf", labelKey: "Hausarztpraxis Dübendorf", desc: "Leepuntstrasse 5, Dübendorf" },
       { href: "/clinics/hausarztpraxis-altstetten", labelKey: "Hausarztpraxis Altstetten", desc: "Badenerstrasse 621, Zürich" },
@@ -26,11 +26,11 @@ const navRoutes = [
   {
     key: "services", href: "/services",
     children: [
-      { href: "/services", labelKey: "Alle Leistungen", desc: "" },
-      { href: "/services/herzuntersuchung", labelKey: "Herzuntersuchung (EKG)", desc: "" },
-      { href: "/services/labor", labelKey: "Labor & Diagnostik", desc: "" },
-      { href: "/services/aesthetische-medizin", labelKey: "Ästhetische Medizin", desc: "" },
-      { href: "/services/eisenmangel", labelKey: "Eisenmangel-Therapie", desc: "" },
+      { href: "/services", labelKey: "nav:allServices", desc: "" },
+      { href: "/services/herzuntersuchung", labelKey: "svc:cardiology", desc: "" },
+      { href: "/services/labor", labelKey: "svc:laboratory", desc: "" },
+      { href: "/services/aesthetische-medizin", labelKey: "svc:beautyTreatments", desc: "" },
+      { href: "/services/eisenmangel", labelKey: "svc:ironTherapy", desc: "" },
     ],
   },
   { key: "team", href: "/team" },
@@ -45,6 +45,14 @@ export default function Navbar() {
   const locale = useLocale();
   const router = useRouter();
   const t = useTranslations("nav");
+  const tc = useTranslations("common");
+  const ts = useTranslations("services.items");
+  // labelKey: "nav:<key>" → nav message, "svc:<key>" → service name, otherwise a proper name.
+  const childLabel = (labelKey: string) => {
+    if (labelKey.startsWith("nav:")) return t(labelKey.slice(4) as Parameters<typeof t>[0]);
+    if (labelKey.startsWith("svc:")) return ts(`${labelKey.slice(4)}.name` as Parameters<typeof ts>[0]);
+    return labelKey;
+  };
   const navMap: Record<string, string> = {
     home: t("home"), about: t("about"), clinics: t("clinics"),
     services: t("services"), team: t("team"), contact: t("contact"),
@@ -113,7 +121,7 @@ export default function Navbar() {
           <Link href="/" className="flex items-center group">
             <Image
               src="/praxen-jerumed.png"
-              alt="Praxen Jerumed – Ihr Gesundheitsnetzwerk in der Schweiz"
+              alt={tc("brandAlt")}
               width={200}
               height={60}
               className="h-10 w-auto object-contain"
@@ -160,7 +168,7 @@ export default function Navbar() {
                           className="block px-4 py-3 rounded-xl text-sm hover:bg-primary-50 dark:hover:bg-primary-500/10 transition-colors group"
                         >
                           <span className="font-medium text-text-primary dark:text-text-dark-primary group-hover:text-primary-600 dark:group-hover:text-primary-400">
-                            {child.labelKey}
+                            {childLabel(child.labelKey)}
                           </span>
                           {child.desc && (
                             <span className="block text-xs text-text-muted dark:text-text-dark-muted mt-0.5">{child.desc}</span>
@@ -221,7 +229,7 @@ export default function Navbar() {
                     <div className="ml-4 mt-1 space-y-1">
                       {item.children.map((child) => (
                         <Link key={child.href} href={child.href as "/"} className="block px-4 py-2 text-sm text-text-primary dark:text-text-dark-secondary hover:text-primary-600 rounded-lg">
-                          {child.labelKey}
+                          {childLabel(child.labelKey)}
                         </Link>
                       ))}
                     </div>

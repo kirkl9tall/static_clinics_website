@@ -9,7 +9,9 @@
     "news": "News",
     "faq": "FAQs",
     "contact": "Contact",
-    "bookAppointment": "Book Appointment"
+    "bookAppointment": "Book Appointment",
+    "allClinics": "All Clinics",
+    "allServices": "All Services"
   },
   "home": {
     "hero": {
@@ -83,7 +85,10 @@
         "4": "Very impressed with the integrated approach. My records are accessible across clinics, making follow-ups seamless. This is how modern healthcare should work.",
         "5": "The iron infusion therapy changed my life. After months of fatigue, I finally have my energy back. Thank you to the entire team!",
         "6": "Convenient location, professional service, and the in-house pharmacy saves so much time. Everything you need under one roof."
-      }
+      },
+      "prev": "Previous testimonial",
+      "next": "Next testimonial",
+      "goTo": "Go to testimonial {n}"
     },
     "news": {
       "badge": "News",
@@ -166,6 +171,38 @@
       "locations": "5 Locations",
       "bookCta": "Book an Appointment",
       "contactCta": "Contact Us"
+    },
+    "partner": {
+      "title": "Pay less for health insurance —",
+      "titleHighlight": "with your family doctor",
+      "description": "With the family doctor model, your Jerumed practice is your first point of contact – and in return you pay a lower premium. aumi compares Swiss health insurers and helps you find the cover that fits.",
+      "benefits": {
+        "familyDoctor": {
+          "title": "Family doctor model",
+          "text": "Choose a Jerumed practice as your first point of contact and save on your premium."
+        },
+        "compare": {
+          "title": "Compare in minutes",
+          "text": "Premiums, benefits and supplementary insurance from all major Swiss insurers side by side."
+        },
+        "switch": {
+          "title": "Switch digitally",
+          "text": "Quote, application and cancellation handled online by licensed advisors."
+        }
+      },
+      "cta": "Compare premiums with aumi",
+      "disclaimer": "External service by aumi.ch. Praxen Jerumed does not provide insurance advice.",
+      "visual": {
+        "label": "Basic insurance – monthly premium",
+        "standard": "Standard model",
+        "familyDoctor": "Family doctor model",
+        "note": "Same basic benefits, lower premium"
+      },
+      "teaser": {
+        "label": "Pay less for health insurance",
+        "hint": "With the family doctor model",
+        "close": "Hide"
+      }
     }
   },
   "about": {
@@ -205,9 +242,6 @@
       }
     },
     "timeline": {
-      "badge": "Our Journey",
-      "title": "Building a Healthcare Legacy",
-      "subtitle": "Key milestones in the growth of the Praxen Jerumed network.",
       "2008": {
         "title": "Founded Hausarztpraxis Seefeld",
         "description": "Opened our first clinic in the heart of Zürich Seefeld, establishing the foundation of the Jerumed healthcare philosophy."
@@ -231,12 +265,21 @@
       "2024": {
         "title": "5 Practices in Switzerland",
         "description": "Our network now spans 5 practices, serving over 25,000 patients with more than 50 specialists."
-      }
+      },
+      "badge": "Our Journey",
+      "title": "Building a Healthcare Legacy",
+      "subtitle": "Key milestones in the growth of the Praxen Jerumed network."
     },
     "teamCta": {
       "title": "The People Behind Our Care",
       "subtitle": "Our network is only as strong as the dedicated physicians and staff who bring it to life every day.",
       "button": "Meet Our Team"
+    },
+    "stats": {
+      "practices": "Practices",
+      "specialists": "Specialists",
+      "patients": "Patients",
+      "cities": "Cities"
     }
   },
   "contact": {
@@ -634,6 +677,85 @@
       "next": "Next",
       "back": "Back",
       "success": "Your appointment has been successfully booked!"
+    },
+    "badge": "Online Booking",
+    "title": "Book an Appointment",
+    "subtitle": "Complete the steps below. Our team will confirm within 24 hours.",
+    "stepper": {
+      "clinic": "Clinic",
+      "service": "Service",
+      "doctor": "Doctor",
+      "datetime": "Date & Time",
+      "info": "Your Info",
+      "confirm": "Confirm"
+    },
+    "clinicStep": {
+      "title": "Choose a Clinic",
+      "subtitle": "Select a location or skip to see all available options."
+    },
+    "serviceStep": {
+      "title": "Choose a Service",
+      "atClinic": "Services available at {clinic}.",
+      "all": "All available services across our network.",
+      "empty": "No services found for this clinic."
+    },
+    "doctorStep": {
+      "title": "Choose a Doctor",
+      "atClinic": "Practitioners at {clinic}.",
+      "all": "Our medical team across all locations.",
+      "empty": "No doctors available for this clinic."
+    },
+    "dateStep": {
+      "title": "Pick a Date & Time",
+      "subtitle": "Select your preferred appointment slot.",
+      "date": "Date",
+      "time": "Time"
+    },
+    "infoStep": {
+      "title": "Your Information",
+      "subtitle": "Please fill in your details so we can confirm your appointment.",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "dob": "Date of Birth",
+      "phone": "Phone",
+      "email": "Email",
+      "notes": "Notes / Reason for Visit",
+      "firstNamePh": "e.g. Max",
+      "lastNamePh": "e.g. Müller",
+      "emailPh": "your@email.com",
+      "notesPh": "Brief description of your concern..."
+    },
+    "errors": {
+      "firstName": "First name is required.",
+      "lastName": "Last name is required.",
+      "phone": "Phone number is required.",
+      "email": "Email is required.",
+      "emailInvalid": "Enter a valid email."
+    },
+    "confirmStep": {
+      "title": "Review & Confirm",
+      "subtitle": "Please review your appointment details before confirming.",
+      "date": "Date",
+      "time": "Time",
+      "patient": "Patient",
+      "contact": "Contact",
+      "notes": "Notes",
+      "button": "Confirm Appointment",
+      "policy": "By confirming, you agree to our appointment policy. No payment is required now."
+    },
+    "success": {
+      "title": "Appointment Requested!",
+      "text": "Our team will contact you within 24 hours to confirm. A confirmation will be sent to",
+      "summary": "Summary"
+    },
+    "nav": {
+      "back": "Back",
+      "next": "Next",
+      "review": "Review"
+    },
+    "help": {
+      "call": "Need help? Call",
+      "or": "or email"
     }
   },
   "footer": {
@@ -654,7 +776,14 @@
     },
     "copyright": "All rights reserved.",
     "privacy": "Privacy Policy",
-    "imprint": "Imprint"
+    "imprint": "Imprint",
+    "hours": {
+      "monThu": "Mon – Thu",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday",
+      "closed": "Closed"
+    }
   },
   "doctors": {
     "abuawad": {
@@ -706,6 +835,18 @@
     "yearsExperience": "{years} years experience",
     "moreServices": "+{count} more",
     "emergencyMessage": "If you cannot find an available appointment, please contact us at",
-    "emergencyPhone": "+41 44 244 09 99"
+    "emergencyPhone": "+41 44 244 09 99",
+    "days": {
+      "Monday": "Monday",
+      "Tuesday": "Tuesday",
+      "Wednesday": "Wednesday",
+      "Thursday": "Thursday",
+      "Friday": "Friday",
+      "Saturday": "Saturday",
+      "Sunday": "Sunday"
+    },
+    "profilePhoto": "Profile photo – {name}",
+    "visitWebsiteOf": "Visit {name} website",
+    "brandAlt": "Praxen Jerumed – your healthcare network in Switzerland"
   }
 }

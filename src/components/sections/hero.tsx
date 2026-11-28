@@ -27,8 +27,10 @@ const colorPalette = [
   "bg-indigo-500", "bg-teal-500", "bg-orange-500", "bg-fuchsia-500",
 ];
 
+const toServiceKey = (id: string) => id.replace(/-([a-z])/g, (_: string, c: string) => c.toUpperCase());
+
 const floatingCards = services.map((service, index) => ({
-  name: service.name,
+  key: toServiceKey(service.id),
   icon: iconMap[service.icon] || Stethoscope,
   color: colorPalette[index % colorPalette.length],
   index,
@@ -46,6 +48,7 @@ type CardProps = {
 };
 
 function FloatingCard({ card, baseAngle, rotation }: CardProps) {
+  const ts = useTranslations("services.items");
   // --- position on the 3D elliptical orbit ---
   const x = useTransform(rotation, (r) => Math.cos(baseAngle + r) * ORBIT_X);
   const y = useTransform(rotation, (r) => Math.sin(baseAngle + r) * ORBIT_Y);
@@ -100,7 +103,7 @@ function FloatingCard({ card, baseAngle, rotation }: CardProps) {
               <card.icon className="w-5 h-5 text-white" />
             </div>
             <span className="text-sm font-semibold text-text-primary dark:text-text-dark-primary whitespace-nowrap">
-              {card.name}
+              {ts(`${card.key}.name`)}
             </span>
           </motion.div>
         </motion.div>
@@ -111,6 +114,7 @@ function FloatingCard({ card, baseAngle, rotation }: CardProps) {
 
 export default function Hero() {
   const t = useTranslations("home.hero");
+  const tc = useTranslations("common");
 
   // One shared rotation motion value — all cards derive position from it, zero re-renders.
   const rotation = useMotionValue(0);
@@ -255,7 +259,7 @@ export default function Hero() {
                   />
                   <Image
                     src="/praxen-jerumed.png"
-                    alt="Praxen Jerumed – Ihr Gesundheitsnetzwerk in der Schweiz"
+                    alt={tc("brandAlt")}
                     width={140}
                     height={140}
                     className="w-full h-full object-contain relative z-10"
@@ -267,7 +271,7 @@ export default function Hero() {
               {/* Orbiting service cards — client-only to avoid SSR/hydration float mismatch */}
               {mounted && floatingCards.map((card, i) => (
                 <FloatingCard
-                  key={card.name}
+                  key={card.key}
                   card={card}
                   baseAngle={(i / totalCards) * Math.PI * 2 - Math.PI / 2}
                   rotation={rotation}

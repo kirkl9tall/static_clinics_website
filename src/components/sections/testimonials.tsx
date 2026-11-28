@@ -58,7 +58,7 @@ export default function Testimonials() {
             </AnimatePresence>
 
             <div className="flex items-center justify-center gap-4 mt-8">
-              <button onClick={prev} className="p-2 rounded-xl border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-white/5 transition-colors" aria-label="Previous testimonial">
+              <button onClick={prev} className="p-2 rounded-xl border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-white/5 transition-colors" aria-label={t("prev")}>
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <div className="flex gap-2">
@@ -67,11 +67,11 @@ export default function Testimonials() {
                     key={testimonial.id}
                     onClick={() => setCurrent(i)}
                     className={`w-2 h-2 rounded-full transition-all ${i === current ? "bg-primary-500 w-6" : "bg-gray-300 dark:bg-gray-600"}`}
-                    aria-label={`Go to testimonial ${i + 1}`}
+                    aria-label={t("goTo", { n: i + 1 })}
                   />
                 ))}
               </div>
-              <button onClick={next} className="p-2 rounded-xl border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-white/5 transition-colors" aria-label="Next testimonial">
+              <button onClick={next} className="p-2 rounded-xl border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-white/5 transition-colors" aria-label={t("next")}>
                 <ChevronRight className="w-5 h-5" />
               </button>
             </div>
