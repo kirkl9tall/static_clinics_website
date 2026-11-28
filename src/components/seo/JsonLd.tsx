@@ -24,7 +24,7 @@ export const organizationSchema = {
   url: BASE_URL,
   logo: `${BASE_URL}/praxen-jerumed.webp`,
   description:
-    "Praxen Jerumed ist ein führendes Schweizer Ärztenetzwerk – Hausarztpraxen in Zürich, Dübendorf, Winterthur, Wald & Zug. Walk-in ohne Termin, Eisenzentrum, Kardiologie, Urologie & Ästhetik.",
+    "Praxen Jerumed ist ein führendes Schweizer Ärztenetzwerk – Hausarztpraxen in Zürich, Dübendorf, Winterthur, Wald & Zug. Walk-in mit Akutsprechstunde, Eisenzentrum, Kardiologie, Urologie & Ästhetik.",
   medicalSpecialty: [
     "GeneralPractice",
     "Emergency",

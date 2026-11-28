@@ -22,32 +22,32 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
       shortTitle: "Allgemeinmedizin FMH & Praxenleitung",
       role: "Leitender Arzt & Mitglied der Geschäftsleitung",
       specialty: "Allgemeine Innere Medizin & Notfallmedizin",
-      metaTitle: "Dipl. Arzt Awad Abuawad – Hausarzt Altstetten",
-      metaDescription: "Dipl. Arzt Awad Abuawad: Praxenleitung & Hausarzt in Zürich Altstetten, Dübendorf & Winterthur. Notfall ohne Termin. KVG anerkannt.",
+      metaTitle: "Dipl. Arzt Awad Abuawad – Hausarzt Altstetten & Wald ZH",
+      metaDescription: "Dipl. Arzt Awad Abuawad: Praxenleitung & Hausarzt in Zürich Altstetten, Dübendorf, Winterthur & Praxis Felsenau Wald ZH. Notfall mit Notfallterminen. KVG anerkannt.",
       languages: ["Deutsch", "Arabisch"],
-      bio: "Dipl. Arzt Awad Abuawad ist leitender Arzt und Mitbegründer des Praxisnetzwerks Praxen Jerumed. Mit über 15 Jahren klinischer Erfahrung in der Schweiz verbindet er erstklassige hausärztliche Grundversorgung mit moderner Akut- und Notfallmedizin. Neben seiner Tätigkeit in der Hausarztpraxis Zürich Altstetten an der Badenerstrasse 621 leitet er die medizinische Organisation in den Praxen Dübendorf und Winterthur. Sein Anspruch ist eine ganzheitliche, verlässliche Patientenbetreuung, bei der der Mensch im Mittelpunkt steht – von der Vorsorgeuntersuchung über chronische Erkrankungen bis hin zur schnellen Notfallversorgung ohne Termin.",
+      bio: "Dipl. Arzt Awad Abuawad ist leitender Arzt und Mitbegründer des Praxisnetzwerks Praxen Jerumed sowie ärztlicher Leiter der Praxis Felsenau in Wald ZH. Mit über 20 Jahren klinischer Erfahrung in der Schweiz verbindet er erstklassige hausärztliche Grundversorgung mit moderner Akut- und Notfallmedizin. Neben seiner Tätigkeit in der Hausarztpraxis Zürich Altstetten (Badenerstrasse 621) und der Praxis Felsenau in Wald ZH leitet er die medizinische Organisation in den Praxen Dübendorf und Winterthur. Sein Anspruch ist eine ganzheitliche, verlässliche Patientenbetreuung, bei der der Mensch im Mittelpunkt steht – von der Vorsorgeuntersuchung über chronische Erkrankungen bis hin zur schnellen Notfallversorgung mit Notfallterminen.",
       philosophy: "Eine vertrauensvolle Arzt-Patienten-Beziehung basiert auf aufmerksamem Zuhören, schneller Diagnostik und transparenter Beratung. In unserem Praxisnetzwerk stellen wir sicher, dass jeder Patient ohne bürokratische Hürden zeitnah eine qualifizierte medizinische Behandlung erhält.",
       competencies: [
         "Umfassende hausärztliche Grundversorgung für Erwachsene und Jugendliche",
-        "Walk-in Notfallversorgung und Akutbehandlung ohne Voranmeldung",
+        "Akutbehandlung und Notfallversorgung nach Voranmeldung",
         "Diagnostik und Therapie chronischer Krankheiten (Bluthochdruck, Diabetes, Asthma)",
         "Praxiseigene Labordiagnostik mit sofortigen Ergebnissen (Blutbild, CRP, Troponin)",
         "Intravenöse Infusionstherapien (u.a. Eisenzentrum / Ferinject bei Ferritinmangel)",
         "Wundversorgung, Nahttechnik und kleinchirurgische Eingriffe",
         "Medizinische Check-ups und Vorsorgeuntersuchungen gemäss KVG",
+        "Fahreignungsabklärungen Stufe 1 bis 3 (StVA)",
         "Mehrsprachige Konsultationen auf Deutsch und Arabisch (طبيب عام عربي في سويسرا)"
       ],
       education: [
-        "Studium der Humanmedizin mit erfolgreichem Staatsexamen",
-        "Weiterbildung zum Facharzt für Allgemeine Innere Medizin (FMH)",
-        "Mehrjährige klinische Tätigkeit in Schweizer Spitälern und Notfallzentren",
-        "Zusatzausbildung in Praxisführung, Qualitätsmanagement und Patientensicherheit"
+        "BSc in Biomedical Sciences",
+        "Medical Doctor MD",
+        "PhD in OSH",
+        "PGCert in Patient Safety"
       ],
       certifications: [
         "Diplom Allgemeinmedizin FMH",
         "Fähigkeitsausweis Praxislabor (KHM)",
-        "Fähigkeitsausweis Dosisintensives Röntgen (KHM)",
-        "Zertifikat Notfall- und Akutmedizin"
+                "Zertifikat Notfall- und Akutmedizin"
       ],
       memberships: [
         "Verbindung der Schweizer Ärztinnen und Ärzte (FMH)",
@@ -57,11 +57,11 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
       faqs: [
         {
           question: "Nimmt Dipl. Arzt Awad Abuawad neue Patientinnen und Patienten auf?",
-          answer: "Ja, Dipl. Arzt Awad Abuawad nimmt an den Standorten Zürich Altstetten (Badenerstrasse 621), Dübendorf und Winterthur neue Patientinnen und Patienten für die hausärztliche Betreuung auf. Termine können direkt online gebucht oder telefonisch vereinbart werden."
+          answer: "Ja, Dipl. Arzt Awad Abuawad nimmt an den Standorten Zürich Altstetten (Badenerstrasse 621), Praxis Felsenau in Wald ZH (Rosenthalstrasse 7a), Dübendorf und Winterthur neue Patientinnen und Patienten für die hausärztliche Betreuung auf. Termine können direkt online gebucht oder telefonisch vereinbart werden."
         },
         {
-          question: "Kann ich ohne Termin in die Sprechstunde kommen?",
-          answer: "Ja, an allen Standorten von Praxen Jerumed bieten wir eine Walk-in Akutsprechstunde für dringliche Beschwerden, Schnittwunden, akute Infekte und Schmerzen an. Sie können während der Praxisöffnungszeiten ohne Voranmeldung vorbeikommen."
+          question: "Kann ich mit Notfallterminen in die Sprechstunde kommen?",
+          answer: "Ja, an allen Standorten von Praxen Jerumed bieten wir eine Walk-in Akutsprechstunde für dringliche Beschwerden, Schnittwunden, akute Infekte und Schmerzen an. Sie können während der Praxisöffnungszeiten nach Voranmeldung vorbeikommen."
         },
         {
           question: "Werden die Konsultationen von der Krankenkasse bezahlt?",
@@ -78,10 +78,10 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
       shortTitle: "General Medicine FMH & Practice Director",
       role: "Medical Director & Executive Board Member",
       specialty: "General Internal Medicine & Urgent Care",
-      metaTitle: "Dr. Awad Abuawad – GP & Medical Director",
-      metaDescription: "Dipl. Arzt Awad Abuawad: Medical Director & family doctor in Zurich Altstetten, Dübendorf & Winterthur. Multilingual care. KVG accepted.",
+      metaTitle: "Dipl. Arzt Awad Abuawad – GP & Medical Director",
+      metaDescription: "Dipl. Arzt Awad Abuawad: Medical Director & family doctor in Zurich Altstetten, Dübendorf, Winterthur & Praxis Felsenau Wald ZH. Multilingual care. KVG accepted.",
       languages: ["German", "Arabic", "English"],
-      bio: "Dipl. Arzt Awad Abuawad is the Medical Director and co-founder of the Praxen Jerumed healthcare network. With over 15 years of clinical practice in Switzerland, he provides comprehensive family medicine combined with rapid walk-in urgent care. He oversees medical quality across clinics in Zurich Altstetten (Badenerstrasse 621), Dübendorf, and Winterthur. His patient-centered philosophy emphasizes rapid diagnostic clarity, preventive health screening, and compassionate long-term care for acute illnesses and chronic conditions alike.",
+      bio: "Dipl. Arzt Awad Abuawad is the Medical Director and co-founder of the Praxen Jerumed healthcare network as well as clinical director at Praxis Felsenau in Wald ZH. With over 20 years of clinical practice in Switzerland, he provides comprehensive family medicine with rapid urgent care by appointment. He oversees medical quality across clinics in Zurich Altstetten (Badenerstrasse 621), Praxis Felsenau (Rosenthalstrasse 7a, Wald ZH), Dübendorf, and Winterthur. His patient-centered philosophy emphasizes rapid diagnostic clarity, preventive health screening, and compassionate long-term care for acute illnesses and chronic conditions alike.",
       philosophy: "A trusting physician-patient relationship starts with active listening, clear diagnostics, and transparent communication. Our network ensures that every patient receives prompt, high-quality medical care without unnecessary bureaucratic barriers.",
       competencies: [
         "Comprehensive primary care and family medicine for adults and adolescents",
@@ -90,14 +90,15 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "On-site laboratory diagnostics with same-day results (blood counts, CRP, troponin)",
         "Intravenous infusion therapy (including Iron Centre / Ferinject infusions)",
         "Wound care, suture removal, and minor surgical procedures",
+        "Driver fitness assessments levels 1 to 3 (StVA)",
         "Preventive health check-ups and medical travel consultations",
         "Multilingual medical consultations in German, Arabic, and English"
       ],
       education: [
-        "Medical Degree in Human Medicine with Federal Licensing Examination",
-        "Postgraduate training in General Internal Medicine (FMH)",
-        "Extensive clinical experience in Swiss hospital emergency departments",
-        "Advanced certification in healthcare management and clinical quality systems"
+        "BSc in Biomedical Sciences",
+        "Medical Doctor MD",
+        "PhD in OSH",
+        "PGCert in Patient Safety"
       ],
       certifications: [
         "FMH Diploma in General Internal Medicine",
@@ -107,13 +108,13 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
       ],
       memberships: [
         "Swiss Medical Association (FMH)",
-        "Zurich Medical Association (AGZ)",
+        "Medical Association of the Canton of Zurich (AGZ)",
         "Swiss Society of General Internal Medicine (SGAIM)"
       ],
       faqs: [
         {
           question: "Is Dipl. Arzt Awad Abuawad accepting new patients?",
-          answer: "Yes, Dipl. Arzt Awad Abuawad is currently accepting new patients at our clinics in Zurich Altstetten (Badenerstrasse 621), Dübendorf, and Winterthur. Appointments can be scheduled online or by phone."
+          answer: "Yes, Dipl. Arzt Awad Abuawad is currently accepting new patients at our clinics in Zurich Altstetten, Praxis Felsenau in Wald ZH (Rosenthalstrasse 7a), Dübendorf, and Winterthur. Appointments can be scheduled online or by phone."
         },
         {
           question: "Can I be seen without a pre-scheduled appointment?",
@@ -134,12 +135,12 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
     de: {
       name: "Dr. med. (RO) Saskia Rodriguez",
       shortTitle: "Allgemeinmedizin & Frauengesundheit",
-      role: "Leitende Hausärztin Seefeld & Altstetten",
+      role: "Leitende Hausärztin Seefeld, Altstetten & Praxis Felsenau Wald ZH",
       specialty: "Allgemeinmedizin & Präventivmedizin",
-      metaTitle: "Dr. med. Saskia Rodriguez – Hausärztin Seefeld",
-      metaDescription: "Dr. med. (RO) Saskia Rodriguez: Hausärztin in Zürich Seefeld & Altstetten. Frauengesundheit, Vorsorge & Mehrsprachigkeit. KVG anerkannt.",
+      metaTitle: "Dr. med. Saskia Rodriguez – Hausärztin Seefeld & Wald ZH",
+      metaDescription: "Dr. med. (RO) Saskia Rodriguez: Hausärztin in Zürich Seefeld, Altstetten & Praxis Felsenau Wald ZH. Frauengesundheit, Vorsorge & Mehrsprachigkeit. KVG anerkannt.",
       languages: ["Deutsch", "Spanisch", "Englisch", "Französisch", "Rumänisch"],
-      bio: "Dr. med. (RO) Saskia Rodriguez ist eine erfahrene und engagierte Hausärztin in der Hausarztpraxis Seefeld an der Seefeldstrasse 187 im Kreis 8 sowie in Zürich Altstetten. Mit mehr als 12 Jahren medizinischer Berufserfahrung hat sie sich neben der allgemeinen hausärztlichen Grundversorgung auf Frauengesundheit, Präventivmedizin und ganzheitliche Vitalitätskonzepte spezialisiert. Durch ihre Mehrsprachigkeit betreut sie Patientinnen und Patienten aus der Schweiz und der internationalen Expat-Community auf Deutsch, Spanisch, Englisch, Französisch und Rumänisch.",
+      bio: "Dr. med. (RO) Saskia Rodriguez ist eine erfahrene und engagierte Hausärztin in der Hausarztpraxis Seefeld (Seefeldstrasse 187, Kreis 8), in Zürich Altstetten sowie in der Praxis Felsenau in Wald ZH (Rosenthalstrasse 7a). Mit mehr als 12 Jahren medizinischer Berufserfahrung hat sie sich neben der allgemeinen hausärztlichen Grundversorgung auf Frauengesundheit, Präventivmedizin und ganzheitliche Vitalitätskonzepte spezialisiert. Durch ihre Mehrsprachigkeit betreut sie Patientinnen und Patienten aus der Schweiz und der internationalen Expat-Community auf Deutsch, Spanisch, Englisch, Französisch und Rumänisch.",
       philosophy: "Medizin bedeutet für mich, dem Menschen mit Empathie und wissenschaftlicher Präzision zu begegnen. Eine offene Atmosphäre und individuelle Vorsorgepläne stärken die langfristige Gesundheit und Lebensqualität meiner Patientinnen und Patienten.",
       competencies: [
         "Hausärztliche Grundversorgung und Familienmedizin für alle Altersgruppen",
@@ -147,6 +148,7 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Präventivmedizin, ganzheitliche Gesundheits-Check-ups und Vitalitätsberatung",
         "Diagnostik und Infusionstherapie bei Eisenmangelanämie (Ferinject)",
         "Behandlung akuter und chronischer Erkrankungen im ambulanten Bereich",
+        "Fahreignungsabklärungen Stufe 1 bis 3 (StVA)",
         "Reisemedizinische Beratung und Impfstatus-Überprüfung",
         "Ultraschalldiagnostik und praxiseigene Notfallanalytik",
         "Mehrsprachige Betreuung für internationale Patientinnen (Doctora en Zúrich)"
@@ -164,13 +166,15 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Fortbildungsdiplom der Schweizerischen Ärztegesellschaft (FMH)"
       ],
       memberships: [
-        "Verbindung der Schweizer Ärztinnen und Ärzte (FMH)",
-        "Ärztegesellschaft des Kantons Zürich (AGZ)"
+        "European Lifestyle Medicine Organisation (Geneva)",
+        "General Medical Council (UK)",
+        "Medical Council Greece",
+        "Medical Council Cyprus"
       ],
       faqs: [
         {
           question: "An welchen Standorten praktiziert Dr. med. Saskia Rodriguez?",
-          answer: "Dr. Rodriguez führt Sprechstunden in der Hausarztpraxis Seefeld (Seefeldstrasse 187, 8008 Zürich) und regelmässig in der Hausarztpraxis Altstetten (Badenerstrasse 621, 8048 Zürich)."
+          answer: "Dr. Rodriguez führt Sprechstunden in der Hausarztpraxis Seefeld (Seefeldstrasse 187, 8008 Zürich), in der Praxis Felsenau in Wald ZH (Rosenthalstrasse 7a, 8636 Wald) und in der Hausarztpraxis Altstetten (Badenerstrasse 621, 8048 Zürich)."
         },
         {
           question: "Bietet Dr. Rodriguez spezifische Behandlungen für Frauen an?",
@@ -189,12 +193,12 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
     en: {
       name: "Dr. med. (RO) Saskia Rodriguez",
       shortTitle: "General Medicine & Women's Health",
-      role: "Lead Family Physician Seefeld & Altstetten",
+      role: "Lead Family Physician Seefeld, Altstetten & Praxis Felsenau Wald ZH",
       specialty: "General Practice & Preventive Medicine",
-      metaTitle: "Dr. Saskia Rodriguez – Family Doctor Seefeld",
-      metaDescription: "Dr. med. (RO) Saskia Rodriguez: Family doctor in Zurich Seefeld & Altstetten. Women's health, check-ups & multilingual care. KVG covered.",
+      metaTitle: "Dr. Saskia Rodriguez – Family Doctor Seefeld & Wald ZH",
+      metaDescription: "Dr. med. (RO) Saskia Rodriguez: Family doctor in Zurich Seefeld, Altstetten & Praxis Felsenau Wald ZH. Women's health, check-ups & multilingual care. KVG covered.",
       languages: ["English", "Spanish", "German", "French", "Romanian"],
-      bio: "Dr. med. (RO) Saskia Rodriguez is an experienced and compassionate general practitioner practicing at Hausarztpraxis Seefeld on Seefeldstrasse 187 (District 8) and in Zurich Altstetten. With over 12 years of clinical practice, she combines comprehensive family medicine with a dedicated focus on women's health, preventive screenings, and personalized wellness optimization. Fluent in five languages, she serves a diverse Swiss and international expat patient community in English, Spanish, German, French, and Romanian.",
+      bio: "Dr. med. (RO) Saskia Rodriguez is an experienced and compassionate general practitioner practicing at Hausarztpraxis Seefeld on Seefeldstrasse 187 (District 8), in Zurich Altstetten, and at Praxis Felsenau in Wald ZH (Rosenthalstrasse 7a). With over 12 years of clinical practice, she combines comprehensive family medicine with a dedicated focus on women's health, preventive screenings, and personalized wellness optimization. Fluent in five languages, she serves a diverse Swiss and international expat patient community in English, Spanish, German, French, and Romanian.",
       philosophy: "True healthcare combines scientific diligence with human empathy. I believe in fostering open communication so that patients feel genuinely understood and empowered to take proactive control of their health.",
       competencies: [
         "Comprehensive family healthcare and routine consultations for all ages",
@@ -202,6 +206,7 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Comprehensive executive health check-ups and longevity screening",
         "Iron deficiency diagnostics and intravenous Ferinject infusion therapy",
         "Management of acute medical illnesses and chronic lifestyle conditions",
+        "Driver fitness assessments levels 1 to 3 (StVA)",
         "Travel vaccinations and international immunization planning",
         "In-clinic diagnostic laboratory workups and point-of-care testing",
         "Multilingual expat healthcare (Doctora que habla español en Zúrich)"
@@ -219,13 +224,15 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Continuing Medical Education Certificate (FMH)"
       ],
       memberships: [
-        "Swiss Medical Association (FMH)",
-        "Zurich Medical Association (AGZ)"
+        "European Lifestyle Medicine Organisation (Geneva)",
+        "General Medical Council (UK)",
+        "Medical Council Greece",
+        "Medical Council Cyprus"
       ],
       faqs: [
         {
           question: "At which clinics does Dr. Saskia Rodriguez see patients?",
-          answer: "Dr. Rodriguez consults at Hausarztpraxis Seefeld (Seefeldstrasse 187, 8008 Zurich) and regularly at Hausarztpraxis Altstetten (Badenerstrasse 621, 8048 Zurich)."
+          answer: "Dr. Rodriguez consults at Hausarztpraxis Seefeld (Seefeldstrasse 187, 8008 Zurich), Praxis Felsenau in Wald ZH (Rosenthalstrasse 7a, 8636 Wald), and at Hausarztpraxis Altstetten (Badenerstrasse 621, 8048 Zurich)."
         },
         {
           question: "Does Dr. Rodriguez offer specialized women's healthcare?",
@@ -274,12 +281,12 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Facharzt Kardiologie FMH",
         "Facharzt Allgemeine Innere Medizin FMH",
         "Zertifikat Echokardiographie und hämodynamische Funktionsdiagnostik",
-        "Fähigkeitsausweis Dosisintensives Röntgen (KHM)"
-      ],
+              ],
       memberships: [
-        "Schweizerische Gesellschaft für Kardiologie (SGK)",
-        "European Society of Cardiology (ESC)",
-        "Verbindung der Schweizer Ärztinnen und Ärzte (FMH)"
+        "European Lifestyle Medicine Organisation (Geneva)",
+        "General Medical Council (UK)",
+        "Medical Council Greece",
+        "Medical Council Cyprus"
       ],
       faqs: [
         {
@@ -334,9 +341,10 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Radiation Protection and Diagnostic X-Ray Certification (KHM)"
       ],
       memberships: [
-        "Swiss Society of Cardiology (SSC)",
-        "European Society of Cardiology (ESC)",
-        "Swiss Medical Association (FMH)"
+        "European Lifestyle Medicine Organisation (Geneva)",
+        "General Medical Council (UK)",
+        "Medical Council Greece",
+        "Medical Council Cyprus"
       ],
       faqs: [
         {
@@ -362,16 +370,16 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
     de: {
       name: "Dr. med. Amin Zahran",
       shortTitle: "Facharzt für Allgemeinmedizin & Lehrarzt",
-      role: "Leitender Hausarzt Winterthur & Wald ZH",
+      role: "Leitender Hausarzt Winterthur",
       specialty: "Allgemeine Innere Medizin & Akademische Lehre",
-      metaTitle: "Dr. med. Amin Zahran – Hausarzt Winterthur & Wald",
-      metaDescription: "Dr. med. Amin Zahran: Facharzt für Allgemeinmedizin & Lehrarzt in der Hausarztpraxis Winterthur und Praxis Felsenau Wald ZH. KVG.",
+      metaTitle: "Dr. med. Amin Zahran – Hausarzt Winterthur",
+      metaDescription: "Dr. med. Amin Zahran: Facharzt für Allgemeinmedizin & Lehrarzt in der Hausarztpraxis Winterthur (Eichgutpraxis). KVG.",
       languages: ["Deutsch", "Arabisch", "Englisch"],
-      bio: "Dr. med. Amin Zahran ist Facharzt für Allgemeinmedizin und anerkannter akademischer Lehrarzt. Er leitet die ärztliche Betreuung in der Hausarztpraxis Winterthur (Eichgutpraxis, Eichgutstrasse 1) sowie in der Praxis Felsenau in Wald ZH (Rosenthalstrasse 7A). Mit über 10 Jahren ärztlicher Berufserfahrung widmet er sich der fundierten medizinischen Grundversorgung von Familien, Senioren und Berufstätigen. Als akademischer Lehrarzt engagiert er sich aktiv in der Aus- und Weiterbildung künftiger Mediziner und legt besonderen Wert auf leitliniengerechte, gewissenhafte Diagnostik und patientennahe Behandlungswege.",
+      bio: "Dr. med. Amin Zahran ist Facharzt für Allgemeinmedizin und anerkannter akademischer Lehrarzt. Er leitet die ärztliche Betreuung in der Hausarztpraxis Winterthur (Eichgutpraxis, Eichgutstrasse 1). Mit über 10 Jahren ärztlicher Berufserfahrung widmet er sich der fundierten medizinischen Grundversorgung von Familien, Senioren und Berufstätigen. Als akademischer Lehrarzt engagiert er sich aktiv in der Aus- und Weiterbildung künftiger Mediziner und legt besonderen Wert auf leitliniengerechte, gewissenhafte Diagnostik und patientennahe Behandlungswege.",
       philosophy: "Gute Allgemeinmedizin erfordert fachliche Sorgfalt, Geduld und Menschlichkeit. Als Hausarzt begleite ich meine Patientinnen und Patienten oft über viele Jahre – bei alltäglichen Infekten ebenso wie bei komplexen chronischen Diagnosen.",
       competencies: [
         "Umfassende hausärztliche Grundversorgung für Familien und Einzelpersonen",
-        "Akutsprechstunde und Walk-in Notfallbehandlung ohne Voranmeldung",
+        "Akutsprechstunde und Notfallbehandlung nach Voranmeldung",
         "Betreuung geriatrischer Patientinnen und Patienten sowie Heimbetreuung",
         "Chronikerprogramme für Hypertonie, Diabetes mellitus und COPD",
         "Präoperative Untersuchungen und postoperative Wundkontrolle",
@@ -392,18 +400,19 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Zertifikat Fahreignungsuntersuchungen"
       ],
       memberships: [
-        "Verbindung der Schweizer Ärztinnen und Ärzte (FMH)",
-        "Ärztegesellschaft des Kantons Zürich (AGZ)",
-        "mfe Haus- und Kinderärzte Schweiz"
+        "European Lifestyle Medicine Organisation (Geneva)",
+        "General Medical Council (UK)",
+        "Medical Council Greece",
+        "Medical Council Cyprus"
       ],
       faqs: [
         {
           question: "An welchen Tagen ist Dr. med. Amin Zahran erreichbar?",
-          answer: "Dr. Zahran praktiziert alternierend in der Hausarztpraxis Winterthur (Eichgutstrasse 1) und in der Praxis Felsenau in Wald ZH. Genaue Sprechstundentage können Sie online im Buchungskalender einsehen."
+          answer: "Dr. Zahran praktiziert in der Hausarztpraxis Winterthur (Eichgutstrasse 1, 8400 Winterthur). Genaue Sprechstundentage können Sie online im Buchungskalender einsehen."
         },
         {
           question: "Nimmt Dr. Zahran neue Patientinnen und Patienten auf?",
-          answer: "Ja, sowohl in Winterthur als auch in Wald ZH nimmt Dr. Zahran neue Patientinnen und Patienten für die hausärztliche Betreuung auf."
+          answer: "Ja, in der Hausarztpraxis Winterthur nimmt Dr. Zahran neue Patientinnen und Patienten für die hausärztliche Betreuung auf."
         },
         {
           question: "Werden Fahrtauglichkeitsprüfungen für Senioren durchgeführt?",
@@ -418,12 +427,12 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
     en: {
       name: "Dr. med. Amin Zahran",
       shortTitle: "General Practitioner & Academic Teaching Physician",
-      role: "Lead Family Physician Winterthur & Wald ZH",
+      role: "Lead Family Physician Winterthur",
       specialty: "General Internal Medicine & Medical Education",
       metaTitle: "Dr. Amin Zahran – General Practitioner Winterthur",
-      metaDescription: "Dr. med. Amin Zahran: Board-certified GP and academic teaching physician at Hausarztpraxis Winterthur and Praxis Felsenau Wald. KVG.",
+      metaDescription: "Dr. med. Amin Zahran: Board-certified GP and academic teaching physician at Hausarztpraxis Winterthur. KVG.",
       languages: ["German", "Arabic", "English"],
-      bio: "Dr. med. Amin Zahran is a board-certified general practitioner and recognized academic teaching physician. He provides primary healthcare at Hausarztpraxis Winterthur (Eichgutstrasse 1) and Praxis Felsenau in Wald ZH (Rosenthalstrasse 7A). With over a decade of clinical experience, Dr. Zahran delivers thorough, continuous medical care for families, seniors, and working professionals. As an academic teaching physician, he trains junior physicians and emphasizes evidence-based clinical protocols, compassionate listening, and accessible primary healthcare.",
+      bio: "Dr. med. Amin Zahran is a board-certified general practitioner and recognized academic teaching physician. He provides primary healthcare at Hausarztpraxis Winterthur (Eichgutstrasse 1). With over a decade of clinical experience, Dr. Zahran delivers thorough, continuous medical care for families, seniors, and working professionals. As an academic teaching physician, he trains junior physicians and emphasizes evidence-based clinical protocols, compassionate listening, and accessible primary healthcare.",
       philosophy: "High-quality family medicine requires clinical thoroughness, patience, and genuine empathy. As a family doctor, I walk alongside my patients over many years, handling acute issues as well as complex chronic conditions.",
       competencies: [
         "Comprehensive primary family healthcare for individuals and families",
@@ -448,14 +457,15 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Certified Road Traffic Fitness Examiner"
       ],
       memberships: [
-        "Swiss Medical Association (FMH)",
-        "Zurich Medical Association (AGZ)",
-        "mfe Family and Pediatric Physicians Switzerland"
+        "European Lifestyle Medicine Organisation (Geneva)",
+        "General Medical Council (UK)",
+        "Medical Council Greece",
+        "Medical Council Cyprus"
       ],
       faqs: [
         {
           question: "Where does Dr. Amin Zahran see patients?",
-          answer: "Dr. Zahran practices between Hausarztpraxis Winterthur (Eichgutstrasse 1, 8400 Winterthur) and Praxis Felsenau in Wald ZH (Rosenthalstrasse 7A, 8636 Wald). Consultation hours are available in the online booking tool."
+          answer: "Dr. Zahran practices at Hausarztpraxis Winterthur (Eichgutstrasse 1, 8400 Winterthur). Consultation hours are available in the online booking tool."
         },
         {
           question: "Is Dr. Zahran accepting new family medicine patients?",
@@ -503,17 +513,17 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Facharzt für Urologie FMH",
         "Schwerpunktzertifikat Kinderurologie",
         "Fähigkeitsausweis Ultraschall Urologie (SGUM)",
-        "Fähigkeitsausweis Dosisintensives Röntgen (KHM)"
-      ],
+              ],
       memberships: [
-        "Schweizerische Gesellschaft für Urologie (SGU)",
-        "European Association of Urology (EAU)",
-        "Verbindung der Schweizer Ärztinnen und Ärzte (FMH)"
+        "European Lifestyle Medicine Organisation (Geneva)",
+        "General Medical Council (UK)",
+        "Medical Council Greece",
+        "Medical Council Cyprus"
       ],
       faqs: [
         {
           question: "An welchen Standorten führt Dr. Alsaaydeh Sprechstunden durch?",
-          answer: "Dr. med. Jamil Alsaaydeh empfängt Patientinnen und Patienten im UroHealth Center Zug (Baarerstrasse 82, 6300 Zug) sowie in der urologischen Sprechstunde in Dübendorf (Leepuntstrasse 5)."
+          answer: "Dr. med. Jamil Alsaaydeh empfängt Patientinnen und Patienten im UroHealth Center Zug (Baarerstrasse 82, 6300 Zug) sowie in der urologischen Sprechstunde in Dübendorf (Leepüntstrasse 5)."
         },
         {
           question: "Ab welchem Alter ist eine Prostatavorsorge empfehlenswert?",
@@ -562,14 +572,15 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Radiation Safety & Diagnostic X-Ray Certification (KHM)"
       ],
       memberships: [
-        "Swiss Society of Urology (SGU)",
-        "European Association of Urology (EAU)",
-        "Swiss Medical Association (FMH)"
+        "European Lifestyle Medicine Organisation (Geneva)",
+        "General Medical Council (UK)",
+        "Medical Council Greece",
+        "Medical Council Cyprus"
       ],
       faqs: [
         {
           question: "Where can I consult Dr. Jamil Alsaaydeh?",
-          answer: "Dr. Alsaaydeh consults at the UroHealth Center in Zug (Baarerstrasse 82, 6300 Zug) and provides specialized urological clinic days in Dübendorf (Leepuntstrasse 5)."
+          answer: "Dr. Alsaaydeh consults at the UroHealth Center in Zug (Baarerstrasse 82, 6300 Zug) and provides specialized urological clinic days in Dübendorf (Leepüntstrasse 5)."
         },
         {
           question: "When should men schedule their first prostate screening?",
@@ -593,9 +604,9 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
       role: "Spezialist für Prävention & Biohacking",
       specialty: "Präventivmedizin, Longevity & Vitaltherapien",
       metaTitle: "Dr. Christos Bachtsetzis – Longevity Medizin",
-      metaDescription: "Dr. med. (CY) Christos Bachtsetzis: Spezialist für Allgemeinmedizin, Longevity, IV-Infusionen und Biohacking in Zürich & Dübendorf. KVG.",
+      metaDescription: "Dr. med. (CY) Christos Bachtsetzis: Spezialist für Allgemeinmedizin, Longevity, IV-Infusionen und Biohacking in Zürich (Seefeld & Altstetten). KVG.",
       languages: ["Deutsch", "Englisch", "Griechisch"],
-      bio: "Dr. med. (CY) Christos Sergios Bachtsetzis ist ein international ausgebildeter Mediziner mit Schwerpunkt auf Allgemeinmedizin, Longevity-Medizin und moderner Gesundheitsoptimierung. In den Praxen Zürich Seefeld und Dübendorf verbindet er klassische evidenzbasierte Grundversorgung mit innovativen Konzepten aus der funktionellen Medizin und dem medizinischen Biohacking. Mit über 12 Jahren praktischer Erfahrung unterstützt er Menschen dabei, ihre Vitalität proaktiv zu steigern, zelluläre Alterungsprozesse zu verlangsamen und chronischen Erkrankungen gezielt vorzubeugen. Zu seinen Behandlungsschwerpunkten gehören intravenöse Nährstoff- und NAD+-Infusionen, Mitochondrientherapien, Peptidtherapie und personalisierte Vitalstoffanalysen.",
+      bio: "Dr. med. (CY) Christos Sergios Bachtsetzis ist ein international ausgebildeter Mediziner mit Schwerpunkt auf Allgemeinmedizin, Longevity-Medizin und moderner Gesundheitsoptimierung. In den Praxen Zürich Seefeld und Zürich Altstetten verbindet er klassische evidenzbasierte Grundversorgung mit innovativen Konzepten aus der funktionellen Medizin und dem medizinischen Biohacking. Mit über 12 Jahren praktischer Erfahrung unterstützt er Menschen dabei, ihre Vitalität proaktiv zu steigern, zelluläre Alterungsprozesse zu verlangsamen und chronischen Erkrankungen gezielt vorzubeugen. Zu seinen Behandlungsschwerpunkten gehören intravenöse Nährstoff- und NAD+-Infusionen, Mitochondrientherapien, Peptidtherapie und personalisierte Vitalstoffanalysen.",
       philosophy: "Gesundheit ist nicht nur die Abwesenheit von Krankheit, sondern ein Zustand maximaler Vitalität und Zellenergie. Durch die Kombination moderner Labordiagnostik mit wissenschaftlich fundierten Longevity-Therapien helfen wir dem Körper, sich selbst optimal zu regenerieren.",
       competencies: [
         "Allgemeinmedizinische Grundversorgung und umfassende Gesundheitsberatung",
@@ -620,8 +631,10 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Zertifikat Intravenöse Nährstofftherapie"
       ],
       memberships: [
-        "Verbindung der Schweizer Ärztinnen und Ärzte (FMH)",
-        "European Society of Preventive Medicine (ESPM)"
+        "European Lifestyle Medicine Organisation (Geneva)",
+        "General Medical Council (UK)",
+        "Medical Council Greece",
+        "Medical Council Cyprus"
       ],
       faqs: [
         {
@@ -630,7 +643,7 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         },
         {
           question: "An welchen Standorten praktiziert Dr. Christos Bachtsetzis?",
-          answer: "Dr. Bachtsetzis empfängt Patientinnen und Patienten in der Hausarztpraxis Seefeld (Seefeldstrasse 187, 8008 Zürich) sowie am Standort Dübendorf (Leepuntstrasse 5)."
+          answer: "Dr. Bachtsetzis empfängt Patientinnen und Patienten in der Hausarztpraxis Seefeld (Seefeldstrasse 187, 8008 Zürich) sowie in der Hausarztpraxis Altstetten (Badenerstrasse 621, 8048 Zürich, wegen Weiterbildung)."
         },
         {
           question: "Können auch allgemeine hausärztliche Anliegen besprochen werden?",
@@ -648,9 +661,9 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
       role: "Specialist in Preventive Medicine & Biohacking",
       specialty: "Preventive Healthcare, Longevity & IV Therapies",
       metaTitle: "Dr. Christos Bachtsetzis – Longevity Medicine",
-      metaDescription: "Dr. med. (CY) Christos Bachtsetzis: Specialist in general medicine, longevity therapies, IV drips and biohacking in Zurich & Dübendorf. KVG.",
+      metaDescription: "Dr. med. (CY) Christos Bachtsetzis: Specialist in general medicine, longevity therapies, IV drips and biohacking in Zurich (Seefeld & Altstetten). KVG.",
       languages: ["English", "German", "Greek"],
-      bio: "Dr. med. (CY) Christos Sergios Bachtsetzis is an internationally trained physician specializing in general medicine, longevity medicine, and scientific biohacking. Practicing at our Zurich Seefeld and Dübendorf clinics, he merges classical evidence-based family medicine with innovative protocols from cellular and functional medicine. With over 12 years of clinical experience, Dr. Bachtsetzis helps patients optimize physical performance, slow down biological aging processes, and prevent chronic metabolic diseases. His therapeutic focus includes customized intravenous nutrient drips, NAD+ infusions, mitochondrial support, and comprehensive biomarker evaluations.",
+      bio: "Dr. med. (CY) Christos Sergios Bachtsetzis is an internationally trained physician specializing in general medicine, longevity medicine, and scientific biohacking. Practicing at our Zurich Seefeld and Zurich Altstetten clinics, he merges classical evidence-based family medicine with innovative protocols from cellular and functional medicine. With over 12 years of clinical experience, Dr. Bachtsetzis helps patients optimize physical performance, slow down biological aging processes, and prevent chronic metabolic diseases. His therapeutic focus includes customized intravenous nutrient drips, NAD+ infusions, mitochondrial support, and comprehensive biomarker evaluations.",
       philosophy: "True health is far more than the mere absence of disease; it is the state of peak cellular vitality. By pairing comprehensive medical diagnostics with proven longevity interventions, we empower the human body to repair, thrive, and age gracefully.",
       competencies: [
         "General primary care consultations and long-term family medical care",
@@ -675,8 +688,10 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Intravenous Nutrient Therapy Certification"
       ],
       memberships: [
-        "Swiss Medical Association (FMH)",
-        "European Society of Preventive Medicine (ESPM)"
+        "European Lifestyle Medicine Organisation (Geneva)",
+        "General Medical Council (UK)",
+        "Medical Council Greece",
+        "Medical Council Cyprus"
       ],
       faqs: [
         {
@@ -685,7 +700,7 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         },
         {
           question: "Where does Dr. Christos Bachtsetzis consult?",
-          answer: "Dr. Bachtsetzis sees patients at Hausarztpraxis Seefeld (Seefeldstrasse 187, 8008 Zurich) and at our Dübendorf clinic (Leepuntstrasse 5). Appointments can be booked online."
+          answer: "Dr. Bachtsetzis sees patients at Hausarztpraxis Seefeld (Seefeldstrasse 187, 8008 Zurich) and at Hausarztpraxis Altstetten (Badenerstrasse 621, 8048 Zurich, due to continuing medical education). Appointments can be booked online."
         },
         {
           question: "Can I see Dr. Bachtsetzis for routine general health issues?",

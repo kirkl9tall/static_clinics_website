@@ -18,11 +18,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
   altstetten: {
     de: {
       name: "Hausarztpraxis Zürich Altstetten",
-      tagline: "Ihre zentrale Hausarztpraxis mit Kardiologie, Röntgen & Apotheke an der Badenerstrasse 621",
-      overview: "Die Hausarztpraxis Altstetten an der Badenerstrasse 621 im Zürcher Kreis 9 ist Ihr modernes Ärztezentrum für die umfassende medizinische Grund- und Notfallversorgung. Geleitet von Dipl. Arzt Awad Abuawad und PD Dr. med. Mohammad Kassar (Facharzt für Kardiologie FMH) vereint der Standort erstklassige Allgemeinmedizin mit hochspezialisierter kardiovaskulärer Diagnostik. Dank praxiseigenem digitalem Röntgen, modernstem Schnelllabor und einer integrierten Hausapotheke erhalten Patientinnen und Patienten eine lückenlose Sofortdiagnostik und die direkte Medikamentenabgabe unter einem Dach – ohne zeitaufwendige Spitalwege oder externe Termine.",
+      tagline: "Ihre zentrale Hausarztpraxis mit Kardiologie, EKG & Apotheke an der Badenerstrasse 621",
+      overview: "Die Hausarztpraxis Altstetten an der Badenerstrasse 621 im Zürcher Kreis 9 ist Ihr modernes Ärztezentrum für die umfassende medizinische Grund- und Notfallversorgung. Geleitet von Dipl. Arzt Awad Abuawad und PD Dr. med. Mohammad Kassar (Facharzt für Kardiologie FMH) vereint der Standort erstklassige Allgemeinmedizin mit hochspezialisierter kardiovaskulärer Diagnostik. Dank praxiseigenem digitalem Praxislabor, EKG und einer integrierten Hausapotheke erhalten Patientinnen und Patienten eine lückenlose Sofortdiagnostik und die direkte Medikamentenabgabe unter einem Dach – ohne zeitaufwendige Spitalwege oder externe Termine.",
       facilitiesAndEquipment: [
-        "Digitales Direktröntgen (KHM-zertifiziert) zur schnellen Knochen- und Thoraxdiagnostik",
-        "Praxiseigenes Sofortlabor: Blutbild, Entzündungsmarker (CRP), kardiale Enzyme (Troponin, D-Dimer)",
+                "Praxiseigenes Sofortlabor: Blutbild, Entzündungsmarker (CRP), kardiale Enzyme (Troponin, D-Dimer)",
         "Kardiologische Funktionsdiagnostik: 12-Kanal-Ruhe-EKG, Ergometrie (Belastungs-EKG), 24h-Holter-EKG",
         "24-Stunden-Blutdruckmessung (ABDM) zur präzisen medikamentösen Blutdruckeinstellung",
         "Integrierte Hausapotheke für die direkte Aushändigung ärztlich verordneter Medikamente",
@@ -35,7 +34,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
           description: "Ganzheitliche Grundversorgung für Erwachsene und Jugendliche: Behandlung von akuten Erkrankungen, kontinuierliche Betreuung von chronischen Diagnosen (Diabetes, Asthma, Hypertonie) und umfassende Präventions-Check-ups."
         },
         {
-          title: "Walk-in Notfallpraxis ohne Voranmeldung",
+          title: "Akutsprechstunde mit Notfallterminen",
           description: "Schnelle Akutbehandlung bei plötzlichen Infekten, Schmerzen, Schnittverletzungen oder Prellungen. Keine Voranmeldung nötig – kurze Wartezeiten während der gesamten Praxisöffnungszeiten."
         },
         {
@@ -57,7 +56,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
       faqs: [
         {
           question: "Benötige ich für die Hausarztpraxis Altstetten einen Termin?",
-          answer: "Nein, für akute Erkrankungen und Notfälle bieten wir eine tägliche Walk-in Sprechstunde ohne Voranmeldung an. Für planbare Vorsorgeuntersuchungen und kardiologische Spezialabklärungen empfehlen wir eine Online-Terminbuchung."
+          answer: "Für akute Erkrankungen und Notfälle bieten wir zeitnahe Termine am selben Tag nach kurzer Voranmeldung an. Für planbare Vorsorgeuntersuchungen und kardiologische Spezialabklärungen empfehlen wir eine Online-Terminbuchung."
         },
         {
           question: "Werden neue Patientinnen und Patienten aufgenommen?",
@@ -73,7 +72,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           question: "Werden die Kosten von meiner Krankenkasse übernommen?",
-          answer: "Ja, sämtliche Konsultationen, Laborwerte und Röntgenuntersuchungen werden von der Schweizer Grundversicherung (KVG) aller Krankenkassen vollumfänglich vergütet."
+          answer: "Ja, sämtliche Konsultationen, Laborwerte und Funktionsuntersuchungen werden von der Schweizer Grundversicherung (KVG) aller Krankenkassen vollumfänglich vergütet."
         }
       ]
     },
@@ -142,8 +141,8 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
   duebendorf: {
     de: {
       name: "Hausarztpraxis Dübendorf",
-      tagline: "Ihre Walk-in Notfallpraxis und Hausarztzentrum an der Leepuntstrasse 5 nahe Bahnhof & Stettbach",
-      overview: "Die Hausarztpraxis Dübendorf an der Leepuntstrasse 5 ist die zentrale Anlaufstelle für hausärztliche Grundversorgung und akute Notfälle in Dübendorf, Stettbach, Wallisellen und Umgebung. Unter der Leitung erfahrener Fachärzte für Allgemeinmedizin und Notfallversorgung bietet die Praxis flexible Sprechstunden ohne Voranmeldung. Ergänzt wird das allgemeinmedizinische Angebot durch ein spezialisiertes Eisenzentrum für Eiseninfusionen (Ferinject), professionelle Ohrenspülungen zur schmerzfreien Cerumen-Entfernung sowie die urologische Fachsprechstunde unter Leitung von Dr. med. Jamil Alsaaydeh.",
+      tagline: "Ihre Hausarztpraxis und Akutversorgung an der Leepüntstrasse 5 im Zentrum von Dübendorf",
+      overview: "Die Hausarztpraxis Dübendorf an der Leepüntstrasse 5 ist die zentrale Anlaufstelle für hausärztliche Grundversorgung und akute Notfälle in Dübendorf, Stettbach, Wallisellen und Umgebung. Unter der Leitung erfahrener Fachärzte für Allgemeinmedizin und Notfallversorgung bietet die Praxis flexible Sprechstunden nach Voranmeldung. Ergänzt wird das allgemeinmedizinische Angebot durch ein spezialisiertes Eisenzentrum für Eiseninfusionen (Ferinject), professionelle Ohrenspülungen zur schmerzfreien Cerumen-Entfernung sowie die urologische Fachsprechstunde unter Leitung von Dr. med. Jamil Alsaaydeh.",
       facilitiesAndEquipment: [
         "Praxiseigenes Notfall-Schnelllabor für Sofortergebnisse (CRP, Troponin, Blutbild, Urinstatus)",
         "12-Kanal-Ruhe-EKG zur schnellen Abklärung von Herz-Kreislauf-Symptomen",
@@ -155,7 +154,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
       ],
       medicalSpectrum: [
         {
-          title: "Walk-in Praxis ohne Voranmeldung",
+          title: "Akutsprechstunde nach Voranmeldung",
           description: "Sofortige ärztliche Hilfe bei akuten Infekten, Fieber, Hals- und Ohrenschmerzen, kleineren Unfällen und Sportverletzungen ohne lange Wartezeiten."
         },
         {
@@ -175,13 +174,13 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
       insuranceAndBilling: "Alle Behandlungen fallen unter die obligatorische Schweizer Krankenversicherung (KVG Grundversicherung) und werden gemäss TARMED mit allen Kassen abgerechnet.",
       transitAndArrival: {
         publicTransit: "In Gehdistanz zum Bahnhof Dübendorf (S-Bahn S9, S14) sowie nur wenige Minuten vom Verkehrsknotenpunkt Bahnhof Stettbach entfernt. Buslinien 752 und 754 halten in unmittelbarer Nähe.",
-        drivingAndParking: "Kundenparkplätze direkt vor dem Praxisgebäude an der Leepuntstrasse 5 sowie Parkmöglichkeiten in der blauen Zone.",
+        drivingAndParking: "Kundenparkplätze direkt vor dem Praxisgebäude an der Leepüntstrasse 5 sowie Parkmöglichkeiten in der blauen Zone.",
         accessibility: "Barrierefreier, ebenerdiger Praxiseingang mit breiten Türen und rollstuhlgängigem Behandlungszimmer."
       },
       faqs: [
         {
           question: "Muss ich mich für einen Notfallbesuch in Dübendorf anmelden?",
-          answer: "Nein, Sie können bei akuten Beschwerden jederzeit ohne Voranmeldung direkt in unsere Walk-in Praxis an der Leepuntstrasse 5 kommen."
+          answer: "Bei akuten Beschwerden vergeben wir am selben Tag rasche Notfalltermine an der Leepüntstrasse 5 nach kurzer telefonischer Voranmeldung."
         },
         {
           question: "Bietet die Praxis Dübendorf Ohrenspülungen an?",
@@ -199,8 +198,8 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
     },
     en: {
       name: "Medical Practice Dübendorf",
-      tagline: "Your walk-in urgent care and family medicine clinic on Leepuntstrasse 5 near Dübendorf & Stettbach",
-      overview: "Hausarztpraxis Dübendorf on Leepuntstrasse 5 is the primary healthcare and urgent medical facility for residents of Dübendorf, Stettbach, Wallisellen, and the greater Zurich Glattal region. Staffed by certified general practitioners, the clinic provides immediate walk-in care without an appointment alongside comprehensive family healthcare. The clinic also features a specialized Iron Centre for Ferinject infusions, gentle medical ear wax removal, and dedicated urology consultations led by Dr. med. Jamil Alsaaydeh.",
+      tagline: "Your family medicine and urgent care clinic on Leepüntstrasse 5 in central Dübendorf",
+      overview: "Hausarztpraxis Dübendorf on Leepüntstrasse 5 is the primary healthcare and urgent medical facility for residents of Dübendorf, Stettbach, Wallisellen, and the greater Zurich Glattal region. Staffed by certified general practitioners, the clinic provides immediate walk-in care without an appointment alongside comprehensive family healthcare. The clinic also features a specialized Iron Centre for Ferinject infusions, gentle medical ear wax removal, and dedicated urology consultations led by Dr. med. Jamil Alsaaydeh.",
       facilitiesAndEquipment: [
         "In-clinic rapid laboratory for immediate diagnostics (CRP, blood count, troponin, urine analysis)",
         "12-lead electrocardiogram (ECG) for immediate cardiovascular screening",
@@ -232,7 +231,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
       insuranceAndBilling: "All consultations and medical tests are covered under compulsory Swiss basic health insurance (KVG / LAMal) and billed according to the standard TARMED tariff across all insurers.",
       transitAndArrival: {
         publicTransit: "Located near Dübendorf railway station (S9, S14) and only minutes from Stettbach transportation hub. Bus lines 752 and 754 stop nearby.",
-        drivingAndParking: "Patient parking bays available directly outside the practice on Leepuntstrasse 5, with ample blue zone parking nearby.",
+        drivingAndParking: "Patient parking bays available directly outside the practice on Leepüntstrasse 5, with ample blue zone parking nearby.",
         accessibility: "Step-free, wheelchair-friendly entrance and wide consultation rooms designed for barrier-free mobility."
       },
       faqs: [
@@ -375,7 +374,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
     de: {
       name: "Hausarztpraxis Winterthur (Eichgutpraxis)",
       tagline: "Ihre verlässliche Hausarztpraxis mit Walk-in Notfall im Zentrum von Winterthur an der Eichgutstrasse 1",
-      overview: "Die Hausarztpraxis Winterthur (Eichgutpraxis) an der Eichgutstrasse 1 liegt im Herzen von Winterthur, nur wenige Gehminuten vom Hauptbahnhof entfernt. Unter der ärztlichen Leitung von Dr. med. Amin Zahran (Facharzt für Allgemeinmedizin & akademischer Lehrarzt) und Dipl. Arzt Awad Abuawad bietet die Praxis ein patientenorientiertes Versorgungsmodell mit Walk-in Akutsprechstunde ohne Termin und planbaren Hausarztterminen. Modernste praxiseigene Labordiagnostik, Spirometrie und EKG ermöglichen schnelle, sichere Diagnosen direkt vor Ort.",
+      overview: "Die Hausarztpraxis Winterthur (Eichgutpraxis) an der Eichgutstrasse 1 liegt im Herzen von Winterthur, nur wenige Gehminuten vom Hauptbahnhof entfernt. Unter der ärztlichen Leitung von Dr. med. Amin Zahran (Facharzt für Allgemeinmedizin & akademischer Lehrarzt) und Dipl. Arzt Awad Abuawad bietet die Praxis ein patientenorientiertes Versorgungsmodell mit Walk-in Akutsprechstunde mit Notfallterminen und planbaren Hausarztterminen. Modernste praxiseigene Labordiagnostik, Spirometrie und EKG ermöglichen schnelle, sichere Diagnosen direkt vor Ort.",
       facilitiesAndEquipment: [
         "Praxiseigenes Notfall-Labor mit Sofortanalytik (Blutbild, CRP, Troponin, D-Dimer)",
         "12-Kanal-Ruhe-EKG und Langzeit-Blutdruckmessung",
@@ -391,7 +390,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           title: "Walk-in Akutsprechstunde",
-          description: "Schnelle medizinische Hilfe ohne Voranmeldung bei plötzlichem Unwohlsein, Fieber, Schmerzen, Schnittverletzungen oder Arbeitsunfällen."
+          description: "Schnelle medizinische Hilfe bei plötzlichem Unwohlsein, Fieber, Schmerzen, Schnittverletzungen oder Arbeitsunfällen."
         },
         {
           title: "Chronikerbetreuung & Lungenfunktion",
@@ -411,8 +410,8 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
       },
       faqs: [
         {
-          question: "Kann ich in Winterthur ohne Voranmeldung zum Arzt?",
-          answer: "Ja, wir bieten eine tägliche Walk-in Sprechstunde für dringliche Beschwerden und Notfälle ohne Voranmeldung an."
+          question: "Kann ich in Winterthur nach Voranmeldung zum Arzt?",
+          answer: "Ja, wir bieten eine tägliche Walk-in Sprechstunde für dringliche Beschwerden und Notfälle nach Voranmeldung an."
         },
         {
           question: "Nimmt die Eichgutpraxis neue Patientinnen und Patienten auf?",
@@ -488,113 +487,140 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
   wald: {
     de: {
       name: "Praxis Felsenau Wald ZH",
-      tagline: "Ihre vertraute Hausarztpraxis für Wald und das Zürcher Oberland an der Rosenthalstrasse 7A",
-      overview: "Die Praxis Felsenau an der Rosenthalstrasse 7A in Wald ZH ist die etablierte Hausarztpraxis für die Bevölkerung von Wald, Hinwil, Rüti und dem Zürcher Oberland. Unter der Leitung von Dr. med. Amin Zahran bietet die Praxis eine persönliche, kontinuierliche und kompetente hausärztliche Grundversorgung für alle Altersstufen. Von der Akutbehandlung plötzlicher Infekte bis zur langfristigen Begleitung chronischer Erkrankungen steht Ihnen ein erfahrenes Team zur Seite.",
+      tagline: "Ihre vertraute Hausarztpraxis für Wald ZH & das Zürcher Oberland – Grundversorgung, Akutsprechstunde, EKG & Sofortlabor",
+      overview: "Die Praxis Felsenau an der Rosenthalstrasse 7a in Wald ZH ist Ihre moderne Hausarztpraxis für die gesamte Bevölkerung von Wald, Hinwil, Rüti, Laupen und dem Zürcher Oberland. Unter der ärztlichen Leitung von Dipl. Arzt Awad Abuawad und Dr. med. (RO) Saskia Rodriguez bietet die Praxis eine verlässliche, persönliche und kompetente medizinische Grundversorgung für alle Generationen. Mit praxiseigenem digitalem Röntgen, In-House Sofortlabor, Ruhe- und Langzeit-EKG, Eisenzentrum, Walk-in Notfallsprechstunde und hauseigener Apotheke steht Ihnen modernste Diagnostik unmittelbar vor Ort zur Verfügung.",
       facilitiesAndEquipment: [
-        "Praxiseigenes Schnelllabor für Blut-, Urin- und Entzündungsdiagnostik",
-        "Ruhe-EKG zur Herz-Kreislauf-Überwachung",
-        "Ambulante Wundversorgung und Notfallbehandlung",
-        "Eisenzentrum: Diagnostik und Infusionstherapie bei Ferritinmangel",
-        "Sprechstunde für Senioren und geriatrische Begleitung",
-        "Fahrtauglichkeitsabklärungen Stufe 1"
+                "Praxiseigenes Sofortlabor für Blut-, Urin- und Akutdiagnostik (CRP, Troponin, D-Dimer)",
+        "Ruhe- und Langzeit-EKG sowie Lungenfunktionsprüfung (Spirometrie)",
+        "Akutsprechstunde nach Voranmeldung & moderne Wundversorgung",
+        "Eisenzentrum & Infusionstherapie bei Ferritinmangel und Erschöpfung",
+        "Fahreignungsabklärungen Stufe 1 bis 3 (StVA)",
+        "Sanfte Gehörgangsreinigung & professionelle Ohrenspülung",
+        "Hauseigene Praxisapotheke zur direkten Medikamentenabgabe"
       ],
       medicalSpectrum: [
         {
-          title: "Allgemeinmedizin & Grundversorgung",
-          description: "Verlässliche hausärztliche Betreuung von Familien, Jugendlichen und Senioren im Zürcher Oberland mit persönlichem Bezug und Zeit für Ihre Anliegen."
+          title: "Allgemeinmedizin & Familienmedizin",
+          description: "Ganzheitliche und kontinuierliche hausärztliche Betreuung von Familien, Jugendlichen und Senioren durch Dipl. Arzt Awad Abuawad und Dr. med. Saskia Rodriguez."
         },
         {
-          title: "Akutbehandlung & Notfallversorgung",
-          description: "Schnelle Versorgung bei akuten Infekten, Schnitt- und Schürfwunden, Schmerzen und Sportverletzungen während der Praxisöffnungszeiten."
+          title: "Walk-in Notfallpraxis & Akutversorgung",
+          description: "Schnelle Hilfe bei akuten Schmerzen, Schnittwunden, Infekten, Magen-Darm-Beschwerden und Sportverletzungen während der Praxisöffnungszeiten."
+        },
+        {
+          title: "Praxislabor & EKG-Diagnostik",
+          description: "Präzise Bildgebung von Thorax und Bewegungsapparat sowie minutenschnelle Laboranalysen für eine unmittelbare ärztliche Diagnose vor Ort."
+        },
+        {
+          title: "Eisenzentrum & Vitalstoffinfusionen",
+          description: "Diagnostik und gezielte intravenöse Infusionstherapie bei Eisenmangelanämie, chronischer Müdigkeit und Vitaminmangel."
         },
         {
           title: "Chronikerbetreuung & Seniorenmedizin",
-          description: "Strukturierte Betreuung von Bluthochdruck, Diabetes, Herz- und Lungenerkrankungen sowie altersgerechte Medikationsabstimmung."
+          description: "Langzeitmanagement bei Bluthochdruck, Diabetes mellitus, Herzerkrankungen und Asthma sowie altersgerechte Medikationsabstimmung."
         },
         {
-          title: "Eisenzentrum & Vorsorge",
-          description: "Umfassende Check-ups, Blutbildanalysen und gezielte Eiseninfusionen bei chronischer Müdigkeit und Eisenmangel."
+          title: "Fahreignungsabklärung (Stufen 1–3)",
+          description: "Behördlich anerkannte verkehrsmedizinische Untersuchungen für Senioren (ab 75) und Berufschauffeure nach den Richtlinien des Strassenverkehrsamtes."
         }
       ],
-      patientJourney: "Vereinbaren Sie Ihren Termin bequem online oder telefonisch. Bei dringenden Beschwerden bitten wir um eine kurze telefonische Vorankündigung für eine rasche Einteilung.",
-      insuranceAndBilling: "Alle Leistungen fallen unter die obligatorische Schweizer Krankenversicherung (KVG) und werden nach TARMED mit allen Kassen abgerechnet.",
+      patientJourney: "Sie können während der Praxisöffnungszeiten für Notfälle nach kurzer Voranmeldung zeitnah vorbeikommen oder Ihren Wunschtermin bequem online buchen. Bitte bringen Sie Ihre Schweizer Krankenversicherungskarte mit.",
+      insuranceAndBilling: "Alle Behandlungen und Untersuchungen fallen unter die obligatorische Schweizer Grundversicherung (KVG) und werden von allen Krankenkassen nach TARMED/TARDOC übernommen.",
       transitAndArrival: {
-        publicTransit: "In Gehdistanz zum Bahnhof Wald ZH (S-Bahn S26). Buslinien verbinden die Praxis mit den umliegenden Gemeinden.",
-        drivingAndParking: "Kostenlose Praxisparkplätze direkt vor dem Praxisgebäude an der Rosenthalstrasse 7A vorhanden.",
-        accessibility: "Ebenerdiger Zugang, für Personen mit Mobilitätseinschränkungen gut erreichbar."
+        publicTransit: "Zentral in Wald ZH gelegen, in Gehdistanz zum Bahnhof Wald ZH (S-Bahn S26). Regionale Busse halten in unmittelbarer Nähe.",
+        drivingAndParking: "Kostenlose Praxisparkplätze stehen direkt vor dem Praxisgebäude an der Rosenthalstrasse 7a zur Verfügung.",
+        accessibility: "Ebenerdiger Zugang, voll rollstuhlgängig und barrierefrei für Personen mit eingeschränkter Mobilität."
       },
       faqs: [
         {
           question: "Nimmt die Praxis Felsenau in Wald ZH neue Patienten auf?",
-          answer: "Ja, Dr. med. Amin Zahran und das Praxisteam nehmen gerne neue Patientinnen und Patienten aus Wald und Umgebung auf."
+          answer: "Ja, Dipl. Arzt Awad Abuawad und Dr. med. Saskia Rodriguez nehmen neue Patientinnen und Patienten aus Wald ZH, Hinwil, Rüti, Laupen und der Region Zürcher Oberland herzlich auf."
         },
         {
-          question: "Gibt es Parkplätze direkt vor der Praxis?",
-          answer: "Ja, direkt vor der Praxis an der Rosenthalstrasse 7A stehen praxiseigene Parkplätze kostenlos zur Verfügung."
+          question: "Kann ich nach Voranmeldung (Walk-in) in die Praxis kommen?",
+          answer: "Ja, für Notfälle und akute Beschwerden empfangen wir Sie während unserer Öffnungszeiten (Mo–Fr: 09:00–17:30, Di geschlossen) jederzeit auch mit Notfallterminen."
         },
         {
-          question: "Werden Hausbesuche durchgeführt?",
-          answer: "Für immobile Patientinnen und Patienten in Wald ZH führen wir nach ärztlicher Absprache auch Hausbesuche durch."
+          question: "Welche Diagnostik gibt es direkt vor Ort?",
+          answer: "Die Praxis Felsenau verfügt über ein modernes Sofortlabor und EKG direkt vor Ort. Bei notwendigen Röntgenabklärungen überweisen wir Sie umgehend an spezialisierte Partner-Radiologien in der Region."
         },
         {
-          question: "Sind die Leistungen über die Grundversicherung abgedeckt?",
-          answer: "Ja, alle hausärztlichen Konsultationen und Untersuchungen werden über die Grundversicherung (KVG) abgerechnet."
+          question: "Führen Sie Fahreignungsabklärungen durch?",
+          answer: "Ja, unsere anerkannten Ärzte führen offizielle Fahreignungsprüfungen der Stufen 1 bis 3 für Senioren ab 75 Jahren sowie für Berufschauffeure nach Richtlinien des StVA durch."
+        },
+        {
+          question: "Sind die Leistungen über die Grundversicherung (KVG) abgedeckt?",
+          answer: "Ja, alle hausärztlichen Konsultationen, Laborwerte und Funktionsuntersuchungen werden von der Schweizer Grundversicherung (KVG) aller Kassen vergütet."
         }
       ]
     },
     en: {
       name: "Medical Practice Felsenau Wald ZH",
-      tagline: "Your dedicated family medicine clinic for Wald and the Zurich Oberland on Rosenthalstrasse 7A",
-      overview: "Praxis Felsenau on Rosenthalstrasse 7A in Wald ZH is the trusted family medical clinic for residents of Wald, Hinwil, Rüti, and the Zurich Oberland region. Led by Dr. med. Amin Zahran, the clinic delivers compassionate, continuous primary care for patients of all ages. From acute infections to chronic condition management and preventive health screenings, our team provides accessible, community-focused healthcare.",
+      tagline: "Your trusted family medical clinic in Wald ZH & Zurich Oberland – Primary care, walk-in urgent care, digital X-ray & lab",
+      overview: "Praxis Felsenau at Rosenthalstrasse 7a in Wald ZH is your modern primary care clinic serving the communities of Wald, Hinwil, Rüti, Laupen, and the Zurich Oberland region. Led by Dipl. Arzt Awad Abuawad and Dr. med. (RO) Saskia Rodriguez, our practice provides compassionate, continuous family medicine for all age groups. Equipped with on-site digital X-ray, rapid point-of-care laboratory, ECG, iron infusion center, walk-in urgent care without appointment, and an in-house pharmacy, comprehensive medical diagnostics and treatments are immediately available on site.",
       facilitiesAndEquipment: [
-        "In-house diagnostic laboratory for rapid blood and inflammation tests",
-        "Resting 12-lead ECG for cardiovascular monitoring",
-        "Outpatient wound care and minor emergency interventions",
-        "Iron deficiency diagnostic evaluation and infusion therapy",
-        "Senior health assessments and geriatric care coordination",
-        "Driver fitness assessments for Swiss road traffic licensing"
+        "On-site digital X-ray imaging with immediate diagnostic results",
+        "In-house point-of-care laboratory for rapid blood, urine, and infection markers (CRP, Troponin, D-Dimer)",
+        "Resting and ambulatory ECG as well as pulmonary function testing (spirometry)",
+        "Walk-in urgent care clinic without appointment & outpatient wound care",
+        "Iron Centre: Rapid ferritin diagnosis & intravenous Ferinject infusions",
+        "Official driver fitness assessments (Levels 1 to 3) for the Swiss Road Traffic Office",
+        "Gentle ear irrigation & professional ear wax removal",
+        "In-house pharmacy for immediate on-site dispensing of prescribed medications"
       ],
       medicalSpectrum: [
         {
           title: "Primary Family Medicine",
-          description: "Compassionate, reliable general healthcare for families, adolescents, and seniors in the Zurich Oberland, built on trusted long-term relationships."
+          description: "Continuous and empathetic primary healthcare for families, adults, and seniors provided by Dipl. Arzt Awad Abuawad and Dr. med. Saskia Rodriguez."
         },
         {
-          title: "Urgent Medical Care",
-          description: "Prompt medical attention for sudden illnesses, cuts, abrasions, joint sprains, and acute infections during clinic operating hours."
+          title: "Walk-in Urgent Care",
+          description: "Prompt medical care without prior appointment for acute illnesses, fever, cuts, sprains, and infections during clinic hours."
+        },
+        {
+          title: "Digital X-Ray & Rapid In-House Lab",
+          description: "High-resolution radiography and point-of-care blood testing providing fast diagnostic clarification on the spot."
+        },
+        {
+          title: "Iron Centre & Vital Infusions",
+          description: "Expert diagnostic workup and physician-supervised intravenous iron infusions for chronic fatigue and ferritin depletion."
         },
         {
           title: "Chronic Disease & Senior Care",
-          description: "Attentive management of hypertension, diabetes, and cardiovascular diseases with age-appropriate medication optimization."
+          description: "Careful long-term management of hypertension, diabetes, cardiac disorders, and respiratory conditions with tailored medication reviews."
         },
         {
-          title: "Preventive Care & Iron Therapy",
-          description: "Comprehensive health check-ups, blood analyses, and targeted iron infusions to address chronic fatigue and iron depletion."
+          title: "Driver Fitness Assessments (Levels 1–3)",
+          description: "Officially certified medical check-ups for senior drivers (age 75+) and professional commercial drivers compliant with Swiss road traffic authorities."
         }
       ],
-      patientJourney: "Schedule an appointment online or call our reception. For acute issues, please call ahead so our staff can accommodate you promptly.",
-      insuranceAndBilling: "All treatments are covered under compulsory Swiss basic health insurance (KVG / LAMal) across all insurance providers.",
+      patientJourney: "Walk straight in for urgent medical matters during our opening hours, or book a planned consultation online. Please bring your Swiss health insurance card with you.",
+      insuranceAndBilling: "All consultations, diagnostic tests, and treatments are covered by compulsory Swiss basic health insurance (KVG / LAMal) across all insurance providers.",
       transitAndArrival: {
-        publicTransit: "Within walking distance of Wald ZH railway station (S26). Regional bus lines connect the clinic with surrounding municipalities.",
-        drivingAndParking: "Dedicated free patient parking spaces directly in front of the clinic building on Rosenthalstrasse 7A.",
-        accessibility: "Ground-level accessible entrance suitable for patients with reduced mobility."
+        publicTransit: "Centrally located in Wald ZH, within walking distance of Wald ZH railway station (S26). Local bus lines stop nearby.",
+        drivingAndParking: "Free dedicated patient parking spaces are available directly in front of the clinic at Rosenthalstrasse 7a.",
+        accessibility: "Ground-level entrance, fully wheelchair accessible with step-free access for patients with reduced mobility."
       },
       faqs: [
         {
-          question: "Is Praxis Felsenau in Wald ZH taking new patients?",
-          answer: "Yes, Dr. med. Amin Zahran welcomes new patients residing in Wald, Hinwil, Rüti, and surrounding communities."
+          question: "Is Praxis Felsenau in Wald ZH accepting new patients?",
+          answer: "Yes, Dipl. Arzt Awad Abuawad and Dr. med. Saskia Rodriguez warmly welcome new patients of all ages residing in Wald, Hinwil, Rüti, Laupen, and surrounding areas."
         },
         {
-          question: "Is parking available at the Wald clinic?",
-          answer: "Yes, free dedicated patient parking is located right in front of the clinic on Rosenthalstrasse 7A."
+          question: "Can I see a doctor without an appointment (walk-in)?",
+          answer: "Yes, our clinic welcomes walk-in patients without prior appointment during opening hours (Mon–Fri: 09:00–17:30, Tue closed) for acute medical issues."
         },
         {
-          question: "Are home visits available for elderly patients?",
-          answer: "Yes, for homebound patients in Wald ZH, home visits can be arranged upon physician consultation."
+          question: "Are X-rays and laboratory tests available on site?",
+          answer: "Yes, Praxis Felsenau has modern on-site digital X-ray equipment and an in-house laboratory, enabling instant diagnosis during your visit."
         },
         {
-          question: "Are services covered by Swiss basic insurance (KVG)?",
-          answer: "Yes, all primary care visits and medical examinations are covered under Swiss basic health insurance."
+          question: "Do you conduct official senior driver fitness exams?",
+          answer: "Yes, our accredited physicians carry out official driving fitness evaluations (levels 1 to 3) for seniors and commercial drivers according to StVA guidelines."
+        },
+        {
+          question: "Are treatments covered by Swiss basic insurance (KVG)?",
+          answer: "Yes, all general consultations, laboratory analyses, and digital X-rays are covered by mandatory Swiss health insurance (KVG)."
         }
       ]
     }
@@ -633,14 +659,14 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
       patientJourney: "Buchen Sie Ihren Termin diskret online oder telefonisch. Für eine urologische Konsultation ist keine Überweisung erforderlich (ausser bei spezifischen Hausarztmodellen).",
       insuranceAndBilling: "Medizinisch indizierte urologische Abklärungen werden von der Grundversicherung (KVG) aller Krankenkassen übernommen. Die Vasektomie ist eine Selbstzahlerleistung zu transparenten Fixpreisen.",
       transitAndArrival: {
-        publicTransit: "Standort Zug: Baarerstrasse 82, nur 4 Gehminuten vom Bahnhof Zug entfernt. Standort Dübendorf: Leepuntstrasse 5, nahe Bahnhof Dübendorf.",
+        publicTransit: "Standort Zug: Baarerstrasse 82, nur 4 Gehminuten vom Bahnhof Zug entfernt. Standort Dübendorf: Leepüntstrasse 5, nahe Bahnhof Dübendorf.",
         drivingAndParking: "Öffentliche Parkhäuser in direkter Gehdistanz in Zug (z.B. Parkhaus Bundesplatz, Parkhaus Metalli) und Parkplätze in Dübendorf.",
         accessibility: "Vollständig rollstuhlgängig mit Liftzugang."
       },
       faqs: [
         {
           question: "An welchen Standorten praktiziert Dr. Alsaaydeh?",
-          answer: "Sprechstunden finden im UroHealth Center Zug (Baarerstrasse 82) sowie in Dübendorf (Leepuntstrasse 5) statt."
+          answer: "Sprechstunden finden im UroHealth Center Zug (Baarerstrasse 82) sowie in Dübendorf (Leepüntstrasse 5) statt."
         },
         {
           question: "Ab welchem Alter sollte man zur Prostatavorsorge?",
@@ -659,7 +685,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
     en: {
       name: "UroHealth Center Zug & Dübendorf",
       tagline: "Your specialized center for urology, prostate care & men's health",
-      overview: "The Swiss UroHealth Center on Baarerstrasse 82 in Zug and at Leepuntstrasse 5 in Dübendorf is the dedicated urology center within the Praxen Jerumed network. Headed by FMH Urologist Dr. med. Jamil Alsaaydeh, the center provides advanced urological diagnostics and treatments for men, women, and children. Specialized services include prostate cancer screening, kidney stone therapy, bladder disorders, men's sexual health, and outpatient no-scalpel vasectomies in a confidential, comfortable clinical setting.",
+      overview: "The Swiss UroHealth Center on Baarerstrasse 82 in Zug and at Leepüntstrasse 5 in Dübendorf is the dedicated urology center within the Praxen Jerumed network. Headed by FMH Urologist Dr. med. Jamil Alsaaydeh, the center provides advanced urological diagnostics and treatments for men, women, and children. Specialized services include prostate cancer screening, kidney stone therapy, bladder disorders, men's sexual health, and outpatient no-scalpel vasectomies in a confidential, comfortable clinical setting.",
       facilitiesAndEquipment: [
         "High-resolution diagnostic ultrasound for prostate, kidneys, bladder, and testicular evaluations",
         "Flexible digital video cystoscopy for comfortable, minimally invasive bladder visualization",
@@ -689,14 +715,14 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
       patientJourney: "Book your confidential consultation online or by phone. No formal referral is necessary unless required by your specific Swiss insurance policy model.",
       insuranceAndBilling: "Medically indicated urological examinations and treatments are fully covered under compulsory Swiss basic health insurance (KVG / LAMal). Vasectomies are self-pay.",
       transitAndArrival: {
-        publicTransit: "Zug Clinic: Baarerstrasse 82, a 4-minute walk from Zug Railway Station. Dübendorf Clinic: Leepuntstrasse 5, near Dübendorf station.",
+        publicTransit: "Zug Clinic: Baarerstrasse 82, a 4-minute walk from Zug Railway Station. Dübendorf Clinic: Leepüntstrasse 5, near Dübendorf station.",
         drivingAndParking: "Public parking garages nearby in Zug (Parkhaus Metalli, Parkhaus Bundesplatz) and parking bays in Dübendorf.",
         accessibility: "Full wheelchair accessibility with elevator service."
       },
       faqs: [
         {
           question: "Where does Dr. Alsaaydeh see urology patients?",
-          answer: "Consultations take place at the UroHealth Center in Zug (Baarerstrasse 82) and at the Dübendorf clinic (Leepuntstrasse 5)."
+          answer: "Consultations take place at the UroHealth Center in Zug (Baarerstrasse 82) and at the Dübendorf clinic (Leepüntstrasse 5)."
         },
         {
           question: "At what age should men begin prostate check-ups?",

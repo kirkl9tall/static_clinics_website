@@ -38,18 +38,31 @@ export async function generateMetadata({
     ? "Specialized iron center in Zurich & Dübendorf: Rapid ferritin blood test & Ferinject iron infusions for fatigue. Covered by Swiss KVG insurance."
     : "Eisenzentrum Zürich (Altstetten, Seefeld) & Dübendorf: Ferritin-Schnelltest & ärztliche Ferinject-Eiseninfusionen bei Müdigkeit. KVG-gedeckt.";
 
-  const keywords = [
-    "Eisenzentrum Zürich",
-    "Eiseninfusion Zürich",
-    "Eisenzentrum Dübendorf",
-    "Ferinject Infusion Zürich",
-    "Eisenmangel Spezialist Zürich",
-    "Eisenklinik Zürich",
-    "Ferritin Test Zürich",
-    "Eisenmangel Müdigkeit Zürich",
-    "Eiseninfusion Seefeld",
-    "Eiseninfusion Altstetten",
-  ];
+  const keywords = isEn
+    ? [
+        "Iron infusion Zurich",
+        "Iron center Zurich",
+        "Ferinject infusion Switzerland",
+        "Iron deficiency specialist near me",
+        "Iron clinic Zurich",
+        "Ferritin blood test Zurich",
+        "Chronic fatigue iron Zurich",
+        "Iron infusion covered by KVG",
+      ]
+    : [
+        "Eisenzentrum Zürich",
+        "Eiseninfusion Zürich",
+        "Eisenzentrum in der Nähe",
+        "Eisenklinik",
+        "Eisenzentrum Schweiz",
+        "Eisenmangel Spezialist in der Nähe",
+        "Ferinject Infusion Zürich",
+        "Kosten Eiseninfusion Schweiz",
+        "Wie schnell wirkt Eiseninfusion Ferinject",
+        "Eisenzentrum Dübendorf",
+        "Eiseninfusion Seefeld",
+        "Eiseninfusion Altstetten",
+      ];
 
   return {
     title,
@@ -108,7 +121,7 @@ export default async function EisenzentrumZuerichPage({
         {
           question: "At which Jerumed locations in Zurich can I receive an iron infusion?",
           answer:
-            "Our specialized iron deficiency services are offered at three central hubs: Zurich Altstetten (Badenerstrasse 621), Zurich Seefeld (Seefeldstrasse 187), and Dübendorf (Leepuntstrasse 5).",
+            "Our specialized iron deficiency services are offered at three central hubs: Zurich Altstetten (Badenerstrasse 621), Zurich Seefeld (Seefeldstrasse 187), and Dübendorf (Leepüntstrasse 5).",
         },
       ]
     : [
@@ -135,7 +148,7 @@ export default async function EisenzentrumZuerichPage({
         {
           question: "An welchen Standorten in Zürich kann ich eine Eiseninfusion erhalten?",
           answer:
-            "Wir bieten das spezialisierte Eisenzentrum an drei Standorten an: in Zürich Altstetten (Badenerstrasse 621), in Zürich Seefeld (Seefeldstrasse 187) und in Dübendorf (Leepuntstrasse 5).",
+            "Wir bieten das spezialisierte Eisenzentrum an drei Standorten an: in Zürich Altstetten (Badenerstrasse 621), in Zürich Seefeld (Seefeldstrasse 187) und in Dübendorf (Leepüntstrasse 5).",
         },
       ];
 
@@ -386,7 +399,7 @@ export default async function EisenzentrumZuerichPage({
               <div className="p-6 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
                 <MapPin className="w-6 h-6 text-rose-600 mb-3" />
                 <h3 className="font-bold text-lg text-text-primary dark:text-text-dark-primary mb-1">Dübendorf</h3>
-                <p className="text-xs text-text-secondary dark:text-text-dark-secondary mb-3">Leepuntstrasse 5, 8600 Dübendorf</p>
+                <p className="text-xs text-text-secondary dark:text-text-dark-secondary mb-3">Leepüntstrasse 5, 8600 Dübendorf</p>
                 <p className="text-xs text-text-muted mb-4">Bahnhof Dübendorf & Stettbach · Glattal / Zürich Nordost</p>
                 <a href="tel:+41448201020" className="text-sm font-semibold text-rose-600 hover:underline">044 820 10 20</a>
               </div>

@@ -184,7 +184,7 @@ export default async function UrologieDuebendorfZugPage({
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 dark:bg-indigo-500/10 rounded-full mb-6">
                 <ShieldCheck className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <span className="text-sm font-semibold text-indigo-700 dark:text-indigo-300">
-                  UroHealth Center · Zug (Baarerstrasse 82) & Dübendorf (Leepuntstrasse 5)
+                  UroHealth Center · Zug (Baarerstrasse 82) & Dübendorf (Leepüntstrasse 5)
                 </span>
               </div>
 
@@ -396,7 +396,7 @@ export default async function UrologieDuebendorfZugPage({
                   <strong>Sprachen:</strong> Deutsch, Englisch, Arabisch, Russisch
                 </div>
                 <div className="p-4 rounded-xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
-                  <strong>Standorte:</strong> Zug (Baarerstrasse 82) & Dübendorf (Leepuntstrasse 5)
+                  <strong>Standorte:</strong> Zug (Baarerstrasse 82) & Dübendorf (Leepüntstrasse 5)
                 </div>
               </div>
             </div>

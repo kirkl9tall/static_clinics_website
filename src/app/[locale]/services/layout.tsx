@@ -3,7 +3,7 @@ import { createLayoutMetadata } from "@/lib/metadata";
 export const generateMetadata = createLayoutMetadata("/services", {
   de: {
     title: "Medizinische Leistungen",
-    description: "Medizinische Leistungen bei Praxen Jerumed: Hausarztmedizin, Walk-in ohne Termin, Eisenzentrum, Ohrenspülung, Urologie & Labor. KVG.",
+    description: "Medizinische Leistungen bei Praxen Jerumed: Hausarztmedizin, Akutsprechstunde & Notfalltermine, Eisenzentrum, Ohrenspülung, Urologie & Labor. KVG.",
   },
   en: {
     title: "Medical Services & Treatments",

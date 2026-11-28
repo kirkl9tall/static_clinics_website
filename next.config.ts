@@ -57,6 +57,66 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/gesichtsverjuengung-zuerich",
+        destination: "/de/gesichtsverjuengung-anti-aging-zuerich",
+        permanent: true,
+      },
+      {
+        source: "/gesichtsverjuengung-zuerich/",
+        destination: "/de/gesichtsverjuengung-anti-aging-zuerich",
+        permanent: true,
+      },
+      {
+        source: "/anti-aging-behandlung-zuerich",
+        destination: "/de/gesichtsverjuengung-anti-aging-zuerich",
+        permanent: true,
+      },
+      {
+        source: "/anti-aging-behandlung-zuerich/",
+        destination: "/de/gesichtsverjuengung-anti-aging-zuerich",
+        permanent: true,
+      },
+      {
+        source: "/professionelle-gesichtsreinigung-zuerich",
+        destination: "/de/gesichtsreinigung-zuerich",
+        permanent: true,
+      },
+      {
+        source: "/professionelle-gesichtsreinigung-zuerich/",
+        destination: "/de/gesichtsreinigung-zuerich",
+        permanent: true,
+      },
+      {
+        source: "/tiefenreinigung-gesicht-zuerich",
+        destination: "/de/gesichtsreinigung-zuerich",
+        permanent: true,
+      },
+      {
+        source: "/tiefenreinigung-gesicht-zuerich/",
+        destination: "/de/gesichtsreinigung-zuerich",
+        permanent: true,
+      },
+      {
+        source: "/prp-haarbehandlung-zuerich",
+        destination: "/de/prp-haare-zuerich",
+        permanent: true,
+      },
+      {
+        source: "/prp-haarbehandlung-zuerich/",
+        destination: "/de/prp-haare-zuerich",
+        permanent: true,
+      },
+      {
+        source: "/prp-haare",
+        destination: "/de/prp-haare-zuerich",
+        permanent: true,
+      },
+      {
+        source: "/prp-haare/",
+        destination: "/de/prp-haare-zuerich",
+        permanent: true,
+      },
+      {
         source: "/praxis-team/",
         destination: "/de/team",
         permanent: true,

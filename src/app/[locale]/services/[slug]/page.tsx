@@ -50,9 +50,9 @@ const serviceMetaOverrides: Record<string, {
   },
   "notfall": {
     de: {
-      title: "Walk-in Notfall & Arzt ohne Termin",
-      description: "Walk-in Notfallpraxis ohne Voranmeldung in Dübendorf, Zürich Altstetten & Winterthur. Rasche Akutbehandlung & Wundversorgung. KVG.",
-      keywords: ["Arzt ohne Termin Dübendorf", "Walk in Praxis Zürich", "Notfallpraxis Dübendorf", "Doctor without appointment", "Notfallarzt Dübendorf", "Permanence Dübendorf"]
+      title: "Akutsprechstunde & Notfalltermine",
+      description: "Akutsprechstunde und Notfalltermine in Dübendorf, Zürich Altstetten & Winterthur. Rasche Akutbehandlung & Wundversorgung. KVG.",
+      keywords: ["Akutsprechstunde Dübendorf", "Walk in Praxis Zürich", "Notfallpraxis Dübendorf", "Doctor without appointment", "Notfallarzt Dübendorf", "Akuttermine Dübendorf"]
     },
     en: {
       title: "Walk-In Clinic & Urgent Care",
@@ -461,7 +461,7 @@ export default async function ServicePage({ params }: { readonly params: Promise
                         <div>
                           <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase">Dübendorf</span>
                           <h4 className="font-bold text-text-primary dark:text-text-dark-primary text-base mt-1">Strassenverkehrsuntersuchung Dübendorf (Hausarztpraxis Dübendorf)</h4>
-                          <p className="text-xs text-text-muted dark:text-text-dark-muted mt-1">Leepuntstrasse 5, 8600 Dübendorf</p>
+                          <p className="text-xs text-text-muted dark:text-text-dark-muted mt-1">Leepüntstrasse 5, 8600 Dübendorf</p>
                           <p className="text-xs text-text-secondary dark:text-text-dark-secondary mt-1">Tel: <a href="tel:+41448201020" className="hover:underline">044 820 10 20</a></p>
                         </div>
                         <div className="mt-4 pt-3 border-t border-border-light dark:border-border-dark flex items-center justify-between">

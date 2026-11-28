@@ -15,8 +15,8 @@ const ContactSection = dynamic(() => import("@/components/sections/contact-secti
 
 const homeFaqsDe = [
   {
-    question: "Kann ich ohne Voranmeldung / ohne Termin zum Arzt kommen?",
-    answer: "Ja! Unsere Praxen in Dübendorf (Leepuntstrasse 5), Zürich Altstetten (Badenerstrasse 621) und Winterthur (Eichgutstrasse 1) bieten eine Walk-in Notfallversorgung ohne Termin für akute Beschwerden, Wundversorgung und Infektionen."
+    question: "Bieten Sie kurzfristige Notfalltermine am selben Tag an?",
+    answer: "Ja! Unsere Praxen in Dübendorf (Leepüntstrasse 5), Zürich Altstetten (Badenerstrasse 621) und Winterthur (Eichgutstrasse 1) bieten eine Walk-in Notfallversorgung nach Voranmeldung für akute Beschwerden, Wundversorgung und Infektionen."
   },
   {
     question: "Bieten Sie Eiseninfusionen bei Eisenmangel an (Eisenzentrum)?",
@@ -32,7 +32,7 @@ const homeFaqsDe = [
   },
   {
     question: "Welche Sprachen sprechen die Ärzte (z.B. Arabisch, Spanisch, Englisch)?",
-    answer: "Unser mehrsprachiges Team spricht Deutsch, Englisch, Arabisch (طبيب عربي في سويسرا – Dr. Awad Abuawad, Dr. Amin Zahran, Dr. Jamil Alsaaydeh, PD Dr. Mohammad Kassar), Spanisch (Dr. Saskia Rodriguez), Französisch und Rumänisch."
+    answer: "Unser mehrsprachiges Team spricht Deutsch, Englisch, Arabisch (طبيب عربي في سويسرا – Dipl. Arzt Awad Abuawad, Dr. Amin Zahran, Dr. Jamil Alsaaydeh, PD Dr. Mohammad Kassar), Spanisch (Dr. Saskia Rodriguez), Französisch und Rumänisch."
   },
   {
     question: "Bieten Sie spezialisierte Urologie an?",

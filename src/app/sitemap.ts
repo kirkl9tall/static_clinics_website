@@ -45,19 +45,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const specializedLandingPages = [
     ...urls("/hausarzt-zuerich-altstetten", 0.95, "weekly"),
     ...urls("/arzt-ohne-termin-duebendorf", 0.95, "weekly"),
+    ...urls("/arzt-ohne-termin-winterthur", 0.95, "weekly"),
+    ...urls("/hausarzt-wald-zh", 0.95, "weekly"),
     ...urls("/eisenzentrum-zuerich", 0.95, "weekly"),
     ...urls("/ohrenreinigung-zuerich", 0.95, "weekly"),
     ...urls("/urologie-duebendorf-zug", 0.95, "weekly"),
     ...urls("/hausarzt-zuerich-seefeld", 0.95, "weekly"),
+    ...urls("/prp-haare-zuerich", 0.95, "weekly"),
+    ...urls("/gesichtsreinigung-zuerich", 0.95, "weekly"),
+    ...urls("/gesichtsverjuengung-anti-aging-zuerich", 0.95, "weekly"),
   ];
 
   const clinicPages = clinics
     .filter((c) => !c.isComingSoon)
     .flatMap((c) => urls(`/clinics/${c.slug}`, 0.85, "monthly"));
 
-  const servicePages = services.flatMap((s) =>
-    urls(`/services/${s.slug}`, 0.8, "monthly")
-  );
+  const servicePages = services
+    .filter((s) => s.slug !== "ohrenspuelung")
+    .flatMap((s) => urls(`/services/${s.slug}`, 0.8, "monthly"));
 
   const doctorPages = doctors.flatMap((d) =>
     urls(`/team/${d.slug}`, 0.7, "monthly")

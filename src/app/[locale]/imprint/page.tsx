@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ShieldCheck, Mail, Phone, MapPin, Building2 } from "lucide-react";
+import { Mail, Phone, MapPin, Building2 } from "lucide-react";
 import { JsonLd, breadcrumbSchema } from "@/components/seo/JsonLd";
 
 export const dynamic = "force-dynamic";
@@ -150,7 +150,7 @@ export default async function ImprintPage({
                   </div>
                   <div className="p-4 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
                     <p className="font-semibold text-text-primary dark:text-text-dark-primary">Hausarztpraxis Dübendorf</p>
-                    <p>Leepuntstrasse 5, 8600 Dübendorf</p>
+                    <p>Leepüntstrasse 5, 8600 Dübendorf</p>
                     <p>Tel: 044 820 10 20</p>
                   </div>
                   <div className="p-4 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">

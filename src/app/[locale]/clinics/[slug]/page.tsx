@@ -46,24 +46,22 @@ const clinicMetaOverrides: Record<
 > = {
   duebendorf: {
     de: {
-      title: "Hausarzt Dübendorf – Praxis Leepuntstrasse",
+      title: "Hausarzt Dübendorf – Praxis Leepüntstrasse",
       description:
-        "Hausarztpraxis Dübendorf (Leepuntstrasse 5): Walk-in Notfall ohne Voranmeldung, Eisenzentrum, Ohrenspülung & Urologie. KVG willkommen.",
+        "Hausarztpraxis Dübendorf (Leepüntstrasse 5): Akutversorgung & Notfalltermine, Eisenzentrum, Ohrenspülung & Urologie. KVG willkommen.",
       keywords: [
         "Hausarzt Dübendorf",
-        "Arzt ohne Termin Dübendorf",
-        "Arzt Dübendorf",
+                "Arzt Dübendorf",
         "Ärzte Dübendorf",
         "Notfallpraxis Dübendorf",
         "Eisenzentrum Dübendorf",
-        "Leepuntstrasse 5 Dübendorf",
-        "Permanence Dübendorf",
-      ],
+        "Leepüntstrasse 5 Dübendorf",
+              ],
     },
     en: {
       title: "Family Doctor Dübendorf – Walk-In Practice",
       description:
-        "Medical Practice Dübendorf (Leepuntstrasse 5): Walk-in consultations without appointment, English-speaking GP & Iron Centre. KVG.",
+        "Medical Practice Dübendorf (Leepüntstrasse 5): Walk-in consultations without appointment, English-speaking GP & Iron Centre. KVG.",
       keywords: [
         "GP Dübendorf",
         "Doctor without appointment Dübendorf",
@@ -76,7 +74,7 @@ const clinicMetaOverrides: Record<
     de: {
       title: "Hausarzt Altstetten – Praxis Badenerstrasse",
       description:
-        "Hausarztpraxis Zürich Altstetten (Badenerstrasse 621): Allgemeine Innere Medizin, Kardiologie FMH, Walk-in Notfall, Röntgen & Apotheke.",
+        "Hausarztpraxis Zürich Altstetten (Badenerstrasse 621): Allgemeine Innere Medizin, Kardiologie FMH, Akutversorgung, EKG & Apotheke.",
       keywords: [
         "Hausarzt Altstetten",
         "Ärztezentrum Altstetten",
@@ -128,7 +126,7 @@ const clinicMetaOverrides: Record<
     de: {
       title: "Hausarzt Winterthur – Eichgutpraxis Walk-In",
       description:
-        "Hausarztpraxis Winterthur (Eichgutstrasse 1): Familienmedizin im Zentrum, Walk-in ohne Voranmeldung, Vorsorge & Praxislabor. KVG.",
+        "Hausarztpraxis Winterthur (Eichgutstrasse 1): Familienmedizin im Zentrum, Notfalltermine, Vorsorge & Praxislabor. KVG.",
       keywords: [
         "Hausarzt Winterthur",
         "Arzt Winterthur",
@@ -154,21 +152,30 @@ const clinicMetaOverrides: Record<
     de: {
       title: "Hausarzt Wald ZH – Praxis Felsenau",
       description:
-        "Praxis Felsenau an der Rosenthalstrasse 7A in Wald ZH: Vertraute Hausarztpraxis, Allgemeine Innere Medizin, Vorsorge & Akutbehandlung. KVG.",
+        "Praxis Felsenau an der Rosenthalstrasse 7A in Wald ZH: Moderne Hausarztpraxis, Akutversorgung, Praxislabor & KVG.",
       keywords: [
+        "Praxis Felsenau",
         "Praxis Felsenau Wald",
         "Hausarzt Wald ZH",
         "Arzt Wald",
         "Ärzte Wald ZH",
         "Felsenau Wald",
         "Rosenthalstrasse 7A Wald",
-      ],
+        "Walk-in Praxis Wald",
+              ],
     },
     en: {
       title: "Family Doctor Wald ZH – Practice Felsenau",
       description:
-        "Medical practice Felsenau in Wald ZH (Rosenthalstrasse 7A): Comprehensive general practice, check-ups and urgent care. KVG accepted.",
-      keywords: ["Doctor Wald ZH", "Family doctor Wald", "GP Wald Zurich", "Practice Felsenau"],
+        "Medical practice Praxis Felsenau in Wald ZH (Rosenthalstrasse 7A): Family medicine, walk-in urgent care, digital X-ray, in-house lab. KVG accepted.",
+      keywords: [
+        "Doctor Wald ZH",
+        "Family doctor Wald",
+        "GP Wald Zurich",
+        "Practice Felsenau",
+        "Praxis Felsenau",
+        "Walk in clinic Wald",
+      ],
     },
   },
   urohealth: {
@@ -328,7 +335,7 @@ export default async function ClinicPage({
         faqTitle: "Häufige Fragen zu diesem Standort",
         bookTitle: "Termin buchen",
         bookSubtitle:
-          "Buchen Sie Ihren Termin bequem online oder nutzen Sie unsere Walk-in Sprechstunde ohne Voranmeldung.",
+          "Buchen Sie Ihren Termin bequem online oder nutzen Sie unsere zeitnahe Akutsprechstunde nach Voranmeldung.",
         bookButton: "Jetzt online buchen",
         walkInNotice: "Walk-in Sprechstunde · KVG Grundversicherung",
         allInsurances: "Alle Schweizer KVG-Modelle willkommen",
@@ -617,7 +624,7 @@ export default async function ClinicPage({
                 </Link>
                 <div className="mt-4 pt-4 border-t border-white/20 text-xs text-white/70 flex items-center justify-between">
                   <span>KVG anerkannt</span>
-                  <span>Walk-in ohne Termin</span>
+                  <span>Akutsprechstunde</span>
                 </div>
               </div>
 

@@ -24,7 +24,7 @@ const galleryItems: GalleryItem[] = [
   { id: "6",  category: "clinics",      clinic: "Praxis Winterthur", gradient: "from-primary-300 to-sky-500",      span: 1, label: "Eingang Eichgutpraxis" },
   { id: "7",  category: "treatment",    clinic: "MedEsthec",         gradient: "from-fuchsia-400 to-pink-500",     span: 2, label: "Ästhetik Behandlungsraum" },
   { id: "8",  category: "laboratories", clinic: "Praxis Altstetten", gradient: "from-emerald-300 to-teal-500",     span: 1, label: "Blutanalyse Station" },
-  { id: "9",  category: "equipment",    clinic: "Praxis Altstetten", gradient: "from-primary-600 to-indigo-600",   span: 1, label: "Digitales Röntgen" },
+  { id: "9",  category: "equipment",    clinic: "Praxis Altstetten", gradient: "from-primary-600 to-indigo-600",   span: 1, label: "Funktionsdiagnostik & EKG" },
   { id: "10", category: "waiting",      clinic: "MedEsthec",         gradient: "from-pink-300 to-fuchsia-400",     span: 1, label: "Lounge Seefeld" },
   { id: "11", category: "clinics",      clinic: "Praxis Wald",       gradient: "from-emerald-500 to-green-700",    span: 1, label: "Praxis Felsenau Wald" },
   { id: "12", category: "treatment",    clinic: "Praxis Winterthur", gradient: "from-sky-300 to-primary-400",      span: 2, label: "Notfall- & Wundversorgungsraum" },

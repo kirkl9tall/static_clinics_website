@@ -39,9 +39,9 @@ const doctorMetaOverrides: Record<
 > = {
   abuawad: {
     de: {
-      title: "Dipl. Arzt Awad Abuawad – Hausarzt Altstetten",
+      title: "Dipl. Arzt Awad Abuawad – Hausarzt Altstetten & Wald ZH",
       description:
-        "Dipl. Arzt Awad Abuawad: Praxenleitung & Hausarzt in Zürich Altstetten, Dübendorf & Winterthur. Notfall ohne Termin. KVG anerkannt.",
+        "Dipl. Arzt Awad Abuawad: Praxenleitung & Hausarzt in Zürich Altstetten, Dübendorf, Winterthur & Praxis Felsenau Wald ZH. Notfall nach Voranmeldung. KVG.",
       keywords: [
         "Awad Abuawad",
         "Abuawad Awad",
@@ -50,19 +50,23 @@ const doctorMetaOverrides: Record<
         "Dr Awad",
         "Hausarzt Altstetten",
         "Hausarzt Dübendorf",
+        "Hausarzt Wald ZH",
+        "Praxis Felsenau Wald",
         "Arzt Arabisch Zürich",
         "طبيب عربي في سويسرا",
       ],
     },
     en: {
-      title: "Dr. Awad Abuawad – Family Doctor Zurich",
+      title: "Dipl. Arzt Awad Abuawad – Family Doctor Zurich & Wald ZH",
       description:
-        "Dr. Awad Abuawad: Medical Director & Family Doctor in Zurich Altstetten, Dübendorf & Winterthur. Walk-in urgent care. Basic insurance.",
+        "Dipl. Arzt Awad Abuawad: Medical Director & Family Doctor in Zurich Altstetten, Dübendorf, Winterthur & Praxis Felsenau Wald ZH. Urgent care by appointment. Basic insurance.",
       keywords: [
         "Awad Abuawad",
         "Dr Abuawad",
         "Family doctor Zurich",
         "GP Dübendorf",
+        "Doctor Wald ZH",
+        "Praxis Felsenau",
         "Walk-in clinic Zurich",
         "Arabic doctor Switzerland",
         "English speaking GP Zurich",
@@ -71,9 +75,9 @@ const doctorMetaOverrides: Record<
   },
   rodriguez: {
     de: {
-      title: "Dr. med. Saskia Rodriguez – Hausärztin Seefeld",
+      title: "Dr. med. Saskia Rodriguez – Hausärztin Seefeld & Wald ZH",
       description:
-        "Dr. med. (RO) Saskia Rodriguez: Hausärztin bei Praxen Jerumed in Zürich Seefeld & Altstetten. Frauengesundheit, Vorsorge & Prävention.",
+        "Dr. med. (RO) Saskia Rodriguez: Hausärztin bei Praxen Jerumed in Zürich Seefeld, Altstetten & Praxis Felsenau Wald ZH. Frauengesundheit & Vorsorge.",
       keywords: [
         "Saskia Rodriguez",
         "Dr Rodriguez",
@@ -81,20 +85,24 @@ const doctorMetaOverrides: Record<
         "Doctora Rodriguez",
         "Saskia Rodriguez Dübendorf",
         "Hausarzt Seefeld",
+        "Hausarzt Wald ZH",
+        "Praxis Felsenau",
         "Doctora en Zurich",
         "Hausärztin Zürich",
       ],
     },
     en: {
-      title: "Dr. Saskia Rodriguez – Family Doctor Zurich",
+      title: "Dr. Saskia Rodriguez – Family Doctor Zurich & Wald ZH",
       description:
-        "Dr. med. (RO) Saskia Rodriguez: English & Spanish speaking family doctor in Zurich Seefeld & Altstetten. Women's health & check-ups.",
+        "Dr. med. (RO) Saskia Rodriguez: English & Spanish speaking family doctor in Zurich Seefeld, Altstetten & Praxis Felsenau Wald ZH. Women's health & check-ups.",
       keywords: [
         "Saskia Rodriguez",
         "Dr Rodriguez",
         "English speaking doctor Zurich",
         "Female doctor Zurich",
         "Family doctor Seefeld",
+        "Doctor Wald ZH",
+        "Praxis Felsenau",
         "Doctora en Zurich",
         "GP Zurich",
       ],
@@ -104,7 +112,7 @@ const doctorMetaOverrides: Record<
     de: {
       title: "Dr. med. Amin Zahran – Hausarzt Winterthur",
       description:
-        "Dr. med. Amin Zahran: Facharzt für Allgemeinmedizin & Lehrarzt in der Hausarztpraxis Winterthur sowie Praxis Felsenau in Wald ZH.",
+        "Dr. med. Amin Zahran: Facharzt für Allgemeinmedizin & Lehrarzt in der Hausarztpraxis Winterthur (Eichgutpraxis). KVG.",
       keywords: [
         "Amin Zahran",
         "Zahran Amin",
@@ -112,20 +120,20 @@ const doctorMetaOverrides: Record<
         "Dr Amin Zahran",
         "Dr Zahran Winterthur",
         "Amin Zahran Winterthur",
-        "Arzt Wald ZH",
-        "Praxis Felsenau Wald",
+        "Hausarzt Winterthur",
+        "Eichgutpraxis Winterthur",
       ],
     },
     en: {
-      title: "Dr. Amin Zahran – General Practitioner",
+      title: "Dr. Amin Zahran – General Practitioner Winterthur",
       description:
-        "Dr. med. Amin Zahran: Board-certified GP and academic teaching doctor at Hausarztpraxis Winterthur & Praxis Felsenau Wald ZH. KVG.",
+        "Dr. med. Amin Zahran: Board-certified GP and academic teaching doctor at Hausarztpraxis Winterthur. KVG.",
       keywords: [
         "Amin Zahran",
         "Dr Zahran",
         "Family doctor Winterthur",
         "General practitioner Winterthur",
-        "GP Wald ZH",
+        "Doctor Winterthur",
         "English speaking doctor Winterthur",
       ],
     },
@@ -192,13 +200,13 @@ const doctorMetaOverrides: Record<
     de: {
       title: "Dr. Christos Bachtsetzis – Longevity Medizin",
       description:
-        "Dr. med. (CY) Christos Bachtsetzis: Spezialist für Allgemeinmedizin, Longevity-Medizin, IV-Infusionen und Biohacking in Zürich & Dübendorf.",
+        "Dr. med. (CY) Christos Bachtsetzis: Spezialist für Allgemeinmedizin, Longevity-Medizin, IV-Infusionen und Biohacking in Zürich (Seefeld & Altstetten).",
       keywords: [
         "Christos Bachtsetzis",
         "Chris Bachtsetzis",
         "Longevity Medizin Zürich",
         "Biohacking Schweiz",
-        "Präventivmedizin Dübendorf",
+        "Präventivmedizin Altstetten",
       ],
     },
     en: {
@@ -531,49 +539,27 @@ export default async function DoctorPage({
                 </div>
               )}
 
-              {/* Education, Certifications & Memberships */}
+              {/* Education / Qualifications & Memberships */}
               <div className="space-y-6">
                 <h2 className="text-2xl font-bold text-text-primary dark:text-text-dark-primary mb-6 flex items-center gap-2.5">
                   <GraduationCap className="w-6 h-6 text-primary-500" />
                   {ui.qualificationsTitle}
                 </h2>
-                <div className="grid sm:grid-cols-2 gap-6">
-                  {/* Education */}
-                  <div className="p-6 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
-                    <h3 className="font-bold text-text-primary dark:text-text-dark-primary mb-4 flex items-center gap-2">
-                      <GraduationCap className="w-5 h-5 text-primary-500" />
-                      {ui.educationTitle}
-                    </h3>
-                    <div className="space-y-3">
-                      {(profile?.education ?? doctor.education).map((item) => (
-                        <div
-                          key={item}
-                          className="flex items-start gap-2.5 text-sm text-text-secondary dark:text-text-dark-secondary"
-                        >
-                          <div className="w-1.5 h-1.5 rounded-full bg-primary-400 mt-2 flex-shrink-0" />
-                          <span>{item}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Certifications */}
-                  <div className="p-6 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
-                    <h3 className="font-bold text-text-primary dark:text-text-dark-primary mb-4 flex items-center gap-2">
-                      <BadgeCheck className="w-5 h-5 text-emerald-500" />
-                      {ui.certificationsTitle}
-                    </h3>
-                    <div className="space-y-3">
-                      {(profile?.certifications ?? doctor.certifications).map((cert) => (
-                        <div
-                          key={cert}
-                          className="flex items-start gap-2.5 text-sm text-text-secondary dark:text-text-dark-secondary"
-                        >
-                          <BadgeCheck className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
-                          <span>{cert}</span>
-                        </div>
-                      ))}
-                    </div>
+                <div className="p-6 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
+                  <h3 className="font-bold text-text-primary dark:text-text-dark-primary mb-4 flex items-center gap-2">
+                    <GraduationCap className="w-5 h-5 text-primary-500" />
+                    {ui.educationTitle}
+                  </h3>
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    {(profile?.education ?? doctor.education).map((item) => (
+                      <div
+                        key={item}
+                        className="flex items-center gap-2.5 text-sm text-text-secondary dark:text-text-dark-secondary"
+                      >
+                        <div className="w-2 h-2 rounded-full bg-primary-500 flex-shrink-0" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
@@ -643,7 +629,7 @@ export default async function DoctorPage({
                 </Link>
                 <div className="mt-4 pt-4 border-t border-white/20 text-xs text-white/70 flex items-center justify-between">
                   <span>KVG anerkannt</span>
-                  <span>Walk-in ohne Termin</span>
+                  <span>Akutsprechstunde</span>
                 </div>
               </div>
 

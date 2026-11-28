@@ -37,18 +37,32 @@ export async function generateMetadata({
     ? "Professional ear wax removal & gentle ear cleaning in Zurich & Dübendorf. Fast, painless medical relief for blocked ears. Book online!"
     : "Professionelle Ohrenreinigung & sanfte Ohrenspülung in Zürich Altstetten & Dübendorf. Schnelle, schmerzfreie Cerumen-Entfernung. Jetzt buchen!";
 
-  const keywords = [
-    "Ohrenreinigung Zürich",
-    "Ohrenspülung Zürich",
-    "Ear wax removal Zurich",
-    "Ear cleaning Zurich",
-    "Ohrenreinigung Dübendorf",
-    "Ohrenspülung Dübendorf",
-    "Ohrenschmalz entfernen Zürich",
-    "Ear syringing Zurich",
-    "Blocked ear Zurich",
-    "Ohrenreinigung Altstetten",
-  ];
+  const keywords = isEn
+    ? [
+        "Ear wax removal Zurich",
+        "Ear cleaning Zurich",
+        "Ear wax removal near me",
+        "Ear wax removal Switzerland",
+        "Ear wax removal Winterthur",
+        "Ear irrigation Zurich",
+        "Ear syringing Zurich",
+        "Blocked ear treatment Zurich",
+        "Professional ear cleaning Zurich",
+        "Microsuction ear cleaning Zurich",
+        "Ear cleaning clinic near me",
+      ]
+    : [
+        "Ohrenreinigung Zürich",
+        "Ohrenspülung Zürich",
+        "Ohrenreinigung Dübendorf",
+        "Ohrenspülung Dübendorf",
+        "Ohrenreinigung Winterthur",
+        "Ohrenschmalz entfernen Zürich",
+        "Professionelle Ohrenreinigung",
+        "Ohrspülung Zürich",
+        "Ohren reinigen lassen Kosten Schweiz",
+        "Ohrenreinigung Altstetten",
+      ];
 
   return {
     title,
@@ -107,7 +121,7 @@ export default async function OhrenreinigungZuerichPage({
         {
           question: "Where can I receive professional ear wax removal in Zurich?",
           answer:
-            "We offer professional ear cleaning at two convenient practice hubs: in Dübendorf (Leepuntstrasse 5) and in Zurich Altstetten (Badenerstrasse 621). Walk-ins and online appointments are welcome.",
+            "We offer professional ear cleaning at two convenient practice hubs: in Dübendorf (Leepüntstrasse 5) and in Zurich Altstetten (Badenerstrasse 621). Walk-ins and online appointments are welcome.",
         },
       ]
     : [
@@ -134,7 +148,7 @@ export default async function OhrenreinigungZuerichPage({
         {
           question: "An welchen Standorten in Zürich wird die Ohrenreinigung angeboten?",
           answer:
-            "Wir bieten die professionelle Ohrenspülung und Cerumen-Entfernung in der Hausarztpraxis Dübendorf (Leepuntstrasse 5) sowie in der Hausarztpraxis Zürich Altstetten (Badenerstrasse 621) an.",
+            "Wir bieten die professionelle Ohrenspülung und Cerumen-Entfernung in der Hausarztpraxis Dübendorf (Leepüntstrasse 5) sowie in der Hausarztpraxis Zürich Altstetten (Badenerstrasse 621) an.",
         },
       ];
 
@@ -378,7 +392,7 @@ export default async function OhrenreinigungZuerichPage({
                   Hausarztpraxis Dübendorf
                 </h3>
                 <p className="text-sm text-text-secondary dark:text-text-dark-secondary mb-3">
-                  Leepuntstrasse 5, 8600 Dübendorf (Glattal / Zürich Nordost)
+                  Leepüntstrasse 5, 8600 Dübendorf (Glattal / Zürich Nordost)
                 </p>
                 <p className="text-xs text-text-muted mb-4">
                   Nähe Bahnhof Dübendorf & Stettbach · Mo, Di, Do, Sa: 09:00–18:00 Uhr

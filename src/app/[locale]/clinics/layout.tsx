@@ -3,7 +3,7 @@ import { createLayoutMetadata } from "@/lib/metadata";
 export const generateMetadata = createLayoutMetadata("/clinics", {
   de: {
     title: "Standorte & Hausarztpraxen",
-    description: "Jerumed Praxisstandorte in Zürich Altstetten, Seefeld, Dübendorf, Winterthur, Wald ZH & Zug. Hausarztpraxis & Notfall ohne Termin.",
+    description: "Jerumed Praxisstandorte in Zürich Altstetten, Seefeld, Dübendorf, Winterthur, Wald ZH & Zug. Hausarztpraxis & Akutversorgung.",
   },
   en: {
     title: "Medical Clinics & Locations",

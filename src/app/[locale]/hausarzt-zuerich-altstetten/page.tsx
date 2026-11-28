@@ -38,20 +38,22 @@ export async function generateMetadata({
 
   const description = isEn
     ? "Family doctor in Zurich Altstetten (Badenerstrasse 621): Walk-in urgent care, cardiology, lab & pharmacy. Swiss health insurance (KVG)."
-    : "Hausarztpraxis Zürich Altstetten (Badenerstrasse 621): Walk-in ohne Termin, Kardiologie FMH, Labor, Röntgen & Hausapotheke. KVG.";
+    : "Hausarztpraxis Zürich Altstetten (Badenerstrasse 621): Akuttermine, Kardiologie FMH, Praxislabor, EKG & Hausapotheke. KVG.";
 
   const keywords = [
+    "Hausarztpraxis Altstetten",
     "Hausarzt Altstetten",
     "Hausarzt Zürich Altstetten",
-    "Arzt Altstetten",
-    "Hausarztpraxis Altstetten",
     "Ärztezentrum Altstetten",
+    "Arztpraxis Altstetten",
+    "Praxis Altstetten",
+    "Gemeinschaftspraxis Altstetten",
+    "Arzt Altstetten",
     "Badenerstrasse 621 Zürich",
     "Hausarzt 8048 Zürich",
     "Walk-in Notfall Altstetten",
     "Kardiologie Altstetten",
-    "Arzt ohne Termin Altstetten",
-    "Apotheke Altstetten",
+        "Apotheke Altstetten",
     "Dipl Arzt Awad Abuawad",
     "PD Dr Mohammad Kassar",
   ];
@@ -118,7 +120,7 @@ export default async function HausarztAltstettenPage({
       ]
     : [
         {
-          question: "Kann ich in Zürich Altstetten ohne Voranmeldung / ohne Termin zum Hausarzt?",
+          question: "Bieten Sie in Zürich Altstetten kurzfristige Notfalltermine an?",
           answer:
             "Ja! Unsere Hausarztpraxis an der Badenerstrasse 621 bietet für akute Beschwerden, Schnittwunden, Schmerzen, Infektionen und Notfälle eine flexible Walk-in-Sprechstunde. Sie können sich jederzeit direkt bei uns melden; für planbare Konsultationen empfehlen wir eine kurze Online-Terminbuchung.",
         },
@@ -130,7 +132,7 @@ export default async function HausarztAltstettenPage({
         {
           question: "Welche Diagnostik und Untersuchungen sind direkt vor Ort möglich?",
           answer:
-            "Unsere Praxis verfügt über eine hochmoderne Ausstattung: praxiseigenes Sofortlabor (Blutbild, CRP, Ferritin, Troponin), digitales Röntgen für Knochen und Lunge, Ruhe- und Belastungs-EKG, 24h-Blutdruckmessung, Lungenfunktionstest (Spirometrie) sowie eine hauseigene Apotheke zur direkten Medikamentenabgabe.",
+            "Unsere Praxis verfügt über eine hochmoderne Ausstattung: praxiseigenes Sofortlabor (Blutbild, CRP, Ferritin, Troponin), Ruhe- und Belastungs-EKG, 24h-Blutdruckmessung, Lungenfunktionstest (Spirometrie) sowie eine hauseigene Apotheke zur direkten Medikamentenabgabe.",
         },
         {
           question: "Welche Fachärzte praktizieren in der Hausarztpraxis Altstetten?",
@@ -225,7 +227,7 @@ export default async function HausarztAltstettenPage({
               <p className="text-xl text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-8">
                 {isEn
                   ? "Your trusted primary care center at Badenerstrasse 621. Experienced Swiss FMH general practitioners, cardiology specialist, on-site digital X-ray, rapid laboratory, and in-house pharmacy. Walk-in appointments and new patients warmly welcome."
-                  : "Ihre verlässliche Hausarztpraxis und Walk-in Notfallanlaufstelle an der Badenerstrasse 621 in Zürich Altstetten. Allgemeine Innere Medizin FMH, Kardiologie FMH, digitales Röntgen, Praxislabor und hauseigene Apotheke unter einem Dach. Neue Patientinnen und Patienten aller Krankenkassen (KVG) willkommen."}
+                  : "Ihre verlässliche Hausarztpraxis und Akutversorgung an der Badenerstrasse 621 in Zürich Altstetten. Allgemeine Innere Medizin FMH, Kardiologie FMH, digitales Röntgen, Praxislabor und hauseigene Apotheke unter einem Dach. Neue Patientinnen und Patienten aller Krankenkassen (KVG) willkommen."}
               </p>
 
               {/* Badges */}
@@ -236,7 +238,7 @@ export default async function HausarztAltstettenPage({
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-sm font-medium border border-border-light dark:border-border-dark shadow-sm">
                   <Clock className="w-4 h-4 text-primary-600" />
-                  {isEn ? "Walk-In without Appointment" : "Walk-in ohne Termin möglich"}
+                  {isEn ? "Walk-In without Appointment" : "Schnelle Akuttermine"}
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-sm font-medium border border-border-light dark:border-border-dark shadow-sm">
                   <Pill className="w-4 h-4 text-purple-600" />
@@ -315,7 +317,7 @@ export default async function HausarztAltstettenPage({
                   <AlertCircle className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-text-primary dark:text-text-dark-primary mb-3">
-                  {isEn ? "Walk-In Urgent Care (No Appointment)" : "Walk-in Notfall ohne Termin"}
+                  {isEn ? "Walk-In Urgent Care (No Appointment)" : "Akutversorgung & Notfalltermine"}
                 </h3>
                 <p className="text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-4">
                   {isEn
@@ -353,12 +355,12 @@ export default async function HausarztAltstettenPage({
                   <Activity className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-text-primary dark:text-text-dark-primary mb-3">
-                  {isEn ? "Digital X-Ray & Ultrasound" : "Digitales Röntgen & Diagnostik"}
+                  {isEn ? "Function Diagnostics & Ultrasound" : "Funktionsdiagnostik & Ultraschall"}
                 </h3>
                 <p className="text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-4">
                   {isEn
                     ? "Modern low-radiation digital radiography for thorax, skeletal fractures, joints, and spine. Results available within minutes during your visit."
-                    : "Strahlenarme digitale Röntgendiagnostik für Thorax (Lunge/Herz), Knochenbrüche, Gelenke und Wirbelsäule direkt in der Praxis ohne externe Spitalüberweisung."}
+                    : "Kardiologische und pulmonale Basisdiagnostik direkt vor Ort: Ruhe- und Langzeit-EKG, Spirometrie sowie koordinierte Bildgebung mit Partner-Radiologien."}
                 </p>
                 <ul className="text-xs space-y-1.5 text-text-muted">
                   <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />Sofortbefunde während der Konsultation</li>

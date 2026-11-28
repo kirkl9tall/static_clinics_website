@@ -16,7 +16,7 @@
       "badge": "Ihr Hausarzt- & Notfall-Netzwerk in der Schweiz",
       "title": "Praxen Jerumed – Hausarztpraxen, Walk-in & Eisenzentrum in",
       "titleHighlight": "Zürich, Dübendorf, Winterthur, Wald & Zug",
-      "subtitle": "Erstklassige Grundversorgung, Walk-in Notfall ohne Termin, spezialisiertes Eisenzentrum, Kardiologie, Urologie & Ästhetik. Erfahrene FMH-Fachärzte für die ganze Familie.",
+      "subtitle": "Erstklassige Grundversorgung, schnelle Notfalltermine, spezialisiertes Eisenzentrum, Kardiologie, Urologie & Ästhetik. Erfahrene FMH-Fachärzte für die ganze Familie.",
       "ctaPrimary": "Termin vereinbaren",
       "ctaSecondary": "Unsere Praxen entdecken"
     },
@@ -67,7 +67,7 @@
     },
     "team": {
       "badge": "Unser Team",
-      "title": "Unser Ärzteteam: Dr. Awad Abuawad,",
+      "title": "Unser Ärzteteam: Dipl. Arzt Awad Abuawad,",
       "titleHighlight": "Dr. Fedi Farah & weitere Spezialisten",
       "subtitle": "Erfahrene Ärzte und Fachkräfte, die sich mit Leidenschaft für Ihre Gesundheit einsetzen.",
       "cta": "Unser Team kennenlernen"
@@ -316,11 +316,11 @@
     },
     "items": {
       "radiology": {
-        "name": "Röntgenuntersuchung",
-        "shortDescription": "Moderne digitale Röntgendiagnostik für präzise und schnelle Befunde direkt in der Praxis.",
-        "longDescription": "Unsere modernen Röntgenanlagen bieten eine umfassende Bildgebungsdiagnostik – schnell und präzise, ohne externe Überweisung.",
+        "name": "Röntgenabklärung & Bildgebung",
+        "shortDescription": "Hausärztliche Indikationsstellung & koordinierte Zuweisung an Radiologiepartner.",
+        "longDescription": "Sorgfältige klinische Erstabklärung bei Frakturen oder Lungenerkrankungen mit direkter digitaler Zuweisung an kooperierende Radiologien.",
         "features": [
-          "Digitales Röntgen",
+          "Röntgenabklärung",
           "Schnelle Befunde",
           "Interne Bearbeitung",
           "Facharztstandard"
@@ -401,12 +401,12 @@
         ]
       },
       "emergency": {
-        "name": "Notfall & Walk-in ohne Termin",
-        "shortDescription": "Arzt ohne Termin in Dübendorf, Altstetten & Winterthur – schnelle Walk-in Notfallversorgung für akute Beschwerden.",
-        "longDescription": "Benötigen Sie rasch einen Arzt ohne Voranmeldung? Unsere Walk-in-Praxen in Dübendorf, Zürich Altstetten und Winterthur bieten zeitnahe Notfallbehandlung für akute Erkrankungen, Wundversorgung, Infektionen und kleinere Verletzungen ohne lange Wartezeiten.",
+        "name": "Akutsprechstunde & Notfalltermine",
+        "shortDescription": "Akutsprechstunde in Dübendorf, Altstetten & Winterthur – schnelle Notfallversorgung für akute Beschwerden.",
+        "longDescription": "Benötigen Sie rasch einen Arzttermin? Unsere Praxen in Dübendorf, Zürich Altstetten und Winterthur bieten zeitnahe Notfalltermine am selben Tag für akute Erkrankungen, Wundversorgung, Infektionen und Schmerzen nach kurzer Voranmeldung.",
         "features": [
-          "Arzt ohne Termin",
-          "Walk-in Praxis Dübendorf & Zürich",
+          "Akutsprechstunde",
+          "Notfalltermine am selben Tag",
           "Wundversorgung & Nähte",
           "Akute Erkrankungen & Infekte",
           "Schnelllabor vor Ort"
@@ -452,7 +452,7 @@
       "drivingFitness": {
         "name": "Verkehrsmedizinische Untersuchungen – Stufe 1, 2 und 3",
         "shortDescription": "Offizielle verkehrsmedizinische Fahreignungsuntersuchungen der Stufen 1, 2 und 3 für das Strassenverkehrsamt (StVA) an allen Jerumed-Standorten.",
-        "longDescription": "Die Jerumed-Praxen bieten verkehrsmedizinische Fahreignungsuntersuchungen der Stufen 1, 2 und 3 in Zürich-Altstetten, Zürich-Seefeld, Winterthur, Felsenau und Dübendorf an. Die Untersuchungen erfolgen durch entsprechend anerkannte Ärzte, darunter Dr. Awad Abuawad und Frau Dr. Rodrigues. Patientinnen und Patienten können ihren Termin am gewünschten Standort vereinbaren.",
+        "longDescription": "Die Jerumed-Praxen bieten verkehrsmedizinische Fahreignungsuntersuchungen der Stufen 1, 2 und 3 in Zürich-Altstetten, Zürich-Seefeld, Winterthur, Felsenau und Dübendorf an. Die Untersuchungen erfolgen durch entsprechend anerkannte Ärzte, darunter Dipl. Arzt Awad Abuawad und Frau Dr. med. (RO) Saskia Rodriguez. Patientinnen und Patienten können ihren Termin am gewünschten Standort vereinbaren.",
         "features": [
           "Stufe 1: Senioren ab 75 Jahren (Kat. A, B)",
           "Stufe 2: Berufschauffeure (LKW, Bus, Taxi)",
@@ -561,7 +561,7 @@
       "duebendorf": "Eine moderne Hausarztpraxis in Dübendorf mit Schwerpunkt auf Allgemeinmedizin, Notfallbehandlung und Prävention.",
       "altstetten": "Umfassende Grundversorgung in Zürich Altstetten mit erweiterten Dienstleistungen wie Röntgen und hauseigener Apotheke.",
       "winterthur": "Qualitätsvolle Allgemeinmedizin im Herzen von Winterthur mit individualisierter Betreuung und moderner Diagnostik.",
-      "wald": "Praxis Felsenau in Wald ZH – Moderne Hausarztpraxis mit Walk-in Notfallpraxis, digitalem Röntgen, Praxislabor & KVG.",
+      "wald": "Praxis Felsenau in Wald ZH – Moderne Hausarztpraxis mit Notfallversorgung nach Terminvereinbarung, Praxislabor & KVG.",
       "medesthec": "Premium-Ästhetikmedizin und Schönheitsbehandlungen in Zürich, die Wissenschaft mit Kunst für natürliche Ergebnisse verbindet.",
       "beauty-altstetten": "Ästhetik- und Beauty-Center in Zürich Altstetten mit umfassendem Angebot an kosmetischen und Verjüngungsbehandlungen.",
       "naturheilmedizin": "Ganzheitliches Naturheilzentrum mit komplementären Therapien und integrativen Gesundheitsansätzen.",
@@ -573,7 +573,7 @@
       "duebendorf": "Unsere Praxis in Dübendorf verbindet langjährige medizinische Erfahrung mit modernster Technologie. Wir sind spezialisiert auf Familienmedizin und bieten ein breites Leistungsspektrum – von Routineuntersuchungen bis zur Notfallversorgung.",
       "altstetten": "Im dynamischen Quartier Altstetten bieten wir umfassende Grundversorgung mit erweiterten diagnostischen Möglichkeiten. Unsere Apotheke und Röntgenanlage vor Ort ermöglichen eine schnelle und effiziente Patientenversorgung.",
       "winterthur": "Unsere Praxis in Winterthur bietet hochwertige Familienmedizin in einer herzlichen, professionellen Atmosphäre. Wir legen grossen Wert auf langfristige Patientenbeziehungen und eine auf den Einzelnen abgestimmte Betreuung.",
-      "wald": "Die Praxis Felsenau an der Rosenthalstrasse 7a in Wald ZH bietet umfassende medizinische Grundversorgung für das gesamte Zürcher Oberland. Unter der Leitung von Dipl. Arzt Awad Abuawad und Dr. med. (RO) Saskia Rodriguez verbinden wir modernste Praxisausstattung (digitales Röntgen, Praxislabor, EKG) mit menschlicher und persönlicher Betreuung.",
+      "wald": "Die Praxis Felsenau an der Rosenthalstrasse 7a in Wald ZH bietet umfassende medizinische Grundversorgung für das gesamte Zürcher Oberland. Unter der Leitung von Dipl. Arzt Awad Abuawad und Dr. med. (RO) Saskia Rodriguez verbinden wir modernste Praxisausstattung (Praxislabor, EKG) mit menschlicher und persönlicher Betreuung.",
       "medesthec": "MedEsthec ist unser Premium-Zentrum für ästhetische Medizin mit modernsten Behandlungen zur Schönheit und Verjüngung. Unser Spezialistenteam verbindet medizinische Expertise mit künstlerischem Blick für natürliche, stilvolle Resultate.",
       "beauty-altstetten": "Unsere Schönheitspraxis in Altstetten bietet ein umfangreiches Portfolio ästhetischer Behandlungen in luxuriöser, entspannter Atmosphäre – von nicht-invasiven Hautbehandlungen bis zu fortgeschrittenen kosmetischen Verfahren.",
       "naturheilmedizin": "Unser Naturheilzentrum verbindet traditionelle Heilmethoden mit modernem medizinischem Wissen. Wir bieten ein umfassendes Angebot komplementärer Therapien zur Unterstützung der natürlichen Selbstheilungskräfte und ganzheitlichen Gesundheitsförderung.",

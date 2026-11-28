@@ -110,7 +110,13 @@ export default function Footer() {
               Hausarzt Zürich Altstetten
             </Link>
             <Link href={"/arzt-ohne-termin-duebendorf" as string} className="hover:text-primary-400 transition-colors">
-              Arzt ohne Termin Dübendorf
+              Akutsprechstunde Dübendorf
+            </Link>
+            <Link href={"/arzt-ohne-termin-winterthur" as string} className="hover:text-primary-400 transition-colors">
+              Akutsprechstunde Winterthur
+            </Link>
+            <Link href={"/hausarzt-wald-zh" as string} className="hover:text-primary-400 transition-colors">
+              Hausarzt Wald ZH (Praxis Felsenau)
             </Link>
             <Link href={"/eisenzentrum-zuerich" as string} className="hover:text-primary-400 transition-colors">
               Eisenzentrum Zürich & Dübendorf
@@ -124,6 +130,15 @@ export default function Footer() {
             <Link href={"/hausarzt-zuerich-seefeld" as string} className="hover:text-primary-400 transition-colors">
               Hausarzt Zürich Seefeld
             </Link>
+            <Link href={"/prp-haare-zuerich" as string} className="hover:text-primary-400 transition-colors">
+              PRP Haarbehandlung Zürich
+            </Link>
+            <Link href={"/gesichtsreinigung-zuerich" as string} className="hover:text-primary-400 transition-colors">
+              Professionelle Gesichtsreinigung Zürich
+            </Link>
+            <Link href={"/gesichtsverjuengung-anti-aging-zuerich" as string} className="hover:text-primary-400 transition-colors">
+              Gesichtsverjüngung &amp; Anti-Aging Zürich
+            </Link>
           </div>
         </div>
       </div>
@@ -131,11 +146,11 @@ export default function Footer() {
       <div className="border-t border-gray-800">
         <div className="container-wide py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-300">
           <p className="flex items-center gap-3 flex-wrap">
-            <a href="https://jerumed-nexus.ch" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Designed by Jerumed Nexus</a>
+            <a href="https://jerumed-nexus.ch" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" title="Praxis-IT & IT-Support Schweiz">Praxis-IT: Jerumed Nexus</a>
             <span>·</span>
             <a href="https://spitex-jerumed.ch" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Spitex Jerumed</a>
             <span>·</span>
-            <a href="https://www.jerumed.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Jerumed Shop</a>
+            <a href="https://jerumed.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Jerumed Shop</a>
           </p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="py-2 hover:text-white transition-colors">{t("privacy")}</Link>
