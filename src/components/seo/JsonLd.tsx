@@ -17,11 +17,26 @@ const BASE_URL = "https://praxen-jerumed.ch";
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "MedicalOrganization",
+  "@id": `${BASE_URL}/#organization`,
+  mainEntityOfPage: BASE_URL,
   name: "Praxen Jerumed",
+  alternateName: ["Jerumed Praxen", "Jerumed AG", "Praxengruppe Jerumed"],
   url: BASE_URL,
-  logo: `${BASE_URL}/praxen-jerumed.png`,
+  logo: `${BASE_URL}/praxen-jerumed.webp`,
   description:
-    "Praxen Jerumed ist ein Netzwerk von Fachpraxen in der Schweiz – Hausarztmedizin, ästhetische Medizin, Labor und mehr.",
+    "Praxen Jerumed ist ein führendes Schweizer Ärztenetzwerk – Hausarztpraxen in Zürich, Dübendorf, Winterthur, Wald & Zug. Walk-in mit Akutsprechstunde, Eisenzentrum, Kardiologie, Urologie & Ästhetik.",
+  medicalSpecialty: [
+    "GeneralPractice",
+    "Emergency",
+    "Urology",
+    "Cardiovascular",
+    "CommunityHealth",
+  ],
+  areaServed: [
+    { "@type": "Country", name: "Switzerland" },
+    { "@type": "AdministrativeArea", name: "Kanton Zürich" },
+    { "@type": "AdministrativeArea", name: "Kanton Zug" },
+  ],
   address: {
     "@type": "PostalAddress",
     addressCountry: "CH",
@@ -31,24 +46,39 @@ export const organizationSchema = {
     "@type": "ContactPoint",
     telephone: "+41-44-244-09-90",
     contactType: "customer service",
-    availableLanguage: ["German", "English", "Arabic"],
+    availableLanguage: ["German", "English", "Arabic", "Spanish", "French", "Romanian"],
   },
-  sameAs: ["https://praxen-jerumed.ch"],
+  sameAs: [
+    "https://praxen-jerumed.ch",
+    "https://praxis-altstetten.ch/",
+    "https://praxis-seefeld.ch/",
+    "https://hausarztpraxis-duebendorf.ch/",
+    "https://hausarztpraxis-winterthur.ch/",
+    "https://spitex-jerumed.ch/",
+    "https://www.med-esthec.ch/",
+    "https://jerumed.com",
+    "https://jerumed-nexus.ch/",
+    "https://praxis-felsenau.ch/",
+    "https://swissurohealth.ch/",
+  ],
 };
 
 /** LocalBusiness / MedicalClinic schema for a single clinic. */
-export function clinicSchema(clinic: {
-  name: string;
-  slug: string;
-  description: string;
-  address: string;
-  city: string;
-  zip: string;
-  phone: string;
-  email: string;
-  coordinates: { lat: number; lng: number };
-  openingHours: { day: string; open: string; close: string; isClosed?: boolean }[];
-}) {
+export function clinicSchema(
+  clinic: {
+    name: string;
+    slug: string;
+    description: string;
+    address: string;
+    city: string;
+    zip: string;
+    phone: string;
+    email: string;
+    coordinates: { lat: number; lng: number };
+    openingHours: { day: string; open: string; close: string; isClosed?: boolean }[];
+  },
+  locale: string = "de"
+) {
   const hours = clinic.openingHours
     .filter((h) => !h.isClosed && h.open && h.close)
     .map((h) => `${h.day.slice(0, 2)} ${h.open}-${h.close}`);
@@ -56,12 +86,17 @@ export function clinicSchema(clinic: {
   return {
     "@context": "https://schema.org",
     "@type": "MedicalClinic",
+    "@id": `${BASE_URL}/${locale}/clinics/${clinic.slug}#clinic`,
     name: clinic.name,
-    url: `${BASE_URL}/de/clinics/${clinic.slug}`,
+    url: `${BASE_URL}/${locale}/clinics/${clinic.slug}`,
     description: clinic.description,
     telephone: clinic.phone,
     email: clinic.email,
-    image: `${BASE_URL}/praxen-jerumed.png`,
+    image: `${BASE_URL}/praxen-jerumed.webp`,
+    isAcceptingNewPatients: true,
+    currenciesAccepted: "CHF",
+    paymentAccepted: "KVG Grundversicherung, Zusatzversicherung, TWINT, Kreditkarte, Bar",
+    priceRange: "$$",
     address: {
       "@type": "PostalAddress",
       streetAddress: clinic.address,
@@ -75,51 +110,144 @@ export function clinicSchema(clinic: {
       longitude: clinic.coordinates.lng,
     },
     openingHours: hours,
-    parentOrganization: { "@type": "MedicalOrganization", name: "Praxen Jerumed" },
+    parentOrganization: {
+      "@type": "MedicalOrganization",
+      "@id": `${BASE_URL}/#organization`,
+      name: "Praxen Jerumed",
+    },
   };
 }
 
 /** MedicalProcedure schema for a single service. */
-export function serviceSchema(service: {
-  name: string;
-  slug: string;
-  longDescription: string;
-  features: string[];
-}) {
+export function serviceSchema(
+  service: {
+    name: string;
+    slug: string;
+    longDescription: string;
+    features: string[];
+  },
+  locale: string = "de"
+) {
   return {
     "@context": "https://schema.org",
     "@type": "MedicalProcedure",
+    "@id": `${BASE_URL}/${locale}/services/${service.slug}#procedure`,
     name: service.name,
-    url: `${BASE_URL}/de/services/${service.slug}`,
+    url: `${BASE_URL}/${locale}/services/${service.slug}`,
     description: service.longDescription,
     howPerformed: service.features.join(", "),
-    provider: { "@type": "MedicalOrganization", name: "Praxen Jerumed" },
+    provider: {
+      "@type": "MedicalOrganization",
+      "@id": `${BASE_URL}/#organization`,
+      name: "Praxen Jerumed",
+    },
+    ...(service.slug === "fahreignung"
+      ? {
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "Verkehrsmedizinische Untersuchungen & Fahreignung (Stufen 1–3)",
+            itemListElement: [
+              {
+                "@type": "Offer",
+                name: "Verkehrsmedizinische Untersuchung Stufe 1",
+                description:
+                  "Gesetzlich vorgeschriebene verkehrsmedizinische Kontrolluntersuchung alle 2 Jahre für Senioren ab 75 Jahren (Kat. A, A1, B, B1, F, G, M) gemäss SVG.",
+                category: "Verkehrsmedizin",
+                url: `${BASE_URL}/${locale}/services/${service.slug}`,
+                priceCurrency: "CHF",
+              },
+              {
+                "@type": "Offer",
+                name: "Verkehrsmedizinische Untersuchung Stufe 2",
+                description:
+                  "Periodische verkehrsmedizinische Eignungsprüfung der 2. medizinischen Gruppe für Berufschauffeure (LKW Kat. C/C1, Bus Kat. D/D1, Taxi BPT, Ambulanz) gemäss SVG.",
+                category: "Verkehrsmedizin",
+                url: `${BASE_URL}/${locale}/services/${service.slug}`,
+                priceCurrency: "CHF",
+              },
+              {
+                "@type": "Offer",
+                name: "Verkehrsmedizinische Untersuchung Stufe 3",
+                description:
+                  "Spezialisierte verkehrsmedizinische Abklärung bei Vorerkrankungen (Herz, Diabetes, Schlaganfall, Epilepsie) und behördliche Auflagen nach Führerausweisentzug.",
+                category: "Verkehrsmedizin",
+                url: `${BASE_URL}/${locale}/services/${service.slug}`,
+                priceCurrency: "CHF",
+              },
+              {
+                "@type": "Offer",
+                name: "Fahreignungsuntersuchung",
+                description:
+                  "Amtlich anerkannte Beurteilung der Fahreignung nach den Richtlinien des Strassenverkehrsamtes (StVA) und der Schweizerischen Gesellschaft für Rechtsmedizin (SGRM).",
+                category: "Verkehrsmedizin",
+                url: `${BASE_URL}/${locale}/services/${service.slug}`,
+                priceCurrency: "CHF",
+              },
+              {
+                "@type": "Offer",
+                name: "Strassenverkehrsuntersuchung",
+                description:
+                  "Behördliche Kontrolluntersuchung für das Strassenverkehrsamt (StVA Zürich & Schweiz) mit Sehtest, Hörtest, kognitiver Prüfung und Attestausstellung.",
+                category: "Verkehrsmedizin",
+                url: `${BASE_URL}/${locale}/services/${service.slug}`,
+                priceCurrency: "CHF",
+              },
+              {
+                "@type": "Offer",
+                name: "Ärztliche Untersuchung für den Führerausweis",
+                description:
+                  "Offizielle ärztliche Eignungsuntersuchung zur Erteilung, Verlängerung oder Wiedererteilung des Führerausweises bei anerkannten Vertrauensärzten (Dr. Abuawad & Frau Dr. Rodrigues).",
+                category: "Verkehrsmedizin",
+                url: `${BASE_URL}/${locale}/services/${service.slug}`,
+                priceCurrency: "CHF",
+              },
+            ],
+          },
+        }
+      : {}),
   };
 }
 
 /** Person schema for a doctor profile. */
-export function doctorSchema(doctor: {
-  name: string;
-  slug: string;
-  title: string;
-  specialty: string;
-  bio: string;
-  image: string;
-  email: string;
-  phone: string;
-}) {
+export function doctorSchema(
+  doctor: {
+    name: string;
+    slug: string;
+    title: string;
+    specialty: string;
+    bio: string;
+    image: string;
+    email: string;
+    phone: string;
+    languages?: string[];
+  },
+  locale: string = "de",
+  overrides?: {
+    title?: string;
+    specialty?: string;
+    bio?: string;
+    languages?: string[];
+  }
+) {
   return {
     "@context": "https://schema.org",
     "@type": "Physician",
+    "@id": `${BASE_URL}/${locale}/team/${doctor.slug}#physician`,
     name: doctor.name,
-    url: `${BASE_URL}/de/team/${doctor.slug}`,
-    jobTitle: doctor.title,
-    medicalSpecialty: doctor.specialty,
-    description: doctor.bio,
+    url: `${BASE_URL}/${locale}/team/${doctor.slug}`,
+    jobTitle: overrides?.title || doctor.title,
+    medicalSpecialty: overrides?.specialty || doctor.specialty,
+    description: overrides?.bio || doctor.bio,
     image: doctor.image,
     email: doctor.email,
     telephone: doctor.phone,
-    worksFor: { "@type": "MedicalOrganization", name: "Praxen Jerumed" },
+    knowsLanguage: overrides?.languages ?? doctor.languages ?? ["German"],
+    isAcceptingNewPatients: true,
+    worksFor: {
+      "@type": "MedicalOrganization",
+      "@id": `${BASE_URL}/#organization`,
+      name: "Praxen Jerumed",
+    },
   };
 }
 
@@ -131,11 +259,28 @@ export function breadcrumbSchema(
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${BASE_URL}/${locale}${crumbs[crumbs.length - 1]?.path || ""}#breadcrumb`,
     itemListElement: crumbs.map((crumb, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: crumb.name,
       item: `${BASE_URL}/${locale}${crumb.path}`,
+    })),
+  };
+}
+
+/** FAQPage schema for rich snippet accordions in Google SERP. */
+export function faqPageSchema(faqs: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
     })),
   };
 }

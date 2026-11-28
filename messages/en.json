@@ -11,14 +11,19 @@
     "contact": "Contact",
     "bookAppointment": "Book Appointment",
     "allClinics": "All Clinics",
-    "allServices": "All Services"
+    "allServices": "All Services",
+    "prpHair": "PRP Hair Treatment",
+    "facialCleansing": "Facial Cleansing",
+    "facialRejuvenation": "Facial Rejuvenation & Anti-Aging",
+    "ironCentre": "Iron Centre",
+    "earCleaning": "Ear Cleaning & Irrigation"
   },
   "home": {
     "hero": {
-      "badge": "Your Health Partner in Switzerland",
-      "title": "Praxen Jerumed – Your Family Doctor Network in",
-      "titleHighlight": "Zurich, Dübendorf, Winterthur & Wald",
-      "subtitle": "Praxen Jerumed is a network of specialized medical practices distinguished by high quality, trust, and patient-centered care.",
+      "badge": "Your Swiss Healthcare Network & Walk-In Clinics",
+      "title": "Praxen Jerumed – Family Doctors, Walk-In Clinics & Iron Centre in",
+      "titleHighlight": "Zurich, Dübendorf, Winterthur, Wald & Zug",
+      "subtitle": "Comprehensive primary healthcare, walk-in urgent care without appointment, specialized Iron Centre, cardiology, urology & aesthetics. English-speaking FMH doctors welcome new patients.",
       "ctaPrimary": "Book Appointment",
       "ctaSecondary": "Explore Our Clinics"
     },
@@ -69,7 +74,7 @@
     },
     "team": {
       "badge": "Our Team",
-      "title": "Our Medical Team: Dr. Awad Abuawad,",
+      "title": "Our Medical Team: Dipl. Arzt Awad Abuawad,",
       "titleHighlight": "Dr. Fedi Farah & Further Specialists",
       "subtitle": "Experienced physicians and specialists who are passionate about your health.",
       "cta": "Meet Our Team"
@@ -349,7 +354,8 @@
       "pharmacy": "Pharmacy",
       "preventive": "Preventive",
       "emergency": "Emergency",
-      "longevity": "Longevity"
+      "longevity": "Longevity",
+      "urology": "Urology"
     },
     "cta": {
       "title": "Can't find what you need?",
@@ -443,64 +449,77 @@
         ]
       },
       "emergency": {
-        "name": "Emergency Care",
-        "shortDescription": "Walk-in emergency care for acute illnesses without long waiting times.",
-        "longDescription": "Our practices offer emergency care for acute illnesses. Our experienced team handles a wide range of emergencies with professionalism and care.",
+        "name": "Walk-in & Emergency (No Appointment)",
+        "shortDescription": "Doctor without appointment in Dübendorf, Altstetten & Winterthur – fast walk-in urgent care.",
+        "longDescription": "Need to see a doctor quickly without an appointment? Our walk-in practices in Dübendorf, Zurich Altstetten, and Winterthur provide prompt treatment for acute illnesses, wound dressing, infections, and minor injuries without long waiting times.",
         "features": [
-          "Walk-in Emergency",
-          "Wound Care",
-          "Acute Illnesses",
-          "Minor Injuries"
+          "Doctor Without Appointment",
+          "Walk-in Clinic Dübendorf & Zurich",
+          "Wound Care & Stitches",
+          "Acute Illnesses & Infections",
+          "On-Site Rapid Lab"
         ]
       },
       "ironTherapy": {
-        "name": "Iron Deficiency Therapy",
-        "shortDescription": "Specialized iron infusions for fatigue and iron deficiency – quick and effective.",
-        "longDescription": "Our iron infusion therapy treats fatigue and exhaustion caused by iron deficiency. Under medical supervision, you receive an effective intravenous iron treatment.",
+        "name": "Iron Centre & Iron Infusions",
+        "shortDescription": "Specialized Iron Centre in Zurich, Dübendorf & Seefeld – fast iron infusions for fatigue and iron deficiency.",
+        "longDescription": "The Praxen Jerumed Iron Centre is your primary destination for comprehensive diagnosis and intravenous iron therapy (Ferinject) in Zurich Altstetten, Dübendorf, and Seefeld. Fast lab results and effective treatment for chronic exhaustion, covered by Swiss health insurance (KVG).",
         "features": [
-          "Iron Infusions",
-          "Blood Test",
-          "Fatigue Treatment",
-          "Follow-up Care"
+          "Iron Centre Zurich & Dübendorf",
+          "Medical Iron Infusion (Ferinject)",
+          "Ferritin Same-Day Lab Analysis",
+          "Chronic Fatigue Treatment",
+          "Swiss Health Insurance (KVG) Covered"
         ]
       },
       "earCleaning": {
-        "name": "Ear Irrigation",
-        "shortDescription": "Professional ear cleaning by experienced specialists.",
-        "longDescription": "Our professional ear irrigation removes cerumen plugs and restores optimal hearing function – quickly, safely, and painlessly.",
+        "name": "Professional Ear Wax Removal & Ear Cleaning",
+        "shortDescription": "Gentle ear irrigation and professional cerumen removal in Zurich, Dübendorf, and Altstetten (Ear Wax Removal Zurich).",
+        "longDescription": "Suffering from a blocked ear or reduced hearing? Our clinics in Dübendorf and Altstetten provide professional ear cleaning and gentle ear irrigation (ear syringing & wax removal) – fast, painless, and performed to the highest medical hygiene standards.",
         "features": [
-          "Cerumen Removal",
-          "Painless",
-          "Short Treatment Time",
-          "Follow-up Check"
+          "Ear Wax Removal Zurich",
+          "Gentle Ear Irrigation & Cleaning",
+          "Instant Relief for Blocked Ears",
+          "Painless & Safe",
+          "For Adults & Children"
+        ]
+      },
+      "urology": {
+        "name": "Urology & Men's Health",
+        "shortDescription": "Specialized urological care in Dübendorf & Zug – UroHealth Center led by Dr. med. Jamil Alsaaydeh.",
+        "longDescription": "Our Urology Center (UroHealth), led by Dr. med. Jamil Alsaaydeh, provides state-of-the-art diagnostics and treatment for prostate conditions, kidney stones, bladder health, pediatric urology, and men's health across Dübendorf, Zurich, and Zug.",
+        "features": [
+          "Urological Check-up & Prevention",
+          "Prostate Care & Diagnostics",
+          "Kidney Stone Treatment",
+          "Bladder & Pelvic Health",
+          "Pediatric Urology",
+          "Men's Health"
         ]
       },
       "drivingFitness": {
         "name": "Driving Fitness Assessment",
-        "shortDescription": "Medical assessment of driving fitness according to Swiss legal requirements.",
-        "longDescription": "We conduct medical driving fitness assessments according to the requirements of the Road Traffic Office – reliably and on time.",
+        "shortDescription": "Official medical evaluation of driving fitness for the Swiss Road Traffic Office (StVA).",
+        "longDescription": "We conduct medical driving fitness assessments according to the requirements of the Road Traffic Office (StVA Zurich & Switzerland) for all levels – reliably and efficiently.",
         "features": [
-          "Vision Test",
-          "Reaction Test",
-          "Medical Certificate",
-          "Road Traffic Office Compliant"
+          "Vision & Reaction Test",
+          "Official Medical Certificate",
+          "Road Traffic Office Compliant",
+          "Levels 1, 2 and Senior Drivers"
         ]
       },
       "naturalMedicineLongevity": {
         "name": "Natural Medicine & Longevity",
-        "shortDescription": "Preventive vitality therapies for longevity – IV infusions, NAD+, ozone therapy, peptides, red light, PEMF and hormone optimisation.",
-        "longDescription": "Our Longevity and Natural Medicine programme combines evidence-based preventive medicine with modern vitality therapies. We offer: high-dose Vitamin C infusions, NAD+ infusions, Glutathione, amino acids, vitamin shots (B12, D3, B-complex), Ozone Autohemotherapy, PRP Autologous Blood Therapy, Peptide Therapy, Red Light Therapy, PEMF Therapy, and micronutrient therapy. We also offer specialised programmes for stress & burnout, Long-Covid, hormone optimisation, and individual nutritional and lifestyle coaching.",
+        "shortDescription": "Preventive vitality therapies for longevity – IV infusions, NAD+, peptides, red light, PEMF, and hormone optimisation.",
+        "longDescription": "Our Longevity and Natural Medicine programme combines evidence-based preventive medicine with modern vitality therapies: high-dose Vitamin C infusions, NAD+ infusions, Glutathione drips, peptide therapy, ozone therapy, PRP, red light, and PEMF therapy for healthy aging.",
         "features": [
-          "NAD+ Infusions",
+          "NAD+ & Glutathione IV Infusions",
+          "Peptide Therapy Switzerland",
           "Ozone Autohemotherapy",
           "High-Dose Vitamin C",
-          "PRP Autologous Blood Therapy",
-          "Peptide Therapy",
-          "Red Light Therapy",
-          "PEMF Therapy",
-          "Hormone Optimisation",
-          "Burnout & Stress Medicine",
-          "Long-Covid Therapy"
+          "PRP Regenerative Therapy",
+          "Red Light & PEMF Therapy",
+          "Hormone Optimisation & Longevity"
         ]
       }
     },
@@ -586,7 +605,7 @@
       "duebendorf": "A modern general practice in Dübendorf providing family medicine, emergency treatments, and preventive care.",
       "altstetten": "Comprehensive primary care in Zürich Altstetten with extended services including X-ray and in-house pharmacy.",
       "winterthur": "Quality family medicine in the heart of Winterthur, offering personalized healthcare with modern diagnostics.",
-      "wald": "A community-focused family practice in Wald, providing accessible healthcare in a caring environment.",
+      "wald": "Praxis Felsenau in Wald ZH – Comprehensive primary care, urgent care by appointment, in-house lab & KVG coverage.",
       "medesthec": "Premium medical aesthetics and beauty treatments in Zürich, combining science with artistry for natural results.",
       "beauty-altstetten": "Aesthetic and beauty center in Zürich Altstetten, offering a wide range of cosmetic and rejuvenation treatments.",
       "naturheilmedizin": "Holistic natural medicine center offering complementary therapies and integrative healthcare approaches.",
@@ -598,7 +617,7 @@
       "duebendorf": "Our clinic in Dübendorf combines years of medical experience with modern technology. We specialize in family medicine and offer a broad range of services – from routine examinations to emergency care.",
       "altstetten": "In the vibrant Altstetten neighbourhood, we offer comprehensive primary care with extended diagnostic capabilities. Our on-site pharmacy and X-ray equipment enable fast and efficient patient care.",
       "winterthur": "Our clinic in Winterthur provides high-quality family medicine in a warm, professional environment. We place great emphasis on long-term patient relationships and individually tailored care.",
-      "wald": "Praxis Felsenau in Wald takes a personal approach to healthcare in a relaxed, community-oriented atmosphere. Our team focuses on prevention and the well-being of every individual patient.",
+      "wald": "Praxis Felsenau at Rosenthalstrasse 7a in Wald ZH provides trusted family healthcare for the entire Zurich Oberland. Led by Dipl. Arzt Awad Abuawad and Dr. med. (RO) Saskia Rodriguez, our clinic combines state-of-the-art diagnostic facilities (in-house lab, ECG) with warm, personalized medical care.",
       "medesthec": "MedEsthec is our premium centre for aesthetic medicine, offering cutting-edge treatments for beauty and rejuvenation. Our specialist team combines medical expertise with an artistic eye for natural, refined results.",
       "beauty-altstetten": "Our beauty clinic in Altstetten offers an extensive portfolio of aesthetic treatments in a luxurious, relaxed atmosphere – from non-invasive skin treatments to advanced cosmetic procedures.",
       "naturheilmedizin": "Our natural medicine centre combines traditional healing methods with modern medical knowledge. We offer a comprehensive range of complementary therapies to support natural self-healing and holistic health promotion.",
@@ -799,7 +818,7 @@
     "kassar": {
       "title": "Specialist Cardiology FMH\nSpecialist General Internal Medicine FMH",
       "specialty": "General Medicine",
-      "bio": "Dr. Kassar will soon join our team. Biography and further details to follow."
+      "bio": "PD Dr. med. Mohammad Kassar is a renowned specialist in cardiology FMH and general internal medicine FMH. At Hausarztpraxis Altstetten, he provides expert care for cardiovascular diseases, hypertension, and comprehensive primary medicine (German, Arabic, English)."
     },
     "zahran": {
       "title": "Specialist in General Medicine (Teaching Physician)",

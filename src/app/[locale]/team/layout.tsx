@@ -11,6 +11,25 @@ export const generateMetadata = createLayoutMetadata("/team", {
   },
 });
 
-export default function TeamLayout({ children }: { children: React.ReactNode }) {
-  return children;
+import { JsonLd, breadcrumbSchema } from "@/components/seo/JsonLd";
+
+export default async function TeamLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbSchema(locale, [
+          { name: "Home", path: "" },
+          { name: "Team", path: "/team" },
+        ])}
+      />
+      {children}
+    </>
+  );
 }

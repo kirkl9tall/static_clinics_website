@@ -15,7 +15,7 @@ export function createLayoutMetadata(path: string, translations: LocaleMeta) {
     return createMetadata(m.title, m.description, path, locale);
   };
 }
-const SITE_NAME = "Praxen Jerumed";
+const SITE_NAME = "Jerumed";
 const OG_IMAGE = `${BASE_URL}/praxen-jerumed.png`;
 
 export function createMetadata(
@@ -29,7 +29,7 @@ export function createMetadata(
   const altUrl = `${BASE_URL}/${altLocale}${path}`;
 
   return {
-    // Bare title: the locale layout's template appends " | Praxen Jerumed" once.
+    // Bare title: the locale layout's template appends " | Jerumed" once.
     // The template is repeated here so nested pages (e.g. /team/[slug]) keep the
     // suffix instead of falling back to a bare title.
     title: {
@@ -40,10 +40,10 @@ export function createMetadata(
     openGraph: {
       type: "website",
       url,
-      siteName: SITE_NAME,
+      siteName: "Praxen Jerumed",
       title: `${title} | ${SITE_NAME}`,
       description,
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: SITE_NAME }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Praxen Jerumed" }],
       locale: locale === "de" ? "de_CH" : "en_US",
     },
     twitter: {
@@ -53,10 +53,12 @@ export function createMetadata(
       images: [OG_IMAGE],
     },
     alternates: {
-      canonical: url,
+      canonical: `${BASE_URL}/${locale}${path}`,
       languages: {
-        [locale === "de" ? "de-CH" : "en"]: url,
-        [altLocale === "de" ? "de-CH" : "en"]: altUrl,
+        de: `${BASE_URL}/de${path}`,
+        "de-CH": `${BASE_URL}/de${path}`,
+        en: `${BASE_URL}/en${path}`,
+        "x-default": `${BASE_URL}/de${path}`,
       },
     },
   };

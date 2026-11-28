@@ -4,4 +4,5 @@ export const routing = defineRouting({
   locales: ["en", "de"],
   defaultLocale: "de",
   localePrefix: "always",
+  alternateLinks: false,
 });

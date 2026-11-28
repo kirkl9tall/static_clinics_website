@@ -1,5 +1,3 @@
-"use client";
-
 import { Link } from "@/navigation";
 import ScrollReveal from "@/components/shared/scroll-reveal";
 import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
@@ -30,7 +28,7 @@ export default function ContactSection() {
                 <Phone className="w-6 h-6 text-white" />
               </div>
               <div>
-                <p className="text-sm text-primary-200">{t("callUs")}</p>
+                <p className="text-sm text-blue-50 font-medium">{t("callUs")}</p>
                 <p className="text-white font-semibold">044 244 09 90</p>
               </div>
             </a>
@@ -39,7 +37,7 @@ export default function ContactSection() {
                 <Mail className="w-6 h-6 text-white" />
               </div>
               <div>
-                <p className="text-sm text-primary-200">{t("emailUs")}</p>
+                <p className="text-sm text-blue-50 font-medium">{t("emailUs")}</p>
                 <p className="text-white font-semibold">jerumed@hin.ch</p>
               </div>
             </a>
@@ -48,7 +46,7 @@ export default function ContactSection() {
                 <MapPin className="w-6 h-6 text-white" />
               </div>
               <div>
-                <p className="text-sm text-primary-200">{t("visitUs")}</p>
+                <p className="text-sm text-blue-50 font-medium">{t("visitUs")}</p>
                 <p className="text-white font-semibold">{t("locations")}</p>
               </div>
             </div>

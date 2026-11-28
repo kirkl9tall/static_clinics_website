@@ -5,7 +5,6 @@ import ScrollReveal from "@/components/shared/scroll-reveal";
 import SectionHeader from "@/components/shared/section-header";
 import { faqs, faqCategories } from "@/data/faqs";
 import { ChevronDown } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 
@@ -32,9 +31,9 @@ export default function FAQSection() {
             <button
               onClick={() => setActiveCategory("all")}
               className={cn(
-                "px-4 py-2 text-sm font-medium rounded-xl transition-colors",
+                "px-4 py-2.5 min-h-[44px] text-sm font-semibold rounded-xl transition-colors",
                 activeCategory === "all"
-                  ? "bg-primary-500 text-white"
+                  ? "bg-primary-600 text-white"
                   : "bg-gray-100 dark:bg-gray-800 text-text-secondary dark:text-text-dark-secondary hover:bg-gray-200 dark:hover:bg-gray-700"
               )}
             >
@@ -45,9 +44,9 @@ export default function FAQSection() {
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
                 className={cn(
-                  "px-4 py-2 text-sm font-medium rounded-xl transition-colors capitalize",
+                  "px-4 py-2.5 min-h-[44px] text-sm font-semibold rounded-xl transition-colors capitalize",
                   activeCategory === cat
-                    ? "bg-primary-500 text-white"
+                    ? "bg-primary-600 text-white"
                     : "bg-gray-100 dark:bg-gray-800 text-text-secondary dark:text-text-dark-secondary hover:bg-gray-200 dark:hover:bg-gray-700"
                 )}
               >
@@ -63,25 +62,17 @@ export default function FAQSection() {
               <div className="border border-border-light dark:border-border-dark rounded-2xl overflow-hidden">
                 <button
                   onClick={() => setOpenId(openId === faq.id ? null : faq.id)}
+                  aria-expanded={openId === faq.id}
                   className="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
                 >
                   <span className="font-medium text-text-primary dark:text-text-dark-primary pr-4">{t(`items.${faq.id}.question` as Parameters<typeof t>[0])}</span>
                   <ChevronDown className={cn("w-5 h-5 text-text-muted flex-shrink-0 transition-transform duration-200", openId === faq.id && "rotate-180")} />
                 </button>
-                <AnimatePresence>
-                  {openId === faq.id && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <div className="px-5 pb-5 text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed">
-                        {t(`items.${faq.id}.answer` as Parameters<typeof t>[0])}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {openId === faq.id && (
+                  <div className="px-5 pb-5 text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed animate-fade-in">
+                    {t(`items.${faq.id}.answer` as Parameters<typeof t>[0])}
+                  </div>
+                )}
               </div>
             </ScrollReveal>
           ))}

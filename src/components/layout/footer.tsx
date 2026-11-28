@@ -19,7 +19,7 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <Link href="/" className="inline-flex mb-6">
               <Image
-                src="/praxen-jerumed.png"
+                src="/praxen-jerumed.webp"
                 alt={tc("brandAlt")}
                 width={180}
                 height={54}
@@ -46,7 +46,7 @@ export default function Footer() {
             <ul className="space-y-3">
               {clinics.slice(0, 7).map((clinic) => (
                 <li key={clinic.id}>
-                  <Link href={`/clinics/${clinic.slug}` as "/clinics/[slug]"} className="text-sm hover:text-primary-400 transition-colors inline-flex items-center gap-1 group">
+                  <Link href={`/clinics/${clinic.slug}` as "/clinics/[slug]"} className="text-sm text-gray-300 hover:text-primary-400 transition-colors inline-flex items-center gap-1 group py-1">
                     {clinic.shortName}
                     {clinic.isComingSoon && <span className="text-[10px] px-1.5 py-0.5 bg-emerald-500/20 text-emerald-400 rounded-full">Soon</span>}
                     <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -67,7 +67,7 @@ export default function Footer() {
                 { key: "contact", href: "/contact" },
               ] as const).map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm hover:text-primary-400 transition-colors">
+                  <Link href={link.href} className="text-sm text-gray-300 hover:text-primary-400 transition-colors py-1 inline-block">
                     {tNav(link.key)}
                   </Link>
                 </li>
@@ -89,7 +89,8 @@ export default function Footer() {
               <input
                 type="email"
                 placeholder={t("newsletter.placeholder")}
-                className="flex-1 px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-primary-500 transition-colors"
+                aria-label={t("newsletter.placeholder")}
+                className="flex-1 px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-sm text-white placeholder:text-gray-400 focus:outline-none focus:border-primary-500 transition-colors"
               />
               <button type="submit" className="px-4 py-2.5 gradient-primary text-white text-sm font-medium rounded-xl hover:shadow-lg hover:shadow-primary-500/25 transition-all">
                 {t("newsletter.subscribe")}
@@ -99,12 +100,62 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* Regional Practice Hubs & Specialized Care Links */}
+      <div className="border-t border-gray-900 bg-gray-950/80 py-6">
+        <div className="container-wide">
+          <p className="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-3">
+            Schwerpunkte & Standorte
+          </p>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-gray-400">
+            <Link href={"/hausarzt-zuerich-altstetten" as string} className="hover:text-primary-400 transition-colors">
+              Hausarzt Zürich Altstetten
+            </Link>
+            <Link href={"/arzt-ohne-termin-duebendorf" as string} className="hover:text-primary-400 transition-colors">
+              Akutsprechstunde Dübendorf
+            </Link>
+            <Link href={"/arzt-ohne-termin-winterthur" as string} className="hover:text-primary-400 transition-colors">
+              Akutsprechstunde Winterthur
+            </Link>
+            <Link href={"/hausarzt-wald-zh" as string} className="hover:text-primary-400 transition-colors">
+              Hausarzt Wald ZH (Praxis Felsenau)
+            </Link>
+            <Link href={"/eisenzentrum-zuerich" as string} className="hover:text-primary-400 transition-colors">
+              Eisenzentrum Zürich & Dübendorf
+            </Link>
+            <Link href={"/ohrenreinigung-zuerich" as string} className="hover:text-primary-400 transition-colors">
+              Ohrenreinigung & Ohrenspülung (Ear Wax Removal)
+            </Link>
+            <Link href={"/urologie-duebendorf-zug" as string} className="hover:text-primary-400 transition-colors">
+              Urologie Dübendorf & Zug
+            </Link>
+            <Link href={"/hausarzt-zuerich-seefeld" as string} className="hover:text-primary-400 transition-colors">
+              Hausarzt Zürich Seefeld
+            </Link>
+            <Link href={"/prp-haare-zuerich" as string} className="hover:text-primary-400 transition-colors">
+              PRP Haarbehandlung Zürich
+            </Link>
+            <Link href={"/gesichtsreinigung-zuerich" as string} className="hover:text-primary-400 transition-colors">
+              Professionelle Gesichtsreinigung Zürich
+            </Link>
+            <Link href={"/gesichtsverjuengung-anti-aging-zuerich" as string} className="hover:text-primary-400 transition-colors">
+              Gesichtsverjüngung &amp; Anti-Aging Zürich
+            </Link>
+          </div>
+        </div>
+      </div>
+
       <div className="border-t border-gray-800">
-        <div className="container-wide py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500">
-          <p>Designed by Jerumed Nexus</p>
+        <div className="container-wide py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-300">
+          <p className="flex items-center gap-3 flex-wrap">
+            <a href="https://jerumed-nexus.ch" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" title="Praxis-IT & IT-Support Schweiz">Praxis-IT: Jerumed Nexus</a>
+            <span>·</span>
+            <a href="https://spitex-jerumed.ch" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Spitex Jerumed</a>
+            <span>·</span>
+            <a href="https://jerumed.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Jerumed Shop</a>
+          </p>
           <div className="flex items-center gap-6">
-            <Link href="/" className="hover:text-gray-300 transition-colors">{t("privacy")}</Link>
-            <Link href="/" className="hover:text-gray-300 transition-colors">{t("imprint")}</Link>
+            <Link href="/privacy" className="py-2 hover:text-white transition-colors">{t("privacy")}</Link>
+            <Link href="/imprint" className="py-2 hover:text-white transition-colors">{t("imprint")}</Link>
           </div>
         </div>
       </div>

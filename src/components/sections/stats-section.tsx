@@ -1,5 +1,3 @@
-"use client";
-
 import AnimatedCounter from "@/components/shared/animated-counter";
 import ScrollReveal from "@/components/shared/scroll-reveal";
 import { Building2, Users, HeartPulse, MapPin } from "lucide-react";
@@ -27,7 +25,7 @@ export default function StatsSection() {
                 <div className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2">
                   <AnimatedCounter end={stat.value} suffix={stat.suffix} />
                 </div>
-                <p className="text-sm text-blue-100 font-medium">{t(stat.labelKey as Parameters<typeof t>[0])}</p>
+                <p className="text-sm text-blue-50 font-semibold">{t(stat.labelKey as Parameters<typeof t>[0])}</p>
               </div>
             ))}
           </div>
