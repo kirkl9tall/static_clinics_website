@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Phone, ArrowRight, ExternalLink } from "lucide-react";
 import { Clinic } from "@/types";
+import { useTranslations } from "next-intl";
+import { useTerm } from "@/i18n/glossary";
 
 interface ClinicCardProps {
   clinic: Clinic;
@@ -10,6 +12,8 @@ interface ClinicCardProps {
 }
 
 export default function ClinicCard({ clinic, descriptionOverride }: ClinicCardProps) {
+  const tc = useTranslations("common");
+  const term = useTerm();
   return (
     <div className="group relative rounded-2xl border border-border-light dark:border-border-dark bg-white dark:bg-surface-dark-dim overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1">
       {/* Accent bar */}
@@ -70,12 +74,12 @@ export default function ClinicCard({ clinic, descriptionOverride }: ClinicCardPr
               key={service}
               className="px-2.5 py-1 text-[11px] font-medium rounded-full bg-primary-50 dark:bg-primary-500/10 text-primary-700 dark:text-primary-300"
             >
-              {service}
+              {term(service)}
             </span>
           ))}
           {clinic.services.length > 3 && (
             <span className="px-2.5 py-1 text-[11px] font-medium rounded-full bg-gray-100 dark:bg-white/10 text-text-muted dark:text-text-dark-muted">
-              +{clinic.services.length - 3} more
+              {tc("moreServices", { count: clinic.services.length - 3 })}
             </span>
           )}
         </div>
@@ -86,8 +90,8 @@ export default function ClinicCard({ clinic, descriptionOverride }: ClinicCardPr
             href={`/clinics/${clinic.slug}`}
             className="flex-1 flex items-center justify-center gap-2 py-3 text-sm font-semibold text-white gradient-primary rounded-xl hover:shadow-lg hover:shadow-primary-500/20 transition-all min-h-[44px]"
           >
-            <span aria-hidden="true">Learn More</span>
-            <span className="sr-only">Learn more about {clinic.name}</span>
+            <span aria-hidden="true">{tc("learnMore")}</span>
+            <span className="sr-only">{tc("learnMore")}: {clinic.name}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
           {clinic.website && clinic.website !== "#" && (
@@ -96,7 +100,7 @@ export default function ClinicCard({ clinic, descriptionOverride }: ClinicCardPr
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 px-3.5 py-3 text-sm font-semibold rounded-xl border border-border-light dark:border-border-dark text-text-secondary dark:text-text-dark-secondary hover:border-primary-300 dark:hover:border-primary-700 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-500/10 transition-all min-h-[44px]"
-              aria-label={`Visit ${clinic.name} website`}
+              aria-label={tc("visitWebsiteOf", { name: clinic.name })}
             >
               <ExternalLink className="w-4 h-4" />
             </a>

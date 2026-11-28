@@ -23,6 +23,7 @@ import { clinics } from "@/data/clinics";
 import { doctorProfiles } from "@/data/doctorProfiles";
 import { JsonLd, doctorSchema, breadcrumbSchema, faqPageSchema } from "@/components/seo/JsonLd";
 import { getTranslations } from "next-intl/server";
+import { translateTerm } from "@/i18n/glossary";
 
 export const dynamic = "force-dynamic";
 
@@ -293,6 +294,8 @@ export default async function DoctorPage({
 
   const t = await getTranslations("team.profile");
   const td = await getTranslations("doctors");
+  const tc = await getTranslations("common");
+  const term = (s: string) => translateTerm(s, locale);
 
   const titleMap: Record<string, string> = {
     abuawad: td("abuawad.title"),
@@ -402,7 +405,7 @@ export default async function DoctorPage({
                 {doctor.image ? (
                   <Image
                     src={doctor.image}
-                    alt={`Profilfoto – ${doctorName}, ${doctorTitle}`}
+                    alt={tc("profilePhoto", { name: `${doctorName}, ${doctorSpecialty}` })}
                     fill
                     className="object-cover object-top"
                     sizes="(max-width: 768px) 192px, 280px"
@@ -458,7 +461,7 @@ export default async function DoctorPage({
                     className="flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full bg-white dark:bg-surface-dark-dim border border-border-light dark:border-border-dark text-text-secondary dark:text-text-dark-secondary"
                   >
                     <Globe className="w-3 h-3 text-primary-500" />
-                    {lang}
+                    {term(lang)}
                   </span>
                 ))}
               </div>
@@ -557,7 +560,7 @@ export default async function DoctorPage({
                         className="flex items-center gap-2.5 text-sm text-text-secondary dark:text-text-dark-secondary"
                       >
                         <div className="w-2 h-2 rounded-full bg-primary-500 flex-shrink-0" />
-                        <span>{item}</span>
+                        <span>{term(item)}</span>
                       </div>
                     ))}
                   </div>
@@ -711,7 +714,7 @@ export default async function DoctorPage({
                     {d.image ? (
                       <Image
                         src={d.image}
-                        alt={`Profilfoto – ${d.name}`}
+                        alt={tc("profilePhoto", { name: d.name })}
                         fill
                         className="object-cover object-top"
                         sizes="48px"

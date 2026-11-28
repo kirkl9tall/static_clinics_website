@@ -6,6 +6,7 @@ import { routing } from "@/i18n/routing";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import Script from "next/script";
+import InsuranceTeaser from "@/components/layout/insurance-teaser";
 
 const BASE_URL = "https://praxen-jerumed.ch";
 const OG_IMAGE = `${BASE_URL}/praxen-jerumed.png`;
@@ -123,6 +124,7 @@ export default async function LocaleLayout({
       <body className="font-sans antialiased">
         <NextIntlClientProvider messages={messages}>
           <Navbar />
+          <InsuranceTeaser />
           <main role="main" className="min-h-screen">{children}</main>
           <Footer />
         </NextIntlClientProvider>

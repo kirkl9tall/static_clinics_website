@@ -10,6 +10,7 @@ const NetworkGrid = dynamic(() => import("@/components/sections/network-grid"));
 const ServicesPreview = dynamic(() => import("@/components/sections/services-preview"));
 const TeamPreview = dynamic(() => import("@/components/sections/team-preview"));
 const Testimonials = dynamic(() => import("@/components/sections/testimonials"));
+const InsurancePartner = dynamic(() => import("@/components/sections/insurance-partner"));
 const FAQSection = dynamic(() => import("@/components/sections/faq-section"));
 const ContactSection = dynamic(() => import("@/components/sections/contact-section"));
 
@@ -90,6 +91,7 @@ export default async function Home({ params }: { readonly params?: Promise<{ loc
       <ServicesPreview />
       <TeamPreview />
       <Testimonials />
+      <InsurancePartner />
       <FAQSection />
       <ContactSection />
     </>

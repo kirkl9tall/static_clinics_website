@@ -6,11 +6,13 @@ import { clinics } from "@/data/clinics";
 import { MapPin, ArrowUpRight, ExternalLink, Building2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
+import { useTerm } from "@/i18n/glossary";
 
 export default function NetworkGrid() {
   const t = useTranslations("home.network");
   const tc = useTranslations("common");
   const td = useTranslations("clinics.descriptions");
+  const term = useTerm();
 
   return (
     <section className="py-24 lg:py-32 bg-surface-dim dark:bg-surface-dark-dim">
@@ -75,7 +77,7 @@ export default function NetworkGrid() {
                   <div className="flex flex-wrap gap-1.5 mb-6">
                     {clinic.services.slice(0, 3).map((s) => (
                       <span key={s} className="px-2.5 py-1 text-[11px] font-medium bg-gray-100 dark:bg-gray-800 text-text-secondary dark:text-text-dark-secondary rounded-lg">
-                        {s}
+                        {term(s)}
                       </span>
                     ))}
                     {clinic.services.length > 3 && (
@@ -100,7 +102,7 @@ export default function NetworkGrid() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 px-3.5 py-3 text-xs font-semibold rounded-xl border border-border-light dark:border-border-dark text-text-secondary dark:text-text-dark-secondary hover:border-primary-300 dark:hover:border-primary-700 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-500/10 transition-all whitespace-nowrap min-h-[44px]"
-                        aria-label={`Website von ${clinic.name} besuchen`}
+                        aria-label={tc("visitWebsiteOf", { name: clinic.name })}
                       >
                         <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" /> Website
                       </a>

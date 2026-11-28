@@ -30,6 +30,7 @@ import {
   faqPageSchema,
 } from "@/components/seo/JsonLd";
 import { getTranslations } from "next-intl/server";
+import { translateTerm } from "@/i18n/glossary";
 
 export const dynamic = "force-dynamic";
 
@@ -294,6 +295,7 @@ export default async function ClinicPage({
 
   const t = await getTranslations("clinics");
   const tc = await getTranslations("common");
+  const term = (s: string) => translateTerm(s, locale);
 
   const description =
     profile?.tagline ?? t(`descriptions.${clinic.id}` as Parameters<typeof t>[0]);
@@ -479,7 +481,7 @@ export default async function ClinicPage({
                         style={{ borderColor: clinic.accentColor + "40" }}
                       >
                         <CheckCircle className="w-3.5 h-3.5" />
-                        {service}
+                        {term(service)}
                       </span>
                     ))}
                   </div>
@@ -590,7 +592,7 @@ export default async function ClinicPage({
                       className="flex justify-between items-center px-5 py-3 border-b border-border-light dark:border-border-dark last:border-0 odd:bg-surface-dim dark:odd:bg-surface-dark-dim"
                     >
                       <span className="text-sm font-medium text-text-secondary dark:text-text-dark-secondary w-28">
-                        {hours.day}
+                        {tc(`days.${hours.day}` as Parameters<typeof tc>[0])}
                       </span>
                       {hours.isClosed ? (
                         <span className="text-sm text-rose-500 font-medium">
@@ -713,7 +715,7 @@ export default async function ClinicPage({
                     {doctor.name}
                   </p>
                   <p className="text-xs text-text-muted dark:text-text-dark-muted mt-1">
-                    {doctor.specialty}
+                    {term(doctor.specialty)}
                   </p>
                   {(() => {
                     const avail = doctor.availability;

@@ -13,9 +13,11 @@ export default function middleware(request: NextRequest) {
   let req = request;
   if (forwardedHost) {
     const url = request.nextUrl.clone();
-    url.host = forwardedHost;
+    // Keep a port only if the forwarded host carries one (e.g. the Next dev
+    // server forwards "localhost:3000"); nginx sends the bare public host.
     url.protocol = forwardedProto;
-    url.port = "";
+    url.host = forwardedHost;
+    if (!forwardedHost.includes(":")) url.port = "";
     req = new NextRequest(url, request);
   }
 
@@ -24,7 +26,8 @@ export default function middleware(request: NextRequest) {
   // Strip any leaked internal port from redirect Location headers — only when
   // behind a reverse proxy. Locally (e.g. localhost:3000) the port is real and
   // must be preserved, otherwise redirects point at port 80 and 404.
-  const location = forwardedHost ? response.headers.get("location") : null;
+  const location =
+    forwardedHost && !forwardedHost.includes(":") ? response.headers.get("location") : null;
   if (location) {
     try {
       const loc = new URL(location);

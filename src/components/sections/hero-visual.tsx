@@ -12,6 +12,7 @@ import {
   Stethoscope, Heart, FlaskConical, Shield, ScanLine, Wind, Pill, Droplets, Siren, Sparkles,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { services } from "@/data/services";
 
 const iconMap: Record<string, React.ComponentType<any>> = {
@@ -24,8 +25,10 @@ const colorPalette = [
   "bg-indigo-500", "bg-teal-500", "bg-orange-500", "bg-fuchsia-500",
 ];
 
+const toServiceKey = (id: string) => id.replace(/-([a-z])/g, (_: string, c: string) => c.toUpperCase());
+
 const floatingCards = services.map((service, index) => ({
-  name: service.name,
+  key: toServiceKey(service.id),
   icon: iconMap[service.icon] || Stethoscope,
   color: colorPalette[index % colorPalette.length],
   index,
@@ -42,6 +45,7 @@ type CardProps = {
 };
 
 function FloatingCard({ card, baseAngle, rotation }: CardProps) {
+  const ts = useTranslations("services.items");
   const x = useTransform(rotation, (r) => Math.cos(baseAngle + r) * ORBIT_X);
   const y = useTransform(rotation, (r) => Math.sin(baseAngle + r) * ORBIT_Y);
   const depth = useTransform(rotation, (r) => Math.sin(baseAngle + r));
@@ -86,7 +90,7 @@ function FloatingCard({ card, baseAngle, rotation }: CardProps) {
               <card.icon className="w-5 h-5 text-white" />
             </div>
             <span className="text-sm font-semibold text-text-primary dark:text-text-dark-primary whitespace-nowrap">
-              {card.name}
+              {ts(`${card.key}.name`)}
             </span>
           </motion.div>
         </motion.div>
@@ -182,7 +186,7 @@ export default function HeroVisual() {
 
       {floatingCards.map((card, i) => (
         <FloatingCard
-          key={card.name}
+          key={card.key}
           card={card}
           baseAngle={(i / totalCards) * Math.PI * 2 - Math.PI / 2}
           rotation={rotation}

@@ -22,10 +22,10 @@ export default function AboutPage() {
   const t = useTranslations("about");
 
   const stats = [
-    { value: 5, suffix: "", label: t("timeline.2024.title").split(" ")[0] + " Praxen", icon: Building2 },
-    { value: 50, suffix: "+", label: "Spezialisten", icon: Users },
-    { value: 25, suffix: "K+", label: "Patienten", icon: Heart },
-    { value: 5, suffix: "", label: "Städte", icon: MapPin },
+    { value: 5, suffix: "", label: t("stats.practices"), icon: Building2 },
+    { value: 50, suffix: "+", label: t("stats.specialists"), icon: Users },
+    { value: 25, suffix: "K+", label: t("stats.patients"), icon: Heart },
+    { value: 5, suffix: "", label: t("stats.cities"), icon: MapPin },
   ];
 
   return (

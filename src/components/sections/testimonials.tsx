@@ -54,7 +54,7 @@ export default function Testimonials() {
               <button
                 onClick={prev}
                 className="w-11 h-11 flex items-center justify-center rounded-xl border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
-                aria-label="Previous testimonial"
+                aria-label={t("prev")}
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -64,7 +64,7 @@ export default function Testimonials() {
                     key={testimonial.id}
                     onClick={() => setCurrent(i)}
                     className="p-3 flex items-center justify-center"
-                    aria-label={`Go to testimonial ${i + 1}`}
+                    aria-label={t("goTo", { n: i + 1 })}
                   >
                     <span className={`block rounded-full transition-all ${i === current ? "bg-primary-600 w-6 h-2.5" : "bg-gray-400 dark:bg-gray-500 w-2.5 h-2.5"}`} />
                   </button>
@@ -73,7 +73,7 @@ export default function Testimonials() {
               <button
                 onClick={next}
                 className="w-11 h-11 flex items-center justify-center rounded-xl border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
-                aria-label="Next testimonial"
+                aria-label={t("next")}
               >
                 <ChevronRight className="w-5 h-5" />
               </button>

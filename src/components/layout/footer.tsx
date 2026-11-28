@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 export default function Footer() {
   const t = useTranslations("footer");
   const tNav = useTranslations("nav");
+  const tc = useTranslations("common");
 
   return (
     <footer className="bg-gray-950 text-gray-300">
@@ -19,7 +20,7 @@ export default function Footer() {
             <Link href="/" className="inline-flex mb-6">
               <Image
                 src="/praxen-jerumed.webp"
-                alt="Praxen Jerumed – Ihr Gesundheitsnetzwerk in der Schweiz"
+                alt={tc("brandAlt")}
                 width={180}
                 height={54}
                 className="h-10 w-auto object-contain"
@@ -78,10 +79,10 @@ export default function Footer() {
           <div>
             <h3 className="text-white font-semibold mb-6 text-sm uppercase tracking-wider">{t("contact.title")}</h3>
             <div className="space-y-2 text-sm mb-8">
-              <div className="flex justify-between"><span>Mo – Do</span><span className="text-white">08:00 – 18:00</span></div>
-              <div className="flex justify-between"><span>Freitag</span><span className="text-white">08:00 – 17:00</span></div>
-              <div className="flex justify-between"><span>Samstag</span><span className="text-white">09:00 – 12:00</span></div>
-              <div className="flex justify-between"><span>Sonntag</span><span className="text-red-400">Geschlossen</span></div>
+              <div className="flex justify-between"><span>{t("hours.monThu")}</span><span className="text-white">08:00 – 18:00</span></div>
+              <div className="flex justify-between"><span>{t("hours.friday")}</span><span className="text-white">08:00 – 17:00</span></div>
+              <div className="flex justify-between"><span>{t("hours.saturday")}</span><span className="text-white">09:00 – 12:00</span></div>
+              <div className="flex justify-between"><span>{t("hours.sunday")}</span><span className="text-red-400">{t("hours.closed")}</span></div>
             </div>
             <h3 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">{t("newsletter.title")}</h3>
             <form className="flex gap-2" onSubmit={(e) => e.preventDefault()}>

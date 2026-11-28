@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useTerm } from "@/i18n/glossary";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -28,31 +29,43 @@ interface BookingForm {
 }
 
 const STEPS = [
-  { id: 1, label: "Clinic",     icon: Building2 },
-  { id: 2, label: "Service",    icon: Stethoscope },
-  { id: 3, label: "Doctor",     icon: User },
-  { id: 4, label: "Date & Time", icon: Calendar },
-  { id: 5, label: "Your Info",  icon: ClipboardList },
-  { id: 6, label: "Confirm",    icon: Check },
-];
+  { id: 1, key: "clinic",   icon: Building2 },
+  { id: 2, key: "service",  icon: Stethoscope },
+  { id: 3, key: "doctor",   icon: User },
+  { id: 4, key: "datetime", icon: Calendar },
+  { id: 5, key: "info",     icon: ClipboardList },
+  { id: 6, key: "confirm",  icon: Check },
+] as const;
+
+const dateLocale = (locale: string) => (locale === "de" ? "de-CH" : "en-CH");
+
+function toServiceKey(id: string) {
+  return id.replace(/-([a-z])/g, (_: string, c: string) => c.toUpperCase());
+}
+
+function useServiceName() {
+  const ts = useTranslations("services.items");
+  return (service: Service) => ts(`${toServiceKey(service.id)}.name`);
+}
 
 const TIME_SLOTS = ["09:00","09:30","10:00","10:30","11:00","11:30","14:00","14:30","15:00","15:30","16:00"];
 
-function getNext7Days() {
+function getNext7Days(locale: string) {
   const days = [];
   for (let i = 1; i <= 7; i++) {
     const d = new Date();
     d.setDate(d.getDate() + i);
     days.push({
       value: d.toISOString().split("T")[0],
-      dayName: d.toLocaleDateString("en-CH", { weekday: "short" }),
-      label: d.toLocaleDateString("en-CH", { day: "numeric", month: "short" }),
+      dayName: d.toLocaleDateString(dateLocale(locale), { weekday: "short" }),
+      label: d.toLocaleDateString(dateLocale(locale), { day: "numeric", month: "short" }),
     });
   }
   return days;
 }
 
 function Stepper({ current }: { current: number }) {
+  const t = useTranslations("booking.stepper");
   return (
     <div className="w-full overflow-x-auto">
       <div className="flex items-center min-w-max mx-auto py-6 px-4 gap-1">
@@ -73,7 +86,7 @@ function Stepper({ current }: { current: number }) {
                   {done ? <Check className="w-4 h-4" /> : <Icon className="w-4 h-4" />}
                 </div>
                 <span className={`text-xs font-medium whitespace-nowrap ${stepLabelCls}`}>
-                  {step.label}
+                  {t(step.key)}
                 </span>
               </div>
               {idx < STEPS.length - 1 && (
@@ -107,11 +120,12 @@ function SelectionCard({ isSelected, onClick, children }: { isSelected: boolean;
 }
 
 function StepClinic({ selected, onSelect }: { selected: Clinic | null; onSelect: (c: Clinic | null) => void }) {
+  const t = useTranslations("booking.clinicStep");
   const available = clinics.filter((c) => !c.isComingSoon);
   return (
     <div>
-      <h2 className="text-2xl font-bold text-text-primary dark:text-text-dark-primary mb-2">Choose a Clinic</h2>
-      <p className="text-text-secondary dark:text-text-dark-secondary mb-6">Select a location or skip to see all available options.</p>
+      <h2 className="text-2xl font-bold text-text-primary dark:text-text-dark-primary mb-2">{t("title")}</h2>
+      <p className="text-text-secondary dark:text-text-dark-secondary mb-6">{t("subtitle")}</p>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {available.map((clinic) => (
           <SelectionCard key={clinic.id} isSelected={selected?.id === clinic.id} onClick={() => onSelect(selected?.id === clinic.id ? null : clinic)}>
@@ -130,28 +144,32 @@ function StepClinic({ selected, onSelect }: { selected: Clinic | null; onSelect:
 }
 
 function StepService({ selected, clinicFilter, onSelect }: { selected: Service | null; clinicFilter: Clinic | null; onSelect: (s: Service | null) => void }) {
+  const t = useTranslations("booking.serviceStep");
+  const ts = useTranslations("services.items");
   const filtered = clinicFilter ? services.filter((s) => s.clinicIds.includes(clinicFilter.id)) : services;
   return (
     <div>
-      <h2 className="text-2xl font-bold text-text-primary dark:text-text-dark-primary mb-2">Choose a Service</h2>
+      <h2 className="text-2xl font-bold text-text-primary dark:text-text-dark-primary mb-2">{t("title")}</h2>
       <p className="text-text-secondary dark:text-text-dark-secondary mb-6">
-        {clinicFilter ? `Services available at ${clinicFilter.shortName}.` : "All available services across our network."}
+        {clinicFilter ? t("atClinic", { clinic: clinicFilter.shortName }) : t("all")}
       </p>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {filtered.map((service) => (
           <SelectionCard key={service.id} isSelected={selected?.id === service.id} onClick={() => onSelect(selected?.id === service.id ? null : service)}>
-            <p className="font-semibold text-text-primary dark:text-text-dark-primary text-sm">{service.name}</p>
-            <p className="text-xs text-text-secondary dark:text-text-dark-secondary mt-1 line-clamp-2">{service.shortDescription}</p>
+            <p className="font-semibold text-text-primary dark:text-text-dark-primary text-sm">{ts(`${toServiceKey(service.id)}.name`)}</p>
+            <p className="text-xs text-text-secondary dark:text-text-dark-secondary mt-1 line-clamp-2">{ts(`${toServiceKey(service.id)}.shortDescription`)}</p>
           </SelectionCard>
         ))}
       </div>
-      {filtered.length === 0 && <p className="text-center py-8 text-text-muted dark:text-text-dark-muted">No services found for this clinic.</p>}
+      {filtered.length === 0 && <p className="text-center py-8 text-text-muted dark:text-text-dark-muted">{t("empty")}</p>}
     </div>
   );
 }
 
 function StepDoctor({ selected, clinicFilter, onSelect }: { selected: Doctor | null; clinicFilter: Clinic | null; onSelect: (d: Doctor | null) => void }) {
   const tc = useTranslations("common");
+  const t = useTranslations("booking.doctorStep");
+  const term = useTerm();
   const filtered = clinicFilter ? doctors.filter((d) => d.clinicIds.includes(clinicFilter.id)) : doctors;
   const availColor: Record<Doctor["availability"], string> = {
     available: "text-emerald-600 dark:text-emerald-400",
@@ -165,9 +183,9 @@ function StepDoctor({ selected, clinicFilter, onSelect }: { selected: Doctor | n
   };
   return (
     <div>
-      <h2 className="text-2xl font-bold text-text-primary dark:text-text-dark-primary mb-2">Choose a Doctor</h2>
+      <h2 className="text-2xl font-bold text-text-primary dark:text-text-dark-primary mb-2">{t("title")}</h2>
       <p className="text-text-secondary dark:text-text-dark-secondary mb-6">
-        {clinicFilter ? `Practitioners at ${clinicFilter.shortName}.` : "Our medical team across all locations."}
+        {clinicFilter ? t("atClinic", { clinic: clinicFilter.shortName }) : t("all")}
       </p>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {filtered.map((doctor) => {
@@ -195,7 +213,7 @@ function StepDoctor({ selected, clinicFilter, onSelect }: { selected: Doctor | n
                     </div>
                   )}
                 </div>
-                <p className="text-xs text-text-muted dark:text-text-dark-muted mt-0.5">{doctor.specialty}</p>
+                <p className="text-xs text-text-muted dark:text-text-dark-muted mt-0.5">{term(doctor.specialty)}</p>
                 <p className={`text-xs mt-1 font-medium ${availColor[doctor.availability]}`}>{availLabel[doctor.availability]}</p>
               </div>
             </div>
@@ -203,19 +221,21 @@ function StepDoctor({ selected, clinicFilter, onSelect }: { selected: Doctor | n
           );
         })}
       </div>
-      {filtered.length === 0 && <p className="text-center py-8 text-text-muted dark:text-text-dark-muted">No doctors available for this clinic.</p>}
+      {filtered.length === 0 && <p className="text-center py-8 text-text-muted dark:text-text-dark-muted">{t("empty")}</p>}
     </div>
   );
 }
 
 function StepDateTime({ date, time, onDateChange, onTimeChange }: { date: string; time: string; onDateChange: (d: string) => void; onTimeChange: (t: string) => void }) {
-  const days = getNext7Days();
+  const t = useTranslations("booking.dateStep");
+  const locale = useLocale();
+  const days = getNext7Days(locale);
   return (
     <div>
-      <h2 className="text-2xl font-bold text-text-primary dark:text-text-dark-primary mb-2">Pick a Date & Time</h2>
-      <p className="text-text-secondary dark:text-text-dark-secondary mb-6">Select your preferred appointment slot.</p>
+      <h2 className="text-2xl font-bold text-text-primary dark:text-text-dark-primary mb-2">{t("title")}</h2>
+      <p className="text-text-secondary dark:text-text-dark-secondary mb-6">{t("subtitle")}</p>
       <div className="mb-8">
-        <p className="text-sm font-semibold text-text-secondary dark:text-text-dark-secondary mb-3 flex items-center gap-2"><Calendar className="w-4 h-4" />Date</p>
+        <p className="text-sm font-semibold text-text-secondary dark:text-text-dark-secondary mb-3 flex items-center gap-2"><Calendar className="w-4 h-4" />{t("date")}</p>
         <div className="flex gap-2 overflow-x-auto pb-2">
           {days.map((day) => (
             <button key={day.value} type="button" onClick={() => onDateChange(day.value)}
@@ -228,7 +248,7 @@ function StepDateTime({ date, time, onDateChange, onTimeChange }: { date: string
         </div>
       </div>
       <div>
-        <p className="text-sm font-semibold text-text-secondary dark:text-text-dark-secondary mb-3 flex items-center gap-2"><Clock className="w-4 h-4" />Time</p>
+        <p className="text-sm font-semibold text-text-secondary dark:text-text-dark-secondary mb-3 flex items-center gap-2"><Clock className="w-4 h-4" />{t("time")}</p>
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
           {TIME_SLOTS.map((slot) => (
             <button key={slot} type="button" onClick={() => onTimeChange(slot)}
@@ -248,19 +268,20 @@ function StepPatientInfo({ form, onChange, errors }: {
   onChange: (field: keyof BookingForm, value: string) => void;
   errors: Partial<Record<keyof BookingForm, string>>;
 }) {
+  const t = useTranslations("booking.infoStep");
   const inputCls = (field: keyof BookingForm) =>
     `w-full px-4 py-3 rounded-xl border text-text-primary dark:text-text-dark-primary bg-surface dark:bg-surface-dark-dim placeholder:text-text-muted focus:outline-none transition-colors ${errors[field] ? "border-red-400 focus:border-red-500" : "border-border-light dark:border-border-dark focus:border-primary-400 dark:focus:border-primary-500"}`;
 
   return (
     <div>
-      <h2 className="text-2xl font-bold text-text-primary dark:text-text-dark-primary mb-2">Your Information</h2>
-      <p className="text-text-secondary dark:text-text-dark-secondary mb-6">Please fill in your details so we can confirm your appointment.</p>
+      <h2 className="text-2xl font-bold text-text-primary dark:text-text-dark-primary mb-2">{t("title")}</h2>
+      <p className="text-text-secondary dark:text-text-dark-secondary mb-6">{t("subtitle")}</p>
       <div className="grid sm:grid-cols-2 gap-4">
         {[
-          { key: "firstName" as const, label: "First Name", type: "text", placeholder: "e.g. Max", required: true },
-          { key: "lastName" as const, label: "Last Name", type: "text", placeholder: "e.g. Müller", required: true },
-          { key: "dob" as const, label: "Date of Birth", type: "date", placeholder: "", required: false },
-          { key: "phone" as const, label: "Phone", type: "tel", placeholder: "+41 79 123 45 67", required: true },
+          { key: "firstName" as const, label: t("firstName"), type: "text", placeholder: t("firstNamePh"), required: true },
+          { key: "lastName" as const, label: t("lastName"), type: "text", placeholder: t("lastNamePh"), required: true },
+          { key: "dob" as const, label: t("dob"), type: "date", placeholder: "", required: false },
+          { key: "phone" as const, label: t("phone"), type: "tel", placeholder: "+41 79 123 45 67", required: true },
         ].map(({ key, label, type, placeholder, required }) => (
           <div key={key}>
             <label htmlFor={`field-${key}`} className="block text-sm font-medium text-text-secondary dark:text-text-dark-secondary mb-1.5">
@@ -272,14 +293,14 @@ function StepPatientInfo({ form, onChange, errors }: {
           </div>
         ))}
         <div className="sm:col-span-2">
-          <label htmlFor="booking-email" className="block text-sm font-medium text-text-secondary dark:text-text-dark-secondary mb-1.5">Email <span className="text-red-500">*</span></label>
-          <input id="booking-email" type="email" placeholder="your@email.com" value={form.email}
+          <label htmlFor="booking-email" className="block text-sm font-medium text-text-secondary dark:text-text-dark-secondary mb-1.5">{t("email")} <span className="text-red-500">*</span></label>
+          <input id="booking-email" type="email" placeholder={t("emailPh")} value={form.email}
             onChange={(e) => onChange("email", e.target.value)} className={inputCls("email")} />
           {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="booking-notes" className="block text-sm font-medium text-text-secondary dark:text-text-dark-secondary mb-1.5">Notes / Reason for Visit</label>
-          <textarea id="booking-notes" rows={3} placeholder="Brief description of your concern..."
+          <label htmlFor="booking-notes" className="block text-sm font-medium text-text-secondary dark:text-text-dark-secondary mb-1.5">{t("notes")}</label>
+          <textarea id="booking-notes" rows={3} placeholder={t("notesPh")}
             value={form.notes} onChange={(e) => onChange("notes", e.target.value)}
             className={`${inputCls("notes")} resize-none`} />
         </div>
@@ -289,6 +310,11 @@ function StepPatientInfo({ form, onChange, errors }: {
 }
 
 function StepConfirm({ form, onConfirm, submitted }: { form: BookingForm; onConfirm: () => void; submitted: boolean }) {
+  const t = useTranslations("booking.confirmStep");
+  const ts = useTranslations("booking.success");
+  const tl = useTranslations("booking.stepper");
+  const locale = useLocale();
+  const serviceName = useServiceName();
   if (submitted) {
     return (
       <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center py-12 text-center">
@@ -298,22 +324,22 @@ function StepConfirm({ form, onConfirm, submitted }: { form: BookingForm; onConf
         </motion.div>
         <motion.h2 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
           className="text-3xl font-bold text-text-primary dark:text-text-dark-primary">
-          Appointment Requested!
+          {ts("title")}
         </motion.h2>
         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}
           className="text-text-secondary dark:text-text-dark-secondary mt-3 max-w-md">
-          Our team will contact you within 24 hours to confirm. A confirmation will be sent to{" "}
+          {ts("text")}{" "}
           <span className="font-semibold text-primary-600 dark:text-primary-300">{form.email}</span>.
         </motion.p>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}
           className="mt-8 p-6 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark text-left w-full max-w-sm">
-          <p className="text-xs text-text-muted dark:text-text-dark-muted font-medium uppercase tracking-wide mb-3">Summary</p>
+          <p className="text-xs text-text-muted dark:text-text-dark-muted font-medium uppercase tracking-wide mb-3">{ts("summary")}</p>
           <div className="space-y-2 text-sm">
-            {form.clinic && <div className="flex justify-between gap-4"><span className="text-text-muted dark:text-text-dark-muted">Clinic</span><span className="font-medium text-text-primary dark:text-text-dark-primary text-right">{form.clinic.shortName}</span></div>}
-            {form.service && <div className="flex justify-between gap-4"><span className="text-text-muted dark:text-text-dark-muted">Service</span><span className="font-medium text-text-primary dark:text-text-dark-primary text-right">{form.service.name}</span></div>}
-            {form.doctor && <div className="flex justify-between gap-4"><span className="text-text-muted dark:text-text-dark-muted">Doctor</span><span className="font-medium text-text-primary dark:text-text-dark-primary text-right">{form.doctor.name}</span></div>}
-            {form.date && <div className="flex justify-between gap-4"><span className="text-text-muted dark:text-text-dark-muted">Date</span><span className="font-medium text-text-primary dark:text-text-dark-primary text-right">{new Date(form.date + "T00:00:00").toLocaleDateString("en-CH", { weekday: "short", day: "numeric", month: "long" })}</span></div>}
-            {form.time && <div className="flex justify-between gap-4"><span className="text-text-muted dark:text-text-dark-muted">Time</span><span className="font-medium text-text-primary dark:text-text-dark-primary">{form.time}</span></div>}
+            {form.clinic && <div className="flex justify-between gap-4"><span className="text-text-muted dark:text-text-dark-muted">{tl("clinic")}</span><span className="font-medium text-text-primary dark:text-text-dark-primary text-right">{form.clinic.shortName}</span></div>}
+            {form.service && <div className="flex justify-between gap-4"><span className="text-text-muted dark:text-text-dark-muted">{tl("service")}</span><span className="font-medium text-text-primary dark:text-text-dark-primary text-right">{serviceName(form.service)}</span></div>}
+            {form.doctor && <div className="flex justify-between gap-4"><span className="text-text-muted dark:text-text-dark-muted">{tl("doctor")}</span><span className="font-medium text-text-primary dark:text-text-dark-primary text-right">{form.doctor.name}</span></div>}
+            {form.date && <div className="flex justify-between gap-4"><span className="text-text-muted dark:text-text-dark-muted">{t("date")}</span><span className="font-medium text-text-primary dark:text-text-dark-primary text-right">{new Date(form.date + "T00:00:00").toLocaleDateString(dateLocale(locale), { weekday: "short", day: "numeric", month: "long" })}</span></div>}
+            {form.time && <div className="flex justify-between gap-4"><span className="text-text-muted dark:text-text-dark-muted">{t("time")}</span><span className="font-medium text-text-primary dark:text-text-dark-primary">{form.time}</span></div>}
           </div>
         </motion.div>
       </motion.div>
@@ -321,19 +347,19 @@ function StepConfirm({ form, onConfirm, submitted }: { form: BookingForm; onConf
   }
 
   const summaryItems = [
-    { icon: Building2, label: "Clinic", value: form.clinic?.shortName },
-    { icon: Stethoscope, label: "Service", value: form.service?.name },
-    { icon: User, label: "Doctor", value: form.doctor?.name },
-    { icon: Calendar, label: "Date", value: form.date ? new Date(form.date + "T00:00:00").toLocaleDateString("en-CH", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : null },
-    { icon: Clock, label: "Time", value: form.time },
-    { icon: User, label: "Patient", value: form.firstName && form.lastName ? `${form.firstName} ${form.lastName}` : null },
-    { icon: ClipboardList, label: "Contact", value: form.phone || form.email },
+    { icon: Building2, label: tl("clinic"), value: form.clinic?.shortName },
+    { icon: Stethoscope, label: tl("service"), value: form.service ? serviceName(form.service) : null },
+    { icon: User, label: tl("doctor"), value: form.doctor?.name },
+    { icon: Calendar, label: t("date"), value: form.date ? new Date(form.date + "T00:00:00").toLocaleDateString(dateLocale(locale), { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : null },
+    { icon: Clock, label: t("time"), value: form.time },
+    { icon: User, label: t("patient"), value: form.firstName && form.lastName ? `${form.firstName} ${form.lastName}` : null },
+    { icon: ClipboardList, label: t("contact"), value: form.phone || form.email },
   ];
 
   return (
     <div>
-      <h2 className="text-2xl font-bold text-text-primary dark:text-text-dark-primary mb-2">Review & Confirm</h2>
-      <p className="text-text-secondary dark:text-text-dark-secondary mb-6">Please review your appointment details before confirming.</p>
+      <h2 className="text-2xl font-bold text-text-primary dark:text-text-dark-primary mb-2">{t("title")}</h2>
+      <p className="text-text-secondary dark:text-text-dark-secondary mb-6">{t("subtitle")}</p>
       <div className="space-y-2 mb-8">
         {summaryItems.filter((i) => i.value).map(({ icon: Icon, label, value }) => (
           <div key={label} className="flex items-center gap-4 p-4 rounded-xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
@@ -349,15 +375,15 @@ function StepConfirm({ form, onConfirm, submitted }: { form: BookingForm; onConf
       </div>
       {form.notes && (
         <div className="p-4 rounded-xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark mb-6">
-          <p className="text-xs text-text-muted dark:text-text-dark-muted font-medium mb-1">Notes</p>
+          <p className="text-xs text-text-muted dark:text-text-dark-muted font-medium mb-1">{t("notes")}</p>
           <p className="text-sm text-text-secondary dark:text-text-dark-secondary">{form.notes}</p>
         </div>
       )}
       <button type="button" onClick={onConfirm} className="w-full py-4 rounded-2xl gradient-primary text-white font-semibold text-lg hover:opacity-90 transition-opacity shadow-card-hover">
-        Confirm Appointment
+        {t("button")}
       </button>
       <p className="text-center text-xs text-text-muted dark:text-text-dark-muted mt-3">
-        By confirming, you agree to our appointment policy. No payment is required now.
+        {t("policy")}
       </p>
     </div>
   );
@@ -365,6 +391,7 @@ function StepConfirm({ form, onConfirm, submitted }: { form: BookingForm; onConf
 
 function BookAppointmentInner() {
   const searchParams = useSearchParams();
+  const t = useTranslations("booking");
   const [currentStep, setCurrentStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof BookingForm, string>>>({});
@@ -393,11 +420,11 @@ function BookAppointmentInner() {
 
   const validateStep5 = () => {
     const errs: Partial<Record<keyof BookingForm, string>> = {};
-    if (!form.firstName.trim()) errs.firstName = "First name is required.";
-    if (!form.lastName.trim()) errs.lastName = "Last name is required.";
-    if (!form.phone.trim()) errs.phone = "Phone number is required.";
-    if (!form.email.trim()) errs.email = "Email is required.";
-    else if (!/\S+@\S+\.\S+/.test(form.email)) errs.email = "Enter a valid email.";
+    if (!form.firstName.trim()) errs.firstName = t("errors.firstName");
+    if (!form.lastName.trim()) errs.lastName = t("errors.lastName");
+    if (!form.phone.trim()) errs.phone = t("errors.phone");
+    if (!form.email.trim()) errs.email = t("errors.email");
+    else if (!/\S+@\S+\.\S+/.test(form.email)) errs.email = t("errors.emailInvalid");
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
@@ -419,13 +446,13 @@ function BookAppointmentInner() {
       <div className="gradient-hero pt-20 pb-10 lg:pt-28">
         <div className="container-wide">
           <span className="inline-block mb-3 px-4 py-1.5 text-sm font-medium rounded-full bg-primary-50 text-primary-600 dark:bg-primary-500/20 dark:text-primary-300">
-            Online Booking
+            {t("badge")}
           </span>
           <h1 className="text-3xl md:text-4xl font-bold text-text-primary dark:text-text-dark-primary tracking-tight">
-            Book an Appointment
+            {t("title")}
           </h1>
           <p className="mt-2 text-text-secondary dark:text-text-dark-secondary">
-            Complete the steps below. Our team will confirm within 24 hours.
+            {t("subtitle")}
           </p>
         </div>
       </div>
@@ -464,13 +491,13 @@ function BookAppointmentInner() {
                 {currentStep > 1 && (
                   <button type="button" onClick={handleBack}
                     className="flex items-center gap-2 px-5 py-2.5 rounded-xl border-2 border-border-light dark:border-border-dark text-text-secondary dark:text-text-dark-secondary hover:border-primary-300 dark:hover:border-primary-700 hover:text-primary-600 transition-all font-medium">
-                    <ChevronLeft className="w-4 h-4" /> Back
+                    <ChevronLeft className="w-4 h-4" /> {t("nav.back")}
                   </button>
                 )}
                 {currentStep < 6 && (
                   <button type="button" onClick={handleNext}
                     className="flex items-center gap-2 px-6 py-2.5 rounded-xl gradient-primary text-white font-semibold hover:opacity-90 transition-opacity shadow-card">
-                    {currentStep === 5 ? "Review" : "Next"} <ChevronRight className="w-4 h-4" />
+                    {currentStep === 5 ? t("nav.review") : t("nav.next")} <ChevronRight className="w-4 h-4" />
                   </button>
                 )}
               </div>
@@ -480,9 +507,9 @@ function BookAppointmentInner() {
           {/* Help note */}
           {!submitted && (
             <p className="text-center text-xs text-text-muted dark:text-text-dark-muted mt-4">
-              Need help? Call{" "}
+              {t("help.call")}{" "}
               <a href="tel:0442240990" className="text-primary-500 hover:underline font-medium">044 244 09 90</a>
-              {" "}or email{" "}
+              {" "}{t("help.or")}{" "}
               <a href="mailto:jerumed@hin.ch" className="text-primary-500 hover:underline font-medium">jerumed@hin.ch</a>
             </p>
           )}

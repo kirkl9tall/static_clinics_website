@@ -9,7 +9,14 @@
     "news": "News",
     "faq": "FAQs",
     "contact": "Kontakt",
-    "bookAppointment": "Termin vereinbaren"
+    "bookAppointment": "Termin vereinbaren",
+    "allClinics": "Alle Praxen",
+    "allServices": "Alle Leistungen",
+    "prpHair": "PRP Haarbehandlung",
+    "facialCleansing": "Gesichtsreinigung",
+    "facialRejuvenation": "Gesichtsverjüngung & Anti-Aging",
+    "ironCentre": "Eisenzentrum",
+    "earCleaning": "Ohrenreinigung & Spülung"
   },
   "home": {
     "hero": {
@@ -83,7 +90,10 @@
         "4": "Sehr beeindruckt vom integrierten Ansatz. Meine Unterlagen sind praxisübergreifend zugänglich, was Folgetermine reibungslos macht. So sollte moderne Medizin funktionieren.",
         "5": "Die Eiseninfusionstherapie hat mein Leben verändert. Nach monatelanger Erschöpfung habe ich endlich meine Energie zurück. Vielen Dank an das gesamte Team!",
         "6": "Zentrale Lage, professioneller Service und die hauseigene Apotheke spart enorm viel Zeit. Alles, was man braucht, unter einem Dach."
-      }
+      },
+      "prev": "Vorherige Bewertung",
+      "next": "Nächste Bewertung",
+      "goTo": "Zu Bewertung {n}"
     },
     "news": {
       "badge": "Neuigkeiten",
@@ -166,6 +176,38 @@
       "locations": "5 Standorte",
       "bookCta": "Termin vereinbaren",
       "contactCta": "Kontaktieren Sie uns"
+    },
+    "partner": {
+      "title": "Weniger Prämie bezahlen –",
+      "titleHighlight": "mit Ihrem Hausarzt",
+      "description": "Im Hausarztmodell ist Ihre Jerumed-Praxis die erste Anlaufstelle – dafür zahlen Sie eine tiefere Prämie. aumi vergleicht die Schweizer Krankenkassen und hilft Ihnen, die passende Versicherung zu finden.",
+      "benefits": {
+        "familyDoctor": {
+          "title": "Hausarztmodell",
+          "text": "Wählen Sie eine Jerumed-Praxis als erste Anlaufstelle und sparen Sie bei der Prämie."
+        },
+        "compare": {
+          "title": "In wenigen Minuten vergleichen",
+          "text": "Prämien, Leistungen und Zusatzversicherungen der grossen Schweizer Krankenkassen im Überblick."
+        },
+        "switch": {
+          "title": "Digital wechseln",
+          "text": "Offerte, Antrag und Kündigung online – begleitet von lizenzierten Beratern."
+        }
+      },
+      "cta": "Prämien mit aumi vergleichen",
+      "disclaimer": "Externer Dienst von aumi.ch. Praxen Jerumed bietet keine Versicherungsberatung an.",
+      "visual": {
+        "label": "Grundversicherung – Monatsprämie",
+        "standard": "Standardmodell",
+        "familyDoctor": "Hausarztmodell",
+        "note": "Gleiche Grundleistungen, tiefere Prämie"
+      },
+      "teaser": {
+        "label": "Weniger Krankenkassenprämie zahlen",
+        "hint": "Mit dem Hausarztmodell",
+        "close": "Ausblenden"
+      }
     }
   },
   "about": {
@@ -205,9 +247,6 @@
       }
     },
     "timeline": {
-      "badge": "Unsere Reise",
-      "title": "Eine Gesundheitsgeschichte schreiben",
-      "subtitle": "Wichtige Meilensteine im Wachstum des Praxen Jerumed-Netzwerks.",
       "2008": {
         "title": "Gründung der Hausarztpraxis Seefeld",
         "description": "Eröffnung unserer ersten Praxis im Herzen von Zürich Seefeld – der Grundstein der Jerumed-Philosophie."
@@ -231,12 +270,21 @@
       "2024": {
         "title": "5 Praxen in der Schweiz",
         "description": "Unser Netzwerk umfasst heute 5 Praxen und betreut über 25.000 Patienten mit mehr als 50 Spezialisten."
-      }
+      },
+      "badge": "Unsere Reise",
+      "title": "Eine Gesundheitsgeschichte schreiben",
+      "subtitle": "Wichtige Meilensteine im Wachstum des Praxen Jerumed-Netzwerks."
     },
     "teamCta": {
       "title": "Die Menschen hinter unserer Medizin",
       "subtitle": "Unser Netzwerk ist nur so stark wie die engagierten Ärzte und Mitarbeitenden, die es jeden Tag zum Leben erwecken.",
       "button": "Unser Team kennenlernen"
+    },
+    "stats": {
+      "practices": "Praxen",
+      "specialists": "Spezialisten",
+      "patients": "Patienten",
+      "cities": "Städte"
     }
   },
   "contact": {
@@ -652,6 +700,85 @@
       "next": "Weiter",
       "back": "Zurück",
       "success": "Ihr Termin wurde erfolgreich gebucht!"
+    },
+    "badge": "Online-Terminbuchung",
+    "title": "Termin vereinbaren",
+    "subtitle": "Füllen Sie die folgenden Schritte aus. Unser Team bestätigt Ihren Termin innerhalb von 24 Stunden.",
+    "stepper": {
+      "clinic": "Praxis",
+      "service": "Leistung",
+      "doctor": "Arzt/Ärztin",
+      "datetime": "Datum & Zeit",
+      "info": "Ihre Daten",
+      "confirm": "Bestätigen"
+    },
+    "clinicStep": {
+      "title": "Praxis wählen",
+      "subtitle": "Wählen Sie einen Standort oder überspringen Sie diesen Schritt, um alle Optionen zu sehen."
+    },
+    "serviceStep": {
+      "title": "Leistung wählen",
+      "atClinic": "Verfügbare Leistungen in der {clinic}.",
+      "all": "Alle verfügbaren Leistungen in unserem Netzwerk.",
+      "empty": "Für diese Praxis wurden keine Leistungen gefunden."
+    },
+    "doctorStep": {
+      "title": "Arzt/Ärztin wählen",
+      "atClinic": "Ärztinnen und Ärzte in der {clinic}.",
+      "all": "Unser medizinisches Team an allen Standorten.",
+      "empty": "Für diese Praxis sind keine Ärzte verfügbar."
+    },
+    "dateStep": {
+      "title": "Datum & Uhrzeit wählen",
+      "subtitle": "Wählen Sie Ihren Wunschtermin.",
+      "date": "Datum",
+      "time": "Uhrzeit"
+    },
+    "infoStep": {
+      "title": "Ihre Angaben",
+      "subtitle": "Bitte geben Sie Ihre Daten ein, damit wir Ihren Termin bestätigen können.",
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "dob": "Geburtsdatum",
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "notes": "Bemerkungen / Grund des Besuchs",
+      "firstNamePh": "z. B. Max",
+      "lastNamePh": "z. B. Müller",
+      "emailPh": "ihre@email.ch",
+      "notesPh": "Kurze Beschreibung Ihres Anliegens..."
+    },
+    "errors": {
+      "firstName": "Vorname ist erforderlich.",
+      "lastName": "Nachname ist erforderlich.",
+      "phone": "Telefonnummer ist erforderlich.",
+      "email": "E-Mail ist erforderlich.",
+      "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+    },
+    "confirmStep": {
+      "title": "Prüfen & bestätigen",
+      "subtitle": "Bitte prüfen Sie Ihre Termindaten vor der Bestätigung.",
+      "date": "Datum",
+      "time": "Uhrzeit",
+      "patient": "Patient/in",
+      "contact": "Kontakt",
+      "notes": "Bemerkungen",
+      "button": "Termin bestätigen",
+      "policy": "Mit der Bestätigung akzeptieren Sie unsere Terminrichtlinien. Es ist jetzt keine Zahlung erforderlich."
+    },
+    "success": {
+      "title": "Terminanfrage gesendet!",
+      "text": "Unser Team meldet sich innerhalb von 24 Stunden zur Bestätigung. Eine Bestätigung wird gesendet an",
+      "summary": "Zusammenfassung"
+    },
+    "nav": {
+      "back": "Zurück",
+      "next": "Weiter",
+      "review": "Überprüfen"
+    },
+    "help": {
+      "call": "Brauchen Sie Hilfe? Rufen Sie an:",
+      "or": "oder schreiben Sie an"
     }
   },
   "footer": {
@@ -672,7 +799,14 @@
     },
     "copyright": "Alle Rechte vorbehalten.",
     "privacy": "Datenschutz",
-    "imprint": "Impressum"
+    "imprint": "Impressum",
+    "hours": {
+      "monThu": "Mo – Do",
+      "friday": "Freitag",
+      "saturday": "Samstag",
+      "sunday": "Sonntag",
+      "closed": "Geschlossen"
+    }
   },
   "doctors": {
     "abuawad": {
@@ -724,6 +858,18 @@
     "yearsExperience": "{years} Jahre Erfahrung",
     "moreServices": "+{count} weitere",
     "emergencyMessage": "Falls Sie keinen verfügbaren Termin finden, kontaktieren Sie uns bitte unter",
-    "emergencyPhone": "+41 44 244 09 99"
+    "emergencyPhone": "+41 44 244 09 99",
+    "days": {
+      "Monday": "Montag",
+      "Tuesday": "Dienstag",
+      "Wednesday": "Mittwoch",
+      "Thursday": "Donnerstag",
+      "Friday": "Freitag",
+      "Saturday": "Samstag",
+      "Sunday": "Sonntag"
+    },
+    "profilePhoto": "Profilfoto – {name}",
+    "visitWebsiteOf": "Website von {name} besuchen",
+    "brandAlt": "Praxen Jerumed – Ihr Gesundheitsnetzwerk in der Schweiz"
   }
 }

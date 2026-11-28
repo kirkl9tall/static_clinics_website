@@ -5,11 +5,13 @@ import SectionHeader from "@/components/shared/section-header";
 import { doctors } from "@/data/doctors";
 import { Globe, ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useTerm } from "@/i18n/glossary";
 
 export default function TeamPreview() {
   const t = useTranslations("home.team");
   const tc = useTranslations("common");
   const td = useTranslations("doctors");
+  const term = useTerm();
   const featured = doctors.slice(0, 6);
   const titleMap: Record<string, string> = {
     abuawad: td("abuawad.title"),
@@ -42,7 +44,7 @@ export default function TeamPreview() {
                   {doc.image ? (
                     <Image
                       src={doc.image}
-                      alt={`Profilfoto – ${doc.name}, ${doc.specialty}`}
+                      alt={tc("profilePhoto", { name: `${doc.name}, ${term(doc.specialty)}` })}
                       fill
                       className="object-cover object-top"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -65,7 +67,7 @@ export default function TeamPreview() {
                   <div className="space-y-1.5 text-xs text-text-muted dark:text-text-dark-muted mb-3 mt-auto">
                     <div className="flex items-center gap-2">
                       <Globe className="w-3.5 h-3.5" />
-                      <span>{doc.languages.join(", ")}</span>
+                      <span>{doc.languages.map(term).join(", ")}</span>
                     </div>
                   </div>
 

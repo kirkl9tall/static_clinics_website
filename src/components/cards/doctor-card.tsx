@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Doctor } from "@/types";
 import { useTranslations } from "next-intl";
+import { useTerm } from "@/i18n/glossary";
 
 
 function getInitials(name: string) {
@@ -21,6 +22,7 @@ interface DoctorCardProps {
 export default function DoctorCard({ doctor }: DoctorCardProps) {
   const td = useTranslations("doctors");
   const tc = useTranslations("common");
+  const term = useTerm();
   const titleMap: Record<string, string> = {
     abuawad: td("abuawad.title"),
     rodriguez: td("rodriguez.title"),
@@ -38,7 +40,7 @@ export default function DoctorCard({ doctor }: DoctorCardProps) {
         {doctor.image ? (
           <Image
             src={doctor.image}
-            alt={`Profilfoto – ${doctor.name}, ${doctor.specialty}`}
+            alt={tc("profilePhoto", { name: `${doctor.name}, ${term(doctor.specialty)}` })}
             fill
             className="object-cover object-top"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
@@ -62,7 +64,7 @@ export default function DoctorCard({ doctor }: DoctorCardProps) {
         <div className="flex flex-wrap gap-1 mb-3 mt-auto">
           {doctor.languages.slice(0, 3).map((lang) => (
             <span key={lang} className="px-2 py-0.5 text-[10px] font-medium rounded-full bg-gray-100 dark:bg-white/10 text-text-muted dark:text-text-dark-muted">
-              {lang}
+              {term(lang)}
             </span>
           ))}
         </div>

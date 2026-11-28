@@ -12,6 +12,7 @@ export default function ContactPage() {
   const t = useTranslations("contact");
   const tc = useTranslations("common");
   const tclinics = useTranslations("clinics.detail");
+  const tb = useTranslations("booking");
   const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
 
@@ -137,7 +138,7 @@ export default function ContactPage() {
                         required
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        placeholder="your@email.com"
+                        placeholder={tb("infoStep.emailPh")}
                         className="w-full px-4 py-3 rounded-xl border border-border-light dark:border-border-dark bg-white dark:bg-surface-dark text-text-primary dark:text-text-dark-primary placeholder:text-text-muted focus:outline-none focus:border-primary-400 dark:focus:border-primary-500 transition-colors"
                       />
                     </div>
