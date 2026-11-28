@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { usePathname, useRouter, Link } from "@/navigation";
+import { usePathname, Link } from "@/navigation";
 import { Menu, X, ChevronDown, Phone, Mail } from "lucide-react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
@@ -46,7 +46,6 @@ export default function Navbar() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const pathname = usePathname();
   const locale = useLocale();
-  const router = useRouter();
   const t = useTranslations("nav");
   const tc = useTranslations("common");
   const ts = useTranslations("services.items");
@@ -72,10 +71,6 @@ export default function Navbar() {
     setActiveDropdown(null);
   }, [pathname]);
 
-  const switchLocale = (newLocale: string) => {
-    router.replace(pathname, { locale: newLocale });
-  };
-
   return (
     <>
       {/* Top Bar */}
@@ -94,22 +89,28 @@ export default function Navbar() {
           <div className="flex items-center gap-4">
             {/* Language Switcher */}
             <div className="flex items-center border border-primary-500 rounded-lg overflow-hidden">
-              <button
-                onClick={() => switchLocale("de")}
+              <Link
+                href={pathname}
+                locale="de"
+                hrefLang="de"
                 className={cn("min-w-[36px] py-1.5 px-3 text-xs font-semibold transition-colors", locale === "de" ? "bg-white text-primary-700" : "text-blue-100 hover:text-white")}
-                aria-label="Switch language to German"
+                aria-label="Deutsch"
+                aria-current={locale === "de" ? "true" : undefined}
               >
                 DE
-              </button>
-              <button
-                onClick={() => switchLocale("en")}
+              </Link>
+              <Link
+                href={pathname}
+                locale="en"
+                hrefLang="en"
                 className={cn("min-w-[36px] py-1.5 px-3 text-xs font-semibold transition-colors", locale === "en" ? "bg-white text-primary-700" : "text-blue-100 hover:text-white")}
-                aria-label="Switch language to English"
+                aria-label="English"
+                aria-current={locale === "en" ? "true" : undefined}
               >
                 EN
-              </button>
+              </Link>
             </div>
-            <ThemeToggle />
+            <ThemeToggle onDark />
           </div>
         </div>
       </div>
@@ -191,20 +192,26 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             {/* Mobile language toggle */}
             <div className="lg:hidden flex items-center border border-border-light dark:border-border-dark rounded-xl overflow-hidden">
-              <button
-                onClick={() => switchLocale("de")}
+              <Link
+                href={pathname}
+                locale="de"
+                hrefLang="de"
                 className={cn("min-w-[42px] h-10 px-2.5 text-xs font-semibold flex items-center justify-center transition-colors", locale === "de" ? "bg-primary-600 text-white" : "text-text-secondary dark:text-text-dark-secondary hover:text-primary-600")}
-                aria-label="Switch language to German"
+                aria-label="Deutsch"
+                aria-current={locale === "de" ? "true" : undefined}
               >
                 DE
-              </button>
-              <button
-                onClick={() => switchLocale("en")}
+              </Link>
+              <Link
+                href={pathname}
+                locale="en"
+                hrefLang="en"
                 className={cn("min-w-[42px] h-10 px-2.5 text-xs font-semibold flex items-center justify-center transition-colors", locale === "en" ? "bg-primary-600 text-white" : "text-text-secondary dark:text-text-dark-secondary hover:text-primary-600")}
-                aria-label="Switch language to English"
+                aria-label="English"
+                aria-current={locale === "en" ? "true" : undefined}
               >
                 EN
-              </button>
+              </Link>
             </div>
             <div className="lg:hidden">
               <ThemeToggle />
