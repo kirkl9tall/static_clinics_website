@@ -1,0 +1,32 @@
+name: Test website
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Open every page
+        run: |
+          npx next start -p 3999 &
+          curl -s --retry 20 --retry-delay 1 --retry-connrefused -o /dev/null http://localhost:3999
+          curl -sf http://localhost:3999/sitemap.xml | grep -o '<loc>[^<]*' | sed -E 's#<loc>https?://[^/]+##' > pages.txt
+          test -s pages.txt
+          fail=0
+          while read -r page; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:3999$page" || true)
+            echo "$code ${page:-/}"
+            if [ "$code" -lt 200 ] || [ "$code" -ge 400 ]; then fail=1; fi
+          done < pages.txt
+          exit $fail
