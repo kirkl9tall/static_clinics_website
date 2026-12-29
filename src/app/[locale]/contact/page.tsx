@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, Clock, AlertTriangle, CheckCircle, Building2 } from "lucide-react";
 import { clinics } from "@/data/clinics";
+import { Link } from "@/navigation";
 import { useTranslations } from "next-intl";
 
 const activeClinics = clinics.filter((c) => !c.isComingSoon);
@@ -11,7 +12,6 @@ const activeClinics = clinics.filter((c) => !c.isComingSoon);
 export default function ContactPage() {
   const t = useTranslations("contact");
   const tc = useTranslations("common");
-  const tclinics = useTranslations("clinics.detail");
   const tb = useTranslations("booking");
   const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
@@ -23,13 +23,6 @@ export default function ContactPage() {
   ];
 
   const subjectKeys = ["general", "appointment", "medical", "feedback", "careers", "other"] as const;
-
-  const hours = [
-    { dayKey: "hours.monThu", hours: "08:00 – 18:00" },
-    { dayKey: "hours.fri",    hours: "08:00 – 17:00" },
-    { dayKey: "hours.sat",    hours: "09:00 – 12:00" },
-    { dayKey: "hours.sun",    hours: null },
-  ];
 
   function handleSubmit(e: React.SyntheticEvent) {
     e.preventDefault();
@@ -207,16 +200,8 @@ export default function ContactPage() {
                   <h3 className="font-semibold text-text-primary dark:text-text-dark-primary">{t("hours.title")}</h3>
                 </div>
                 <div className="space-y-2 text-sm">
-                  {hours.map((row) => (
-                    <div key={row.dayKey} className="flex justify-between">
-                      <span className="text-text-secondary dark:text-text-dark-secondary">{t(row.dayKey)}</span>
-                      {row.hours ? (
-                        <span className="font-medium text-text-primary dark:text-text-dark-primary">{row.hours}</span>
-                      ) : (
-                        <span className="text-rose-500">{tclinics("closed")}</span>
-                      )}
-                    </div>
-                  ))}
+                  <p className="text-text-secondary dark:text-text-dark-secondary">{t("hours.note")}</p>
+                  <Link href="/clinics" className="inline-block font-medium text-primary-600 dark:text-primary-400 hover:underline">{t("hours.link")}</Link>
                 </div>
               </div>
 

@@ -4,20 +4,18 @@ import dynamic from "next/dynamic";
 
 // Dynamically import below-the-fold sections to reduce the initial DOM size and JS bundle.
 // We keep SSR enabled (default) for SEO, but Next.js will code-split their JS chunks.
-const StatsSection = dynamic(() => import("@/components/sections/stats-section"));
 const AboutPreview = dynamic(() => import("@/components/sections/about-preview"));
 const NetworkGrid = dynamic(() => import("@/components/sections/network-grid"));
 const ServicesPreview = dynamic(() => import("@/components/sections/services-preview"));
 const TeamPreview = dynamic(() => import("@/components/sections/team-preview"));
-const Testimonials = dynamic(() => import("@/components/sections/testimonials"));
 const InsurancePartner = dynamic(() => import("@/components/sections/insurance-partner"));
 const FAQSection = dynamic(() => import("@/components/sections/faq-section"));
 const ContactSection = dynamic(() => import("@/components/sections/contact-section"));
 
 const homeFaqsDe = [
   {
-    question: "Bieten Sie kurzfristige Notfalltermine am selben Tag an?",
-    answer: "Ja! Unsere Praxen in Dübendorf (Leepüntstrasse 5), Zürich Altstetten (Badenerstrasse 621) und Winterthur (Eichgutstrasse 1) bieten eine Walk-in Notfallversorgung nach Voranmeldung für akute Beschwerden, Wundversorgung und Infektionen."
+    question: "Wie erhalte ich bei akuten Beschwerden einen Termin?",
+    answer: "Die Sprechstunde findet nur mit Termin statt. Bei akuten Beschwerden suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag. Buchen Sie online oder rufen Sie die Praxis direkt an."
   },
   {
     question: "Bieten Sie Eiseninfusionen bei Eisenmangel an (Eisenzentrum)?",
@@ -29,22 +27,22 @@ const homeFaqsDe = [
   },
   {
     question: "Welche Krankenkassen werden in den Praxen Jerumed akzeptiert?",
-    answer: "Wir akzeptieren alle Schweizer Krankenkassen (Grundversicherung KVG nach TARMED/TARDOC sowie Zusatzversicherungen VVAG) und behandeln Patienten aller Versicherungsmodelle."
+    answer: "Wir behandeln Patientinnen und Patienten aller Schweizer Krankenkassen und Versicherungsmodelle. Die ärztliche Behandlung wird über die Grundversicherung (KVG) nach TARDOC abgerechnet; Sie bezahlen Franchise und Selbstbehalt."
   },
   {
     question: "Welche Sprachen sprechen die Ärzte (z.B. Arabisch, Spanisch, Englisch)?",
-    answer: "Unser mehrsprachiges Team spricht Deutsch, Englisch, Arabisch (طبيب عربي في سويسرا – Dipl. Arzt Awad Abuawad, Dr. Amin Zahran, Dr. Jamil Alsaaydeh, PD Dr. Mohammad Kassar), Spanisch (Dr. Saskia Rodriguez), Französisch und Rumänisch."
+    answer: "Unser mehrsprachiges Team spricht je nach Arzt oder Ärztin Deutsch, Englisch, Arabisch (طبيب عربي في سويسرا – Dipl. Arzt Awad Abuawad, Dr. med. Amin Zahran, Dr. med. Jamil Alsaaydeh, PD Dr. med. Mohammad Kassar), Spanisch, Französisch und Rumänisch (Dr. med. (RO) Saskia Rodriguez), Russisch (Dr. med. Jamil Alsaaydeh) und Griechisch (Dr. med. (CY) Christos Sergios Bachtsetzis)."
   },
   {
-    question: "Bieten Sie spezialisierte Urologie an?",
-    answer: "Ja, unter der Leitung unseres Facharztes für Urologie Dr. med. Jamil Alsaaydeh bieten wir am UroHealth Center in Zug sowie in Dübendorf umfassende Urologie, Prostatadiagnostik, Nierensteinbehandlung und Männergesundheit an."
+    question: "Bieten Sie Urologie an?",
+    answer: "Ja, Dr. med. Jamil Alsaaydeh (Facharzt für Urologie FMH) bietet in den Praxen Altstetten und Winterthur Prostatadiagnostik, Nierensteinbehandlung, Abklärung von Blasenbeschwerden und Männergesundheit an."
   }
 ];
 
 const homeFaqsEn = [
   {
-    question: "Can I see a doctor without an appointment (walk-in clinic)?",
-    answer: "Yes! Our medical practices in Dübendorf, Zurich Altstetten, and Winterthur provide walk-in urgent care without prior appointment for acute illnesses, minor injuries, and infections."
+    question: "How do I get an appointment for acute symptoms?",
+    answer: "Consultations are by appointment only. For acute symptoms we look for an appointment as soon as possible, if possible on the same day. Book online or call the practice directly."
   },
   {
     question: "Do you offer iron infusions for iron deficiency in Zurich?",
@@ -56,11 +54,15 @@ const homeFaqsEn = [
   },
   {
     question: "What health insurance is accepted?",
-    answer: "We accept all Swiss mandatory health insurance providers (KVG / basic insurance) as well as supplementary insurances and self-pay patients."
+    answer: "We treat patients of all Swiss health insurers and insurance models. Medical treatment is billed through basic insurance (KVG / LAMal) under TARDOC; you pay your deductible and co-payment."
   },
   {
     question: "Do your physicians speak English and other languages?",
-    answer: "Yes, our international team fluently speaks English, German, Arabic (Dr. Abuawad, Dr. Zahran, Dr. Alsaaydeh, Dr. Kassar), Spanish (Dr. Rodriguez), French, and Romanian."
+    answer: "Depending on the doctor, our multilingual team speaks German, English, Arabic (طبيب عربي في سويسرا – Dipl. Arzt Awad Abuawad, Dr. med. Amin Zahran, Dr. med. Jamil Alsaaydeh, PD Dr. med. Mohammad Kassar), Spanish, French and Romanian (Dr. med. (RO) Saskia Rodriguez), Russian (Dr. med. Jamil Alsaaydeh) and Greek (Dr. med. (CY) Christos Sergios Bachtsetzis)."
+  },
+  {
+    question: "Do you offer urology?",
+    answer: "Yes, Dr. med. Jamil Alsaaydeh (specialist in urology FMH) offers prostate diagnostics, kidney stone treatment, assessment of bladder complaints and men's health at the Altstetten and Winterthur practices."
   }
 ];
 
@@ -85,12 +87,10 @@ export default async function Home({ params }: { readonly params?: Promise<{ loc
       <JsonLd data={webSiteSchema} />
       <JsonLd data={faqPageSchema(faqs)} />
       <Hero />
-      <StatsSection />
       <AboutPreview />
       <NetworkGrid />
       <ServicesPreview />
       <TeamPreview />
-      <Testimonials />
       <InsurancePartner />
       <FAQSection />
       <ContactSection />

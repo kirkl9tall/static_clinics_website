@@ -12,7 +12,6 @@ import {
   Sparkles,
   Heart,
   Stethoscope,
-  Building2,
 } from "lucide-react";
 import { JsonLd, breadcrumbSchema, faqPageSchema } from "@/components/seo/JsonLd";
 
@@ -30,24 +29,23 @@ export async function generateMetadata({
   const isEn = locale === "en";
 
   const title = isEn
-    ? "Urologist Dübendorf & Zug – UroHealth Center"
-    : "Urologe Dübendorf & Zug – UroHealth Center";
+    ? "Urologist Zurich Altstetten & Winterthur"
+    : "Urologe Zürich Altstetten & Winterthur";
 
   const description = isEn
-    ? "Urology clinic in Dübendorf and Zug led by Dr. med. Jamil Alsaaydeh: Prostate diagnostics, kidney stones, bladder & men's health. KVG."
-    : "Urologische Praxis in Dübendorf & Zug (Baarerstrasse 82): Dr. med. Jamil Alsaaydeh. Prostatavorsorge, Nierensteine & Männergesundheit. KVG.";
+    ? "Urology in Zurich Altstetten and Winterthur with Dr. med. Jamil Alsaaydeh: Prostate check-ups, kidney stones, bladder & men's health. By appointment only."
+    : "Urologie in Zürich Altstetten und Winterthur mit Dr. med. Jamil Alsaaydeh: Prostatavorsorge, Nierensteine, Blase & Männergesundheit. Nur mit Termin.";
 
   const keywords = [
-    "Urologe Dübendorf",
-    "Urologe Zug",
+    "Urologe Zürich Altstetten",
+    "Urologe Winterthur",
     "Urologie Zürich",
-    "UroHealth Center",
-    "Dr med Jamil Alsaaydeh",
-    "Prostatavorsorge Zug",
-    "Männergesundheit Dübendorf",
-    "Urologe Stettbach",
-    "Nierensteine Arzt Zug",
-    "Kinderurologie Zürich",
+    "Urologie Winterthur",
+    "Dr. med. Jamil Alsaaydeh",
+    "Prostatavorsorge Zürich",
+    "Prostatavorsorge Winterthur",
+    "Männergesundheit Winterthur",
+    "Nierensteine Arzt Zürich",
   ];
 
   return {
@@ -60,7 +58,7 @@ export async function generateMetadata({
       url: `${BASE_URL}/${locale}/${SLUG}`,
       siteName: "Praxen Jerumed",
       locale: isEn ? "en_US" : "de_CH",
-      images: [{ url: `${BASE_URL}/praxen-jerumed.png`, width: 1200, height: 630, alt: "Urologie Dübendorf Zug UroHealth Center" }],
+      images: [{ url: `${BASE_URL}/praxen-jerumed.png`, width: 1200, height: 630, alt: "Urologie Zürich Altstetten & Winterthur" }],
     },
     alternates: {
       canonical: `${BASE_URL}/${locale}/${SLUG}`,
@@ -74,7 +72,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function UrologieDuebendorfZugPage({
+export default async function UrologiePage({
   params,
 }: {
   readonly params: Promise<{ locale: string }>;
@@ -105,9 +103,9 @@ export default async function UrologieDuebendorfZugPage({
             "Dr. med. Jamil Alsaaydeh conducts consultations fluently in German, English, Arabic (طبيب مسالك بولية عربي في سويسرا), and Russian, ensuring personalized care for diverse patient communities.",
         },
         {
-          question: "Are consultations covered by compulsory Swiss health insurance (KVG)?",
+          question: "How are the costs billed?",
           answer:
-            "Yes, all urological examinations, ultrasound evaluations, and surgical consultations are recognized medical services fully covered under compulsory basic health insurance (KVG) by all Swiss health funds.",
+            "Medically necessary urological assessments are billed through basic insurance (KVG / LAMal) under TARDOC; you pay your deductible and co-payment.",
         },
       ]
     : [
@@ -132,9 +130,9 @@ export default async function UrologieDuebendorfZugPage({
             "Dr. med. Jamil Alsaaydeh berät Patientinnen und Patienten fliessend auf Deutsch, Englisch, Arabisch (طبيب مسالك بولية عربي) und Russisch. Dies ermöglicht eine vertrauensvolle Kommunikation bei sensiblen Themen.",
         },
         {
-          question: "Werden die Kosten von der Schweizer Grundversicherung (KVG) bezahlt?",
+          question: "Wie werden die Kosten abgerechnet?",
           answer:
-            "Ja. Urologische Konsultationen, Ultraschalluntersuchungen, Labortests und operative Eingriffe gehören zu den Pflichtleistungen der Schweizer Grundversicherung (KVG) und werden von allen Krankenkassen vollumfänglich übernommen.",
+            "Medizinisch notwendige urologische Abklärungen werden über die Grundversicherung (KVG) nach TARDOC abgerechnet; Sie bezahlen Franchise und Selbstbehalt.",
         },
       ];
 
@@ -142,32 +140,53 @@ export default async function UrologieDuebendorfZugPage({
     "@context": "https://schema.org",
     "@type": "Physician",
     "@id": `${BASE_URL}/de/${SLUG}#physician`,
-    name: "Dr. med. Jamil Alsaaydeh – Facharzt für Urologie & Kinderurologie",
+    name: "Dr. med. Jamil Alsaaydeh",
     url: `${BASE_URL}/${locale}/${SLUG}`,
     medicalSpecialty: "Urology",
     description:
-      "Facharzt für Urologie, Kinderurologie und Belegarzt. Leitung des UroHealth Centers in Zug und urologische Sprechstunde in Dübendorf.",
-    telephone: "+41 44 244 09 90",
+      "Facharzt für Urologie FMH. Urologische Sprechstunde in Zürich Altstetten und Winterthur, nur mit Termin.",
+    telephone: "+41 52 551 00 49",
     isAcceptingNewPatients: true,
     worksFor: {
       "@type": "MedicalOrganization",
       "@id": `${BASE_URL}/#organization`,
-      name: "Praxen Jerumed / UroHealth Center",
+      name: "Praxen Jerumed",
     },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Baarerstrasse 82",
-      addressLocality: "Zug",
-      postalCode: "6300",
-      addressRegion: "ZG",
-      addressCountry: "CH",
-    },
+    location: [
+      {
+        "@type": "MedicalClinic",
+        name: "Hausarztpraxis Altstetten",
+        telephone: "+41 44 244 09 99",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Badenerstrasse 621",
+          addressLocality: "Zürich",
+          postalCode: "8048",
+          addressRegion: "ZH",
+          addressCountry: "CH",
+        },
+      },
+      {
+        "@type": "MedicalClinic",
+        name: "Hausarztpraxis Winterthur",
+        telephone: "+41 52 551 00 49",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Eichgutstrasse 1",
+          addressLocality: "Winterthur",
+          postalCode: "8400",
+          addressRegion: "ZH",
+          addressCountry: "CH",
+        },
+      },
+    ],
+
   };
 
   const breadcrumbs = [
     { name: isEn ? "Home" : "Startseite", path: "" },
     { name: isEn ? "Services" : "Leistungen", path: "/services" },
-    { name: isEn ? "Urology Dübendorf & Zug" : "Urologie Dübendorf & Zug", path: `/${SLUG}` },
+    { name: isEn ? "Urology Zurich Altstetten & Winterthur" : "Urologie Zürich Altstetten & Winterthur", path: `/${SLUG}` },
   ];
 
   return (
@@ -184,59 +203,59 @@ export default async function UrologieDuebendorfZugPage({
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 dark:bg-indigo-500/10 rounded-full mb-6">
                 <ShieldCheck className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <span className="text-sm font-semibold text-indigo-700 dark:text-indigo-300">
-                  UroHealth Center · Zug (Baarerstrasse 82) & Dübendorf (Leepüntstrasse 5)
+                  Zürich Altstetten (Badenerstrasse 621) & Winterthur (Eichgutstrasse 1)
                 </span>
               </div>
 
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-text-primary dark:text-text-dark-primary mb-6 leading-tight">
                 {isEn ? (
                   <>
-                    Specialized Urology <span className="gradient-text">Dübendorf & Zug</span>
+                    Urology <span className="gradient-text">Zurich Altstetten & Winterthur</span>
                   </>
                 ) : (
                   <>
-                    Urologie & Männergesundheit <span className="gradient-text">Dübendorf & Zug</span>
+                    Urologie & Männergesundheit <span className="gradient-text">Zürich Altstetten & Winterthur</span>
                   </>
                 )}
               </h1>
 
               <p className="text-xl text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-8">
                 {isEn
-                  ? "Expert urological care by FMH board-certified specialist Dr. med. Jamil Alsaaydeh. Comprehensive diagnostics, prostate screening, kidney stone therapy, bladder health, men's vitality, and pediatric urology. Compassionate, confidential care in Zug and Dübendorf. Covered by all Swiss health insurances (KVG)."
-                  : "Erstklassige urologische Facharztversorgung unter der Leitung von Dr. med. Jamil Alsaaydeh (Facharzt für Urologie & Kinderurologie, erfahrener Belegarzt). Am UroHealth Center in Zug sowie in der Hausarztpraxis Dübendorf bieten wir modernste Diagnostik und einfühlsame Betreuung bei Prostata-, Nieren-, Blasen- und Männerleiden. 100% KVG-Krankenkassen-anerkannt."}
+                  ? "Urology with Dr. med. Jamil Alsaaydeh (specialist in urology FMH). At the Altstetten and Winterthur practices we offer diagnostics and personal care for prostate, kidney and bladder conditions and men's health. Consultations by appointment only."
+                  : "Urologie mit Dr. med. Jamil Alsaaydeh (Facharzt für Urologie FMH). In den Praxen Altstetten und Winterthur bieten wir Diagnostik und persönliche Betreuung bei Prostata-, Nieren-, Blasen- und Männerleiden. Sprechstunde nur mit Termin."}
               </p>
 
               {/* Badges */}
               <div className="flex flex-wrap gap-3 mb-8">
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-sm font-medium border border-border-light dark:border-border-dark shadow-sm">
                   <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                  {isEn ? "Covered by KVG Basic Insurance" : "Krankenkassen-anerkannt (KVG & VVG)"}
+                  {isEn ? "Recognised by health insurance (KVG & VVG)" : "Krankenkassen-anerkannt (KVG & VVG)"}
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-sm font-medium border border-border-light dark:border-border-dark shadow-sm">
                   <Stethoscope className="w-4 h-4 text-indigo-600" />
-                  {isEn ? "FMH Certified Urologist & Attending Doctor" : "Facharzt & Belegarzt FMH"}
+                  {isEn ? "Specialist in Urology FMH" : "Facharzt für Urologie FMH"}
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-sm font-medium border border-border-light dark:border-border-dark shadow-sm">
                   <Heart className="w-4 h-4 text-rose-600" />
-                  {isEn ? "For Men, Women & Children" : "Männer, Frauen & Kinderurologie"}
+                  {isEn ? "For Men & Women" : "Für Männer & Frauen"}
                 </span>
               </div>
 
               {/* CTAs */}
               <div className="flex flex-wrap items-center gap-4">
                 <a
-                  href="tel:+41442440990"
+                  href="tel:+41525510049"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition-all shadow-md hover:shadow-lg"
                 >
                   <Phone className="w-5 h-5" />
-                  <span>044 244 09 90 (UroHealth Zug)</span>
+                  <span>052 551 00 49 (Winterthur)</span>
                 </a>
                 <a
-                  href="tel:+41448201020"
+                  href="tel:+41442440999"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white dark:bg-surface-dark text-text-primary dark:text-text-dark-primary font-semibold border border-border-light dark:border-border-dark hover:border-indigo-500 transition-all shadow-sm"
                 >
                   <Phone className="w-5 h-5 text-indigo-600" />
-                  <span>044 820 10 20 (Dübendorf)</span>
+                  <span>044 244 09 99 (Altstetten)</span>
                 </a>
                 <a
                   href="https://app.arzt-direkt.de/hausarztpraxis-zuerich/booking"
@@ -337,40 +356,6 @@ export default async function UrologieDuebendorfZugPage({
                   <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />Diskrete, vertrauensvolle Atmosphäre</li>
                 </ul>
               </div>
-
-              {/* Service 5 */}
-              <div className="p-8 rounded-3xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark hover:border-indigo-500/50 transition-all">
-                <div className="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-500/20 text-sky-600 flex items-center justify-center mb-6">
-                  <Stethoscope className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-text-primary dark:text-text-dark-primary mb-3">
-                  Kinderurologie
-                </h3>
-                <p className="text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-4">
-                  Einfühlsame kinderurologische Abklärung bei Hodenhochstand (Kryptorchismus), Vorhautverengung (Phimose), Bettnässen (Enuresis) und kindlichen Harnwegsinfekten durch Dr. Alsaaydeh.
-                </p>
-                <ul className="text-xs space-y-1 text-text-muted">
-                  <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />Kindgerechte und angstfreie Untersuchung</li>
-                  <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />Konservative & operative Methoden</li>
-                </ul>
-              </div>
-
-              {/* Service 6 */}
-              <div className="p-8 rounded-3xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark hover:border-indigo-500/50 transition-all">
-                <div className="w-12 h-12 rounded-2xl bg-purple-100 dark:bg-purple-500/20 text-purple-600 flex items-center justify-center mb-6">
-                  <Building2 className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-text-primary dark:text-text-dark-primary mb-3">
-                  Belegarzt-Chirurgie
-                </h3>
-                <p className="text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-4">
-                  Als erfahrener Belegarzt führt Dr. Alsaaydeh urologische Eingriffe und ambulante Operationen in Partnerspitälern und Kliniken im Kanton Zürich und Zug persönlich durch.
-                </p>
-                <ul className="text-xs space-y-1 text-text-muted">
-                  <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />Kontinuierliche Betreuung von A bis Z</li>
-                  <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />Ambulant & stationär für alle Kassen</li>
-                </ul>
-              </div>
             </div>
           </div>
         </section>
@@ -386,17 +371,17 @@ export default async function UrologieDuebendorfZugPage({
                 Dr. med. Jamil Alsaaydeh
               </h2>
               <p className="text-indigo-600 dark:text-indigo-400 font-medium mb-6">
-                Facharzt für Urologie & Kinderurologie · Belegarzt · UroHealth Center
+                {isEn ? "Specialist in Urology FMH" : "Facharzt für Urologie FMH"}
               </p>
               <p className="text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-6">
-                Dr. med. Jamil Alsaaydeh verfügt über mehr als 14 Jahre spezialisierte klinische Erfahrung in der Diagnostik und operativen Urologie in renommierten Schweizer und internationalen Kliniken. Sein Schwerpunkt liegt auf minimal-invasiven Behandlungsformen und einer patientenzentrierten, vertrauensvollen Beratung in mehreren Sprachen.
+                {isEn ? "Dr. med. Jamil Alsaaydeh is a specialist in urology FMH and works at the Altstetten and Winterthur practices. He treats men and women and offers consultations in several languages." : "Dr. med. Jamil Alsaaydeh ist Facharzt für Urologie FMH und in den Praxen Altstetten und Winterthur tätig. Er behandelt Männer und Frauen und berät in mehreren Sprachen."}
               </p>
               <div className="grid sm:grid-cols-2 gap-4 text-xs text-text-muted">
                 <div className="p-4 rounded-xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
-                  <strong>Sprachen:</strong> Deutsch, Englisch, Arabisch, Russisch
+                  <strong>Sprachen:</strong> Deutsch, Englisch, Russisch, Arabisch
                 </div>
                 <div className="p-4 rounded-xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
-                  <strong>Standorte:</strong> Zug (Baarerstrasse 82) & Dübendorf (Leepüntstrasse 5)
+                  <strong>Standorte:</strong> Zürich Altstetten (Badenerstrasse 621) & Winterthur (Eichgutstrasse 1)
                 </div>
               </div>
             </div>
@@ -447,23 +432,23 @@ export default async function UrologieDuebendorfZugPage({
             </h2>
             <p className="text-indigo-100 text-lg mb-8 leading-relaxed">
               {isEn
-                ? "Discreet, expert, and comprehensive care in Zug and Dübendorf. We look forward to assisting you."
-                : "Kompetente, diskrete und persönliche Abklärung in Zug und Dübendorf. Wir freuen uns auf Ihre Kontaktaufnahme."}
+                ? "Discreet and personal care in Zurich Altstetten and Winterthur. Consultations by appointment only."
+                : "Diskrete und persönliche Abklärung in Zürich Altstetten und Winterthur. Sprechstunde nur mit Termin."}
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a
-                href="tel:+41442440990"
+                href="tel:+41525510049"
                 className="inline-flex items-center gap-2 px-8 py-4 bg-white text-indigo-900 rounded-2xl font-bold text-lg hover:bg-indigo-50 transition-all shadow-xl"
               >
                 <Phone className="w-5 h-5 text-indigo-600" />
-                <span>044 244 09 90 (Zug)</span>
+                <span>052 551 00 49 (Winterthur)</span>
               </a>
               <a
-                href="tel:+41448201020"
+                href="tel:+41442440999"
                 className="inline-flex items-center gap-2 px-8 py-4 bg-indigo-800/80 hover:bg-indigo-800 text-white rounded-2xl font-bold text-lg border border-white/20 transition-all"
               >
                 <Phone className="w-5 h-5" />
-                <span>044 820 10 20 (Dübendorf)</span>
+                <span>044 244 09 99 (Altstetten)</span>
               </a>
             </div>
             <p className="text-xs text-indigo-200 mt-6">

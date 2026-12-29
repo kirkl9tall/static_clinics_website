@@ -49,25 +49,25 @@ const clinicMetaOverrides: Record<
     de: {
       title: "Hausarzt Dübendorf – Praxis Leepüntstrasse",
       description:
-        "Hausarztpraxis Dübendorf (Leepüntstrasse 5): Akutversorgung & Notfalltermine, Eisenzentrum, Ohrenspülung & Urologie. KVG willkommen.",
+        "Hausarztpraxis Dübendorf (Leepüntstrasse 5): Hausarztmedizin, Akutsprechstunde, Eisenzentrum & Ohrenspülung. Sprechstunde nur mit Termin.",
       keywords: [
         "Hausarzt Dübendorf",
-                "Arzt Dübendorf",
+        "Arzt Dübendorf",
         "Ärzte Dübendorf",
-        "Notfallpraxis Dübendorf",
         "Eisenzentrum Dübendorf",
         "Leepüntstrasse 5 Dübendorf",
-              ],
+      ],
     },
     en: {
-      title: "Family Doctor Dübendorf – Walk-In Practice",
+      title: "Family Doctor Dübendorf – Medical Practice",
       description:
-        "Medical Practice Dübendorf (Leepüntstrasse 5): Walk-in consultations without appointment, English-speaking GP & Iron Centre. KVG.",
+        "Medical Practice Dübendorf (Leepüntstrasse 5): Family medicine, acute consultations, Iron Centre & ear irrigation. By appointment only.",
       keywords: [
         "GP Dübendorf",
-        "Doctor without appointment Dübendorf",
-        "Walk in clinic Dübendorf",
-        "Emergency doctor Dübendorf",
+        "Family doctor Dübendorf",
+        "Doctor Dübendorf",
+        "Iron Centre Dübendorf",
+        "Leepüntstrasse 5 Dübendorf",
       ],
     },
   },
@@ -75,10 +75,9 @@ const clinicMetaOverrides: Record<
     de: {
       title: "Hausarzt Altstetten – Praxis Badenerstrasse",
       description:
-        "Hausarztpraxis Zürich Altstetten (Badenerstrasse 621): Allgemeine Innere Medizin, Kardiologie FMH, Akutversorgung, EKG & Apotheke.",
+        "Hausarztpraxis Zürich Altstetten (Badenerstrasse 621): Allgemeine Innere Medizin, Kardiologie, Urologie, EKG & Apotheke. Nur mit Termin.",
       keywords: [
         "Hausarzt Altstetten",
-        "Ärztezentrum Altstetten",
         "Arzt Altstetten",
         "Badenerstrasse 621",
         "Hausarztpraxis Zürich Altstetten",
@@ -88,10 +87,9 @@ const clinicMetaOverrides: Record<
     en: {
       title: "Family Doctor Altstetten – Medical Practice",
       description:
-        "Family Practice Zurich Altstetten (Badenerstrasse 621): English-speaking doctors, cardiology, walk-in urgent care, X-ray & pharmacy. KVG.",
+        "Family Practice Zurich Altstetten (Badenerstrasse 621): General internal medicine, cardiology, urology, ECG & pharmacy. By appointment only.",
       keywords: [
         "Family doctor Altstetten",
-        "Medical center Altstetten",
         "GP Zurich Altstetten",
         "Doctor Badenerstrasse Zurich",
       ],
@@ -101,7 +99,7 @@ const clinicMetaOverrides: Record<
     de: {
       title: "Hausarzt Zürich Seefeld – Praxis Kreis 8",
       description:
-        "Hausarztpraxis Seefeld an der Seefeldstrasse 187 (8008 Zürich): Grundversorgung, Eisenzentrum, Frauengesundheit & Vorsorge. KVG.",
+        "Hausarztpraxis Seefeld an der Seefeldstrasse 187 (8008 Zürich): Grundversorgung, Eisenzentrum & Vorsorge. Sprechstunde nur mit Termin.",
       keywords: [
         "Hausarzt Seefeld",
         "Hausarzt Seefeld Zürich",
@@ -114,7 +112,7 @@ const clinicMetaOverrides: Record<
     en: {
       title: "Family Doctor Zurich Seefeld – Practice",
       description:
-        "Family practice in Zurich Seefeld at Seefeldstrasse 187: English-speaking physicians, comprehensive healthcare, iron infusions & check-ups.",
+        "Family practice in Zurich Seefeld at Seefeldstrasse 187: Primary care, Iron Centre & check-ups. Consultations by appointment only.",
       keywords: [
         "Family doctor Seefeld",
         "GP Zurich Seefeld",
@@ -125,27 +123,28 @@ const clinicMetaOverrides: Record<
   },
   winterthur: {
     de: {
-      title: "Hausarzt Winterthur – Eichgutpraxis Walk-In",
+      title: "Hausarzt Winterthur – Eichgutpraxis",
       description:
-        "Hausarztpraxis Winterthur (Eichgutstrasse 1): Familienmedizin im Zentrum, Notfalltermine, Vorsorge & Praxislabor. KVG.",
+        "Hausarztpraxis Winterthur (Eichgutstrasse 1): Hausarztmedizin, Kardiologie, Urologie & Praxislabor im Zentrum. Nur mit Termin.",
       keywords: [
         "Hausarzt Winterthur",
         "Arzt Winterthur",
         "Eichgutpraxis Winterthur",
         "Eichgutstrasse 1",
-        "Doctor without appointment Winterthur",
+        "Urologe Winterthur",
+        "Kardiologe Winterthur",
         "Gemeinschaftspraxis Winterthur",
       ],
     },
     en: {
       title: "Family Doctor Winterthur – Eichgut Clinic",
       description:
-        "Family medical clinic in central Winterthur at Eichgutstrasse 1: Walk-in consultations without appointment, check-ups & lab tests. KVG.",
+        "Family practice in central Winterthur (Eichgutstrasse 1): Family medicine, cardiology, urology & laboratory. By appointment only.",
       keywords: [
         "Family doctor Winterthur",
         "GP Winterthur",
-        "Doctor without appointment Winterthur",
-        "Walk in clinic Winterthur",
+        "Urologist Winterthur",
+        "Cardiologist Winterthur",
       ],
     },
   },
@@ -153,7 +152,7 @@ const clinicMetaOverrides: Record<
     de: {
       title: "Hausarzt Wald ZH – Praxis Felsenau",
       description:
-        "Praxis Felsenau an der Rosenthalstrasse 7A in Wald ZH: Moderne Hausarztpraxis, Akutversorgung, Praxislabor & KVG.",
+        "Praxis Felsenau an der Rosenthalstrasse 7A in Wald ZH: Moderne Hausarztpraxis, Akutsprechstunde, Praxislabor & EKG. Nur mit Termin.",
       keywords: [
         "Praxis Felsenau",
         "Praxis Felsenau Wald",
@@ -162,44 +161,39 @@ const clinicMetaOverrides: Record<
         "Ärzte Wald ZH",
         "Felsenau Wald",
         "Rosenthalstrasse 7A Wald",
-        "Walk-in Praxis Wald",
-              ],
+      ],
     },
     en: {
       title: "Family Doctor Wald ZH – Practice Felsenau",
       description:
-        "Medical practice Praxis Felsenau in Wald ZH (Rosenthalstrasse 7A): Family medicine, walk-in urgent care, digital X-ray, in-house lab. KVG accepted.",
+        "Medical practice Praxis Felsenau in Wald ZH (Rosenthalstrasse 7A): Family medicine, acute consultations, laboratory & ECG. By appointment only.",
       keywords: [
         "Doctor Wald ZH",
         "Family doctor Wald",
         "GP Wald Zurich",
         "Practice Felsenau",
         "Praxis Felsenau",
-        "Walk in clinic Wald",
       ],
     },
   },
   urohealth: {
     de: {
-      title: "Urologie Zug & Dübendorf – UroHealth Center",
+      title: "Urologie Zug – UroHealth Center",
       description:
-        "UroHealth Center an der Baarerstrasse 82 in Zug & Dübendorf: Facharzt Dr. med. Jamil Alsaaydeh. Prostatavorsorge, Nierensteine & KVG.",
+        "UroHealth Center an der Baarerstrasse 82 in Zug: Prostatavorsorge, Nierensteine, Blasenbeschwerden & Männergesundheit. Termin online oder telefonisch.",
       keywords: [
-        "Urologe Dübendorf",
         "Urologe Zug",
         "Urologie Zug",
         "UroHealth Center",
-        "Dr med Jamil Alsaaydeh",
         "Männergesundheit Zug",
       ],
     },
     en: {
-      title: "Urology Center Zug & Dübendorf – UroHealth",
+      title: "Urology Zug – UroHealth Center",
       description:
-        "UroHealth Center at Baarerstrasse 82 in Zug & Dübendorf: Dr. med. Jamil Alsaaydeh. Prostate care, kidney stones & pediatric urology. KVG.",
+        "UroHealth Center at Baarerstrasse 82 in Zug: Prostate check-ups, kidney stones, bladder complaints & men's health. Appointments online or by phone.",
       keywords: [
         "Urologist Zug",
-        "Urologist Dübendorf",
         "Urology Switzerland",
         "Swiss UroHealth",
         "Prostate check Zug",
@@ -210,10 +204,10 @@ const clinicMetaOverrides: Record<
     de: {
       title: "MedEsthec Zürich – Ästhetische Medizin Seefeld",
       description:
-        "MedEsthec an der Seefeldstrasse 187 in Zürich Seefeld: Ärztliche Ästhetische Medizin, Botox, Hyaluron-Filler & Longevity-Infusionen.",
+        "MedEsthec an der Seefeldstrasse 187 in Zürich Seefeld: Ärztliche Ästhetische Medizin, Faltenbehandlung, Hyaluron-Filler & Longevity-Infusionen.",
       keywords: [
         "Ästhetische Medizin Zürich",
-        "Botox Seefeld",
+        "Faltenbehandlung Seefeld",
         "MedEsthec",
         "Hyaluron Filler Zürich",
         "Longevity Infusionen",
@@ -222,10 +216,10 @@ const clinicMetaOverrides: Record<
     en: {
       title: "MedEsthec Zurich – Aesthetic Medicine Seefeld",
       description:
-        "MedEsthec at Seefeldstrasse 187 in Zurich Seefeld: Physician-supervised Botox, dermal fillers, RF microneedling & longevity drips.",
+        "MedEsthec at Seefeldstrasse 187 in Zurich Seefeld: Physician-supervised wrinkle treatment, dermal fillers, RF microneedling & longevity drips.",
       keywords: [
         "Aesthetic medicine Zurich",
-        "Botox Zurich Seefeld",
+        "Wrinkle treatment Zurich Seefeld",
         "Dermal fillers Zurich",
         "MedEsthec",
       ],
@@ -319,10 +313,12 @@ export default async function ClinicPage({
         faqTitle: "Frequently Asked Questions",
         bookTitle: "Book Consultation",
         bookSubtitle:
-          "Schedule your consultation online or walk into our clinic without prior appointment.",
+          "Schedule your consultation online or by phone. Consultations by appointment only.",
         bookButton: "Book Online Now",
-        walkInNotice: "Walk-ins Welcome · KVG Accepted",
-        allInsurances: "All Swiss health insurance models accepted",
+        appointmentNotice: "By appointment only · KVG accepted",
+        appointmentOnly: "Consultations by appointment only",
+        byArrangement: "By arrangement",
+        urology: "Urology",
       }
     : {
         aboutTitle: "Über die Praxis",
@@ -337,10 +333,12 @@ export default async function ClinicPage({
         faqTitle: "Häufige Fragen zu diesem Standort",
         bookTitle: "Termin buchen",
         bookSubtitle:
-          "Buchen Sie Ihren Termin bequem online oder nutzen Sie unsere zeitnahe Akutsprechstunde nach Voranmeldung.",
+          "Buchen Sie Ihren Termin online oder telefonisch. Sprechstunde nur mit Termin.",
         bookButton: "Jetzt online buchen",
-        walkInNotice: "Walk-in Sprechstunde · KVG Grundversicherung",
-        allInsurances: "Alle Schweizer KVG-Modelle willkommen",
+        appointmentNotice: "Sprechstunde nur mit Termin · KVG Grundversicherung",
+        appointmentOnly: "Sprechstunde nur mit Termin",
+        byArrangement: "Nach Vereinbarung",
+        urology: "Urologie",
       };
 
   return (
@@ -370,7 +368,7 @@ export default async function ClinicPage({
               </span>
             )}
             <span className="px-3 py-1 text-xs font-medium rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
-              {ui.walkInNotice}
+              {ui.appointmentNotice}
             </span>
           </div>
 
@@ -393,6 +391,15 @@ export default async function ClinicPage({
               <Phone className="w-4 h-4 text-primary-500" />
               {clinic.phone}
             </a>
+            {clinic.urologyPhone && (
+            <a
+              href={`tel:${clinic.urologyPhone}`}
+              className="flex items-center gap-1.5 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+            >
+              <Phone className="w-4 h-4 text-primary-500" />
+              {clinic.urologyPhone} ({ui.urology})
+            </a>
+            )}
             <a
               href={`mailto:${clinic.email}`}
               className="flex items-center gap-1.5 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
@@ -580,6 +587,7 @@ export default async function ClinicPage({
               )}
 
               {/* Opening hours */}
+              {clinic.openingHours.length > 0 && (
               <div>
                 <h2 className="text-xl font-bold text-text-primary dark:text-text-dark-primary mb-4 flex items-center gap-2">
                   <Clock className="w-5 h-5 text-primary-500" />
@@ -600,13 +608,19 @@ export default async function ClinicPage({
                         </span>
                       ) : (
                         <span className="text-sm font-medium text-text-primary dark:text-text-dark-primary">
-                          {hours.close ? `${hours.open} – ${hours.close}` : hours.open}
+                          {hours.byArrangement
+                            ? ui.byArrangement
+                            : (hours.blocks ?? [hours]).map((b) => `${b.open} – ${b.close}`).join(" / ")}
                         </span>
                       )}
                     </div>
                   ))}
                 </div>
+                <p className="mt-3 text-sm font-medium text-text-secondary dark:text-text-dark-secondary">
+                  {ui.appointmentOnly}
+                </p>
               </div>
+              )}
             </div>
 
             {/* Sidebar */}
@@ -625,8 +639,8 @@ export default async function ClinicPage({
                   {ui.bookButton}
                 </Link>
                 <div className="mt-4 pt-4 border-t border-white/20 text-xs text-white/70 flex items-center justify-between">
-                  <span>KVG anerkannt</span>
-                  <span>Akutsprechstunde</span>
+                  <span>{isEn ? "KVG accepted" : "KVG anerkannt"}</span>
+                  <span>{isEn ? "By appointment only" : "Nur mit Termin"}</span>
                 </div>
               </div>
 
@@ -643,6 +657,15 @@ export default async function ClinicPage({
                     <Phone className="w-4 h-4 text-primary-500 flex-shrink-0" />
                     {clinic.phone}
                   </a>
+                  {clinic.urologyPhone && (
+                  <a
+                    href={`tel:${clinic.urologyPhone}`}
+                    className="flex items-center gap-3 text-text-secondary dark:text-text-dark-secondary hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-primary-500 flex-shrink-0" />
+                    {clinic.urologyPhone} ({ui.urology})
+                  </a>
+                  )}
                   <a
                     href={`mailto:${clinic.email}`}
                     className="flex items-center gap-3 text-text-secondary dark:text-text-dark-secondary hover:text-primary-600 dark:hover:text-primary-400 transition-colors"

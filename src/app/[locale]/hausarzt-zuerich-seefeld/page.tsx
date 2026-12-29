@@ -15,7 +15,8 @@ import {
   Bus,
   Sparkles,
 } from "lucide-react";
-import { JsonLd, breadcrumbSchema, faqPageSchema } from "@/components/seo/JsonLd";
+import { JsonLd, breadcrumbSchema, faqPageSchema, openingHoursSpecification } from "@/components/seo/JsonLd";
+import { getClinicBySlug } from "@/data/clinics";
 
 export const dynamic = "force-dynamic";
 
@@ -35,18 +36,18 @@ export async function generateMetadata({
     : "Hausarzt Zürich Seefeld – Praxis Seefeldstrasse";
 
   const description = isEn
-    ? "Family doctor in Zurich Seefeld (Seefeldstrasse 187): Dr. Saskia Rodriguez. Primary care, women's health, iron therapy & KVG insurance."
-    : "Hausarztpraxis Zürich Seefeld (Seefeldstrasse 187): Dr. Saskia Rodriguez. Grundversorgung, Frauengesundheit, Eisenzentrum & KVG.";
+    ? "Family doctor in Zurich Seefeld (Seefeldstrasse 187): Primary care, prevention & Iron Centre in Kreis 8. Consultations by appointment only."
+    : "Hausarztpraxis Zürich Seefeld (Seefeldstrasse 187): Grundversorgung, Vorsorge & Eisenzentrum im Kreis 8. Sprechstunde nur mit Termin.";
 
   const keywords = [
     "Hausarzt Seefeld",
     "Hausarzt Zürich Seefeld",
     "Hausarzt 8008 Zürich",
-    "Ärztin Seefeld",
+    "Arzt Seefeld",
     "Seefeldstrasse 187 Zürich",
     "Praxis Seefeld",
-    "Dr Saskia Rodriguez",
-    "Doctora en Zurich Seefeld",
+    "Dr. med. Amin Zahran",
+    "Dr. med. (CY) Christos Sergios Bachtsetzis",
     "Frauengesundheit Seefeld",
     "Eiseninfusion Seefeld",
     "Hausarzt Kreis 8 Zürich",
@@ -89,7 +90,7 @@ export default async function HausarztSeefeldPage({
         {
           question: "Are new patients accepted at Hausarztpraxis Seefeld?",
           answer:
-            "Yes! Dr. med. Saskia Rodriguez and our clinical team warmly welcome new patients living or working in Zurich Seefeld, Riesbach, Kreis 8, and the wider Zurich lake area. You can easily register online or by phone.",
+            "Yes, we welcome new patients living or working in Zurich Seefeld, Riesbach, Kreis 8, and the wider Zurich lake area. You can easily register online or by phone.",
         },
         {
           question: "Which health insurance models are accepted?",
@@ -97,9 +98,9 @@ export default async function HausarztSeefeldPage({
             "We accept all statutory Swiss compulsory health insurance providers (KVG / basic insurance) across all insurance models (Family Doctor model, Telmed, HMO, and standard free choice) as well as supplementary private insurances.",
         },
         {
-          question: "What languages does Dr. Saskia Rodriguez speak?",
+          question: "Which doctors work at Hausarztpraxis Seefeld and which languages do they speak?",
           answer:
-            "Dr. Rodriguez fluently speaks German, Spanish (médica de cabecera que habla español en Zúrich), English, French, and Romanian, offering a comfortable, culturally attentive setting for international and local patients.",
+            "Dipl. Arzt Awad Abuawad (general practitioner; German, Arabic), Dr. med. Amin Zahran (specialist in general internal medicine; German, Arabic) and Dr. med. (CY) Christos Sergios Bachtsetzis (physician, prevention & longevity medicine; German, English, Greek).",
         },
         {
           question: "What medical services are available at Seefeldstrasse 187?",
@@ -116,7 +117,7 @@ export default async function HausarztSeefeldPage({
         {
           question: "Nimmt die Hausarztpraxis Seefeld neue Patientinnen und Patienten auf?",
           answer:
-            "Ja, sehr gerne! Dr. med. Saskia Rodriguez und das Praxisteam nehmen neue Patientinnen und Patienten aus dem Zürcher Seefeld (Kreis 8), Riesbach, Tiefenbrunnen und dem gesamten Grossraum Zürich auf. Eine unkomplizierte Anmeldung ist jederzeit online oder per Telefon möglich.",
+            "Ja, wir nehmen neue Patientinnen und Patienten aus dem Zürcher Seefeld (Kreis 8), Riesbach, Tiefenbrunnen und dem gesamten Grossraum Zürich auf. Eine unkomplizierte Anmeldung ist jederzeit online oder per Telefon möglich.",
         },
         {
           question: "Werden alle Krankenkassenmodelle (KVG Grundversicherung) akzeptiert?",
@@ -124,9 +125,9 @@ export default async function HausarztSeefeldPage({
             "Ja. Wir sind bei allen Schweizer Krankenkassen (Grundversicherung KVG) zugelassen und betreuen Patientinnen und Patienten aller Modelle: Hausarztmodell, Telmed, HMO sowie das klassische Standardmodell mit freier Arztwahl.",
         },
         {
-          question: "Welche Sprachen spricht Frau Dr. Saskia Rodriguez?",
+          question: "Welche Ärzte sind in der Hausarztpraxis Seefeld tätig und welche Sprachen sprechen sie?",
           answer:
-            "Frau Dr. Rodriguez berät Sie fliessend auf Deutsch, Spanisch (Ihre spanischsprachige Hausärztin in Zürich), Englisch, Französisch und Rumänisch. Dies ermöglicht eine vertrauensvolle Kommunikation für die internationale Gemeinschaft in Zürich.",
+            "Dipl. Arzt Awad Abuawad (Praktischer Arzt; Deutsch, Arabisch), Dr. med. Amin Zahran (Facharzt für Allgemeine Innere Medizin; Deutsch, Arabisch) und Dr. med. (CY) Christos Sergios Bachtsetzis (Arzt, Prävention & Longevity-Medizin; Deutsch, Englisch, Griechisch).",
         },
         {
           question: "Welche Schwerpunkte bietet die Praxis an der Seefeldstrasse 187?",
@@ -145,13 +146,13 @@ export default async function HausarztSeefeldPage({
     "@type": "MedicalClinic",
     "@id": `${BASE_URL}/de/${SLUG}#clinic`,
     name: "Hausarztpraxis Zürich Seefeld – Praxen Jerumed",
-    alternateName: "Praxis Seefeldstrasse 187 Dr. Rodriguez",
+    alternateName: "Praxis Seefeldstrasse 187",
     url: `${BASE_URL}/${locale}/${SLUG}`,
     telephone: "+41 44 422 24 13",
     email: "praxis-seefeld@hin.ch",
     image: `${BASE_URL}/praxen-jerumed.png`,
     description:
-      "Ihre persönliche Hausarztpraxis im Zürcher Seefeld an der Seefeldstrasse 187 (8008 Zürich). Leitung: Dr. med. (RO) Saskia Rodriguez. Allgemeinmedizin, Frauengesundheit und Eisenzentrum.",
+      "Ihre persönliche Hausarztpraxis im Zürcher Seefeld an der Seefeldstrasse 187 (8008 Zürich). Allgemeinmedizin, Vorsorge und Eisenzentrum. Sprechstunde nur mit Termin.",
     isAcceptingNewPatients: true,
     medicalSpecialty: ["GeneralPractice", "PrimaryCare"],
     address: {
@@ -167,14 +168,7 @@ export default async function HausarztSeefeldPage({
       latitude: 47.3565,
       longitude: 8.5568,
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Thursday", "Friday"],
-        opens: "09:00",
-        closes: "18:00",
-      },
-    ],
+    openingHoursSpecification: openingHoursSpecification(getClinicBySlug("hausarztpraxis-seefeld")!.openingHours),
     parentOrganization: {
       "@type": "MedicalOrganization",
       "@id": `${BASE_URL}/#organization`,
@@ -220,8 +214,8 @@ export default async function HausarztSeefeldPage({
 
               <p className="text-xl text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-8">
                 {isEn
-                  ? "Attentive, personalized medical care in the heart of Zurich's Kreis 8. Led by experienced general practitioner Dr. med. (RO) Saskia Rodriguez, our practice at Seefeldstrasse 187 provides comprehensive primary care, women's health, preventive check-ups, and iron therapy. Multilingual care in German, English, and Spanish. New patients warmly welcome."
-                  : "Ihre persönliche Hausarztpraxis an der Seefeldstrasse 187 im Zürcher Seefeld (Kreis 8). Unter der Leitung von Dr. med. (RO) Saskia Rodriguez verbinden wir fundierte Allgemeinmedizin mit besonderem Schwerpunkt auf Frauengesundheit, Prävention und Eisenzentrum. Mehrsprachig, empathisch und nah bei Ihnen. Neue Patientinnen und Patienten aller Krankenkassen (KVG) willkommen."}
+                  ? "Attentive, personalized medical care in the heart of Zurich's Kreis 8. Our practice at Seefeldstrasse 187 combines primary care with prevention, women's health and the Iron Centre. Consultations in German, Arabic, English and Greek, depending on the doctor. New patients with any Swiss health insurance (KVG) are welcome. Consultations by appointment only."
+                  : "Ihre persönliche Hausarztpraxis an der Seefeldstrasse 187 im Zürcher Seefeld (Kreis 8). Wir verbinden hausärztliche Grundversorgung mit Prävention, Frauengesundheit und Eisenzentrum. Sprechstunde je nach Arzt auf Deutsch, Arabisch, Englisch und Griechisch. Neue Patientinnen und Patienten aller Krankenkassen (KVG) willkommen. Sprechstunde nur mit Termin."}
               </p>
 
               {/* Badges */}
@@ -259,7 +253,7 @@ export default async function HausarztSeefeldPage({
                   <span>{isEn ? "Book Appointment Online" : "Termin online buchen"}</span>
                 </a>
                 <span className="text-sm text-text-muted">
-                  Seefeldstrasse 187, 8008 Zürich · Mo, Di, Do, Fr: 09:00–18:00 Uhr
+                  Seefeldstrasse 187, 8008 Zürich · {isEn ? "Mon, Tue, Thu, Fri: 08:30–13:00 and 14:00–18:00" : "Mo, Di, Do, Fr: 08:30–13:00 und 14:00–18:00 Uhr"}
                 </span>
               </div>
             </div>
@@ -312,11 +306,11 @@ export default async function HausarztSeefeldPage({
                   Frauengesundheit & Vorsorge
                 </h3>
                 <p className="text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-4">
-                  Einfühlsame frauenärztliche Grundversorgung durch Frau Dr. Rodriguez: Krebsvorsorge (Pap-Abstrich), Beratung bei Menstruations- und Wechseljahresbeschwerden, Verhütungsberatung.
+                  Grundversorgung in der Frauengesundheit: Krebsvorsorge (Pap-Abstrich), Beratung bei Menstruations- und Wechseljahresbeschwerden, Verhütungsberatung.
                 </p>
                 <ul className="text-xs space-y-1.5 text-text-muted">
                   <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />Gynäkologische Basisvorsorge</li>
-                  <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />Vertrauensvolle weibliche Ansprechpartnerin</li>
+                  <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />Persönliche Beratung</li>
                 </ul>
               </div>
 
@@ -380,10 +374,10 @@ export default async function HausarztSeefeldPage({
                   Mehrsprachige Sprechstunden
                 </h3>
                 <p className="text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-4">
-                  Als internationale Praxis im Seefeld bieten wir muttersprachliche Konsultationen in Spanisch, Deutsch, Englisch, Französisch und Rumänisch an.
+                  {isEn ? "Depending on the doctor, consultations are held in German, Arabic, English and Greek." : "Je nach Arzt findet die Sprechstunde auf Deutsch, Arabisch, Englisch und Griechisch statt."}
                 </p>
                 <ul className="text-xs space-y-1.5 text-text-muted">
-                  <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />Doctora en Zúrich que habla español</li>
+                  <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />طبيب عربي في زيورخ</li>
                   <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />English-speaking family doctor</li>
                 </ul>
               </div>
@@ -396,20 +390,20 @@ export default async function HausarztSeefeldPage({
           <div className="container-wide max-w-4xl">
             <div className="bg-white dark:bg-surface-dark rounded-3xl p-8 md:p-12 shadow-card border border-border-light dark:border-border-dark">
               <span className="text-sky-600 dark:text-sky-400 font-semibold text-sm uppercase tracking-wider">
-                {isEn ? "Lead Physician" : "Ärztliche Leitung Seefeld"}
+                {isEn ? "Doctors in Seefeld" : "Ärzte in Seefeld"}
               </span>
               <h2 className="text-2xl md:text-3xl font-bold text-text-primary dark:text-text-dark-primary mt-2 mb-4">
-                Dr. med. (RO) Saskia Rodriguez
+                {isEn ? "Your doctors at the practice" : "Ihre Ärzte in der Praxis"}
               </h2>
               <p className="text-sky-600 dark:text-sky-400 font-medium mb-6">
-                Praktische Ärztin · Leitung Jerumed · Allgemeinmedizin & Frauengesundheit
+                Dipl. Arzt Awad Abuawad · Dr. med. Amin Zahran · Dr. med. (CY) Christos Sergios Bachtsetzis
               </p>
               <p className="text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-6">
-                Dr. med. (RO) Saskia Rodriguez leitet die Hausarztpraxis Seefeld mit grosser Leidenschaft und Feingefühl. Mit über 12 Jahren medizinischer Berufserfahrung verbindet sie moderne evidenzbasierte Allgemeinmedizin mit einer einfühlsamen Patientenbetreuung. Ihr besonderer Fokus gilt der Frauengesundheit, präventiven Check-ups und der Betreuung von Patientinnen und Patienten aus dem In- und Ausland.
+                {isEn ? "Dipl. Arzt Awad Abuawad is a general practitioner (Praktischer Arzt), Dr. med. Amin Zahran is a specialist in general internal medicine, and Dr. med. (CY) Christos Sergios Bachtsetzis is a physician for prevention & longevity medicine." : "Dipl. Arzt Awad Abuawad ist Praktischer Arzt, Dr. med. Amin Zahran ist Facharzt für Allgemeine Innere Medizin und Dr. med. (CY) Christos Sergios Bachtsetzis ist Arzt für Prävention & Longevity-Medizin."}
               </p>
               <div className="grid sm:grid-cols-2 gap-4 text-xs text-text-muted">
                 <div className="p-4 rounded-xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
-                  <strong>Sprachen:</strong> Deutsch, Spanisch, Englisch, Französisch, Rumänisch
+                  <strong>Sprachen:</strong> Deutsch, Arabisch, Englisch, Griechisch
                 </div>
                 <div className="p-4 rounded-xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
                   <strong>Standort:</strong> Seefeldstrasse 187, 8008 Zürich (Kreis 8)
@@ -468,9 +462,9 @@ export default async function HausarztSeefeldPage({
                   8008 Zürich (Kreis 8)
                 </p>
                 <div className="p-4 rounded-2xl bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark text-sm mb-6">
-                  <p className="font-semibold text-text-primary dark:text-text-dark-primary">Öffnungszeiten:</p>
-                  <p className="text-text-secondary dark:text-text-dark-secondary">Mo, Di, Do, Fr: 09:00 – 13:00 & 14:00 – 18:00 Uhr</p>
-                  <p className="text-text-muted text-xs mt-1">Mittwoch & Wochenende geschlossen</p>
+                  <p className="font-semibold text-text-primary dark:text-text-dark-primary">{isEn ? "Opening hours:" : "Öffnungszeiten:"}</p>
+                  <p className="text-text-secondary dark:text-text-dark-secondary">{isEn ? "Mon, Tue, Thu, Fri: 08:30 – 13:00 and 14:00 – 18:00" : "Mo, Di, Do, Fr: 08:30 – 13:00 und 14:00 – 18:00 Uhr"}</p>
+                  <p className="text-text-muted text-xs mt-1">{isEn ? "Wed, Sat, Sun closed · Consultations by appointment only" : "Mi, Sa, So geschlossen · Sprechstunde nur mit Termin"}</p>
                 </div>
                 <a
                   href="https://maps.google.com/?q=Seefeldstrasse+187+8008+Z%C3%BCrich"
@@ -526,12 +520,12 @@ export default async function HausarztSeefeldPage({
         <section className="py-16 bg-gradient-to-r from-sky-600 to-sky-900 text-white">
           <div className="container-wide text-center max-w-3xl">
             <h2 className="text-3xl font-bold mb-4">
-              {isEn ? "Looking for a Family Doctor in Zurich Seefeld?" : "Suchen Sie eine Hausärztin im Zürcher Seefeld?"}
+              {isEn ? "Looking for a Family Doctor in Zurich Seefeld?" : "Suchen Sie eine Hausarztpraxis im Zürcher Seefeld?"}
             </h2>
             <p className="text-sky-100 text-lg mb-8 leading-relaxed">
               {isEn
-                ? "Dr. Saskia Rodriguez and our clinical team look forward to assisting you. Book online or call us directly."
-                : "Frau Dr. Rodriguez und unser Praxisteam freuen sich darauf, Sie persönlich kennenzulernen. Sichern Sie sich Ihren Termin bequem online."}
+                ? "Our practice team looks forward to assisting you. Book online or call us directly."
+                : "Unser Praxisteam freut sich darauf, Sie persönlich kennenzulernen. Sichern Sie sich Ihren Termin bequem online."}
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a
@@ -552,7 +546,7 @@ export default async function HausarztSeefeldPage({
               </a>
             </div>
             <p className="text-xs text-sky-200 mt-6">
-              Fachlich geprüft durch Dr. med. (RO) Saskia Rodriguez · Schweizer Heilmittelgesetz-konform (HMG)
+              Schweizer Heilmittelgesetz-konform (HMG)
             </p>
           </div>
         </section>

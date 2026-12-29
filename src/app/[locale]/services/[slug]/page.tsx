@@ -32,7 +32,7 @@ const serviceMetaOverrides: Record<string, {
     },
     en: {
       title: "Iron Centre & Iron Infusions",
-      description: "Specialized Iron Centre in Zurich & Dübendorf: Same-day ferritin blood tests & Ferinject iron infusions for chronic fatigue. KVG covered.",
+      description: "Iron Centre in Zurich & Dübendorf: Same-day ferritin blood tests & Ferinject iron infusions for chronic fatigue. By appointment.",
       keywords: ["Iron infusion Zurich", "Iron deficiency clinic Switzerland", "Iron clinic Zurich", "Ferinject Switzerland"]
     }
   },
@@ -50,21 +50,21 @@ const serviceMetaOverrides: Record<string, {
   },
   "notfall": {
     de: {
-      title: "Akutsprechstunde & Notfalltermine",
-      description: "Akutsprechstunde und Notfalltermine in Dübendorf, Zürich Altstetten & Winterthur. Rasche Akutbehandlung & Wundversorgung. KVG.",
-      keywords: ["Akutsprechstunde Dübendorf", "Walk in Praxis Zürich", "Notfallpraxis Dübendorf", "Doctor without appointment", "Notfallarzt Dübendorf", "Akuttermine Dübendorf"]
+      title: "Akutsprechstunde mit Termin",
+      description: "Akutsprechstunde nur mit Termin in Dübendorf, Zürich Altstetten & Winterthur. Wenn möglich Termin am selben Tag. Behandlung & Wundversorgung.",
+      keywords: ["Akutsprechstunde Dübendorf", "Akuttermin Zürich", "Akuttermin Dübendorf", "Akuttermin Winterthur", "Wundversorgung Zürich"]
     },
     en: {
-      title: "Walk-In Clinic & Urgent Care",
-      description: "Walk-in medical clinics in Dübendorf, Zurich Altstetten & Winterthur without appointment. Fast urgent care & English-speaking doctors.",
-      keywords: ["Doctor without appointment Zurich", "Doctor without appointment Winterthur", "Walk in clinic Zurich", "Emergency room alternative Zurich", "Urgent care Zurich"]
+      title: "Acute Consultations by Appointment",
+      description: "Acute consultations by appointment only in Dübendorf, Zurich Altstetten & Winterthur. If possible on the same day. Treatment & wound care.",
+      keywords: ["Acute appointment Zurich", "Acute appointment Dübendorf", "Acute appointment Winterthur", "Urgent care Zurich"]
     }
   },
   "urologie": {
     de: {
       title: "Urologie & Männergesundheit",
       description: "Urologische Abklärungen & Vorsorge bei Praxen Jerumed: Diagnostik von Prostata, Blase, Nieren & Männergesundheit. Termin vereinbaren.",
-      keywords: ["Urologie Leistungen", "Urologische Behandlungen", "Prostatavorsorge", "Nierensteine Therapie", "Blasenbeschwerden", "Kinderurologie Schweiz"]
+      keywords: ["Urologie Leistungen", "Urologische Behandlungen", "Prostatavorsorge", "Nierensteine Therapie", "Blasenbeschwerden"]
     },
     en: {
       title: "Urology & Men's Health Care",
@@ -104,7 +104,7 @@ const serviceMetaOverrides: Record<string, {
     },
     en: {
       title: "Traffic Medicine Assessments – Levels 1, 2 and 3",
-      description: "Traffic medicine driving fitness assessments Levels 1, 2 & 3 in Zurich-Altstetten, Seefeld, Winterthur, Felsenau & Duebendorf. Recognized doctors.",
+      description: "Traffic medicine driving fitness assessments Levels 1, 2 & 3 in Zurich-Altstetten, Seefeld, Winterthur, Felsenau & Dübendorf. Recognized doctors.",
       keywords: ["Traffic medicine assessments", "Driving fitness assessment Zurich", "Medical fitness to drive Switzerland", "StVA examination"]
     }
   }
@@ -238,7 +238,7 @@ export default async function ServicePage({ params }: { readonly params: Promise
                       <li><strong>Strassenverkehrsuntersuchung winterthur</strong> – Eichgutstrasse 1, 8400 Winterthur</li>
                     </ul>
                     <p className="text-base sm:text-lg text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-4">
-                      Die Untersuchungen erfolgen durch entsprechend anerkannte Ärzte, darunter <strong>Dipl. Arzt Awad Abuawad</strong> und <strong>Frau Dr. med. (RO) Saskia Rodriguez</strong>.
+                      Die Untersuchungen erfolgen durch entsprechend anerkannte Ärzte, darunter <strong>Dipl. Arzt Awad Abuawad</strong> und <strong>Dr. med. (RO) Saskia Rodriguez</strong>.
                     </p>
                     <p className="text-base sm:text-lg text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-6">
                       Patientinnen und Patienten können ihren Termin am gewünschten Standort vereinbaren.
@@ -420,7 +420,7 @@ export default async function ServicePage({ params }: { readonly params: Promise
                       Standorte für Ihre verkehrsmedizinische Untersuchung
                     </h3>
                     <p className="text-sm text-text-secondary dark:text-text-dark-secondary">
-                      Sie suchen eine verkehrsmedizinische Untersuchung in meiner Nähe oder eine Fahreignungsuntersuchung Zürich? Wählen Sie Ihren gewünschten Standort im Kanton Zürich – alle Praxen verfügen über amtlich anerkannte Verkehrsmediziner (Dipl. Arzt Awad Abuawad &amp; Frau Dr. Saskia Rodriguez):
+                      Sie suchen eine verkehrsmedizinische Untersuchung in meiner Nähe oder eine Fahreignungsuntersuchung Zürich? Wählen Sie Ihren gewünschten Standort im Kanton Zürich – alle Praxen verfügen über amtlich anerkannte Verkehrsmediziner (Dipl. Arzt Awad Abuawad &amp; Dr. med. (RO) Saskia Rodriguez):
                     </p>
                     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
                       <div className="p-5 rounded-2xl bg-white dark:bg-surface-dark-dim border border-border-light dark:border-border-dark shadow-sm flex flex-col justify-between">
@@ -522,12 +522,12 @@ export default async function ServicePage({ params }: { readonly params: Promise
                         <span>{locale === "en" ? "Practice Locations" : "Praxis-Standorte"}</span>
                       </div>
                       <h3 className="text-xl font-bold text-text-primary dark:text-text-dark-primary">
-                        {locale === "en" ? "Urology Clinics Dübendorf & Zug (UroHealth Center)" : "Urologie-Praxis Dübendorf & Zug (UroHealth Center)"}
+                        {locale === "en" ? "Urology in Zurich Altstetten & Winterthur" : "Urologie in Zürich Altstetten & Winterthur"}
                       </h3>
                       <p className="text-sm text-text-secondary dark:text-text-dark-secondary mt-1 max-w-xl">
                         {locale === "en"
-                          ? "Looking for our specialized urology practice locations in Dübendorf and Zug? Visit our dedicated centers led by FMH specialist Dr. med. Jamil Alsaaydeh."
-                          : "Suchen Sie unsere spezialisierten Urologie-Praxisstandorte in Dübendorf und Zug? Besuchen Sie unsere Zentren unter der Leitung von Dr. med. Jamil Alsaaydeh."}
+                          ? "Dr. med. Jamil Alsaaydeh, specialist in urology FMH, sees patients at the Altstetten and Winterthur practices. By appointment only."
+                          : "Dr. med. Jamil Alsaaydeh, Facharzt für Urologie FMH, empfängt Sie in den Praxen Altstetten und Winterthur. Sprechstunde nur mit Termin."}
                       </p>
                     </div>
                     <Link
@@ -565,18 +565,18 @@ export default async function ServicePage({ params }: { readonly params: Promise
                 <div className="p-6 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/50 shadow-card">
                   <h3 className="font-bold text-text-primary dark:text-text-dark-primary mb-2 flex items-center gap-2">
                     <Building2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                    {locale === "en" ? "Urology Centers" : "UroHealth Standorte"}
+                    {locale === "en" ? "Urology Locations" : "Standorte Urologie"}
                   </h3>
                   <p className="text-xs text-text-secondary dark:text-text-dark-secondary mb-3 leading-relaxed">
                     {locale === "en"
-                      ? "Specialized urological clinics in Dübendorf and Zug with Dr. med. Jamil Alsaaydeh."
-                      : "Spezialisierte urologische Praxen in Dübendorf und Zug mit Dr. med. Jamil Alsaaydeh."}
+                      ? "Urology in Zurich Altstetten and Winterthur with Dr. med. Jamil Alsaaydeh."
+                      : "Urologie in Zürich Altstetten und Winterthur mit Dr. med. Jamil Alsaaydeh."}
                   </p>
                   <Link
                     href={`/${locale}/urologie-duebendorf-zug`}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
                   >
-                    <span>{locale === "en" ? "View Dübendorf & Zug Centers" : "Standorte Dübendorf & Zug ansehen"}</span>
+                    <span>{locale === "en" ? "View Altstetten & Winterthur" : "Altstetten & Winterthur ansehen"}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>

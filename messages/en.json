@@ -20,18 +20,12 @@
   },
   "home": {
     "hero": {
-      "badge": "Your Swiss Healthcare Network & Walk-In Clinics",
-      "title": "Praxen Jerumed – Family Doctors, Walk-In Clinics & Iron Centre in",
-      "titleHighlight": "Zurich, Dübendorf, Winterthur, Wald & Zug",
-      "subtitle": "Comprehensive primary healthcare, walk-in urgent care without appointment, specialized Iron Centre, cardiology, urology & aesthetics. English-speaking FMH doctors welcome new patients.",
+      "badge": "Your Family Doctor Network in Switzerland",
+      "title": "Praxen Jerumed – Family Practices & Iron Centre in",
+      "titleHighlight": "Zurich, Dübendorf, Winterthur & Wald ZH",
+      "subtitle": "Primary care, acute consultations by appointment, Iron Centre, cardiology, urology & aesthetics for the whole family. Consultations by appointment only.",
       "ctaPrimary": "Book Appointment",
       "ctaSecondary": "Explore Our Clinics"
-    },
-    "stats": {
-      "clinics": "Clinics & Locations",
-      "patients": "Satisfied Patients",
-      "specialists": "Specialist Physicians",
-      "years": "Years of Experience"
     },
     "about": {
       "badge": "About Praxen Jerumed",
@@ -74,26 +68,10 @@
     },
     "team": {
       "badge": "Our Team",
-      "title": "Our Medical Team: Dipl. Arzt Awad Abuawad,",
-      "titleHighlight": "Dr. Fedi Farah & Further Specialists",
+      "title": "Our Medical Team:",
+      "titleHighlight": "Personally Here for You",
       "subtitle": "Experienced physicians and specialists who are passionate about your health.",
       "cta": "Meet Our Team"
-    },
-    "testimonials": {
-      "badge": "Patient Reviews",
-      "title": "What Our Patients",
-      "titleHighlight": "Say About Us",
-      "items": {
-        "1": "Exceptional care at Praxis Seefeld. Dr. Guicciardini took the time to listen and explain everything thoroughly. I feel truly valued as a patient.",
-        "2": "The team at Dübendorf is outstanding. Modern facilities, minimal wait times, and professional staff. Highly recommended for families.",
-        "3": "MedEsthec transformed my skin! Dr. Weber's expertise in aesthetic medicine is remarkable. Natural results that make me feel confident.",
-        "4": "Very impressed with the integrated approach. My records are accessible across clinics, making follow-ups seamless. This is how modern healthcare should work.",
-        "5": "The iron infusion therapy changed my life. After months of fatigue, I finally have my energy back. Thank you to the entire team!",
-        "6": "Convenient location, professional service, and the in-house pharmacy saves so much time. Everything you need under one roof."
-      },
-      "prev": "Previous testimonial",
-      "next": "Next testimonial",
-      "goTo": "Go to testimonial {n}"
     },
     "news": {
       "badge": "News",
@@ -117,7 +95,7 @@
       "items": {
         "1": {
           "question": "How do I book an appointment?",
-          "answer": "You can book an appointment through our website, by calling the respective clinic directly, or using our online booking system. Walk-in appointments are also available for urgent cases."
+          "answer": "You can book an appointment through our website, by calling the respective practice directly, or using our online booking system. Consultations are by appointment only. For acute symptoms we look for an appointment as soon as possible, if possible on the same day."
         },
         "2": {
           "question": "What insurance do you accept?",
@@ -125,7 +103,7 @@
         },
         "3": {
           "question": "What are the opening hours?",
-          "answer": "Our clinics are generally open Monday to Friday from 8:00 to 18:00. Some locations offer Saturday morning hours. Please check individual clinic pages for specific times."
+          "answer": "Opening hours vary by practice. You will find them on the page of the respective practice. Consultations by appointment only."
         },
         "4": {
           "question": "Do I need a referral?",
@@ -136,8 +114,8 @@
           "answer": "Please bring your health insurance card, a valid ID, any relevant medical records, a list of current medications, and any referral letters if applicable."
         },
         "6": {
-          "question": "Do you offer emergency services?",
-          "answer": "Yes, several of our clinics offer walk-in emergency services during opening hours. For life-threatening emergencies, please call 144 (Swiss emergency number)."
+          "question": "What do I do in an emergency?",
+          "answer": "For acute symptoms, please call us: we look for an appointment as soon as possible, if possible on the same day. Outside opening hours, call AERZTEFON on 0800 33 66 55 in the canton of Zurich. If life is in danger, call 144."
         },
         "7": {
           "question": "Can I get my lab results online?",
@@ -157,7 +135,7 @@
         },
         "11": {
           "question": "What languages do your doctors speak?",
-          "answer": "Our multilingual team speaks German, English, French, Italian, Spanish, Arabic, Portuguese, and Mandarin, depending on the doctor."
+          "answer": "Depending on the doctor, our multilingual team speaks German, English, French, Spanish, Romanian, Arabic, Russian and Greek."
         },
         "12": {
           "question": "Do you treat children?",
@@ -215,7 +193,7 @@
       "badge": "Our Story",
       "title": "About",
       "titleHighlight": "Praxen Jerumed",
-      "subtitle": "For over 15 years, we have been building a healthcare ecosystem that puts patients at its centre — growing from a single practice into Switzerland's most integrated medical network."
+      "subtitle": "We are building a healthcare network that puts patients at its centre."
     },
     "mission": {
       "title": "Our Mission",
@@ -269,7 +247,7 @@
       },
       "2024": {
         "title": "5 Practices in Switzerland",
-        "description": "Our network now spans 5 practices, serving over 25,000 patients with more than 50 specialists."
+        "description": "Our network now comprises 5 practices in Zurich, Dübendorf, Winterthur and Wald ZH."
       },
       "badge": "Our Journey",
       "title": "Building a Healthcare Legacy",
@@ -282,8 +260,6 @@
     },
     "stats": {
       "practices": "Practices",
-      "specialists": "Specialists",
-      "patients": "Patients",
       "cities": "Cities"
     }
   },
@@ -327,11 +303,9 @@
       "other": "Other"
     },
     "hours": {
-      "title": "General Hours",
-      "monThu": "Monday – Thursday",
-      "fri": "Friday",
-      "sat": "Saturday",
-      "sun": "Sunday"
+      "title": "Opening hours vary by practice",
+      "note": "Consultations by appointment only.",
+      "link": "View opening hours of the practices"
     },
     "locations": "Our Locations"
   },
@@ -364,14 +338,13 @@
     },
     "items": {
       "radiology": {
-        "name": "X-Ray Examination",
-        "shortDescription": "Modern digital X-ray diagnostics for precise and fast findings directly at the practice.",
-        "longDescription": "Our modern X-ray equipment provides comprehensive imaging diagnostics – fast and precise, without external referral.",
+        "name": "X-Ray: Assessment & Referral",
+        "shortDescription": "Assessment by our doctors and referral to a radiology institute.",
+        "longDescription": "We assess whether an X-ray is needed and refer you directly to a radiology institute. No X-rays are taken at our practices.",
         "features": [
-          "Digital X-Ray",
-          "Fast Results",
-          "In-House Processing",
-          "Specialist Standard"
+          "Medical assessment",
+          "Referral to a radiology institute",
+          "Discussion of the findings"
         ]
       },
       "cardiology": {
@@ -411,11 +384,11 @@
       },
       "beautyTreatments": {
         "name": "Aesthetic Medicine",
-        "shortDescription": "Non-invasive and minimally invasive aesthetic treatments at MedEsthec – Botox & fillers, laser, body contouring, and vaginal rejuvenation.",
-        "longDescription": "MedEsthec offers a comprehensive range of aesthetic medical treatments under experienced medical supervision. Services include: Hyaluronic acid fillers (lips, cheeks, jawline, tear troughs), Botulinum Toxin / Botox, RF Microneedling & CO₂ Laser (SecretPro), Biorevitalization & Skinboosters, Mesotherapy, Hyaluronidase correction, Endolifting, Sculptra & Biostimulators, Radiofrequency SECTUM, Polynucleotides, permanent laser hair removal, Vaginal Rejuvenation, personalised DR. FIDEM DRIPs (nutrient infusions), and medical skincare with ZO® Skin Health.",
+        "shortDescription": "Non-invasive and minimally invasive aesthetic treatments at MedEsthec – wrinkle treatment & fillers, laser, body contouring, and vaginal rejuvenation.",
+        "longDescription": "MedEsthec offers a comprehensive range of aesthetic medical treatments under experienced medical supervision. Services include: Hyaluronic acid fillers (lips, cheeks, jawline, tear troughs), wrinkle treatment, RF Microneedling & CO₂ Laser (SecretPro), Biorevitalization & Skinboosters, Mesotherapy, Hyaluronidase correction, Endolifting, Sculptra & Biostimulators, Radiofrequency SECTUM, Polynucleotides, permanent laser hair removal, Vaginal Rejuvenation, personalised DR. FIDEM DRIPs (nutrient infusions), and medical skincare with ZO® Skin Health.",
         "features": [
           "Hyaluronic Acid Fillers",
-          "Botox / Botulinum Toxin",
+          "Wrinkle Treatment",
           "RF Microneedling & CO₂ Laser",
           "Endolifting",
           "Sculptra Biostimulators",
@@ -449,12 +422,12 @@
         ]
       },
       "emergency": {
-        "name": "Walk-in & Emergency (No Appointment)",
-        "shortDescription": "Doctor without appointment in Dübendorf, Altstetten & Winterthur – fast walk-in urgent care.",
-        "longDescription": "Need to see a doctor quickly without an appointment? Our walk-in practices in Dübendorf, Zurich Altstetten, and Winterthur provide prompt treatment for acute illnesses, wound dressing, infections, and minor injuries without long waiting times.",
+        "name": "Acute Consultations by Appointment",
+        "shortDescription": "Acute consultations in Dübendorf, Altstetten, Winterthur & Wald ZH – an appointment as soon as possible.",
+        "longDescription": "Consultations are by appointment only. For acute symptoms we look for an appointment as soon as possible, if possible on the same day – in Dübendorf, Zurich Altstetten, Winterthur and at Praxis Felsenau in Wald ZH. We treat acute illnesses, wounds, infections and pain. Outside opening hours: AERZTEFON 0800 33 66 55 (canton of Zurich), or 144 if life is in danger.",
         "features": [
-          "Doctor Without Appointment",
-          "Walk-in Clinic Dübendorf & Zurich",
+          "Acute consultations by appointment",
+          "If possible on the same day",
           "Wound Care & Stitches",
           "Acute Illnesses & Infections",
           "On-Site Rapid Lab"
@@ -463,13 +436,13 @@
       "ironTherapy": {
         "name": "Iron Centre & Iron Infusions",
         "shortDescription": "Specialized Iron Centre in Zurich, Dübendorf & Seefeld – fast iron infusions for fatigue and iron deficiency.",
-        "longDescription": "The Praxen Jerumed Iron Centre is your primary destination for comprehensive diagnosis and intravenous iron therapy (Ferinject) in Zurich Altstetten, Dübendorf, and Seefeld. Fast lab results and effective treatment for chronic exhaustion, covered by Swiss health insurance (KVG).",
+        "longDescription": "The Praxen Jerumed Iron Centre is your primary destination for comprehensive diagnosis and intravenous iron therapy (Ferinject) in Zurich Altstetten, Dübendorf, and Seefeld. Fast lab results and effective treatment for chronic exhaustion.",
         "features": [
           "Iron Centre Zurich & Dübendorf",
           "Medical Iron Infusion (Ferinject)",
           "Ferritin Same-Day Lab Analysis",
           "Chronic Fatigue Treatment",
-          "Swiss Health Insurance (KVG) Covered"
+          "Recognised by health insurance (KVG)"
         ]
       },
       "earCleaning": {
@@ -486,26 +459,26 @@
       },
       "urology": {
         "name": "Urology & Men's Health",
-        "shortDescription": "Specialized urological care in Dübendorf & Zug – UroHealth Center led by Dr. med. Jamil Alsaaydeh.",
-        "longDescription": "Our Urology Center (UroHealth), led by Dr. med. Jamil Alsaaydeh, provides state-of-the-art diagnostics and treatment for prostate conditions, kidney stones, bladder health, pediatric urology, and men's health across Dübendorf, Zurich, and Zug.",
+        "shortDescription": "Urology in Zurich Altstetten & Winterthur with Dr. med. Jamil Alsaaydeh, specialist in urology FMH.",
+        "longDescription": "Dr. med. Jamil Alsaaydeh (specialist in urology FMH) offers diagnostics and treatment for prostate conditions, kidney stones and bladder complaints as well as urological check-ups at the Altstetten and Winterthur practices.",
         "features": [
           "Urological Check-up & Prevention",
           "Prostate Care & Diagnostics",
           "Kidney Stone Treatment",
           "Bladder & Pelvic Health",
-          "Pediatric Urology",
           "Men's Health"
         ]
       },
       "drivingFitness": {
-        "name": "Driving Fitness Assessment",
-        "shortDescription": "Official medical evaluation of driving fitness for the Swiss Road Traffic Office (StVA).",
-        "longDescription": "We conduct medical driving fitness assessments according to the requirements of the Road Traffic Office (StVA Zurich & Switzerland) for all levels – reliably and efficiently.",
+        "name": "Driver Fitness Assessments – Levels 1, 2 and 3",
+        "shortDescription": "Medical driver fitness assessments levels 1, 2 and 3 for the road traffic office (StVA) at all Jerumed locations.",
+        "longDescription": "The Jerumed practices offer medical driver fitness assessments levels 1, 2 and 3 in Zurich Altstetten, Zurich Seefeld, Winterthur, Felsenau and Dübendorf. The assessments are carried out by appropriately recognised doctors, including Dipl. Arzt Awad Abuawad and Dr. med. (RO) Saskia Rodriguez. Patients can book their appointment at the location of their choice.",
         "features": [
-          "Vision & Reaction Test",
-          "Official Medical Certificate",
-          "Road Traffic Office Compliant",
-          "Levels 1, 2 and Senior Drivers"
+          "Level 1: seniors aged 75 and over (cat. A, B)",
+          "Level 2: professional drivers (lorry, bus, taxi)",
+          "Level 3: special questions & conditions",
+          "Dipl. Arzt Awad Abuawad & Dr. med. (RO) Saskia Rodriguez",
+          "StVA certificate"
         ]
       },
       "naturalMedicineLongevity": {
@@ -513,13 +486,16 @@
         "shortDescription": "Preventive vitality therapies for longevity – IV infusions, NAD+, peptides, red light, PEMF, and hormone optimisation.",
         "longDescription": "Our Longevity and Natural Medicine programme combines evidence-based preventive medicine with modern vitality therapies: high-dose Vitamin C infusions, NAD+ infusions, Glutathione drips, peptide therapy, ozone therapy, PRP, red light, and PEMF therapy for healthy aging.",
         "features": [
-          "NAD+ & Glutathione IV Infusions",
+          "NAD+ Infusions & Glutathione",
           "Peptide Therapy Switzerland",
           "Ozone Autohemotherapy",
           "High-Dose Vitamin C",
           "PRP Regenerative Therapy",
-          "Red Light & PEMF Therapy",
-          "Hormone Optimisation & Longevity"
+          "Red Light Therapy",
+          "PEMF Therapy",
+          "Hormone Optimisation",
+          "Burnout & Stress Medicine",
+          "Long Covid Therapy"
         ]
       }
     },
@@ -547,9 +523,10 @@
       "noResults": "No doctors found for this specialty."
     },
     "specialties": {
-      "allgemeinmedizin": "General Medicine",
+      "hausarztmedizin": "Family Medicine",
+      "kardiologie": "Cardiology",
       "urologie": "Urology",
-      "aestheticMedicine": "Aesthetic Medicine"
+      "longevity": "Prevention & Longevity Medicine"
     },
     "cta": {
       "title": "Are You a Healthcare Professional?",
@@ -559,8 +536,6 @@
     "profile": {
       "languages": "Languages",
       "clinics": "Clinics",
-      "education": "Education",
-      "certifications": "Certifications",
       "practicesAt": "Practices At",
       "otherSpecialists": "Other Specialists",
       "available": "Available",
@@ -585,8 +560,7 @@
       "subtitle": "Discover our network of medical practices across Switzerland — each one committed to delivering excellent, personal healthcare.",
       "stats": {
         "praxen": "5 Clinics",
-        "staedte": "5 Cities",
-        "specialists": "50+ Specialists"
+        "staedte": "4 Cities"
       }
     },
     "filter": {
@@ -602,26 +576,26 @@
     },
     "descriptions": {
       "seefeld": "Your trusted family practice in the heart of Zürich Seefeld, offering comprehensive primary care with a personal touch.",
-      "duebendorf": "A modern general practice in Dübendorf providing family medicine, emergency treatments, and preventive care.",
-      "altstetten": "Comprehensive primary care in Zürich Altstetten with extended services including X-ray and in-house pharmacy.",
+      "duebendorf": "A modern general practice in Dübendorf providing family medicine, acute consultations by appointment, and preventive care.",
+      "altstetten": "Comprehensive primary care in Zurich Altstetten with cardiology, urology, laboratory and in-house pharmacy.",
       "winterthur": "Quality family medicine in the heart of Winterthur, offering personalized healthcare with modern diagnostics.",
-      "wald": "Praxis Felsenau in Wald ZH – Comprehensive primary care, urgent care by appointment, in-house lab & KVG coverage.",
+      "wald": "Praxis Felsenau in Wald ZH – Comprehensive primary care, urgent care by appointment, in-house lab & KVG.",
       "medesthec": "Premium medical aesthetics and beauty treatments in Zürich, combining science with artistry for natural results.",
       "beauty-altstetten": "Aesthetic and beauty center in Zürich Altstetten, offering a wide range of cosmetic and rejuvenation treatments.",
       "naturheilmedizin": "Holistic natural medicine center offering complementary therapies and integrative healthcare approaches.",
-      "urohealth": "Specialized urology center providing comprehensive urological care with cutting-edge technology.",
+      "urohealth": "Location for urology.",
       "jerumed-shop": "Online medical shop offering pharmaceutical products, health supplies, and wellness items."
     },
     "longDescriptions": {
-      "seefeld": "Hausarztpraxis Seefeld has been serving the Seefeld community for over 15 years. Our team of experienced general practitioners provides comprehensive medical services in a modern, welcoming environment – from routine check-ups to urgent care.",
-      "duebendorf": "Our clinic in Dübendorf combines years of medical experience with modern technology. We specialize in family medicine and offer a broad range of services – from routine examinations to emergency care.",
-      "altstetten": "In the vibrant Altstetten neighbourhood, we offer comprehensive primary care with extended diagnostic capabilities. Our on-site pharmacy and X-ray equipment enable fast and efficient patient care.",
+      "seefeld": "Hausarztpraxis Seefeld is here for the Seefeld community. Our team provides primary care in a modern, welcoming environment – from routine check-ups to acute complaints.",
+      "duebendorf": "Our clinic in Dübendorf combines personal care with modern technology. We specialize in family medicine and offer a broad range of services – from routine examinations to acute complaints.",
+      "altstetten": "In the vibrant Altstetten neighbourhood, we offer comprehensive primary care with cardiology and urology. Laboratory, ECG and pharmacy are on site. X-ray: assessment & referral.",
       "winterthur": "Our clinic in Winterthur provides high-quality family medicine in a warm, professional environment. We place great emphasis on long-term patient relationships and individually tailored care.",
-      "wald": "Praxis Felsenau at Rosenthalstrasse 7a in Wald ZH provides trusted family healthcare for the entire Zurich Oberland. Led by Dipl. Arzt Awad Abuawad and Dr. med. (RO) Saskia Rodriguez, our clinic combines state-of-the-art diagnostic facilities (in-house lab, ECG) with warm, personalized medical care.",
+      "wald": "Praxis Felsenau at Rosenthalstrasse 7a in Wald ZH provides trusted family healthcare for the entire Zurich Oberland. With Dipl. Arzt Awad Abuawad and Dr. med. (RO) Saskia Rodriguez, our clinic combines state-of-the-art diagnostic facilities (in-house lab, ECG) with warm, personalized medical care.",
       "medesthec": "MedEsthec is our premium centre for aesthetic medicine, offering cutting-edge treatments for beauty and rejuvenation. Our specialist team combines medical expertise with an artistic eye for natural, refined results.",
       "beauty-altstetten": "Our beauty clinic in Altstetten offers an extensive portfolio of aesthetic treatments in a luxurious, relaxed atmosphere – from non-invasive skin treatments to advanced cosmetic procedures.",
       "naturheilmedizin": "Our natural medicine centre combines traditional healing methods with modern medical knowledge. We offer a comprehensive range of complementary therapies to support natural self-healing and holistic health promotion.",
-      "urohealth": "UroHealth is our specialised urology centre with a full range of urological services. Our experienced urologists use state-of-the-art technology for diagnosis and treatment.",
+      "urohealth": "UroHealth is our location for urology. Modern technology supports diagnosis and treatment.",
       "jerumed-shop": "Jerumed Shop is your trusted online destination for pharmaceutical products, medical supplies and wellness items. We offer a curated selection of high-quality health products with convenient delivery throughout Switzerland."
     },
     "detail": {
@@ -797,43 +771,41 @@
     "privacy": "Privacy Policy",
     "imprint": "Imprint",
     "hours": {
-      "monThu": "Mon – Thu",
-      "friday": "Friday",
-      "saturday": "Saturday",
-      "sunday": "Sunday",
-      "closed": "Closed"
+      "title": "Opening hours vary by practice",
+      "note": "Consultations by appointment only",
+      "link": "View our practices"
     }
   },
   "doctors": {
     "abuawad": {
-      "title": "General Practitioner\nGeneral Medicine FMH\nHead of Jerumed",
-      "specialty": "General Medicine",
-      "bio": "As Practice Director of Jerumed, A. Abuawad combines excellent clinical skills with strategic health management. He stands for quality and patient-centered care."
+      "title": "General Practitioner (Praktischer Arzt)",
+      "specialty": "Family Medicine",
+      "bio": "Dipl. Arzt Awad Abuawad is a general practitioner (Praktischer Arzt) working at all five practices. He speaks German and Arabic."
     },
     "rodriguez": {
-      "title": "General Practitioner\nGeneral Medicine\nHead of Jerumed",
-      "specialty": "General Medicine",
-      "bio": "Dr. Rodriguez brings a warm, patient-centered approach to general medicine with a special focus on women's health and prevention."
+      "title": "General Practitioner (Praktische Ärztin)",
+      "specialty": "Family Medicine",
+      "bio": "Dr. med. (RO) Saskia Rodriguez is a general practitioner (Praktische Ärztin) in Altstetten, Dübendorf and at Praxis Felsenau. Her topics include women's health and prevention."
     },
     "kassar": {
-      "title": "Specialist Cardiology FMH\nSpecialist General Internal Medicine FMH",
-      "specialty": "General Medicine",
-      "bio": "PD Dr. med. Mohammad Kassar is a renowned specialist in cardiology FMH and general internal medicine FMH. At Hausarztpraxis Altstetten, he provides expert care for cardiovascular diseases, hypertension, and comprehensive primary medicine (German, Arabic, English)."
+      "title": "Specialist in Cardiology, Privatdozent",
+      "specialty": "Cardiology",
+      "bio": "PD Dr. med. Mohammad Kassar is a specialist in cardiology and Privatdozent. He works at the Altstetten and Winterthur practices."
     },
     "zahran": {
-      "title": "Specialist in General Medicine (Teaching Physician)",
-      "specialty": "General Medicine",
-      "bio": "Dr. med. Amin Zahran is a specialist in general medicine and works as a teaching physician. He cares for patients with diligence and empathy."
+      "title": "Specialist in General Internal Medicine",
+      "specialty": "Family Medicine",
+      "bio": "Dr. med. Amin Zahran is a specialist in general internal medicine. He works at the Altstetten and Seefeld practices."
     },
     "alsaaydeh": {
-      "title": "Specialist in Urology",
+      "title": "Specialist in Urology FMH",
       "specialty": "Urology",
-      "bio": "Med. Jamil Alsaaydeh is a specialist in urology and pediatric urology. As an attending physician, he provides comprehensive urological care for adults and children."
+      "bio": "Dr. med. Jamil Alsaaydeh is a specialist in urology FMH. He works at the Altstetten and Winterthur practices."
     },
     "bachtsetzis": {
-      "title": "General Medicine\nSpecialization in Longevity Medicine",
-      "specialty": "General Medicine",
-      "bio": "Chris Bachtsetzis is an internationally active physician specializing in general medicine, prevention, and modern approaches to health optimization."
+      "title": "Physician, Prevention & Longevity Medicine",
+      "specialty": "Prevention & Longevity Medicine",
+      "bio": "Dr. med. (CY) Christos Sergios Bachtsetzis is a physician with a focus on prevention and longevity medicine. He works at the Altstetten and Seefeld practices."
     }
   },
   "common": {
@@ -851,10 +823,9 @@
     "unavailable": "Not Available",
     "bookNow": "Book",
     "profile": "Profile",
-    "yearsExperience": "{years} years experience",
     "moreServices": "+{count} more",
     "emergencyMessage": "If you cannot find an available appointment, please contact us at",
-    "emergencyPhone": "+41 44 244 09 99",
+    "emergencyPhone": "044 244 09 90",
     "days": {
       "Monday": "Monday",
       "Tuesday": "Tuesday",

@@ -1,3 +1,5 @@
+import type { OpeningHours } from "@/types";
+
 // Renders a <script type="application/ld+json"> tag for structured data.
 // Pass any valid schema.org object as `data`.
 export function JsonLd({ data }: { readonly data: Record<string, unknown> }) {
@@ -24,10 +26,9 @@ export const organizationSchema = {
   url: BASE_URL,
   logo: `${BASE_URL}/praxen-jerumed.webp`,
   description:
-    "Praxen Jerumed ist ein führendes Schweizer Ärztenetzwerk – Hausarztpraxen in Zürich, Dübendorf, Winterthur, Wald & Zug. Walk-in mit Akutsprechstunde, Eisenzentrum, Kardiologie, Urologie & Ästhetik.",
+    "Praxen Jerumed ist ein Schweizer Ärztenetzwerk mit Hausarztpraxen in Zürich, Dübendorf, Winterthur und Wald ZH. Akutsprechstunde mit Termin, Eisenzentrum, Kardiologie, Urologie & Ästhetik.",
   medicalSpecialty: [
     "GeneralPractice",
-    "Emergency",
     "Urology",
     "Cardiovascular",
     "CommunityHealth",
@@ -54,7 +55,6 @@ export const organizationSchema = {
     "https://praxis-seefeld.ch/",
     "https://hausarztpraxis-duebendorf.ch/",
     "https://hausarztpraxis-winterthur.ch/",
-    "https://spitex-jerumed.ch/",
     "https://www.med-esthec.ch/",
     "https://jerumed.com",
     "https://jerumed-nexus.ch/",
@@ -62,6 +62,29 @@ export const organizationSchema = {
     "https://swissurohealth.ch/",
   ],
 };
+
+/**
+ * One entry per block of opening time, so a lunch break gives two entries.
+ * Closed days and "nach Vereinbarung" days are left out.
+ */
+export function openingHoursSpecification(openingHours: OpeningHours[]) {
+  const byBlock = new Map<string, { opens: string; closes: string; dayOfWeek: string[] }>();
+  for (const h of openingHours) {
+    if (h.isClosed || h.byArrangement) continue;
+    for (const b of h.blocks ?? [{ open: h.open, close: h.close }]) {
+      const key = `${b.open}-${b.close}`;
+      const entry = byBlock.get(key) ?? { opens: b.open, closes: b.close, dayOfWeek: [] };
+      entry.dayOfWeek.push(h.day);
+      byBlock.set(key, entry);
+    }
+  }
+  return [...byBlock.values()].map(({ dayOfWeek, opens, closes }) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek,
+    opens,
+    closes,
+  }));
+}
 
 /** LocalBusiness / MedicalClinic schema for a single clinic. */
 export function clinicSchema(
@@ -75,13 +98,11 @@ export function clinicSchema(
     phone: string;
     email: string;
     coordinates: { lat: number; lng: number };
-    openingHours: { day: string; open: string; close: string; isClosed?: boolean }[];
+    openingHours: OpeningHours[];
   },
   locale: string = "de"
 ) {
-  const hours = clinic.openingHours
-    .filter((h) => !h.isClosed && h.open && h.close)
-    .map((h) => `${h.day.slice(0, 2)} ${h.open}-${h.close}`);
+  const hours = openingHoursSpecification(clinic.openingHours);
 
   return {
     "@context": "https://schema.org",
@@ -109,7 +130,7 @@ export function clinicSchema(
       latitude: clinic.coordinates.lat,
       longitude: clinic.coordinates.lng,
     },
-    openingHours: hours,
+    ...(hours.length > 0 ? { openingHoursSpecification: hours } : {}),
     parentOrganization: {
       "@type": "MedicalOrganization",
       "@id": `${BASE_URL}/#organization`,
@@ -196,7 +217,7 @@ export function serviceSchema(
                 "@type": "Offer",
                 name: "Ärztliche Untersuchung für den Führerausweis",
                 description:
-                  "Offizielle ärztliche Eignungsuntersuchung zur Erteilung, Verlängerung oder Wiedererteilung des Führerausweises bei anerkannten Vertrauensärzten (Dr. Abuawad & Frau Dr. Rodrigues).",
+                  "Offizielle ärztliche Eignungsuntersuchung zur Erteilung, Verlängerung oder Wiedererteilung des Führerausweises bei Dipl. Arzt Awad Abuawad und Dr. med. (RO) Saskia Rodriguez.",
                 category: "Verkehrsmedizin",
                 url: `${BASE_URL}/${locale}/services/${service.slug}`,
                 priceCurrency: "CHF",

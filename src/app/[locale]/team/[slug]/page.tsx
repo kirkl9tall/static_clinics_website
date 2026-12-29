@@ -12,7 +12,6 @@ import {
   ArrowRight,
   Globe,
   ShieldCheck,
-  Award,
   HelpCircle,
   CheckCircle2,
   ChevronDown,
@@ -40,17 +39,17 @@ const doctorMetaOverrides: Record<
 > = {
   abuawad: {
     de: {
-      title: "Dipl. Arzt Awad Abuawad – Hausarzt Altstetten & Wald ZH",
+      title: "Dipl. Arzt Awad Abuawad – Praktischer Arzt",
       description:
-        "Dipl. Arzt Awad Abuawad: Praxenleitung & Hausarzt in Zürich Altstetten, Dübendorf, Winterthur & Praxis Felsenau Wald ZH. Notfall nach Voranmeldung. KVG.",
+        "Dipl. Arzt Awad Abuawad, Praktischer Arzt in Zürich Altstetten, Seefeld, Dübendorf, Winterthur & Praxis Felsenau Wald ZH. Deutsch & Arabisch. Nur mit Termin.",
       keywords: [
         "Awad Abuawad",
         "Abuawad Awad",
-        "Dr Abuawad",
-        "الدكتور عواد",
-        "Dr Awad",
+        "Dipl. Arzt Awad Abuawad",
         "Hausarzt Altstetten",
+        "Hausarzt Seefeld",
         "Hausarzt Dübendorf",
+        "Hausarzt Winterthur",
         "Hausarzt Wald ZH",
         "Praxis Felsenau Wald",
         "Arzt Arabisch Zürich",
@@ -58,169 +57,163 @@ const doctorMetaOverrides: Record<
       ],
     },
     en: {
-      title: "Dipl. Arzt Awad Abuawad – Family Doctor Zurich & Wald ZH",
+      title: "Dipl. Arzt Awad Abuawad – General Practitioner",
       description:
-        "Dipl. Arzt Awad Abuawad: Medical Director & Family Doctor in Zurich Altstetten, Dübendorf, Winterthur & Praxis Felsenau Wald ZH. Urgent care by appointment. Basic insurance.",
+        "Dipl. Arzt Awad Abuawad, general practitioner in Zurich Altstetten, Seefeld, Dübendorf, Winterthur & Praxis Felsenau Wald ZH. German & Arabic. By appointment only.",
       keywords: [
         "Awad Abuawad",
-        "Dr Abuawad",
+        "Dipl. Arzt Awad Abuawad",
         "Family doctor Zurich",
         "GP Dübendorf",
+        "GP Winterthur",
         "Doctor Wald ZH",
         "Praxis Felsenau",
-        "Walk-in clinic Zurich",
         "Arabic doctor Switzerland",
-        "English speaking GP Zurich",
       ],
     },
   },
   rodriguez: {
     de: {
-      title: "Dr. med. Saskia Rodriguez – Hausärztin Seefeld & Wald ZH",
+      title: "Dr. med. (RO) Saskia Rodriguez – Praktische Ärztin",
       description:
-        "Dr. med. (RO) Saskia Rodriguez: Hausärztin bei Praxen Jerumed in Zürich Seefeld, Altstetten & Praxis Felsenau Wald ZH. Frauengesundheit & Vorsorge.",
+        "Dr. med. (RO) Saskia Rodriguez, Praktische Ärztin in Zürich Altstetten, Dübendorf & Praxis Felsenau Wald ZH. Frauengesundheit & Vorsorge. Nur mit Termin.",
       keywords: [
         "Saskia Rodriguez",
-        "Dr Rodriguez",
-        "Frau Dr Rodriguez",
+        "Dr. med. (RO) Saskia Rodriguez",
         "Doctora Rodriguez",
         "Saskia Rodriguez Dübendorf",
-        "Hausarzt Seefeld",
-        "Hausarzt Wald ZH",
+        "Hausärztin Altstetten",
+        "Hausärztin Dübendorf",
+        "Hausärztin Wald ZH",
         "Praxis Felsenau",
         "Doctora en Zurich",
-        "Hausärztin Zürich",
       ],
     },
     en: {
-      title: "Dr. Saskia Rodriguez – Family Doctor Zurich & Wald ZH",
+      title: "Dr. med. (RO) Saskia Rodriguez – General Practitioner",
       description:
-        "Dr. med. (RO) Saskia Rodriguez: English & Spanish speaking family doctor in Zurich Seefeld, Altstetten & Praxis Felsenau Wald ZH. Women's health & check-ups.",
+        "Dr. med. (RO) Saskia Rodriguez, English & Spanish speaking GP in Zurich Altstetten, Dübendorf & Praxis Felsenau Wald ZH. Women's health. By appointment only.",
       keywords: [
         "Saskia Rodriguez",
-        "Dr Rodriguez",
+        "Dr. med. (RO) Saskia Rodriguez",
         "English speaking doctor Zurich",
         "Female doctor Zurich",
-        "Family doctor Seefeld",
+        "Family doctor Altstetten",
+        "GP Dübendorf",
         "Doctor Wald ZH",
         "Praxis Felsenau",
         "Doctora en Zurich",
-        "GP Zurich",
       ],
     },
   },
   zahran: {
     de: {
-      title: "Dr. med. Amin Zahran – Hausarzt Winterthur",
+      title: "Dr. med. Amin Zahran – Innere Medizin Zürich",
       description:
-        "Dr. med. Amin Zahran: Facharzt für Allgemeinmedizin & Lehrarzt in der Hausarztpraxis Winterthur (Eichgutpraxis). KVG.",
+        "Dr. med. Amin Zahran, Facharzt für Allgemeine Innere Medizin in den Praxen Zürich Altstetten und Seefeld. Deutsch & Arabisch. Sprechstunde nur mit Termin.",
       keywords: [
         "Amin Zahran",
         "Zahran Amin",
-        "Dr Zahran",
-        "Dr Amin Zahran",
-        "Dr Zahran Winterthur",
-        "Amin Zahran Winterthur",
-        "Hausarzt Winterthur",
-        "Eichgutpraxis Winterthur",
+        "Dr. med. Amin Zahran",
+        "Facharzt Allgemeine Innere Medizin Zürich",
+        "Hausarzt Altstetten",
+        "Hausarzt Seefeld",
       ],
     },
     en: {
-      title: "Dr. Amin Zahran – General Practitioner Winterthur",
+      title: "Dr. med. Amin Zahran – Internal Medicine Zurich",
       description:
-        "Dr. med. Amin Zahran: Board-certified GP and academic teaching doctor at Hausarztpraxis Winterthur. KVG.",
+        "Dr. med. Amin Zahran, specialist in general internal medicine at the Zurich Altstetten and Seefeld practices. German & Arabic. By appointment only.",
       keywords: [
         "Amin Zahran",
-        "Dr Zahran",
-        "Family doctor Winterthur",
-        "General practitioner Winterthur",
-        "Doctor Winterthur",
-        "English speaking doctor Winterthur",
+        "Zahran Amin",
+        "Dr. med. Amin Zahran",
+        "General internal medicine Zurich",
+        "Family doctor Altstetten",
+        "Family doctor Seefeld",
       ],
     },
   },
   alsaaydeh: {
     de: {
-      title: "Dr. med. Jamil Alsaaydeh – Urologe Zug",
+      title: "Dr. med. Jamil Alsaaydeh – Facharzt für Urologie",
       description:
-        "Dr. med. Jamil Alsaaydeh: Facharzt für Urologie & Belegarzt am UroHealth Center Zug sowie in Dübendorf. Vorsorge, Nierensteine & KVG.",
+        "Dr. med. Jamil Alsaaydeh, Facharzt für Urologie FMH in Zürich Altstetten und Winterthur. Vorsorge, Nierensteine, Blasenbeschwerden & Vasektomie. Nur mit Termin.",
       keywords: [
         "Jamil Alsaaydeh",
-        "Dr med Jamil Alsaaydeh",
-        "Urologe Dübendorf",
-        "Urologe Zug",
+        "Dr. med. Jamil Alsaaydeh",
+        "Urologe Zürich Altstetten",
+        "Urologe Winterthur",
         "Praxis für Urologie",
-        "Dr Jamil Winterthur",
-        "UroHealth",
       ],
     },
     en: {
-      title: "Dr. Jamil Alsaaydeh – Urologist Zug & Zurich",
+      title: "Dr. med. Jamil Alsaaydeh – Specialist in Urology",
       description:
-        "Dr. med. Jamil Alsaaydeh: Specialist urologist at UroHealth Center Zug and in Dübendorf. Prostate health, kidney stones & vasectomy.",
+        "Dr. med. Jamil Alsaaydeh, specialist in urology FMH in Zurich Altstetten and Winterthur. Check-ups, kidney stones, bladder complaints & vasectomy. By appointment only.",
       keywords: [
         "Jamil Alsaaydeh",
-        "Dr Jamil Alsaaydeh",
-        "Urologist Zug",
-        "Urologist Dübendorf",
-        "Urologist Zurich",
-        "UroHealth Zug",
+        "Dr. med. Jamil Alsaaydeh",
+        "Urologist Zurich Altstetten",
+        "Urologist Winterthur",
         "English speaking urologist Switzerland",
       ],
     },
   },
   kassar: {
     de: {
-      title: "PD Dr. Mohammad Kassar – Kardiologe Altstetten",
+      title: "PD Dr. med. Mohammad Kassar – Kardiologe",
       description:
-        "PD Dr. med. Mohammad Kassar: Kardiologe FMH & Innere Medizin an der Badenerstrasse 621 in Zürich Altstetten. Herzabklärungen & EKG.",
+        "PD Dr. med. Mohammad Kassar, Facharzt für Kardiologie und Privatdozent in Zürich Altstetten und Winterthur. Herzabklärungen & EKG. Sprechstunde nur mit Termin.",
       keywords: [
         "Mohammad Kassar",
-        "Dr Kassar",
+        "PD Dr. med. Mohammad Kassar",
         "Mohammed Kassar",
         "Kardiologe Altstetten",
+        "Kardiologe Winterthur",
         "Facharzt Kardiologie Zürich",
         "Herzuntersuchung Altstetten",
       ],
     },
     en: {
-      title: "PD Dr. Mohammad Kassar – Cardiologist Zurich",
+      title: "PD Dr. med. Mohammad Kassar – Cardiologist",
       description:
-        "PD Dr. med. Mohammad Kassar: Renowned FMH cardiologist & internal medicine physician in Zurich Altstetten. Cardiac care & ECG tests.",
+        "PD Dr. med. Mohammad Kassar, specialist in cardiology and Privatdozent in Zurich Altstetten and Winterthur. Heart assessments & ECG. By appointment only.",
       keywords: [
         "Mohammad Kassar",
-        "Dr Kassar",
+        "PD Dr. med. Mohammad Kassar",
+        "Cardiologist Altstetten",
+        "Cardiologist Winterthur",
         "Cardiologist Zurich",
-        "Heart specialist Altstetten",
-        "Internal medicine Zurich",
         "English speaking cardiologist Zurich",
       ],
     },
   },
   bachtsetzis: {
     de: {
-      title: "Dr. Christos Bachtsetzis – Longevity Medizin",
+      title: "Dr. med. (CY) Christos Sergios Bachtsetzis – Longevity",
       description:
-        "Dr. med. (CY) Christos Bachtsetzis: Spezialist für Allgemeinmedizin, Longevity-Medizin, IV-Infusionen und Biohacking in Zürich (Seefeld & Altstetten).",
+        "Dr. med. (CY) Christos Sergios Bachtsetzis, Arzt für Prävention & Longevity-Medizin in Zürich Altstetten und Seefeld. IV-Infusionen & Check-ups. Nur mit Termin.",
       keywords: [
         "Christos Bachtsetzis",
         "Chris Bachtsetzis",
         "Longevity Medizin Zürich",
         "Biohacking Schweiz",
         "Präventivmedizin Altstetten",
+        "Präventivmedizin Seefeld",
       ],
     },
     en: {
-      title: "Dr. Christos Bachtsetzis – Longevity Zurich",
+      title: "Dr. med. (CY) Christos Sergios Bachtsetzis – Longevity",
       description:
-        "Dr. med. (CY) Christos Bachtsetzis: Specialist in general medicine, longevity therapies, biohacking and IV nutrition in Zurich.",
+        "Dr. med. (CY) Christos Sergios Bachtsetzis, physician for prevention & longevity medicine in Zurich Altstetten and Seefeld. IV infusions & check-ups. By appointment only.",
       keywords: [
         "Christos Bachtsetzis",
         "Chris Bachtsetzis",
         "Longevity medicine Zurich",
         "Biohacking Switzerland",
-        "Preventive medicine Zurich",
-        "IV therapy Zurich",
+        "Preventive medicine Altstetten",
+        "Preventive medicine Seefeld",
       ],
     },
   },
@@ -327,7 +320,6 @@ export default async function DoctorPage({
 
   const doctorName = profile?.name ?? doctor.name;
   const doctorTitle = profile ? `${profile.shortTitle}` : (titleMap[doctor.id] ?? doctor.title);
-  const doctorRole = profile?.role ?? "";
   const doctorBio = profile?.bio ?? (bioMap[doctor.id] ?? doctor.bio);
   const doctorSpecialty = profile?.specialty ?? (specialtyMap[doctor.id] ?? doctor.specialty);
   const doctorLanguages = profile?.languages ?? doctor.languages;
@@ -349,8 +341,6 @@ export default async function DoctorPage({
         competenciesTitle: "Core Competencies & Treatment Spectrum",
         qualificationsTitle: "Qualifications & Clinical Background",
         educationTitle: "Medical Education & Training",
-        certificationsTitle: "Certifications & Specialist Diplomas",
-        membershipsTitle: "Professional Memberships & Societies",
         faqTitle: "Frequently Asked Questions",
         bookTitle: "Book an Appointment",
         bookSubtitle: "Schedule a consultation with this specialist online or by phone.",
@@ -364,8 +354,6 @@ export default async function DoctorPage({
         competenciesTitle: "Schwerpunkte & Behandlungsspektrum",
         qualificationsTitle: "Qualifikationen & Klinischer Werdegang",
         educationTitle: "Ausbildung & Weiterbildung",
-        certificationsTitle: "Diplome & Fähigkeitsausweise",
-        membershipsTitle: "Mitgliedschaften & Fachgesellschaften",
         faqTitle: "Häufige Fragen von Patientinnen & Patienten",
         bookTitle: "Termin buchen",
         bookSubtitle: "Vereinbaren Sie eine persönliche Sprechstunde online oder telefonisch.",
@@ -378,7 +366,7 @@ export default async function DoctorPage({
     <div className="min-h-screen">
       <JsonLd
         data={doctorSchema(doctor, locale, {
-          title: doctorRole ? `${doctorTitle} – ${doctorRole}` : doctorTitle,
+          title: doctorTitle,
           specialty: doctorSpecialty,
           bio: doctorBio,
           languages: doctorLanguages,
@@ -432,11 +420,6 @@ export default async function DoctorPage({
               <p className="text-lg font-medium text-primary-600 dark:text-primary-400 mb-1">
                 {doctorTitle}
               </p>
-              {doctorRole && (
-                <p className="text-sm text-text-secondary dark:text-text-dark-secondary italic mb-4">
-                  {doctorRole}
-                </p>
-              )}
 
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary-50 dark:bg-primary-500/10 rounded-full text-sm font-medium text-primary-700 dark:text-primary-300 mb-6">
                 <ShieldCheck className="w-4 h-4 text-primary-500" />
@@ -542,7 +525,8 @@ export default async function DoctorPage({
                 </div>
               )}
 
-              {/* Education / Qualifications & Memberships */}
+              {/* Education: only shown when there is verified information */}
+              {profile?.education && profile.education.length > 0 && (
               <div className="space-y-6">
                 <h2 className="text-2xl font-bold text-text-primary dark:text-text-dark-primary mb-6 flex items-center gap-2.5">
                   <GraduationCap className="w-6 h-6 text-primary-500" />
@@ -554,39 +538,19 @@ export default async function DoctorPage({
                     {ui.educationTitle}
                   </h3>
                   <div className="grid sm:grid-cols-2 gap-3">
-                    {(profile?.education ?? doctor.education).map((item) => (
+                    {profile.education.map((item) => (
                       <div
                         key={item}
                         className="flex items-center gap-2.5 text-sm text-text-secondary dark:text-text-dark-secondary"
                       >
                         <div className="w-2 h-2 rounded-full bg-primary-500 flex-shrink-0" />
-                        <span>{term(item)}</span>
+                        <span>{item}</span>
                       </div>
                     ))}
                   </div>
                 </div>
-
-                {/* Professional Memberships */}
-                {profile?.memberships && profile.memberships.length > 0 && (
-                  <div className="p-6 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
-                    <h3 className="font-bold text-text-primary dark:text-text-dark-primary mb-4 flex items-center gap-2">
-                      <Award className="w-5 h-5 text-primary-500" />
-                      {ui.membershipsTitle}
-                    </h3>
-                    <div className="grid sm:grid-cols-2 gap-3">
-                      {profile.memberships.map((mem) => (
-                        <div
-                          key={mem}
-                          className="flex items-center gap-2.5 text-sm text-text-secondary dark:text-text-dark-secondary"
-                        >
-                          <div className="w-2 h-2 rounded-full bg-primary-500 flex-shrink-0" />
-                          <span>{mem}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
               </div>
+              )}
 
               {/* FAQs Accordion */}
               {profile?.faqs && profile.faqs.length > 0 && (
@@ -631,8 +595,8 @@ export default async function DoctorPage({
                   {ui.bookButton}
                 </Link>
                 <div className="mt-4 pt-4 border-t border-white/20 text-xs text-white/70 flex items-center justify-between">
-                  <span>KVG anerkannt</span>
-                  <span>Akutsprechstunde</span>
+                  <span>{isEn ? "KVG accepted" : "KVG anerkannt"}</span>
+                  <span>{isEn ? "By appointment only" : "Nur mit Termin"}</span>
                 </div>
               </div>
 

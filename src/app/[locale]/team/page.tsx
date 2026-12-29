@@ -7,10 +7,11 @@ import { doctors, specialties } from "@/data/doctors";
 import DoctorCard from "@/components/cards/doctor-card";
 import { useTranslations } from "next-intl";
 
-const specialtyKeyMap: Record<string, "allgemeinmedizin" | "urologie" | "aestheticMedicine"> = {
-  "Allgemeinmedizin": "allgemeinmedizin",
+const specialtyKeyMap: Record<string, "hausarztmedizin" | "kardiologie" | "urologie" | "longevity"> = {
+  "Hausarztmedizin": "hausarztmedizin",
+  "Kardiologie": "kardiologie",
   "Urologie": "urologie",
-  "Ästhetische Medizin": "aestheticMedicine",
+  "Prävention & Longevity-Medizin": "longevity",
 };
 
 export default function TeamPage() {

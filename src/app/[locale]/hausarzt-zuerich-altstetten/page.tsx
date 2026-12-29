@@ -17,7 +17,8 @@ import {
   Bus,
   Sparkles,
 } from "lucide-react";
-import { JsonLd, breadcrumbSchema, faqPageSchema } from "@/components/seo/JsonLd";
+import { JsonLd, breadcrumbSchema, faqPageSchema, openingHoursSpecification } from "@/components/seo/JsonLd";
+import { getClinicBySlug } from "@/data/clinics";
 
 export const dynamic = "force-dynamic";
 
@@ -37,25 +38,25 @@ export async function generateMetadata({
     : "Hausarzt Zürich Altstetten – Praxis Badenerstrasse";
 
   const description = isEn
-    ? "Family doctor in Zurich Altstetten (Badenerstrasse 621): Walk-in urgent care, cardiology, lab & pharmacy. Swiss health insurance (KVG)."
-    : "Hausarztpraxis Zürich Altstetten (Badenerstrasse 621): Akuttermine, Kardiologie FMH, Praxislabor, EKG & Hausapotheke. KVG.";
+    ? "Family doctor in Zurich Altstetten (Badenerstrasse 621): General internal medicine, cardiology, urology, laboratory, ECG & pharmacy. By appointment only."
+    : "Hausarztpraxis Zürich Altstetten (Badenerstrasse 621): Innere Medizin, Kardiologie, Urologie, Praxislabor, EKG & Apotheke. Nur mit Termin.";
 
   const keywords = [
     "Hausarztpraxis Altstetten",
     "Hausarzt Altstetten",
     "Hausarzt Zürich Altstetten",
-    "Ärztezentrum Altstetten",
     "Arztpraxis Altstetten",
     "Praxis Altstetten",
     "Gemeinschaftspraxis Altstetten",
     "Arzt Altstetten",
     "Badenerstrasse 621 Zürich",
     "Hausarzt 8048 Zürich",
-    "Walk-in Notfall Altstetten",
+    "Akuttermin Altstetten",
     "Kardiologie Altstetten",
-        "Apotheke Altstetten",
-    "Dipl Arzt Awad Abuawad",
-    "PD Dr Mohammad Kassar",
+    "Urologie Altstetten",
+    "Apotheke Altstetten",
+    "Dipl. Arzt Awad Abuawad",
+    "PD Dr. med. Mohammad Kassar",
   ];
 
   return {
@@ -93,9 +94,9 @@ export default async function HausarztAltstettenPage({
   const faqs = isEn
     ? [
         {
-          question: "Can I see a doctor in Zurich Altstetten without an appointment?",
+          question: "How do I get an acute appointment in Zurich Altstetten?",
           answer:
-            "Yes! Our family practice at Badenerstrasse 621 offers dedicated walk-in consultations for acute medical needs, infections, minor trauma, and acute wound care. While booking online reduces waiting times, walk-in patients are always seen on the same day.",
+            "Consultations are by appointment only. For acute symptoms we look for an appointment as soon as possible, if possible on the same day. Call 044 244 09 99 or book online.",
         },
         {
           question: "Which health insurances are accepted at the Altstetten practice?",
@@ -105,12 +106,12 @@ export default async function HausarztAltstettenPage({
         {
           question: "What diagnostic equipment is available on-site in Altstetten?",
           answer:
-            "Our medical center features an in-house rapid laboratory (blood counts, CRP, ferritin, cardiac troponin), digital X-ray diagnostics, rest and exercise ECG, 24h blood pressure monitoring, spirometry (lung function tests), and a direct in-house pharmacy dispensing medication on the spot.",
+            "Our practice has its own laboratory (blood count, CRP, ferritin, troponin), resting and exercise ECG, 24h blood pressure monitoring, lung function tests (spirometry) and an in-house pharmacy. X-ray: assessment & referral.",
         },
         {
-          question: "Which languages do the physicians speak?",
+          question: "Which doctors work at Hausarztpraxis Altstetten?",
           answer:
-            "Our physicians and clinical staff in Zurich Altstetten speak fluent German, English, and Arabic (Dipl. Arzt Awad Abuawad, PD Dr. Mohammad Kassar), ensuring clear, comfortable communication for all patients.",
+            "The doctors in Altstetten are Dr. med. (RO) Saskia Rodriguez (general practitioner), Dipl. Arzt Awad Abuawad (general practitioner), Dr. med. Amin Zahran (specialist in general internal medicine), PD Dr. med. Mohammad Kassar (specialist in cardiology, Privatdozent), Dr. med. Jamil Alsaaydeh (specialist in urology FMH) and Dr. med. (CY) Christos Sergios Bachtsetzis (physician, prevention & longevity medicine).",
         },
         {
           question: "How do I reach the practice by public transport or car?",
@@ -120,24 +121,24 @@ export default async function HausarztAltstettenPage({
       ]
     : [
         {
-          question: "Bieten Sie in Zürich Altstetten kurzfristige Notfalltermine an?",
+          question: "Wie erhalte ich in Zürich Altstetten einen Akuttermin?",
           answer:
-            "Ja! Unsere Hausarztpraxis an der Badenerstrasse 621 bietet für akute Beschwerden, Schnittwunden, Schmerzen, Infektionen und Notfälle eine flexible Walk-in-Sprechstunde. Sie können sich jederzeit direkt bei uns melden; für planbare Konsultationen empfehlen wir eine kurze Online-Terminbuchung.",
+            "Die Sprechstunde findet nur mit Termin statt. Bei akuten Beschwerden suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag. Rufen Sie 044 244 09 99 an oder buchen Sie online.",
         },
         {
           question: "Werden alle Krankenkassen (Grundversicherung KVG) akzeptiert?",
           answer:
-            "Ja. Wir behandeln Patientinnen und Patienten aller Schweizer Krankenkassen (Grundversicherung KVG nach TARMED / TARDOC) sowie aller Versicherungsmodelle (Hausarztmodell, Telmed, HMO und freie Arztwahl).",
+            "Ja. Wir behandeln Patientinnen und Patienten aller Schweizer Krankenkassen (Grundversicherung KVG nach TARDOC) sowie aller Versicherungsmodelle (Hausarztmodell, Telmed, HMO und freie Arztwahl).",
         },
         {
           question: "Welche Diagnostik und Untersuchungen sind direkt vor Ort möglich?",
           answer:
-            "Unsere Praxis verfügt über eine hochmoderne Ausstattung: praxiseigenes Sofortlabor (Blutbild, CRP, Ferritin, Troponin), Ruhe- und Belastungs-EKG, 24h-Blutdruckmessung, Lungenfunktionstest (Spirometrie) sowie eine hauseigene Apotheke zur direkten Medikamentenabgabe.",
+            "Unsere Praxis verfügt über ein eigenes Labor (Blutbild, CRP, Ferritin, Troponin), Ruhe- und Belastungs-EKG, 24h-Blutdruckmessung, Lungenfunktionstest (Spirometrie) sowie eine hauseigene Apotheke. Röntgen: Abklärung & Zuweisung.",
         },
         {
-          question: "Welche Fachärzte praktizieren in der Hausarztpraxis Altstetten?",
+          question: "Welche Ärztinnen und Ärzte sind in der Hausarztpraxis Altstetten tätig?",
           answer:
-            "Die Praxis steht unter der Leitung von Dipl. Arzt Awad Abuawad (Allgemeinmedizin FMH) und PD Dr. med. Mohammad Kassar (Facharzt Kardiologie FMH & Allgemeine Innere Medizin FMH). Wir decken somit die allgemeine Grundversorgung sowie spezialisierte Herz-Kreislauf-Untersuchungen unter einem Dach ab.",
+            "In Altstetten sind Dr. med. (RO) Saskia Rodriguez (Praktische Ärztin), Dipl. Arzt Awad Abuawad (Praktischer Arzt), Dr. med. Amin Zahran (Facharzt für Allgemeine Innere Medizin), PD Dr. med. Mohammad Kassar (Facharzt für Kardiologie, Privatdozent), Dr. med. Jamil Alsaaydeh (Facharzt für Urologie FMH) und Dr. med. (CY) Christos Sergios Bachtsetzis (Arzt, Prävention & Longevity-Medizin) tätig.",
         },
         {
           question: "Wie erreiche ich die Praxis mit ÖV oder Auto in Zürich Altstetten?",
@@ -151,15 +152,15 @@ export default async function HausarztAltstettenPage({
     "@type": "MedicalClinic",
     "@id": `${BASE_URL}/de/${SLUG}#clinic`,
     name: "Hausarztpraxis Zürich Altstetten – Praxen Jerumed",
-    alternateName: "Ärztezentrum Altstetten Badenerstrasse 621",
+    alternateName: "Hausarztpraxis Altstetten Badenerstrasse 621",
     url: `${BASE_URL}/${locale}/${SLUG}`,
     telephone: "+41 44 244 09 99",
     email: "praxis-altstetten@hin.ch",
     image: `${BASE_URL}/praxen-jerumed.png`,
     description:
-      "Umfassende hausärztliche Grundversorgung, Kardiologie FMH, Walk-in Notfall, digitales Röntgen, Praxislabor und hauseigene Apotheke an der Badenerstrasse 621 in 8048 Zürich.",
+      "Hausärztliche Grundversorgung, Kardiologie, Urologie, Praxislabor und hauseigene Apotheke an der Badenerstrasse 621 in 8048 Zürich. Sprechstunde nur mit Termin.",
     isAcceptingNewPatients: true,
-    medicalSpecialty: ["GeneralPractice", "Emergency", "Cardiovascular"],
+    medicalSpecialty: ["GeneralPractice", "Cardiovascular", "Urology"],
     address: {
       "@type": "PostalAddress",
       streetAddress: "Badenerstrasse 621",
@@ -173,14 +174,7 @@ export default async function HausarztAltstettenPage({
       latitude: 47.3886,
       longitude: 8.4882,
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        opens: "09:00",
-        closes: "18:00",
-      },
-    ],
+    openingHoursSpecification: openingHoursSpecification(getClinicBySlug("hausarztpraxis-altstetten")!.openingHours),
     parentOrganization: {
       "@type": "MedicalOrganization",
       "@id": `${BASE_URL}/#organization`,
@@ -215,19 +209,19 @@ export default async function HausarztAltstettenPage({
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-text-primary dark:text-text-dark-primary mb-6 leading-tight">
                 {isEn ? (
                   <>
-                    Family Doctor & Walk-In Clinic <span className="gradient-text">Zurich Altstetten</span>
+                    Family Doctor <span className="gradient-text">Zurich Altstetten</span>
                   </>
                 ) : (
                   <>
-                    Hausarzt & Notfallpraxis <span className="gradient-text">Zürich Altstetten</span>
+                    Hausarztpraxis <span className="gradient-text">Zürich Altstetten</span>
                   </>
                 )}
               </h1>
 
               <p className="text-xl text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-8">
                 {isEn
-                  ? "Your trusted primary care center at Badenerstrasse 621. Experienced Swiss FMH general practitioners, cardiology specialist, on-site digital X-ray, rapid laboratory, and in-house pharmacy. Walk-in appointments and new patients warmly welcome."
-                  : "Ihre verlässliche Hausarztpraxis und Akutversorgung an der Badenerstrasse 621 in Zürich Altstetten. Allgemeine Innere Medizin FMH, Kardiologie FMH, digitales Röntgen, Praxislabor und hauseigene Apotheke unter einem Dach. Neue Patientinnen und Patienten aller Krankenkassen (KVG) willkommen."}
+                  ? "Your family practice at Badenerstrasse 621 in Zurich Altstetten. General internal medicine, cardiology, urology, laboratory and in-house pharmacy under one roof. New patients with any Swiss health insurance (KVG) are welcome. Consultations by appointment only."
+                  : "Ihre verlässliche Hausarztpraxis und Akutversorgung an der Badenerstrasse 621 in Zürich Altstetten. Allgemeine Innere Medizin, Kardiologie, Urologie, Praxislabor und hauseigene Apotheke unter einem Dach. Neue Patientinnen und Patienten aller Krankenkassen (KVG) willkommen. Sprechstunde nur mit Termin."}
               </p>
 
               {/* Badges */}
@@ -238,7 +232,7 @@ export default async function HausarztAltstettenPage({
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-sm font-medium border border-border-light dark:border-border-dark shadow-sm">
                   <Clock className="w-4 h-4 text-primary-600" />
-                  {isEn ? "Walk-In without Appointment" : "Schnelle Akuttermine"}
+                  {isEn ? "By appointment only" : "Nur mit Termin"}
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-sm font-medium border border-border-light dark:border-border-dark shadow-sm">
                   <Pill className="w-4 h-4 text-purple-600" />
@@ -265,7 +259,7 @@ export default async function HausarztAltstettenPage({
                   <span>{isEn ? "Book Appointment Online" : "Termin online buchen"}</span>
                 </a>
                 <span className="text-sm text-text-muted">
-                  Badenerstrasse 621, 8048 Zürich · Di–Sa: 09:00–18:00 Uhr
+                  Badenerstrasse 621, 8048 Zürich · {isEn ? "Mon–Fri: 08:30–13:00 and 14:00–18:00" : "Mo–Fr: 08:30–13:00 und 14:00–18:00 Uhr"}
                 </span>
               </div>
             </div>
@@ -311,18 +305,18 @@ export default async function HausarztAltstettenPage({
                 </ul>
               </div>
 
-              {/* Card 2: Walk-In Notfall */}
+              {/* Card 2: Akutsprechstunde */}
               <div className="p-8 rounded-3xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark hover:border-primary-500/50 transition-all">
                 <div className="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-500/20 text-rose-600 flex items-center justify-center mb-6">
                   <AlertCircle className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-text-primary dark:text-text-dark-primary mb-3">
-                  {isEn ? "Walk-In Urgent Care (No Appointment)" : "Akutversorgung & Notfalltermine"}
+                  {isEn ? "Acute Consultations by Appointment" : "Akutsprechstunde mit Termin"}
                 </h3>
                 <p className="text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-4">
                   {isEn
-                    ? "Immediate care for acute infections, fever, gastrointestinal symptoms, minor burns, sprains, and cut wounds requiring surgical stitches or dressings."
-                    : "Rasche ärztliche Erstversorgung bei akuten Schmerzen, Infekten, Magen-Darm-Beschwerden, Wundversorgung, Nähten und kleineren Verletzungen ohne lange Wartezeiten."}
+                    ? "Care for acute infections, fever, gastrointestinal symptoms, minor burns, sprains, and cut wounds requiring stitches or dressings. We look for an appointment as soon as possible, if possible on the same day."
+                    : "Ärztliche Versorgung bei akuten Schmerzen, Infekten, Magen-Darm-Beschwerden, Wundversorgung, Nähten und kleineren Verletzungen. Wir suchen einen Termin so rasch wie möglich, wenn möglich am selben Tag."}
                 </p>
                 <ul className="text-xs space-y-1.5 text-text-muted">
                   <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />Schnittwunden & chirurgische Verbände</li>
@@ -336,12 +330,12 @@ export default async function HausarztAltstettenPage({
                   <Heart className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-text-primary dark:text-text-dark-primary mb-3">
-                  {isEn ? "Cardiology FMH Consultation" : "Kardiologie FMH (PD Dr. Kassar)"}
+                  {isEn ? "Cardiology (PD Dr. med. Kassar)" : "Kardiologie (PD Dr. med. Kassar)"}
                 </h3>
                 <p className="text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-4">
                   {isEn
-                    ? "Specialized cardiovascular examinations by habilitated cardiologist PD Dr. med. Mohammad Kassar: resting and stress ECG, cardiac risk assessment, arrhythmia diagnosis, and hypertension control."
-                    : "Facharztkardiologie durch PD Dr. med. Mohammad Kassar: Ruhe- und Belastungs-EKG, Herzrhythmusstörungen, Abklärung von Herzgeräuschen, KHK und Herzinsuffizienz."}
+                    ? "Cardiovascular examinations by PD Dr. med. Mohammad Kassar: resting and stress ECG, cardiac risk assessment, arrhythmia diagnosis, and hypertension control."
+                    : "Kardiologie durch PD Dr. med. Mohammad Kassar: Ruhe- und Belastungs-EKG, Herzrhythmusstörungen, Abklärung von Herzgeräuschen, KHK und Herzinsuffizienz."}
                 </p>
                 <ul className="text-xs space-y-1.5 text-text-muted">
                   <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />Ergometrie & 24h-Blutdruckmonitoring</li>
@@ -349,22 +343,22 @@ export default async function HausarztAltstettenPage({
                 </ul>
               </div>
 
-              {/* Card 4: Digitales Röntgen */}
+              {/* Card 4: Funktionsdiagnostik */}
               <div className="p-8 rounded-3xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark hover:border-primary-500/50 transition-all">
                 <div className="w-12 h-12 rounded-2xl bg-teal-100 dark:bg-teal-500/20 text-teal-600 flex items-center justify-center mb-6">
                   <Activity className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-text-primary dark:text-text-dark-primary mb-3">
-                  {isEn ? "Function Diagnostics & Ultrasound" : "Funktionsdiagnostik & Ultraschall"}
+                  {isEn ? "Function Diagnostics" : "Funktionsdiagnostik"}
                 </h3>
                 <p className="text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-4">
                   {isEn
-                    ? "Modern low-radiation digital radiography for thorax, skeletal fractures, joints, and spine. Results available within minutes during your visit."
-                    : "Kardiologische und pulmonale Basisdiagnostik direkt vor Ort: Ruhe- und Langzeit-EKG, Spirometrie sowie koordinierte Bildgebung mit Partner-Radiologien."}
+                    ? "Basic cardiac and pulmonary diagnostics on site: resting and long-term ECG and spirometry. X-ray: assessment & referral."
+                    : "Kardiologische und pulmonale Basisdiagnostik direkt vor Ort: Ruhe- und Langzeit-EKG sowie Spirometrie. Röntgen: Abklärung & Zuweisung."}
                 </p>
                 <ul className="text-xs space-y-1.5 text-text-muted">
                   <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />Sofortbefunde während der Konsultation</li>
-                  <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />Keine Doppelwege zum Röntgeninstitut</li>
+                  <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />{isEn ? "X-ray: assessment & referral" : "Röntgen: Abklärung & Zuweisung"}</li>
                 </ul>
               </div>
 
@@ -414,11 +408,11 @@ export default async function HausarztAltstettenPage({
           <div className="container-wide max-w-5xl">
             <div className="bg-white dark:bg-surface-dark rounded-3xl p-8 md:p-12 shadow-card border border-border-light dark:border-border-dark">
               <span className="text-primary-600 dark:text-primary-400 font-semibold text-sm uppercase tracking-wider">
-                {isEn ? "Medical Direction & Senior Physicians" : "Ärztliche Leitung & Spezialisten"}
+                {isEn ? "Doctors at the practice" : "Ärzte in der Praxis"}
               </span>
               <h2 className="text-2xl md:text-3xl font-bold text-text-primary dark:text-text-dark-primary mt-2 mb-6">
                 {isEn
-                  ? "Experienced Physicians You Can Trust in Zurich Kreis 9"
+                  ? "Your Doctors in Zurich Altstetten"
                   : "Ihre behandelnden Ärzte in Zürich Altstetten"}
               </h2>
 
@@ -429,14 +423,14 @@ export default async function HausarztAltstettenPage({
                     Dipl. Arzt Awad Abuawad
                   </h3>
                   <p className="text-primary-600 dark:text-primary-400 font-medium text-sm mb-3">
-                    Praxisleitung · Praktischer Arzt · Allgemeinmedizin FMH
+                    {isEn ? "General Practitioner (Praktischer Arzt)" : "Praktischer Arzt"}
                   </p>
                   <p className="text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-4">
-                    Mit über 15 Jahren klinischer Erfahrung in der Schweizer Grundversorgung leitet Dipl. Arzt Awad Abuawad die Hausarztpraxis Altstetten. Er steht für eine vertrauensvolle, ganzheitliche hausärztliche Betreuung und mehrsprachige Konsultationen (Deutsch & Arabisch / طبيب عربي في زيورخ).
+                    {isEn ? "Dipl. Arzt Awad Abuawad looks after patients in primary care. Consultations are held in German and Arabic (طبيب عربي في زيورخ)." : "Dipl. Arzt Awad Abuawad betreut Patientinnen und Patienten in der hausärztlichen Grundversorgung. Die Sprechstunde findet auf Deutsch und Arabisch statt (طبيب عربي في زيورخ)."}
                   </p>
                   <div className="text-xs text-text-muted space-y-1">
                     <p><strong>Schwerpunkte:</strong> Akutmedizin, Chronikerbetreuung, Vorsorgeuntersuchungen, Fahreignungsabklärung.</p>
-                    <p><strong>Sprachen:</strong> Deutsch, Arabisch, Englisch</p>
+                    <p><strong>Sprachen:</strong> Deutsch, Arabisch</p>
                   </div>
                 </div>
 
@@ -446,13 +440,13 @@ export default async function HausarztAltstettenPage({
                     PD Dr. med. Mohammad Kassar
                   </h3>
                   <p className="text-primary-600 dark:text-primary-400 font-medium text-sm mb-3">
-                    Facharzt für Kardiologie FMH · Facharzt Allgemeine Innere Medizin FMH
+                    {isEn ? "Specialist in Cardiology, Privatdozent" : "Facharzt für Kardiologie, Privatdozent"}
                   </p>
                   <p className="text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-4">
-                    PD Dr. med. Mohammad Kassar bringt langjährige universitäre und klinische Expertise in die Praxis ein. Als habilitierter Kardiologe und Facharzt für Innere Medizin führt er spezialisierte Herz-Kreislauf-Diagnostik direkt an der Badenerstrasse 621 durch.
+                    {isEn ? "PD Dr. med. Mohammad Kassar carries out cardiovascular diagnostics directly at Badenerstrasse 621." : "PD Dr. med. Mohammad Kassar führt Herz-Kreislauf-Diagnostik direkt an der Badenerstrasse 621 durch."}
                   </p>
                   <div className="text-xs text-text-muted space-y-1">
-                    <p><strong>Schwerpunkte:</strong> Kardiologie, Bluthochdruck, Herzrhythmusstörungen, Ergometrie, Innere Medizin.</p>
+                    <p><strong>Schwerpunkte:</strong> Kardiologie, Bluthochdruck, Herzrhythmusstörungen, Ergometrie.</p>
                     <p><strong>Sprachen:</strong> Deutsch, Arabisch, Englisch</p>
                   </div>
                 </div>
@@ -474,7 +468,7 @@ export default async function HausarztAltstettenPage({
                 </h2>
                 <p className="text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-6">
                   {isEn
-                    ? "Our medical center is centrally located in Zurich Kreis 9 between Altstetten and Albisrieden. The practice is wheelchair accessible (barrier-free) with elevator access."
+                    ? "Our practice is centrally located in Zurich Kreis 9 between Altstetten and Albisrieden. The practice is wheelchair accessible (barrier-free) with elevator access."
                     : "Unsere Praxis liegt im Herzen von Zürich Altstetten (Kreis 9) an der Badenerstrasse 621, optimal angebunden an den öffentlichen Nahverkehr und das Zürcher Strassennetz. Die Praxisräume sind rollstuhlgängig und barrierefrei."}
                 </p>
 
@@ -510,9 +504,9 @@ export default async function HausarztAltstettenPage({
                   8048 Zürich (Kreis 9)
                 </p>
                 <div className="p-4 rounded-2xl bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark text-sm mb-6">
-                  <p className="font-semibold text-text-primary dark:text-text-dark-primary">Öffnungszeiten:</p>
-                  <p className="text-text-secondary dark:text-text-dark-secondary">Dienstag – Samstag: 09:00 – 18:00 Uhr</p>
-                  <p className="text-text-muted text-xs mt-1">Montag & Sonntag geschlossen</p>
+                  <p className="font-semibold text-text-primary dark:text-text-dark-primary">{isEn ? "Opening hours:" : "Öffnungszeiten:"}</p>
+                  <p className="text-text-secondary dark:text-text-dark-secondary">{isEn ? "Monday – Friday: 08:30 – 13:00 and 14:00 – 18:00" : "Montag – Freitag: 08:30 – 13:00 und 14:00 – 18:00 Uhr"}</p>
+                  <p className="text-text-muted text-xs mt-1">{isEn ? "Saturday by arrangement, Sunday closed · Consultations by appointment only" : "Samstag nach Vereinbarung, Sonntag geschlossen · Sprechstunde nur mit Termin"}</p>
                 </div>
                 <a
                   href="https://maps.google.com/?q=Badenerstrasse+621+8048+Z%C3%BCrich"
@@ -594,7 +588,7 @@ export default async function HausarztAltstettenPage({
               </a>
             </div>
             <p className="text-xs text-primary-200 mt-6">
-              Fachlich geprüft durch Dipl. Arzt Awad Abuawad (Praxisleitung) · Schweizer Heilmittelgesetz-konform (HMG)
+              Fachlich geprüft durch Dipl. Arzt Awad Abuawad · Schweizer Heilmittelgesetz-konform (HMG)
             </p>
           </div>
         </section>

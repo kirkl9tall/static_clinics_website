@@ -44,8 +44,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // High-Intent Specialty + Location Landing Pages
   const specializedLandingPages = [
     ...urls("/hausarzt-zuerich-altstetten", 0.95, "weekly"),
-    ...urls("/arzt-ohne-termin-duebendorf", 0.95, "weekly"),
-    ...urls("/arzt-ohne-termin-winterthur", 0.95, "weekly"),
+    ...urls("/akuttermin-duebendorf", 0.95, "weekly"),
+    ...urls("/akuttermin-winterthur", 0.95, "weekly"),
     ...urls("/hausarzt-wald-zh", 0.95, "weekly"),
     ...urls("/eisenzentrum-zuerich", 0.95, "weekly"),
     ...urls("/ohrenreinigung-zuerich", 0.95, "weekly"),

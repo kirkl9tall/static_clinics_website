@@ -20,18 +20,12 @@
   },
   "home": {
     "hero": {
-      "badge": "Ihr Hausarzt- & Notfall-Netzwerk in der Schweiz",
-      "title": "Praxen Jerumed – Hausarztpraxen, Walk-in & Eisenzentrum in",
-      "titleHighlight": "Zürich, Dübendorf, Winterthur, Wald & Zug",
-      "subtitle": "Erstklassige Grundversorgung, schnelle Notfalltermine, spezialisiertes Eisenzentrum, Kardiologie, Urologie & Ästhetik. Erfahrene FMH-Fachärzte für die ganze Familie.",
+      "badge": "Ihr Hausarzt-Netzwerk in der Schweiz",
+      "title": "Praxen Jerumed – Hausarztpraxen & Eisenzentrum in",
+      "titleHighlight": "Zürich, Dübendorf, Winterthur & Wald ZH",
+      "subtitle": "Medizinische Grundversorgung, Akutsprechstunde mit Termin, Eisenzentrum, Kardiologie, Urologie & Ästhetik für die ganze Familie. Sprechstunde nur mit Termin.",
       "ctaPrimary": "Termin vereinbaren",
       "ctaSecondary": "Unsere Praxen entdecken"
-    },
-    "stats": {
-      "clinics": "Praxen & Standorte",
-      "patients": "Zufriedene Patienten",
-      "specialists": "Fachärzte",
-      "years": "Jahre Erfahrung"
     },
     "about": {
       "badge": "Über Praxen Jerumed",
@@ -74,26 +68,10 @@
     },
     "team": {
       "badge": "Unser Team",
-      "title": "Unser Ärzteteam: Dipl. Arzt Awad Abuawad,",
-      "titleHighlight": "Dr. Fedi Farah & weitere Spezialisten",
+      "title": "Unser Ärzteteam:",
+      "titleHighlight": "persönlich für Sie da",
       "subtitle": "Erfahrene Ärzte und Fachkräfte, die sich mit Leidenschaft für Ihre Gesundheit einsetzen.",
       "cta": "Unser Team kennenlernen"
-    },
-    "testimonials": {
-      "badge": "Patientenstimmen",
-      "title": "Was unsere Patienten",
-      "titleHighlight": "sagen",
-      "items": {
-        "1": "Außergewöhnliche Betreuung in der Praxis Seefeld. Dr. Guicciardini nahm sich die Zeit, alles aufmerksam anzuhören und gründlich zu erklären. Ich fühle mich als Patient wirklich wertgeschätzt.",
-        "2": "Das Team in Dübendorf ist hervorragend. Moderne Einrichtungen, kurze Wartezeiten und professionelles Personal. Sehr empfehlenswert für Familien.",
-        "3": "MedEsthec hat meine Haut verwandelt! Dr. Webers Expertise in der ästhetischen Medizin ist bemerkenswert. Natürliche Ergebnisse, die mich selbstbewusst machen.",
-        "4": "Sehr beeindruckt vom integrierten Ansatz. Meine Unterlagen sind praxisübergreifend zugänglich, was Folgetermine reibungslos macht. So sollte moderne Medizin funktionieren.",
-        "5": "Die Eiseninfusionstherapie hat mein Leben verändert. Nach monatelanger Erschöpfung habe ich endlich meine Energie zurück. Vielen Dank an das gesamte Team!",
-        "6": "Zentrale Lage, professioneller Service und die hauseigene Apotheke spart enorm viel Zeit. Alles, was man braucht, unter einem Dach."
-      },
-      "prev": "Vorherige Bewertung",
-      "next": "Nächste Bewertung",
-      "goTo": "Zu Bewertung {n}"
     },
     "news": {
       "badge": "Neuigkeiten",
@@ -117,7 +95,7 @@
       "items": {
         "1": {
           "question": "Wie kann ich einen Termin buchen?",
-          "answer": "Sie können einen Termin über unsere Website, telefonisch direkt in der jeweiligen Praxis oder über unser Online-Buchungssystem vereinbaren. Für dringende Fälle sind auch Walk-in-Termine möglich."
+          "answer": "Sie können einen Termin über unsere Website, telefonisch direkt in der jeweiligen Praxis oder über unser Online-Buchungssystem vereinbaren. Die Sprechstunde findet nur mit Termin statt. Bei akuten Beschwerden suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag."
         },
         "2": {
           "question": "Welche Versicherungen akzeptieren Sie?",
@@ -125,7 +103,7 @@
         },
         "3": {
           "question": "Was sind die Öffnungszeiten?",
-          "answer": "Unsere Praxen sind in der Regel Montag bis Freitag von 8:00 bis 18:00 Uhr geöffnet. Einige Standorte bieten auch Samstagmorgen-Termine an. Bitte prüfen Sie die jeweiligen Praxisseiten für genaue Zeiten."
+          "answer": "Die Öffnungszeiten sind je nach Praxis verschieden. Sie finden sie auf der Seite der jeweiligen Praxis. Sprechstunde nur mit Termin."
         },
         "4": {
           "question": "Benötige ich eine Überweisung?",
@@ -136,8 +114,8 @@
           "answer": "Bitte bringen Sie Ihre Krankenkassenkarte, einen gültigen Ausweis, relevante medizinische Unterlagen, eine Liste aktueller Medikamente und ggf. Überweisungsschreiben mit."
         },
         "6": {
-          "question": "Bieten Sie Notfalldienste an?",
-          "answer": "Ja, mehrere unserer Praxen bieten Walk-in-Notfalldienste während der Öffnungszeiten an. Bei lebensbedrohlichen Notfällen wählen Sie bitte 144 (Schweizer Notrufnummer)."
+          "question": "Was mache ich im Notfall?",
+          "answer": "Bei akuten Beschwerden rufen Sie uns bitte an: Wir suchen einen Termin so rasch wie möglich, wenn möglich am selben Tag. Ausserhalb der Öffnungszeiten erreichen Sie im Kanton Zürich das AERZTEFON unter 0800 33 66 55. Bei Lebensgefahr wählen Sie 144."
         },
         "7": {
           "question": "Kann ich meine Laborbefunde online einsehen?",
@@ -157,7 +135,7 @@
         },
         "11": {
           "question": "Welche Sprachen sprechen Ihre Ärzte?",
-          "answer": "Unser mehrsprachiges Team spricht je nach Arzt Deutsch, Englisch, Französisch, Italienisch, Spanisch, Arabisch, Portugiesisch und Mandarin."
+          "answer": "Unser mehrsprachiges Team spricht je nach Arzt oder Ärztin Deutsch, Englisch, Französisch, Spanisch, Rumänisch, Arabisch, Russisch und Griechisch."
         },
         "12": {
           "question": "Behandeln Sie auch Kinder?",
@@ -215,7 +193,7 @@
       "badge": "Unsere Geschichte",
       "title": "Über",
       "titleHighlight": "Praxen Jerumed",
-      "subtitle": "Seit über 15 Jahren bauen wir ein Gesundheitsökosystem auf, das den Patienten in den Mittelpunkt stellt – gewachsen von einer einzigen Praxis zum integriertesten Medizinnetzwerk der Schweiz."
+      "subtitle": "Wir bauen ein Gesundheitsnetzwerk auf, das die Patientinnen und Patienten in den Mittelpunkt stellt."
     },
     "mission": {
       "title": "Unsere Mission",
@@ -269,7 +247,7 @@
       },
       "2024": {
         "title": "5 Praxen in der Schweiz",
-        "description": "Unser Netzwerk umfasst heute 5 Praxen und betreut über 25.000 Patienten mit mehr als 50 Spezialisten."
+        "description": "Unser Netzwerk umfasst heute 5 Praxen in Zürich, Dübendorf, Winterthur und Wald ZH."
       },
       "badge": "Unsere Reise",
       "title": "Eine Gesundheitsgeschichte schreiben",
@@ -282,8 +260,6 @@
     },
     "stats": {
       "practices": "Praxen",
-      "specialists": "Spezialisten",
-      "patients": "Patienten",
       "cities": "Städte"
     }
   },
@@ -327,11 +303,9 @@
       "other": "Sonstiges"
     },
     "hours": {
-      "title": "Allgemeine Öffnungszeiten",
-      "monThu": "Montag – Donnerstag",
-      "fri": "Freitag",
-      "sat": "Samstag",
-      "sun": "Sonntag"
+      "title": "Öffnungszeiten je nach Praxis",
+      "note": "Sprechstunde nur mit Termin.",
+      "link": "Öffnungszeiten der Praxen ansehen"
     },
     "locations": "Unsere Standorte"
   },
@@ -364,14 +338,13 @@
     },
     "items": {
       "radiology": {
-        "name": "Röntgenabklärung & Bildgebung",
-        "shortDescription": "Hausärztliche Indikationsstellung & koordinierte Zuweisung an Radiologiepartner.",
-        "longDescription": "Sorgfältige klinische Erstabklärung bei Frakturen oder Lungenerkrankungen mit direkter digitaler Zuweisung an kooperierende Radiologien.",
+        "name": "Röntgen: Abklärung & Zuweisung",
+        "shortDescription": "Hausärztliche Abklärung und Zuweisung an ein Radiologie-Institut.",
+        "longDescription": "Wir klären ab, ob eine Röntgenaufnahme nötig ist, und weisen Sie direkt an ein Radiologie-Institut zu. In unseren Praxen wird nicht geröntgt.",
         "features": [
-          "Röntgenabklärung",
-          "Schnelle Befunde",
-          "Interne Bearbeitung",
-          "Facharztstandard"
+          "Ärztliche Abklärung",
+          "Zuweisung an ein Radiologie-Institut",
+          "Besprechung der Befunde"
         ]
       },
       "cardiology": {
@@ -411,11 +384,11 @@
       },
       "beautyTreatments": {
         "name": "Ästhetische Medizin",
-        "shortDescription": "Nicht-invasive und minimal-invasive Schönheitsbehandlungen bei MedEsthec – von Botox & Filler über Laser bis zu Körperformung und Vaginaler Verjüngung.",
-        "longDescription": "MedEsthec bietet ein umfassendes Spektrum ästhetisch-medizinischer Behandlungen unter erfahrener ärztlicher Aufsicht. Zu den Leistungen zählen: Hyaluronsäure-Filler (Lippen, Wangen, Jawline, Tränenrinne), Botulinum-Toxin / Botox, RF-Microneedling & CO₂-Laser (SecretPro), Biorevitalisation & Skinbooster, Mesotherapie, Hylase-Korrektur, Endolifting, Sculptra & Biostimulatoren, Radiofrequenz SECTUM, Polynukleotide, permanente Laser-Haarentfernung, Vaginale Verjüngung sowie personalisierte DR. FIDEM DRIPs (Nährstoffinfusionen) und medizinische Hautpflege mit ZO® Skin Health.",
+        "shortDescription": "Nicht-invasive und minimal-invasive Schönheitsbehandlungen bei MedEsthec – von Faltenbehandlung & Filler über Laser bis zu Körperformung und Vaginaler Verjüngung.",
+        "longDescription": "MedEsthec bietet ein umfassendes Spektrum ästhetisch-medizinischer Behandlungen unter erfahrener ärztlicher Aufsicht. Zu den Leistungen zählen: Hyaluronsäure-Filler (Lippen, Wangen, Jawline, Tränenrinne), Faltenbehandlung, RF-Microneedling & CO₂-Laser (SecretPro), Biorevitalisation & Skinbooster, Mesotherapie, Hylase-Korrektur, Endolifting, Sculptra & Biostimulatoren, Radiofrequenz SECTUM, Polynukleotide, permanente Laser-Haarentfernung, Vaginale Verjüngung sowie personalisierte DR. FIDEM DRIPs (Nährstoffinfusionen) und medizinische Hautpflege mit ZO® Skin Health.",
         "features": [
           "Hyaluronsäure-Filler",
-          "Botox / Botulinum-Toxin",
+          "Faltenbehandlung",
           "RF-Microneedling & CO₂-Laser",
           "Endolifting",
           "Sculptra-Biostimulatoren",
@@ -449,12 +422,12 @@
         ]
       },
       "emergency": {
-        "name": "Akutsprechstunde & Notfalltermine",
-        "shortDescription": "Akutsprechstunde in Dübendorf, Altstetten & Winterthur – schnelle Notfallversorgung für akute Beschwerden.",
-        "longDescription": "Benötigen Sie rasch einen Arzttermin? Unsere Praxen in Dübendorf, Zürich Altstetten und Winterthur bieten zeitnahe Notfalltermine am selben Tag für akute Erkrankungen, Wundversorgung, Infektionen und Schmerzen nach kurzer Voranmeldung.",
+        "name": "Akutsprechstunde mit Termin",
+        "shortDescription": "Akutsprechstunde in Dübendorf, Altstetten, Winterthur & Wald ZH – Termin so rasch wie möglich.",
+        "longDescription": "Die Sprechstunde findet nur mit Termin statt. Bei akuten Beschwerden suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag – in Dübendorf, Zürich Altstetten, Winterthur und in der Praxis Felsenau in Wald ZH. Wir behandeln akute Erkrankungen, Wunden, Infektionen und Schmerzen. Ausserhalb der Öffnungszeiten: AERZTEFON 0800 33 66 55 (Kanton Zürich), bei Lebensgefahr 144.",
         "features": [
-          "Akutsprechstunde",
-          "Notfalltermine am selben Tag",
+          "Akutsprechstunde mit Termin",
+          "Wenn möglich am selben Tag",
           "Wundversorgung & Nähte",
           "Akute Erkrankungen & Infekte",
           "Schnelllabor vor Ort"
@@ -486,27 +459,26 @@
       },
       "urology": {
         "name": "Urologie & Männergesundheit",
-        "shortDescription": "Spezialisierte Urologie in Dübendorf & Zug – UroHealth Center unter Leitung von Dr. med. Jamil Alsaaydeh.",
-        "longDescription": "Unser Urologie-Zentrum (UroHealth) unter der Leitung von Dr. med. Jamil Alsaaydeh bietet erstklassige Diagnostik und Therapie bei Prostataerkrankungen, Nierensteinen, Blasenbeschwerden, Kinderurologie und Vorsorge in Dübendorf, Zürich und Zug.",
+        "shortDescription": "Urologie in Zürich Altstetten & Winterthur mit Dr. med. Jamil Alsaaydeh, Facharzt für Urologie FMH.",
+        "longDescription": "Dr. med. Jamil Alsaaydeh (Facharzt für Urologie FMH) bietet in den Praxen Altstetten und Winterthur Diagnostik und Therapie bei Prostataerkrankungen, Nierensteinen und Blasenbeschwerden sowie urologische Vorsorge an.",
         "features": [
           "Urologische Vorsorge",
           "Prostatabehandlung & Check-up",
           "Nierensteinbehandlung",
           "Blasen- & Beckenbodengesundheit",
-          "Kinderurologie",
           "Männergesundheit"
         ]
       },
       "drivingFitness": {
         "name": "Verkehrsmedizinische Untersuchungen – Stufe 1, 2 und 3",
-        "shortDescription": "Offizielle verkehrsmedizinische Fahreignungsuntersuchungen der Stufen 1, 2 und 3 für das Strassenverkehrsamt (StVA) an allen Jerumed-Standorten.",
-        "longDescription": "Die Jerumed-Praxen bieten verkehrsmedizinische Fahreignungsuntersuchungen der Stufen 1, 2 und 3 in Zürich-Altstetten, Zürich-Seefeld, Winterthur, Felsenau und Dübendorf an. Die Untersuchungen erfolgen durch entsprechend anerkannte Ärzte, darunter Dipl. Arzt Awad Abuawad und Frau Dr. med. (RO) Saskia Rodriguez. Patientinnen und Patienten können ihren Termin am gewünschten Standort vereinbaren.",
+        "shortDescription": "Verkehrsmedizinische Fahreignungsuntersuchungen der Stufen 1, 2 und 3 für das Strassenverkehrsamt (StVA) an allen Jerumed-Standorten.",
+        "longDescription": "Die Jerumed-Praxen bieten verkehrsmedizinische Fahreignungsuntersuchungen der Stufen 1, 2 und 3 in Zürich-Altstetten, Zürich-Seefeld, Winterthur, Felsenau und Dübendorf an. Die Untersuchungen erfolgen durch entsprechend anerkannte Ärzte, darunter Dipl. Arzt Awad Abuawad und Dr. med. (RO) Saskia Rodriguez. Patientinnen und Patienten können ihren Termin am gewünschten Standort vereinbaren.",
         "features": [
           "Stufe 1: Senioren ab 75 Jahren (Kat. A, B)",
           "Stufe 2: Berufschauffeure (LKW, Bus, Taxi)",
           "Stufe 3: Besondere Fragestellungen & Auflagen",
-          "Anerkannte Verkehrsmediziner (Dr. Abuawad & Dr. Rodrigues)",
-          "Direktes StVA-Zeugnis & schnelle Termine"
+          "Dipl. Arzt Awad Abuawad & Dr. med. (RO) Saskia Rodriguez",
+          "StVA-Zeugnis"
         ]
       },
       "naturalMedicineLongevity": {
@@ -551,9 +523,10 @@
       "noResults": "Keine Ärzte für dieses Fachgebiet gefunden."
     },
     "specialties": {
-      "allgemeinmedizin": "Allgemeinmedizin",
+      "hausarztmedizin": "Hausarztmedizin",
+      "kardiologie": "Kardiologie",
       "urologie": "Urologie",
-      "aestheticMedicine": "Ästhetische Medizin"
+      "longevity": "Prävention & Longevity-Medizin"
     },
     "cta": {
       "title": "Sind Sie im Gesundheitswesen tätig?",
@@ -563,8 +536,6 @@
     "profile": {
       "languages": "Sprachen",
       "clinics": "Praxen",
-      "education": "Ausbildung",
-      "certifications": "Zertifizierungen",
       "practicesAt": "Tätig in",
       "otherSpecialists": "Weitere Spezialisten",
       "available": "Verfügbar",
@@ -589,8 +560,7 @@
       "subtitle": "Entdecken Sie unser Netzwerk medizinischer Praxen in der Schweiz – jede davon engagiert für exzellente, persönliche Gesundheitsversorgung.",
       "stats": {
         "praxen": "5 Praxen",
-        "staedte": "5 Städte",
-        "specialists": "50+ Spezialisten"
+        "staedte": "4 Städte"
       }
     },
     "filter": {
@@ -606,26 +576,26 @@
     },
     "descriptions": {
       "seefeld": "Ihre vertrauenswürdige Hausarztpraxis im Herzen von Zürich Seefeld mit umfassender Grundversorgung und persönlichem Service.",
-      "duebendorf": "Eine moderne Hausarztpraxis in Dübendorf mit Schwerpunkt auf Allgemeinmedizin, Notfallbehandlung und Prävention.",
-      "altstetten": "Umfassende Grundversorgung in Zürich Altstetten mit erweiterten Dienstleistungen wie Röntgen und hauseigener Apotheke.",
+      "duebendorf": "Eine moderne Hausarztpraxis in Dübendorf mit Schwerpunkt auf Allgemeinmedizin, Akutsprechstunde mit Termin und Prävention.",
+      "altstetten": "Umfassende Grundversorgung in Zürich Altstetten mit Kardiologie, Urologie, Praxislabor und hauseigener Apotheke.",
       "winterthur": "Qualitätsvolle Allgemeinmedizin im Herzen von Winterthur mit individualisierter Betreuung und moderner Diagnostik.",
       "wald": "Praxis Felsenau in Wald ZH – Moderne Hausarztpraxis mit Notfallversorgung nach Terminvereinbarung, Praxislabor & KVG.",
       "medesthec": "Premium-Ästhetikmedizin und Schönheitsbehandlungen in Zürich, die Wissenschaft mit Kunst für natürliche Ergebnisse verbindet.",
       "beauty-altstetten": "Ästhetik- und Beauty-Center in Zürich Altstetten mit umfassendem Angebot an kosmetischen und Verjüngungsbehandlungen.",
       "naturheilmedizin": "Ganzheitliches Naturheilzentrum mit komplementären Therapien und integrativen Gesundheitsansätzen.",
-      "urohealth": "Spezialisiertes Urologiezentrum mit umfassender urologischer Versorgung und modernster Technologie.",
+      "urohealth": "Standort für Urologie.",
       "jerumed-shop": "Online-Shop für Medizinprodukte mit Arzneimitteln, Gesundheitsartikel und Wellness-Produkten."
     },
     "longDescriptions": {
-      "seefeld": "Die Hausarztpraxis Seefeld ist seit über 15 Jahren für die Bevölkerung im Seefeld tätig. Unser Team erfahrener Allgemeinmediziner bietet umfassende medizinische Leistungen in moderner, einladender Umgebung – von Routineuntersuchungen bis zur Akutversorgung.",
-      "duebendorf": "Unsere Praxis in Dübendorf verbindet langjährige medizinische Erfahrung mit modernster Technologie. Wir sind spezialisiert auf Familienmedizin und bieten ein breites Leistungsspektrum – von Routineuntersuchungen bis zur Notfallversorgung.",
-      "altstetten": "Im dynamischen Quartier Altstetten bieten wir umfassende Grundversorgung mit erweiterten diagnostischen Möglichkeiten. Unsere Apotheke und Röntgenanlage vor Ort ermöglichen eine schnelle und effiziente Patientenversorgung.",
+      "seefeld": "Die Hausarztpraxis Seefeld ist für die Bevölkerung im Seefeld da. Unser Team bietet medizinische Grundversorgung in moderner, einladender Umgebung – von Routineuntersuchungen bis zu akuten Beschwerden.",
+      "duebendorf": "Unsere Praxis in Dübendorf verbindet persönliche Betreuung mit moderner Technologie. Wir sind spezialisiert auf Familienmedizin und bieten ein breites Leistungsspektrum – von Routineuntersuchungen bis zu akuten Beschwerden.",
+      "altstetten": "Im dynamischen Quartier Altstetten bieten wir umfassende Grundversorgung mit Kardiologie und Urologie. Praxislabor, EKG und Apotheke befinden sich vor Ort. Röntgen: Abklärung & Zuweisung.",
       "winterthur": "Unsere Praxis in Winterthur bietet hochwertige Familienmedizin in einer herzlichen, professionellen Atmosphäre. Wir legen grossen Wert auf langfristige Patientenbeziehungen und eine auf den Einzelnen abgestimmte Betreuung.",
-      "wald": "Die Praxis Felsenau an der Rosenthalstrasse 7a in Wald ZH bietet umfassende medizinische Grundversorgung für das gesamte Zürcher Oberland. Unter der Leitung von Dipl. Arzt Awad Abuawad und Dr. med. (RO) Saskia Rodriguez verbinden wir modernste Praxisausstattung (Praxislabor, EKG) mit menschlicher und persönlicher Betreuung.",
+      "wald": "Die Praxis Felsenau an der Rosenthalstrasse 7a in Wald ZH bietet umfassende medizinische Grundversorgung für das gesamte Zürcher Oberland. Mit Dipl. Arzt Awad Abuawad und Dr. med. (RO) Saskia Rodriguez verbinden wir modernste Praxisausstattung (Praxislabor, EKG) mit menschlicher und persönlicher Betreuung.",
       "medesthec": "MedEsthec ist unser Premium-Zentrum für ästhetische Medizin mit modernsten Behandlungen zur Schönheit und Verjüngung. Unser Spezialistenteam verbindet medizinische Expertise mit künstlerischem Blick für natürliche, stilvolle Resultate.",
       "beauty-altstetten": "Unsere Schönheitspraxis in Altstetten bietet ein umfangreiches Portfolio ästhetischer Behandlungen in luxuriöser, entspannter Atmosphäre – von nicht-invasiven Hautbehandlungen bis zu fortgeschrittenen kosmetischen Verfahren.",
       "naturheilmedizin": "Unser Naturheilzentrum verbindet traditionelle Heilmethoden mit modernem medizinischem Wissen. Wir bieten ein umfassendes Angebot komplementärer Therapien zur Unterstützung der natürlichen Selbstheilungskräfte und ganzheitlichen Gesundheitsförderung.",
-      "urohealth": "UroHealth ist unser spezialisiertes Urologiezentrum mit einem vollständigen Leistungsangebot in der Urologie. Unsere erfahrenen Urologen setzen modernste Technologie für Diagnose und Behandlung ein.",
+      "urohealth": "UroHealth ist unser Standort für Urologie. Moderne Technologie unterstützt Diagnose und Behandlung.",
       "jerumed-shop": "Der Jerumed Shop ist Ihre vertrauenswürdige Online-Adresse für Pharmaprodukte, Medizinbedarf und Wellnessartikel. Wir bieten eine kuratierte Auswahl hochwertiger Gesundheitsprodukte mit bequemer Lieferung in der ganzen Schweiz."
     },
     "detail": {
@@ -636,7 +606,7 @@
       "contactInfo": "Kontaktinformationen",
       "visitWebsite": "Website besuchen",
       "openingSoon": "Bald verfügbar",
-      "currentlyActive": "Aktuell geöffnet",
+      "currentlyActive": "In Betrieb",
       "comingSoon": "Bald verfügbar",
       "doctorsHere": "Ärzte in dieser Praxis",
       "otherLocations": "Weitere Standorte"
@@ -801,43 +771,41 @@
     "privacy": "Datenschutz",
     "imprint": "Impressum",
     "hours": {
-      "monThu": "Mo – Do",
-      "friday": "Freitag",
-      "saturday": "Samstag",
-      "sunday": "Sonntag",
-      "closed": "Geschlossen"
+      "title": "Öffnungszeiten je nach Praxis",
+      "note": "Sprechstunde nur mit Termin",
+      "link": "Zu den Praxen"
     }
   },
   "doctors": {
     "abuawad": {
-      "title": "Praktischer Arzt\nAllgemeinmedizin FMH\nLeitung Jerumed",
-      "specialty": "Allgemeinmedizin",
-      "bio": "Als Praxenleiter von Jerumed vereint A. Abuawad hervorragende klinische Fähigkeiten mit strategischem Gesundheitsmanagement. Er steht für Qualität und patientenorientierte Betreuung."
+      "title": "Praktischer Arzt",
+      "specialty": "Hausarztmedizin",
+      "bio": "Dipl. Arzt Awad Abuawad ist Praktischer Arzt und in allen fünf Praxen tätig. Er spricht Deutsch und Arabisch."
     },
     "rodriguez": {
-      "title": "Praktischer Ärztin\nAllgemeinmedizin\nLeitung Jerumed",
-      "specialty": "Allgemeinmedizin",
-      "bio": "Dr. Rodriguez bringt eine herzliche, patientenorientierte Herangehensweise in die Allgemeinmedizin mit besonderem Fokus auf Frauengesundheit und Prävention."
+      "title": "Praktische Ärztin",
+      "specialty": "Hausarztmedizin",
+      "bio": "Dr. med. (RO) Saskia Rodriguez ist Praktische Ärztin in Altstetten, Dübendorf und in der Praxis Felsenau. Zu ihren Themen gehören Frauengesundheit und Prävention."
     },
     "kassar": {
-      "title": "Facharzt Kardiologie FMH\nFacharzt Allgemein Innere Medizin FMH",
-      "specialty": "Allgemeinmedizin",
-      "bio": "Dr. Kassar wird in Kürze Teil unseres Teams. Biografie und weitere Details folgen."
+      "title": "Facharzt für Kardiologie, Privatdozent",
+      "specialty": "Kardiologie",
+      "bio": "PD Dr. med. Mohammad Kassar ist Facharzt für Kardiologie und Privatdozent. Er ist in den Praxen Altstetten und Winterthur tätig."
     },
     "zahran": {
-      "title": "Facharzt für Allgemein Medizin (Lehrarzt)",
-      "specialty": "Allgemeinmedizin",
-      "bio": "Dr. med. Amin Zahran ist Facharzt für Allgemeinmedizin und als Lehrarzt tätig. Er betreut Patienten mit Sorgfalt und Einfühlungsvermögen."
+      "title": "Facharzt für Allgemeine Innere Medizin",
+      "specialty": "Hausarztmedizin",
+      "bio": "Dr. med. Amin Zahran ist Facharzt für Allgemeine Innere Medizin. Er ist in den Praxen Altstetten und Seefeld tätig."
     },
     "alsaaydeh": {
-      "title": "Facharzt für Urologie",
+      "title": "Facharzt für Urologie FMH",
       "specialty": "Urologie",
-      "bio": "Med. Jamil Alsaaydeh ist Facharzt für Urologie und Kinderurologie. Als Belegarzt bietet er umfassende urologische Versorgung für Erwachsene und Kinder."
+      "bio": "Dr. med. Jamil Alsaaydeh ist Facharzt für Urologie FMH. Er ist in den Praxen Altstetten und Winterthur tätig."
     },
     "bachtsetzis": {
-      "title": "Allgemein Medizin\nSpezialisierung in Longevity Medizin",
-      "specialty": "Allgemeinmedizin",
-      "bio": "Chris Bachtsetzis ist ein international tätiger Mediziner mit Schwerpunkt auf Allgemeinmedizin, Prävention und modernen Ansätzen der Gesundheitsoptimierung."
+      "title": "Arzt, Prävention & Longevity-Medizin",
+      "specialty": "Prävention & Longevity-Medizin",
+      "bio": "Dr. med. (CY) Christos Sergios Bachtsetzis ist Arzt mit Schwerpunkt Prävention und Longevity-Medizin. Er ist in den Praxen Altstetten und Seefeld tätig."
     }
   },
   "common": {
@@ -855,10 +823,9 @@
     "unavailable": "Nicht verfügbar",
     "bookNow": "Buchen",
     "profile": "Profil",
-    "yearsExperience": "{years} Jahre Erfahrung",
     "moreServices": "+{count} weitere",
     "emergencyMessage": "Falls Sie keinen verfügbaren Termin finden, kontaktieren Sie uns bitte unter",
-    "emergencyPhone": "+41 44 244 09 99",
+    "emergencyPhone": "044 244 09 90",
     "days": {
       "Monday": "Montag",
       "Tuesday": "Dienstag",

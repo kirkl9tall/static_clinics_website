@@ -112,7 +112,7 @@ export default async function PrivacyPage({
                     <strong>Online-Terminvereinbarung & Kontakt:</strong> Wenn Sie über unsere Website oder verlinkte Buchungssysteme (z.B. arzt-direkt / HIN) einen Termin anfragen, werden Name, Kontaktdaten, Geburtsdatum, Versicherungsangaben und der Behandlungsgrund zur Terminvergabe verarbeitet.
                   </li>
                   <li>
-                    <strong>Patientenaufnahme & Abrechnung:</strong> Im Rahmen der medizinischen Grundversorgung (KVG) und Zusatzversicherungen (VVG) bearbeiten wir die für die Abrechnung notwendigen Daten nach TARMED / TARDOC.
+                    <strong>Patientenaufnahme & Abrechnung:</strong> Im Rahmen der medizinischen Grundversorgung (KVG) und Zusatzversicherungen (VVG) bearbeiten wir die für die Abrechnung notwendigen Daten nach TARDOC.
                   </li>
                 </ul>
               </section>

@@ -114,14 +114,14 @@ export default async function OhrenreinigungZuerichPage({
             "The entire consultation usually takes around 15 to 20 minutes. It includes an otoscopic examination of the eardrum before and after the procedure to ensure the canal is completely clean and healthy.",
         },
         {
-          question: "Is ear wax removal covered by Swiss health insurance (KVG)?",
+          question: "How are the costs billed?",
           answer:
-            "Yes! When performed by medical practitioners for symptomatic ear blockage, hearing impairment, or pain, the consultation and procedure are billed under TARMED/TARDOC and covered by compulsory Swiss health insurance (KVG).",
+            "When performed by a doctor for symptomatic ear blockage, hearing impairment, or pain, the consultation and procedure are billed through basic insurance (KVG / LAMal) under TARDOC; you pay your deductible and co-payment.",
         },
         {
           question: "Where can I receive professional ear wax removal in Zurich?",
           answer:
-            "We offer professional ear cleaning at two convenient practice hubs: in Dübendorf (Leepüntstrasse 5) and in Zurich Altstetten (Badenerstrasse 621). Walk-ins and online appointments are welcome.",
+            "We offer professional ear cleaning at two convenient practice hubs: in Dübendorf (Leepüntstrasse 5) and in Zurich Altstetten (Badenerstrasse 621). Consultations are by appointment only.",
         },
       ]
     : [
@@ -141,14 +141,14 @@ export default async function OhrenreinigungZuerichPage({
             "Der Termin dauert in der Regel 15 bis 20 Minuten. Vor und nach der Spülung führt die Ärztin oder der Arzt eine gründliche Otoskopie (Spiegelung des Gehörgangs) durch, um den Zustand von Trommelfell und Gehörgang genau zu überprüfen.",
         },
         {
-          question: "Übernimmt die Krankenkasse (Grundversicherung KVG) die Kosten?",
+          question: "Wie werden die Kosten abgerechnet?",
           answer:
-            "Ja! Bei Beschwerden wie Hörminderung, Druckgefühl, Schmerzen oder verstopftem Gehörgang handelt es sich um eine medizinisch indizierte Leistung, die nach TARMED / TARDOC von allen Schweizer Krankenkassen (KVG) voll übernommen wird.",
+            "Bei Beschwerden wie Hörminderung, Druckgefühl, Schmerzen oder verstopftem Gehörgang handelt es sich um eine medizinisch indizierte Leistung, die über die Grundversicherung (KVG) nach TARDOC abgerechnet wird; Sie bezahlen Franchise und Selbstbehalt.",
         },
         {
           question: "An welchen Standorten in Zürich wird die Ohrenreinigung angeboten?",
           answer:
-            "Wir bieten die professionelle Ohrenspülung und Cerumen-Entfernung in der Hausarztpraxis Dübendorf (Leepüntstrasse 5) sowie in der Hausarztpraxis Zürich Altstetten (Badenerstrasse 621) an.",
+            "Wir bieten die professionelle Ohrenspülung und Cerumen-Entfernung in der Hausarztpraxis Dübendorf (Leepüntstrasse 5) sowie in der Hausarztpraxis Zürich Altstetten (Badenerstrasse 621) an. Sprechstunde nur mit Termin.",
         },
       ];
 
@@ -208,15 +208,15 @@ export default async function OhrenreinigungZuerichPage({
 
               <p className="text-xl text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-8">
                 {isEn
-                  ? "Sudden hearing loss, uncomfortable ear pressure, or feeling like your ear is blocked with water? At Praxen Jerumed in Zurich Altstetten and Dübendorf, our medical physicians perform gentle, painless ear irrigation and cerumen extraction. Fast appointment availability and covered by all Swiss health insurances (KVG)."
-                  : "Verstopftes Ohr, unangenehmes Druckgefühl oder dumpfes Hören nach dem Duschen oder Baden? Ein festsitzender Ohrenschmalzpfropf (Cerumen obturans) lässt sich mit Hausmitteln selten lösen. In unseren Praxen in Dübendorf und Zürich Altstetten führen erfahrene Ärztinnen und Ärzte eine schonende, vollkommen schmerzfreie Ohrenspülung durch. Sofortige Hörbefreiung ohne Wartezeiten. KVG-Grundversicherung anerkannt."}
+                  ? "Sudden hearing loss, uncomfortable ear pressure, or feeling like your ear is blocked with water? At Praxen Jerumed in Zurich Altstetten and Dübendorf, our medical physicians perform gentle, painless ear irrigation and cerumen extraction. Consultations by appointment only."
+                  : "Verstopftes Ohr, unangenehmes Druckgefühl oder dumpfes Hören nach dem Duschen oder Baden? Ein festsitzender Ohrenschmalzpfropf (Cerumen obturans) lässt sich mit Hausmitteln selten lösen. In unseren Praxen in Dübendorf und Zürich Altstetten führen erfahrene Ärztinnen und Ärzte eine schonende, vollkommen schmerzfreie Ohrenspülung durch. Sprechstunde nur mit Termin."}
               </p>
 
               {/* Badges */}
               <div className="flex flex-wrap gap-3 mb-8">
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-sm font-medium border border-border-light dark:border-border-dark shadow-sm">
                   <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                  {isEn ? "Covered by KVG Basic Insurance" : "Krankenkassen-anerkannt (KVG)"}
+                  {isEn ? "Recognised by health insurance (KVG)" : "Krankenkassen-anerkannt (KVG)"}
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-sm font-medium border border-border-light dark:border-border-dark shadow-sm">
                   <Clock className="w-4 h-4 text-teal-600" />
@@ -224,7 +224,7 @@ export default async function OhrenreinigungZuerichPage({
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-sm font-medium border border-border-light dark:border-border-dark shadow-sm">
                   <Droplets className="w-4 h-4 text-primary-600" />
-                  {isEn ? "Painless & 100% Gentle" : "Schmerzfrei & schonend"}
+                  {isEn ? "Painless & gentle" : "Schmerzfrei & schonend"}
                 </span>
               </div>
 
@@ -395,7 +395,7 @@ export default async function OhrenreinigungZuerichPage({
                   Leepüntstrasse 5, 8600 Dübendorf (Glattal / Zürich Nordost)
                 </p>
                 <p className="text-xs text-text-muted mb-4">
-                  Nähe Bahnhof Dübendorf & Stettbach · Mo, Di, Do, Sa: 09:00–18:00 Uhr
+                  Nähe Bahnhof Dübendorf & Stettbach · {isEn ? "Mon, Tue, Thu, Sat: 09:00–13:00 and 14:00–18:00 · By appointment only" : "Mo, Di, Do, Sa: 09:00–13:00 und 14:00–18:00 Uhr · Sprechstunde nur mit Termin"}
                 </p>
                 <a
                   href="tel:+41448201020"
@@ -415,7 +415,7 @@ export default async function OhrenreinigungZuerichPage({
                   Badenerstrasse 621, 8048 Zürich (Kreis 9)
                 </p>
                 <p className="text-xs text-text-muted mb-4">
-                  Tram 2 Kappeli / Bus 31 / Bahnhof Altstetten · Di–Sa: 09:00–18:00 Uhr
+                  Tram 2 Kappeli / Bus 31 / Bahnhof Altstetten · {isEn ? "Mon–Fri: 08:30–13:00 and 14:00–18:00, Sat by arrangement · By appointment only" : "Mo–Fr: 08:30–13:00 und 14:00–18:00 Uhr, Sa nach Vereinbarung · Sprechstunde nur mit Termin"}
                 </p>
                 <a
                   href="tel:+41442440999"

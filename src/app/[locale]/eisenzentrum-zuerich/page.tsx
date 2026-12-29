@@ -35,8 +35,8 @@ export async function generateMetadata({
     : "Eisenzentrum Zürich & Dübendorf – Eiseninfusionen";
 
   const description = isEn
-    ? "Specialized iron center in Zurich & Dübendorf: Rapid ferritin blood test & Ferinject iron infusions for fatigue. Covered by Swiss KVG insurance."
-    : "Eisenzentrum Zürich (Altstetten, Seefeld) & Dübendorf: Ferritin-Schnelltest & ärztliche Ferinject-Eiseninfusionen bei Müdigkeit. KVG-gedeckt.";
+    ? "Specialized iron center in Zurich & Dübendorf: Rapid ferritin blood test & Ferinject iron infusions for fatigue. By appointment."
+    : "Eisenzentrum Zürich (Altstetten, Seefeld) & Dübendorf: Ferritin-Schnelltest & ärztliche Ferinject-Eiseninfusionen bei Müdigkeit. Nur mit Termin.";
 
   const keywords = isEn
     ? [
@@ -47,7 +47,7 @@ export async function generateMetadata({
         "Iron clinic Zurich",
         "Ferritin blood test Zurich",
         "Chronic fatigue iron Zurich",
-        "Iron infusion covered by KVG",
+        "Iron infusion cost Switzerland",
       ]
     : [
         "Eisenzentrum Zürich",
@@ -109,9 +109,9 @@ export default async function EisenzentrumZuerichPage({
             "Most patients experience a noticeable boost in physical energy, improved mental concentration, and reduced sleepiness within 7 to 14 days following their Ferinject infusion, as cellular ferritin levels and hemoglobin synthesis normalize.",
         },
         {
-          question: "Are the costs covered by compulsory Swiss health insurance (KVG)?",
+          question: "How are the costs billed?",
           answer:
-            "Yes! When iron deficiency is laboratory-confirmed (low ferritin level and/or reduced transferrin saturation) accompanied by clinical symptoms (such as chronic fatigue, restless legs, or hair thinning), the costs of the diagnostic blood work and the Ferinject infusion are fully covered by compulsory basic health insurance (KVG) across all health insurers in Switzerland.",
+            "When iron deficiency is laboratory-confirmed (low ferritin level and/or reduced transferrin saturation) accompanied by clinical symptoms (such as chronic fatigue, restless legs, or hair thinning), the assessment and infusion are billed through basic insurance (KVG / LAMal) under TARDOC; you pay your deductible and co-payment.",
         },
         {
           question: "How is the infusion administered and how long does an appointment take?",
@@ -136,9 +136,9 @@ export default async function EisenzentrumZuerichPage({
             "Die meisten Patientinnen und Patienten verspüren bereits nach 7 bis 14 Tagen eine deutliche Steigerung von Energie, Belastbarkeit und geistiger Frische sowie eine spürbare Minderung von Erschöpfung und Konzentrationsstörungen.",
         },
         {
-          question: "Werden die Kosten der Eiseninfusion von der Krankenkasse (KVG) übernommen?",
+          question: "Wie werden die Kosten der Eiseninfusion abgerechnet?",
           answer:
-            "Ja! Liegt ein laboranalytisch nachgewiesener Ferritinmangel (niedriger Ferritinwert / verminderte Transferrinsättigung) in Verbindung mit klinischen Symptomen (Erschöpfung, Restless-Legs-Syndrom, Konzentrationsprobleme, Haarausfall) vor, übernimmt die Schweizer Grundversicherung (KVG) aller Kassen die Kosten der Untersuchung und Infusion.",
+            "Liegt ein laboranalytisch nachgewiesener Ferritinmangel (niedriger Ferritinwert / verminderte Transferrinsättigung) in Verbindung mit klinischen Symptomen (Erschöpfung, Restless-Legs-Syndrom, Konzentrationsprobleme, Haarausfall) vor, werden Abklärung und Infusion über die Grundversicherung (KVG) nach TARDOC abgerechnet; Sie bezahlen Franchise und Selbstbehalt.",
         },
         {
           question: "Wie läuft die Infusion ab und wie lange dauert der Termin?",
@@ -208,15 +208,15 @@ export default async function EisenzentrumZuerichPage({
 
               <p className="text-xl text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-8">
                 {isEn
-                  ? "Reclaim your vitality and focus. Chronic exhaustion, morning tiredness, and brain fog are frequently caused by depleted iron stores. At Praxen Jerumed, we provide same-day ferritin laboratory tests and comfortable intravenous Ferinject infusions under medical supervision. Covered by all Swiss health insurances (KVG)."
-                  : "Müde, erschöpft oder antriebslos? Eisenmangel gehört zu den häufigsten Ursachen chronischer Erschöpfung in der Schweiz – besonders bei Frauen, Sportlern und nach Infektionen. In unserem spezialisierten Eisenzentrum in Zürich und Dübendorf bestimmen wir Ihren Ferritinspiegel sofort im Praxislabor und füllen Ihre Eisenspeicher mit ärztlich überwachten Ferinject-Kurzinfusionen rasch auf. 100% KVG-Krankenkassen-anerkannt."}
+                  ? "Reclaim your vitality and focus. Chronic exhaustion, morning tiredness, and brain fog are frequently caused by depleted iron stores. At Praxen Jerumed, we provide same-day ferritin laboratory tests and comfortable intravenous Ferinject infusions under medical supervision. Consultations by appointment only."
+                  : "Müde, erschöpft oder antriebslos? Eisenmangel gehört zu den häufigsten Ursachen chronischer Erschöpfung in der Schweiz – besonders bei Frauen, Sportlern und nach Infektionen. In unserem spezialisierten Eisenzentrum in Zürich und Dübendorf bestimmen wir Ihren Ferritinspiegel sofort im Praxislabor und füllen Ihre Eisenspeicher mit ärztlich überwachten Ferinject-Kurzinfusionen rasch auf. Sprechstunde nur mit Termin."}
               </p>
 
               {/* Badges */}
               <div className="flex flex-wrap gap-3 mb-8">
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-sm font-medium border border-border-light dark:border-border-dark shadow-sm">
                   <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                  {isEn ? "Covered by KVG Basic Insurance" : "Krankenkassen-anerkannt (KVG)"}
+                  {isEn ? "Recognised by health insurance (KVG)" : "Krankenkassen-anerkannt (KVG)"}
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-sm font-medium border border-border-light dark:border-border-dark shadow-sm">
                   <Activity className="w-4 h-4 text-primary-600" />
@@ -391,7 +391,7 @@ export default async function EisenzentrumZuerichPage({
                 <MapPin className="w-6 h-6 text-rose-600 mb-3" />
                 <h3 className="font-bold text-lg text-text-primary dark:text-text-dark-primary mb-1">Zürich Altstetten</h3>
                 <p className="text-xs text-text-secondary dark:text-text-dark-secondary mb-3">Badenerstrasse 621, 8048 Zürich</p>
-                <p className="text-xs text-text-muted mb-4">Leitung: Dipl. Arzt Awad Abuawad · Tram 2 / Bus 31 / Bahnhof Altstetten</p>
+                <p className="text-xs text-text-muted mb-4">Tram 2 / Bus 31 / Bahnhof Altstetten</p>
                 <a href="tel:+41442440999" className="text-sm font-semibold text-rose-600 hover:underline">044 244 09 99</a>
               </div>
 
@@ -409,7 +409,7 @@ export default async function EisenzentrumZuerichPage({
                 <MapPin className="w-6 h-6 text-rose-600 mb-3" />
                 <h3 className="font-bold text-lg text-text-primary dark:text-text-dark-primary mb-1">Zürich Seefeld</h3>
                 <p className="text-xs text-text-secondary dark:text-text-dark-secondary mb-3">Seefeldstrasse 187, 8008 Zürich</p>
-                <p className="text-xs text-text-muted mb-4">Leitung: Dr. med. Saskia Rodriguez · Tram 2, 4 Haltestelle Höschgasse/Wildbach</p>
+                <p className="text-xs text-text-muted mb-4">Tram 2, 4 Haltestelle Höschgasse/Wildbach</p>
                 <a href="tel:+41444222413" className="text-sm font-semibold text-rose-600 hover:underline">044 422 24 13</a>
               </div>
             </div>

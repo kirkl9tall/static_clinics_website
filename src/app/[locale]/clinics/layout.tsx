@@ -3,11 +3,11 @@ import { createLayoutMetadata } from "@/lib/metadata";
 export const generateMetadata = createLayoutMetadata("/clinics", {
   de: {
     title: "Standorte & Hausarztpraxen",
-    description: "Jerumed Praxisstandorte in Zürich Altstetten, Seefeld, Dübendorf, Winterthur, Wald ZH & Zug. Hausarztpraxis & Akutversorgung.",
+    description: "Jerumed Praxisstandorte in Zürich Altstetten, Seefeld, Dübendorf, Winterthur & Wald ZH. Öffnungszeiten, Adressen & Termine.",
   },
   en: {
     title: "Medical Clinics & Locations",
-    description: "Praxen Jerumed clinic locations in Zurich Altstetten, Seefeld, Dübendorf, Winterthur & Zug. General practice & walk-in urgent care.",
+    description: "Praxen Jerumed clinic locations in Zurich Altstetten, Seefeld, Dübendorf, Winterthur & Wald ZH. Opening hours, addresses & appointments.",
   },
 });
 
