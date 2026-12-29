@@ -129,10 +129,6 @@
           "question": "How can I cancel an appointment?",
           "answer": "Please cancel at least 24 hours in advance by calling the clinic directly. Late cancellations or no-shows may incur a fee."
         },
-        "10": {
-          "question": "Do you offer telemedicine?",
-          "answer": "Yes, we offer video consultations through our telemedicine platform. Book online or call any clinic to schedule a virtual appointment."
-        },
         "11": {
           "question": "What languages do your doctors speak?",
           "answer": "Depending on the doctor, our multilingual team speaks German, English, French, Spanish, Romanian, Arabic, Russian and Greek."
@@ -277,37 +273,13 @@
       "hours": "Opening Hours",
       "headOffice": "Head Office"
     },
-    "form": {
-      "title": "Send Us a Message",
-      "name": "Full Name",
-      "email": "Email Address",
-      "phone": "Phone Number",
-      "clinic": "Select a Clinic",
-      "subject": "Subject",
-      "message": "Your Message",
-      "submit": "Send Message",
-      "success": "Thank you! We will get back to you soon.",
-      "selectClinic": "Please select a clinic",
-      "selectSubject": "Select subject",
-      "messagePlaceholder": "Tell us how we can help...",
-      "messageSent": "Message Sent!",
-      "messageSentDesc": "Thank you for reaching out. Our team will get back to you within 1 business day.",
-      "sendAnother": "Send Another"
-    },
-    "subjects": {
-      "general": "General Inquiry",
-      "appointment": "Appointment Request",
-      "medical": "Medical Question",
-      "feedback": "Feedback",
-      "careers": "Careers",
-      "other": "Other"
-    },
     "hours": {
       "title": "Opening hours vary by practice",
       "note": "Consultations by appointment only.",
       "link": "View opening hours of the practices"
     },
-    "locations": "Our Locations"
+    "locations": "Our Locations",
+    "emailNote": "Please do not send urgent requests or health information by normal email."
   },
   "services": {
     "hero": {
@@ -644,112 +616,16 @@
     }
   },
   "booking": {
-    "hero": {
-      "badge": "Appointment",
-      "title": "Book an",
-      "titleHighlight": "Appointment",
-      "subtitle": "Choose your clinic and preferred appointment time. We'll take care of the rest."
-    },
-    "steps": {
-      "clinic": "Choose Clinic",
-      "service": "Choose Service",
-      "datetime": "Date & Time",
-      "details": "Your Details"
-    },
-    "form": {
-      "selectClinic": "Select a Clinic",
-      "selectService": "Select a Service",
-      "selectDate": "Select Date",
-      "selectTime": "Select Time",
-      "firstName": "First Name",
-      "lastName": "Last Name",
-      "email": "Email Address",
-      "phone": "Phone Number",
-      "notes": "Notes (optional)",
-      "submit": "Confirm Appointment",
-      "next": "Next",
-      "back": "Back",
-      "success": "Your appointment has been successfully booked!"
-    },
     "badge": "Online Booking",
     "title": "Book an Appointment",
-    "subtitle": "Complete the steps below. Our team will confirm within 24 hours.",
-    "stepper": {
-      "clinic": "Clinic",
-      "service": "Service",
-      "doctor": "Doctor",
-      "datetime": "Date & Time",
-      "info": "Your Info",
-      "confirm": "Confirm"
-    },
-    "clinicStep": {
-      "title": "Choose a Clinic",
-      "subtitle": "Select a location or skip to see all available options."
-    },
-    "serviceStep": {
-      "title": "Choose a Service",
-      "atClinic": "Services available at {clinic}.",
-      "all": "All available services across our network.",
-      "empty": "No services found for this clinic."
-    },
-    "doctorStep": {
-      "title": "Choose a Doctor",
-      "atClinic": "Practitioners at {clinic}.",
-      "all": "Our medical team across all locations.",
-      "empty": "No doctors available for this clinic."
-    },
-    "dateStep": {
-      "title": "Pick a Date & Time",
-      "subtitle": "Select your preferred appointment slot.",
-      "date": "Date",
-      "time": "Time"
-    },
-    "infoStep": {
-      "title": "Your Information",
-      "subtitle": "Please fill in your details so we can confirm your appointment.",
-      "firstName": "First Name",
-      "lastName": "Last Name",
-      "dob": "Date of Birth",
-      "phone": "Phone",
-      "email": "Email",
-      "notes": "Notes / Reason for Visit",
-      "firstNamePh": "e.g. Max",
-      "lastNamePh": "e.g. Müller",
-      "emailPh": "your@email.com",
-      "notesPh": "Brief description of your concern..."
-    },
-    "errors": {
-      "firstName": "First name is required.",
-      "lastName": "Last name is required.",
-      "phone": "Phone number is required.",
-      "email": "Email is required.",
-      "emailInvalid": "Enter a valid email."
-    },
-    "confirmStep": {
-      "title": "Review & Confirm",
-      "subtitle": "Please review your appointment details before confirming.",
-      "date": "Date",
-      "time": "Time",
-      "patient": "Patient",
-      "contact": "Contact",
-      "notes": "Notes",
-      "button": "Confirm Appointment",
-      "policy": "By confirming, you agree to our appointment policy. No payment is required now."
-    },
-    "success": {
-      "title": "Appointment Requested!",
-      "text": "Our team will contact you within 24 hours to confirm. A confirmation will be sent to",
-      "summary": "Summary"
-    },
-    "nav": {
-      "back": "Back",
-      "next": "Next",
-      "review": "Review"
-    },
-    "help": {
-      "call": "Need help? Call",
-      "or": "or email"
-    }
+    "subtitle": "Book online or call your practice directly. If you cannot find your service online, the practice will help you by phone.",
+    "button": "Book appointment online",
+    "appointmentOnly": "Consultations by appointment only",
+    "practicesTitle": "Our five practices",
+    "urology": "Urology",
+    "byArrangement": "By arrangement",
+    "medesthec": "Aesthetic medicine at MedEsthec: please arrange appointments directly with MedEsthec.",
+    "medesthecLink": "Contact MedEsthec"
   },
   "footer": {
     "description": "Praxen Jerumed – Your network for comprehensive healthcare in Switzerland.",
@@ -761,11 +637,6 @@
     },
     "contact": {
       "title": "Contact"
-    },
-    "newsletter": {
-      "title": "Newsletter",
-      "placeholder": "Your email address",
-      "subscribe": "Subscribe"
     },
     "copyright": "All rights reserved.",
     "privacy": "Privacy Policy",
@@ -824,8 +695,10 @@
     "bookNow": "Book",
     "profile": "Profile",
     "moreServices": "+{count} more",
-    "emergencyMessage": "If you cannot find an available appointment, please contact us at",
-    "emergencyPhone": "044 244 09 90",
+    "emergency": {
+      "danger": "Danger to life:",
+      "urgent": "Other urgent cases:"
+    },
     "days": {
       "Monday": "Monday",
       "Tuesday": "Tuesday",

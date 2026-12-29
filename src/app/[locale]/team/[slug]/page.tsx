@@ -589,7 +589,7 @@ export default async function DoctorPage({
                 <h3 className="text-xl font-bold mb-2">{ui.bookTitle}</h3>
                 <p className="text-sm text-white/80 mb-6">{ui.bookSubtitle}</p>
                 <Link
-                  href="/book-appointment"
+                  href={`/${locale}/book-appointment`}
                   className="block w-full py-3 px-4 rounded-xl bg-white text-primary-700 font-semibold text-center text-sm shadow hover:bg-primary-50 transition-colors"
                 >
                   {ui.bookButton}

@@ -71,6 +71,7 @@ export default async function PrivacyPage({
             </h1>
 
             <div className="prose dark:prose-invert max-w-none space-y-8 text-text-secondary dark:text-text-dark-secondary leading-relaxed">
+              {isEn && <p>This privacy policy is currently available in German only.</p>}
               <section>
                 <h2 className="text-xl font-bold text-text-primary dark:text-text-dark-primary mb-3">
                   1. {isEn ? "Responsible Body / Controller" : "Verantwortliche Stelle"}
@@ -109,7 +110,7 @@ export default async function PrivacyPage({
                     <strong>Website-Nutzung & Server-Logs:</strong> Beim Aufruf unserer Website erfassen die Server temporär technische Verbindungsdaten (IP-Adresse, Datum, Uhrzeit, Browsertyp, aufgerufene URL).
                   </li>
                   <li>
-                    <strong>Online-Terminvereinbarung & Kontakt:</strong> Wenn Sie über unsere Website oder verlinkte Buchungssysteme (z.B. arzt-direkt / HIN) einen Termin anfragen, werden Name, Kontaktdaten, Geburtsdatum, Versicherungsangaben und der Behandlungsgrund zur Terminvergabe verarbeitet.
+                    <strong>Online-Terminvereinbarung & Kontakt:</strong> Wenn Sie über verlinkte Buchungssysteme (z.B. arzt-direkt / HIN), telefonisch oder per E-Mail einen Termin anfragen, werden Name, Kontaktdaten, Geburtsdatum, Versicherungsangaben und der Behandlungsgrund zur Terminvergabe verarbeitet.
                   </li>
                   <li>
                     <strong>Patientenaufnahme & Abrechnung:</strong> Im Rahmen der medizinischen Grundversorgung (KVG) und Zusatzversicherungen (VVG) bearbeiten wir die für die Abrechnung notwendigen Daten nach TARDOC.

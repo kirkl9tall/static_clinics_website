@@ -202,7 +202,7 @@ export default async function HausarztWaldZhPage({
                 <span>055 246 18 55</span>
               </a>
               <Link
-                href="/book-appointment"
+                href={`/${locale}/book-appointment`}
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold bg-white dark:bg-surface-dark border border-border dark:border-border-dark text-text-primary dark:text-text-dark-primary hover:border-primary-500 transition-all text-base shadow-sm"
               >
                 <Calendar className="w-5 h-5 text-primary-600" />

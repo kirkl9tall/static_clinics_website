@@ -10,7 +10,6 @@ export const faqs: FAQ[] = [
   { id: "7", question: "Can I get my lab results online?", answer: "Lab results are typically discussed with your doctor during a follow-up consultation. We are implementing a patient portal for digital access to results.", category: "services" },
   { id: "8", question: "Are your clinics wheelchair accessible?", answer: "Yes, all our clinics are designed to be fully accessible, including wheelchair access, accessible parking, and adapted facilities.", category: "locations" },
   { id: "9", question: "How can I cancel an appointment?", answer: "Please cancel at least 24 hours in advance by calling the clinic directly. Late cancellations or no-shows may incur a fee.", category: "appointments" },
-  { id: "10", question: "Do you offer telemedicine?", answer: "Yes, we offer video consultations through our telemedicine platform. Book online or call any clinic to schedule a virtual appointment.", category: "services" },
   { id: "11", question: "What languages do your doctors speak?", answer: "Depending on the doctor, our multilingual team speaks German, English, French, Spanish, Romanian, Arabic, Russian and Greek.", category: "services" },
   { id: "12", question: "Do you treat children?", answer: "Yes, our general practices provide pediatric care for children of all ages. For specialized pediatric care, we can provide appropriate referrals.", category: "services" },
 ];

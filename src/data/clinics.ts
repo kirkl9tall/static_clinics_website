@@ -176,7 +176,7 @@ export const clinics: Clinic[] = [
     city: "Zürich",
     zip: "8008",
     phone: "044 244 09 90",
-    email: "info@medesthec.ch",
+    email: "info@med-esthec.ch",
     website: "https://med-esthec.ch/",
     image: "/images/clinic-medesthec.webp",
     logo: "/jeru4.webp",
