@@ -278,7 +278,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
       patientJourney: "Termine können schnell und flexibel online über unsere Website gebucht werden. Bei akuten Beschwerden suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag. Bringen Sie bitte Ihre Krankenkassenkarte mit.",
       insuranceAndBilling: "Die ärztliche Behandlung wird über die Grundversicherung (KVG) nach TARDOC abgerechnet; Sie bezahlen Franchise und Selbstbehalt.",
       transitAndArrival: {
-        publicTransit: "Optimal angebunden mit den Tramlinien 2 und 4 bis zur Haltestelle «Wildbach» (nur wenige Schritte entfernt). Der Bahnhof Zürich Tiefenbrunnen (S-Bahn S6, S16) ist in 5 Gehminuten erreichbar.",
+        publicTransit: "Optimal angebunden mit den Tramlinien 11 und 15 bis zur Haltestelle «Wildbachstrasse» (nur wenige Schritte entfernt). Der Bahnhof Zürich Tiefenbrunnen (S-Bahn S6, S16) ist in 5 Gehminuten erreichbar.",
         drivingAndParking: "Parkplätze in der blauen Zone entlang der Seefeldstrasse und Wildbachstrasse sowie umliegende Parkhäuser im Seefeld.",
         accessibility: "Barrierefreier Zugang zur Praxis mit Lift."
       },
@@ -335,7 +335,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
       patientJourney: "Appointments can be scheduled conveniently online via our booking system. For acute symptoms we look for an appointment as soon as possible, if possible on the same day. Please present your Swiss health insurance card upon arrival.",
       insuranceAndBilling: "Medical treatment is billed through basic insurance (KVG / LAMal) under TARDOC; you pay your deductible and co-payment.",
       transitAndArrival: {
-        publicTransit: "Conveniently accessed via Tram Lines 2 and 4 at the «Wildbach» stop (steps away). Zurich Tiefenbrunnen railway station (S6, S16) is a 5-minute walk.",
+        publicTransit: "Conveniently accessed via Tram Lines 11 and 15 at the «Wildbachstrasse» stop (steps away). Zurich Tiefenbrunnen railway station (S6, S16) is a 5-minute walk.",
         drivingAndParking: "Blue zone street parking available along Seefeldstrasse and Wildbachstrasse, plus local parking garages in District 8.",
         accessibility: "Barrier-free access with an elevator to the clinic level."
       },
@@ -761,7 +761,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
       patientJourney: "Jede ästhetische Behandlung beginnt mit einer ausführlichen ärztlichen Beratung und einer detaillierten Gesichtsanalyse. Gemeinsam definieren wir Ihre persönlichen Wünsche und erstellen einen massgeschneiderten Behandlungsplan mit transparenter Kostenübersicht. Viele Behandlungen lassen sich ohne Ausfallzeit direkt im Anschluss an die Beratung durchführen.",
       insuranceAndBilling: "Ästhetische Behandlungen und Longevity-Infusionen sind Selbstzahlerleistungen und werden nicht von der obligatorischen Krankenpflegeversicherung (KVG) übernommen. Die Abrechnung erfolgt transparent nach transparenten Festpreisen vor Ort per TWINT, Kreditkarte oder EC-Karte.",
       transitAndArrival: {
-        publicTransit: "Bequem erreichbar mit Tram 2 und Tram 4 bis zur Haltestelle «Höschgasse» oder «Fröhlichstrasse» im Seefeld. Der Bahnhof Tiefenbrunnen ist in wenigen Gehminuten erreichbar.",
+        publicTransit: "Bequem erreichbar mit Tram 11 und Tram 15 bis zur Haltestelle «Wildbachstrasse» im Seefeld. Der Bahnhof Tiefenbrunnen ist in wenigen Gehminuten erreichbar.",
         drivingAndParking: "Öffentliche Parkplätze in der blauen Zone rund um die Seefeldstrasse sowie Parkhaus Feldegg und Parkhaus Zürichhorn in der Nähe.",
         accessibility: "Diskreter Praxiseingang mit Lift im Gebäude für einen barrierefreien Zugang."
       },
@@ -817,7 +817,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
       patientJourney: "Every aesthetic procedure begins with a detailed medical consultation and comprehensive facial analysis. We take the time to understand your individual aesthetic aspirations and build a personalized treatment schedule with transparent pricing. Many minor treatments can be performed safely on the same day as your consultation.",
       insuranceAndBilling: "Aesthetic procedures and longevity IV infusions are elective treatments and are not covered by Swiss basic mandatory health insurance (KVG / LAMal). Transparent pricing is provided in advance, and payment is accepted via TWINT, major credit cards, or EC-card.",
       transitAndArrival: {
-        publicTransit: "Conveniently reached via Tram lines 2 and 4 to 'Höschgasse' or 'Fröhlichstrasse' stops in Zurich Seefeld. Zurich Tiefenbrunnen railway station is within short walking distance.",
+        publicTransit: "Conveniently reached via Tram lines 11 and 15 to the 'Wildbachstrasse' stop in Zurich Seefeld. Zurich Tiefenbrunnen railway station is within short walking distance.",
         drivingAndParking: "Public street parking (blue zone) is available throughout Seefeldstrasse, with nearby multi-storey parking at Parkhaus Feldegg and Parkhaus Zürichhorn.",
         accessibility: "Discreet entrance with building elevator access for full accessibility."
       },

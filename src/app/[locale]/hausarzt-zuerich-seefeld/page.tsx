@@ -110,7 +110,7 @@ export default async function HausarztSeefeldPage({
         {
           question: "How do I reach the Seefeld clinic by public transit?",
           answer:
-            "The practice is conveniently located at Seefeldstrasse 187, 8008 Zurich. Tram lines 2 and 4 stop within 2 minutes walk at 'Höschgasse' or 'Wildbachstrasse'. Tiefenbrunnen train station is only a short walk or one tram stop away.",
+            "The practice is conveniently located at Seefeldstrasse 187, 8008 Zurich. Tram lines 11 and 15 stop within 2 minutes walk at 'Wildbachstrasse'. Tiefenbrunnen train station is only a short walk or one tram stop away.",
         },
       ]
     : [
@@ -137,7 +137,7 @@ export default async function HausarztSeefeldPage({
         {
           question: "Wie erreiche ich die Praxis mit dem öffentlichen Verkehr?",
           answer:
-            "Die Praxis befindet sich an der Seefeldstrasse 187 im Zürcher Kreis 8. Mit den Tramlinien 2 und 4 erreichen Sie uns bequem über die Haltestellen 'Höschgasse' oder 'Wildbachstrasse' (nur 2 Gehminuten). Der Bahnhof Tiefenbrunnen liegt wenige Minuten entfernt.",
+            "Die Praxis befindet sich an der Seefeldstrasse 187 im Zürcher Kreis 8. Mit den Tramlinien 11 und 15 erreichen Sie uns bequem über die Haltestelle 'Wildbachstrasse' (nur 2 Gehminuten). Der Bahnhof Tiefenbrunnen liegt wenige Minuten entfernt.",
         },
       ];
 
@@ -426,7 +426,7 @@ export default async function HausarztSeefeldPage({
                 </h2>
                 <p className="text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-6">
                   {isEn
-                    ? "Our clinic is situated in Zurich's vibrant Seefeld quarter near the lake. Easily accessible by tram lines 2 and 4 or from Tiefenbrunnen station."
+                    ? "Our clinic is situated in Zurich's vibrant Seefeld quarter near the lake. Easily accessible by tram lines 11 and 15 or from Tiefenbrunnen station."
                     : "Die Praxis befindet sich an der Seefeldstrasse 187 im Zürcher Kreis 8, nur wenige Schritte vom Zürichsee entfernt. Mit den öffentlichen Verkehrsmitteln erreichen Sie uns schnell und direkt."}
                 </p>
 
@@ -435,7 +435,7 @@ export default async function HausarztSeefeldPage({
                     <Bus className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" />
                     <div>
                       <strong>Öffentlicher Verkehr (VBZ / SBB):</strong>
-                      <p>Tram 2 & 4: Haltestelle <em>Höschgasse</em> oder <em>Wildbachstrasse</em> (2 Min. Fussweg)</p>
+                      <p>Tram 11 & 15: Haltestelle <em>Wildbachstrasse</em> (2 Min. Fussweg)</p>
                       <p>Bus 33: Haltestelle <em>Fröhlichstrasse</em></p>
                       <p>S-Bahn: Bahnhof Zürich Tiefenbrunnen (S6, S16) – ca. 7 Gehminuten</p>
                     </div>

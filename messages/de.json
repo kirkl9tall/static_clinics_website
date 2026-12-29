@@ -129,10 +129,6 @@
           "question": "Wie kann ich einen Termin absagen?",
           "answer": "Bitte sagen Sie mindestens 24 Stunden im Voraus direkt in der Praxis ab. Späte Absagen oder Nichterscheinen können eine Gebühr verursachen."
         },
-        "10": {
-          "question": "Bieten Sie Telemedizin an?",
-          "answer": "Ja, wir bieten Videokonsultationen über unsere Telemedizin-Plattform an. Buchen Sie online oder rufen Sie eine Praxis an, um einen virtuellen Termin zu vereinbaren."
-        },
         "11": {
           "question": "Welche Sprachen sprechen Ihre Ärzte?",
           "answer": "Unser mehrsprachiges Team spricht je nach Arzt oder Ärztin Deutsch, Englisch, Französisch, Spanisch, Rumänisch, Arabisch, Russisch und Griechisch."
@@ -277,37 +273,13 @@
       "hours": "Öffnungszeiten",
       "headOffice": "Hauptsitz"
     },
-    "form": {
-      "title": "Schreiben Sie uns",
-      "name": "Vollständiger Name",
-      "email": "E-Mail-Adresse",
-      "phone": "Telefonnummer",
-      "clinic": "Praxis auswählen",
-      "subject": "Betreff",
-      "message": "Ihre Nachricht",
-      "submit": "Nachricht senden",
-      "success": "Vielen Dank! Wir melden uns bald bei Ihnen.",
-      "selectClinic": "Bitte wählen Sie eine Praxis",
-      "selectSubject": "Betreff auswählen",
-      "messagePlaceholder": "Wie können wir Ihnen helfen?",
-      "messageSent": "Nachricht gesendet!",
-      "messageSentDesc": "Vielen Dank für Ihre Nachricht. Unser Team meldet sich innerhalb von 1 Werktag.",
-      "sendAnother": "Weitere Nachricht senden"
-    },
-    "subjects": {
-      "general": "Allgemeine Anfrage",
-      "appointment": "Terminanfrage",
-      "medical": "Medizinische Frage",
-      "feedback": "Feedback",
-      "careers": "Karriere",
-      "other": "Sonstiges"
-    },
     "hours": {
       "title": "Öffnungszeiten je nach Praxis",
       "note": "Sprechstunde nur mit Termin.",
       "link": "Öffnungszeiten der Praxen ansehen"
     },
-    "locations": "Unsere Standorte"
+    "locations": "Unsere Standorte",
+    "emailNote": "Bitte senden Sie keine dringenden Anfragen und keine Gesundheitsangaben per normaler E-Mail."
   },
   "services": {
     "hero": {
@@ -644,112 +616,16 @@
     }
   },
   "booking": {
-    "hero": {
-      "badge": "Termin",
-      "title": "Termin",
-      "titleHighlight": "vereinbaren",
-      "subtitle": "Wählen Sie Ihre Praxis und Ihren Wunschtermin. Wir kümmern uns um den Rest."
-    },
-    "steps": {
-      "clinic": "Praxis wählen",
-      "service": "Leistung wählen",
-      "datetime": "Datum & Zeit",
-      "details": "Ihre Daten"
-    },
-    "form": {
-      "selectClinic": "Praxis auswählen",
-      "selectService": "Leistung auswählen",
-      "selectDate": "Datum auswählen",
-      "selectTime": "Zeit auswählen",
-      "firstName": "Vorname",
-      "lastName": "Nachname",
-      "email": "E-Mail-Adresse",
-      "phone": "Telefonnummer",
-      "notes": "Anmerkungen (optional)",
-      "submit": "Termin bestätigen",
-      "next": "Weiter",
-      "back": "Zurück",
-      "success": "Ihr Termin wurde erfolgreich gebucht!"
-    },
     "badge": "Online-Terminbuchung",
     "title": "Termin vereinbaren",
-    "subtitle": "Füllen Sie die folgenden Schritte aus. Unser Team bestätigt Ihren Termin innerhalb von 24 Stunden.",
-    "stepper": {
-      "clinic": "Praxis",
-      "service": "Leistung",
-      "doctor": "Arzt/Ärztin",
-      "datetime": "Datum & Zeit",
-      "info": "Ihre Daten",
-      "confirm": "Bestätigen"
-    },
-    "clinicStep": {
-      "title": "Praxis wählen",
-      "subtitle": "Wählen Sie einen Standort oder überspringen Sie diesen Schritt, um alle Optionen zu sehen."
-    },
-    "serviceStep": {
-      "title": "Leistung wählen",
-      "atClinic": "Verfügbare Leistungen in der {clinic}.",
-      "all": "Alle verfügbaren Leistungen in unserem Netzwerk.",
-      "empty": "Für diese Praxis wurden keine Leistungen gefunden."
-    },
-    "doctorStep": {
-      "title": "Arzt/Ärztin wählen",
-      "atClinic": "Ärztinnen und Ärzte in der {clinic}.",
-      "all": "Unser medizinisches Team an allen Standorten.",
-      "empty": "Für diese Praxis sind keine Ärzte verfügbar."
-    },
-    "dateStep": {
-      "title": "Datum & Uhrzeit wählen",
-      "subtitle": "Wählen Sie Ihren Wunschtermin.",
-      "date": "Datum",
-      "time": "Uhrzeit"
-    },
-    "infoStep": {
-      "title": "Ihre Angaben",
-      "subtitle": "Bitte geben Sie Ihre Daten ein, damit wir Ihren Termin bestätigen können.",
-      "firstName": "Vorname",
-      "lastName": "Nachname",
-      "dob": "Geburtsdatum",
-      "phone": "Telefon",
-      "email": "E-Mail",
-      "notes": "Bemerkungen / Grund des Besuchs",
-      "firstNamePh": "z. B. Max",
-      "lastNamePh": "z. B. Müller",
-      "emailPh": "ihre@email.ch",
-      "notesPh": "Kurze Beschreibung Ihres Anliegens..."
-    },
-    "errors": {
-      "firstName": "Vorname ist erforderlich.",
-      "lastName": "Nachname ist erforderlich.",
-      "phone": "Telefonnummer ist erforderlich.",
-      "email": "E-Mail ist erforderlich.",
-      "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein."
-    },
-    "confirmStep": {
-      "title": "Prüfen & bestätigen",
-      "subtitle": "Bitte prüfen Sie Ihre Termindaten vor der Bestätigung.",
-      "date": "Datum",
-      "time": "Uhrzeit",
-      "patient": "Patient/in",
-      "contact": "Kontakt",
-      "notes": "Bemerkungen",
-      "button": "Termin bestätigen",
-      "policy": "Mit der Bestätigung akzeptieren Sie unsere Terminrichtlinien. Es ist jetzt keine Zahlung erforderlich."
-    },
-    "success": {
-      "title": "Terminanfrage gesendet!",
-      "text": "Unser Team meldet sich innerhalb von 24 Stunden zur Bestätigung. Eine Bestätigung wird gesendet an",
-      "summary": "Zusammenfassung"
-    },
-    "nav": {
-      "back": "Zurück",
-      "next": "Weiter",
-      "review": "Überprüfen"
-    },
-    "help": {
-      "call": "Brauchen Sie Hilfe? Rufen Sie an:",
-      "or": "oder schreiben Sie an"
-    }
+    "subtitle": "Buchen Sie online oder rufen Sie Ihre Praxis direkt an. Finden Sie Ihre Leistung online nicht, hilft Ihnen die Praxis am Telefon.",
+    "button": "Termin online buchen",
+    "appointmentOnly": "Sprechstunde nur mit Termin",
+    "practicesTitle": "Unsere fünf Praxen",
+    "urology": "Urologie",
+    "byArrangement": "Nach Vereinbarung",
+    "medesthec": "Ästhetische Medizin bei MedEsthec: Termine vereinbaren Sie direkt bei MedEsthec.",
+    "medesthecLink": "Kontakt MedEsthec"
   },
   "footer": {
     "description": "Praxen Jerumed – Ihr Netzwerk für umfassende Gesundheitsversorgung in der Schweiz.",
@@ -761,11 +637,6 @@
     },
     "contact": {
       "title": "Kontakt"
-    },
-    "newsletter": {
-      "title": "Newsletter",
-      "placeholder": "Ihre E-Mail-Adresse",
-      "subscribe": "Abonnieren"
     },
     "copyright": "Alle Rechte vorbehalten.",
     "privacy": "Datenschutz",
@@ -824,8 +695,10 @@
     "bookNow": "Buchen",
     "profile": "Profil",
     "moreServices": "+{count} weitere",
-    "emergencyMessage": "Falls Sie keinen verfügbaren Termin finden, kontaktieren Sie uns bitte unter",
-    "emergencyPhone": "044 244 09 90",
+    "emergency": {
+      "danger": "Bei Lebensgefahr:",
+      "urgent": "Andere dringende Fälle:"
+    },
     "days": {
       "Monday": "Montag",
       "Tuesday": "Dienstag",

@@ -409,7 +409,7 @@ export default async function EisenzentrumZuerichPage({
                 <MapPin className="w-6 h-6 text-rose-600 mb-3" />
                 <h3 className="font-bold text-lg text-text-primary dark:text-text-dark-primary mb-1">Zürich Seefeld</h3>
                 <p className="text-xs text-text-secondary dark:text-text-dark-secondary mb-3">Seefeldstrasse 187, 8008 Zürich</p>
-                <p className="text-xs text-text-muted mb-4">Tram 2, 4 Haltestelle Höschgasse/Wildbach</p>
+                <p className="text-xs text-text-muted mb-4">Tram 11, 15 Haltestelle Wildbachstrasse</p>
                 <a href="tel:+41444222413" className="text-sm font-semibold text-rose-600 hover:underline">044 422 24 13</a>
               </div>
             </div>

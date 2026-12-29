@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { MEDESTHEC_CONTACT_URL } from "@/lib/booking";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
@@ -296,6 +297,9 @@ export default async function ClinicPage({
   const overview =
     profile?.overview ?? t(`longDescriptions.${clinic.id}` as Parameters<typeof t>[0]);
 
+  const isMedEsthec = clinic.id === "medesthec";
+  const isPractice = clinic.category === "general-practice" && !clinic.isComingSoon;
+
   const clinicDoctors = getDoctorsByClinic(clinic.id);
   const otherClinics = clinics.filter((c) => c.id !== clinic.id).slice(0, 3);
 
@@ -315,6 +319,9 @@ export default async function ClinicPage({
         bookSubtitle:
           "Schedule your consultation online or by phone. Consultations by appointment only.",
         bookButton: "Book Online Now",
+        medesthecSubtitle:
+          "Please arrange your appointment directly with MedEsthec. Consultations by appointment only.",
+        medesthecButton: "Contact MedEsthec",
         appointmentNotice: "By appointment only · KVG accepted",
         appointmentOnly: "Consultations by appointment only",
         byArrangement: "By arrangement",
@@ -335,6 +342,9 @@ export default async function ClinicPage({
         bookSubtitle:
           "Buchen Sie Ihren Termin online oder telefonisch. Sprechstunde nur mit Termin.",
         bookButton: "Jetzt online buchen",
+        medesthecSubtitle:
+          "Ihren Termin vereinbaren Sie direkt bei MedEsthec. Sprechstunde nur mit Termin.",
+        medesthecButton: "Kontakt MedEsthec",
         appointmentNotice: "Sprechstunde nur mit Termin · KVG Grundversicherung",
         appointmentOnly: "Sprechstunde nur mit Termin",
         byArrangement: "Nach Vereinbarung",
@@ -368,7 +378,7 @@ export default async function ClinicPage({
               </span>
             )}
             <span className="px-3 py-1 text-xs font-medium rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
-              {ui.appointmentNotice}
+              {isMedEsthec ? ui.appointmentOnly : ui.appointmentNotice}
             </span>
           </div>
 
@@ -625,24 +635,37 @@ export default async function ClinicPage({
 
             {/* Sidebar */}
             <div className="space-y-6">
-              {/* Appointment Booking Box */}
+              {/* Appointment Booking Box: only where an appointment can really be booked */}
+              {(isMedEsthec || isPractice) && (
               <div className="p-6 rounded-3xl bg-gradient-to-br from-primary-600 to-teal-700 text-white shadow-elevated">
                 <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center mb-4">
                   <Calendar className="w-6 h-6 text-white" />
                 </div>
                 <h3 className="text-xl font-bold mb-2">{ui.bookTitle}</h3>
-                <p className="text-sm text-white/80 mb-6">{ui.bookSubtitle}</p>
-                <Link
-                  href="/book-appointment"
-                  className="block w-full py-3 px-4 rounded-xl bg-white text-primary-700 font-semibold text-center text-sm shadow hover:bg-primary-50 transition-colors"
-                >
-                  {ui.bookButton}
-                </Link>
+                <p className="text-sm text-white/80 mb-6">{isMedEsthec ? ui.medesthecSubtitle : ui.bookSubtitle}</p>
+                {isMedEsthec ? (
+                  <a
+                    href={MEDESTHEC_CONTACT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block w-full py-3 px-4 rounded-xl bg-white text-primary-700 font-semibold text-center text-sm shadow hover:bg-primary-50 transition-colors"
+                  >
+                    {ui.medesthecButton}
+                  </a>
+                ) : (
+                  <Link
+                    href={`/${locale}/book-appointment`}
+                    className="block w-full py-3 px-4 rounded-xl bg-white text-primary-700 font-semibold text-center text-sm shadow hover:bg-primary-50 transition-colors"
+                  >
+                    {ui.bookButton}
+                  </Link>
+                )}
                 <div className="mt-4 pt-4 border-t border-white/20 text-xs text-white/70 flex items-center justify-between">
-                  <span>{isEn ? "KVG accepted" : "KVG anerkannt"}</span>
+                  {!isMedEsthec && <span>{isEn ? "KVG accepted" : "KVG anerkannt"}</span>}
                   <span>{isEn ? "By appointment only" : "Nur mit Termin"}</span>
                 </div>
               </div>
+              )}
 
               {/* Contact info */}
               <div className="p-6 rounded-2xl bg-white dark:bg-surface-dark-dim border border-border-light dark:border-border-dark shadow-card">
