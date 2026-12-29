@@ -3,11 +3,11 @@ import { createLayoutMetadata } from "@/lib/metadata";
 export const generateMetadata = createLayoutMetadata("/services", {
   de: {
     title: "Medizinische Leistungen",
-    description: "Medizinische Leistungen bei Praxen Jerumed: Hausarztmedizin, Akutsprechstunde & Notfalltermine, Eisenzentrum, Ohrenspülung, Urologie & Labor. KVG.",
+    description: "Medizinische Leistungen bei Praxen Jerumed: Hausarztmedizin, Akutsprechstunde mit Termin, Eisenzentrum, Ohrenspülung, Urologie & Labor. KVG.",
   },
   en: {
     title: "Medical Services & Treatments",
-    description: "Medical services at Praxen Jerumed: Primary care, walk-in urgent care, iron center, ear wax removal, urology, and on-site lab tests.",
+    description: "Medical services at Praxen Jerumed: Family medicine, acute consultations by appointment, Iron Centre, ear irrigation, urology & laboratory. KVG.",
   },
 });
 

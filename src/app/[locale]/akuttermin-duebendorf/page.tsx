@@ -7,7 +7,6 @@ import {
   ShieldCheck,
   AlertCircle,
   Stethoscope,
-  Heart,
   Droplets,
   Activity,
   CheckCircle2,
@@ -16,12 +15,13 @@ import {
   Bus,
   Sparkles,
 } from "lucide-react";
-import { JsonLd, breadcrumbSchema, faqPageSchema } from "@/components/seo/JsonLd";
+import { JsonLd, breadcrumbSchema, faqPageSchema, openingHoursSpecification } from "@/components/seo/JsonLd";
+import { getClinicBySlug } from "@/data/clinics";
 
 export const dynamic = "force-dynamic";
 
 const BASE_URL = "https://praxen-jerumed.ch";
-const SLUG = "arzt-ohne-termin-duebendorf";
+const SLUG = "akuttermin-duebendorf";
 
 export async function generateMetadata({
   params,
@@ -32,23 +32,22 @@ export async function generateMetadata({
   const isEn = locale === "en";
 
   const title = isEn
-    ? "Doctor Without Appointment Dübendorf – Walk-In"
-    : "Akutsprechstunde & Notfalltermine Dübendorf";
+    ? "Acute Appointment Dübendorf – Family Practice"
+    : "Akuttermin Dübendorf – Hausarztpraxis";
 
   const description = isEn
-    ? "Walk-in medical clinic in Dübendorf (Leepüntstrasse 5): Urgent consultations without appointment, wound care & lab. All KVG insurances."
-    : "Akutsprechstunde in Dübendorf (Leepüntstrasse 5): Rasche Akutbehandlung, Wundversorgung, Notfall-Labor & Eisenzentrum. KVG-Abrechnung.";
+    ? "Acute symptoms in Dübendorf? Consultations by appointment only at Leepüntstrasse 5 – we look for an appointment as soon as possible, if possible on the same day."
+    : "Akute Beschwerden in Dübendorf? Sprechstunde nur mit Termin an der Leepüntstrasse 5 – wir suchen einen Termin so rasch wie möglich, wenn möglich am selben Tag.";
 
   const keywords = [
-        "Walk in Praxis Dübendorf",
+    "Akuttermin Dübendorf",
+    "Akutsprechstunde Dübendorf",
+    "Acute appointment Dübendorf",
     "Hausarzt Dübendorf",
-    "Notfallpraxis Dübendorf",
-    "Notfallarzt Dübendorf",
-        "Leepüntstrasse 5 Dübendorf",
+    "Leepüntstrasse 5 Dübendorf",
     "Arzt Stettbach",
     "Ohrenspülung Dübendorf",
     "Eisenzentrum Dübendorf",
-    "Urologe Dübendorf",
   ];
 
   return {
@@ -61,7 +60,7 @@ export async function generateMetadata({
       url: `${BASE_URL}/${locale}/${SLUG}`,
       siteName: "Praxen Jerumed",
       locale: isEn ? "en_US" : "de_CH",
-      images: [{ url: `${BASE_URL}/praxen-jerumed.png`, width: 1200, height: 630, alt: "Walk-in Praxis Dübendorf" }],
+      images: [{ url: `${BASE_URL}/praxen-jerumed.png`, width: 1200, height: 630, alt: "Hausarztpraxis Dübendorf" }],
     },
     alternates: {
       canonical: `${BASE_URL}/${locale}/${SLUG}`,
@@ -75,7 +74,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function ArztOhneTerminDuebendorfPage({
+export default async function AkutterminDuebendorfPage({
   params,
 }: {
   readonly params: Promise<{ locale: string }>;
@@ -86,24 +85,24 @@ export default async function ArztOhneTerminDuebendorfPage({
   const faqs = isEn
     ? [
         {
-          question: "Do I really not need an appointment at the Dübendorf walk-in clinic?",
+          question: "How do I get an acute appointment in Dübendorf?",
           answer:
-            "No prior appointment is necessary for acute illnesses, minor trauma, painful infections, and urgent health concerns. You can walk into our clinic at Leepüntstrasse 5 during opening hours and will be treated on the same day by an experienced physician.",
+            "Consultations are by appointment only. For acute symptoms we look for an appointment as soon as possible, if possible on the same day. Call 044 820 10 20 or book online. Outside opening hours, call AERZTEFON on 0800 33 66 55 in the canton of Zurich, or 144 if life is in danger.",
         },
         {
-          question: "What medical issues are treated in the walk-in emergency service?",
+          question: "Which acute symptoms are treated?",
           answer:
             "We treat acute respiratory infections, high fever, gastrointestinal symptoms, bladder infections, back and joint pain, minor burns, sprains, cut wounds needing stitches or surgical glue, allergic reactions, and blocked ears (ear wax removal).",
         },
         {
-          question: "Is the consultation covered by compulsory Swiss health insurance (KVG)?",
+          question: "How are the costs billed?",
           answer:
-            "Yes, all consultations, emergency treatments, laboratory tests, and medications are billed in accordance with the official Swiss TARMED/TARDOC tariff and are fully covered by all Swiss statutory health insurance providers (basic insurance / Grundversicherung).",
+            "Medical treatment is billed through basic insurance (KVG / LAMal) under TARDOC; you pay your deductible and co-payment.",
         },
         {
           question: "Can I also choose this clinic as my permanent family doctor (Hausarzt)?",
           answer:
-            "Absolutely! In addition to walk-in urgent care, Hausarztpraxis Dübendorf is a full-service primary care center welcoming new permanent patients for long-term health management, chronic disease care, and preventive check-ups.",
+            "Yes. In addition to acute appointments, Hausarztpraxis Dübendorf offers continuous family medicine. New patients are welcome, also with the family doctor insurance model.",
         },
         {
           question: "How do I get to Leepüntstrasse 5 in Dübendorf?",
@@ -113,24 +112,24 @@ export default async function ArztOhneTerminDuebendorfPage({
       ]
     : [
         {
-          question: "Muss ich mich für den Notfall / Walk-in in Dübendorf vorher anmelden?",
+          question: "Wie erhalte ich in Dübendorf einen Akuttermin?",
           answer:
-            "Nein, für akute Beschwerden, Unfälle, Schmerzen oder Infektionen können Sie während der Sprechzeiten nach kurzer Voranmeldung direkt in unsere Praxis an der Leepüntstrasse 5 kommen. Sie werden am selben Tag von unserem erfahrenen Ärzteteam untersucht und versorgt.",
+            "Die Sprechstunde findet nur mit Termin statt. Bei akuten Beschwerden suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag. Rufen Sie 044 820 10 20 an oder buchen Sie online. Ausserhalb der Öffnungszeiten erreichen Sie im Kanton Zürich das AERZTEFON unter 0800 33 66 55, bei Lebensgefahr wählen Sie 144.",
         },
         {
-          question: "Welche akuten Erkrankungen und Notfälle werden behandelt?",
+          question: "Welche akuten Beschwerden werden behandelt?",
           answer:
             "Wir behandeln akute Infekte (Grippe, Angina, Bronchitis), Magen-Darm-Erkrankungen, Blasenentzündungen, akute Rückenschmerzen, Sportverletzungen, Prellungen, Schnitt- und Platzwunden (Wundnaht, Gewebekleber) sowie allergische Reaktionen und akute Hörminderungen (verstopftes Ohr).",
         },
         {
-          question: "Werden die Kosten von der Grundversicherung (Krankenkasse KVG) übernommen?",
+          question: "Wie werden die Kosten abgerechnet?",
           answer:
-            "Ja. Alle Konsultationen, Notfallbehandlungen, Laborwerte und Medikamente werden nach dem offiziellen Schweizer Ärztetarif (TARMED / TARDOC) abgerechnet und von allen Schweizer Krankenkassen über die Grundversicherung (KVG) übernommen.",
+            "Die ärztliche Behandlung wird über die Grundversicherung (KVG) nach TARDOC abgerechnet; Sie bezahlen Franchise und Selbstbehalt.",
         },
         {
           question: "Kann ich die Praxis auch als feste Hausarztpraxis wählen?",
           answer:
-            "Ja, sehr gerne! Die Hausarztpraxis Dübendorf vereint die flexible Notfall-Walk-in-Versorgung mit einer kontinuierlichen Familienmedizin. Neue Patientinnen und Patienten für das Hausarztmodell sind jederzeit herzlich willkommen.",
+            "Ja. Neben Akutterminen bietet die Hausarztpraxis Dübendorf kontinuierliche Hausarztmedizin. Neue Patientinnen und Patienten sind willkommen, auch im Hausarztmodell.",
         },
         {
           question: "Wie erreiche ich die Praxis an der Leepüntstrasse 5 in Dübendorf?",
@@ -143,16 +142,16 @@ export default async function ArztOhneTerminDuebendorfPage({
     "@context": "https://schema.org",
     "@type": "MedicalClinic",
     "@id": `${BASE_URL}/de/${SLUG}#clinic`,
-    name: "Hausarztpraxis Dübendorf & Walk-in Notfall – Praxen Jerumed",
-    alternateName: "Arzt nach Voranmeldung Dübendorf Leepüntstrasse 5",
+    name: "Hausarztpraxis Dübendorf – Praxen Jerumed",
+    alternateName: "Hausarztpraxis Dübendorf Leepüntstrasse 5",
     url: `${BASE_URL}/${locale}/${SLUG}`,
     telephone: "+41 44 820 10 20",
     email: "praxis-duebendorf@hin.ch",
     image: `${BASE_URL}/praxen-jerumed.png`,
     description:
-      "Arzt nach kurzer Voranmeldung & Hausarztpraxis in Dübendorf an der Leepüntstrasse 5. Walk-in Notfallversorgung, Sofortlabor, Wundversorgung, Eisenzentrum und Urologie.",
+      "Hausarztpraxis in Dübendorf an der Leepüntstrasse 5. Sprechstunde nur mit Termin, Akuttermine so rasch wie möglich. Labor, Wundversorgung und Eisenzentrum.",
     isAcceptingNewPatients: true,
-    medicalSpecialty: ["GeneralPractice", "Emergency", "Urology"],
+    medicalSpecialty: "GeneralPractice",
     address: {
       "@type": "PostalAddress",
       streetAddress: "Leepüntstrasse 5",
@@ -166,14 +165,7 @@ export default async function ArztOhneTerminDuebendorfPage({
       latitude: 47.3972,
       longitude: 8.6186,
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Thursday", "Saturday"],
-        opens: "09:00",
-        closes: "18:00",
-      },
-    ],
+    openingHoursSpecification: openingHoursSpecification(getClinicBySlug("hausarztpraxis-duebendorf")!.openingHours),
     parentOrganization: {
       "@type": "MedicalOrganization",
       "@id": `${BASE_URL}/#organization`,
@@ -184,7 +176,7 @@ export default async function ArztOhneTerminDuebendorfPage({
   const breadcrumbs = [
     { name: isEn ? "Home" : "Startseite", path: "" },
     { name: isEn ? "Clinics" : "Standorte", path: "/clinics" },
-    { name: isEn ? "Doctor Without Appointment Dübendorf" : "Arzt nach Voranmeldung Dübendorf", path: `/${SLUG}` },
+    { name: isEn ? "Acute Appointment Dübendorf" : "Akuttermin Dübendorf", path: `/${SLUG}` },
   ];
 
   return (
@@ -208,30 +200,30 @@ export default async function ArztOhneTerminDuebendorfPage({
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-text-primary dark:text-text-dark-primary mb-6 leading-tight">
                 {isEn ? (
                   <>
-                    Doctor Without Appointment <span className="gradient-text">Dübendorf</span>
+                    Acute Appointment <span className="gradient-text">Dübendorf</span>
                   </>
                 ) : (
                   <>
-                    Akutsprechstunde & Notfalltermine <span className="gradient-text">Dübendorf</span>
+                    Akuttermin <span className="gradient-text">Dübendorf</span>
                   </>
                 )}
               </h1>
 
               <p className="text-xl text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-8">
                 {isEn
-                  ? "Prompt medical care when you need it most. Our walk-in clinic at Leepüntstrasse 5 in Dübendorf offers immediate consultations without prior appointment for acute illnesses, minor injuries, cuts, infections, and fever. In-house laboratory, iron clinic, ear syringing & family medicine under one roof."
-                  : "Rasche ärztliche Hilfe ohne lange Wartezeiten: Unsere Walk-in Notfallpraxis an der Leepüntstrasse 5 in Dübendorf versorgt akute Erkrankungen, Schmerzen, Wunden und Infekte direkt vor Ort. Mit praxiseigenem Sofortlabor, Wundversorgung, Eisenzentrum, professioneller Ohrenreinigung und urologischer Sprechstunde. Alle KVG-Krankenkassen."}
+                  ? "Acute symptoms? At our practice at Leepüntstrasse 5 in Dübendorf we look for an appointment as soon as possible, if possible on the same day. We treat acute illnesses, pain, wounds and infections. Laboratory, wound care, Iron Centre and ear irrigation are available on site. Consultations by appointment only."
+                  : "Akute Beschwerden? In unserer Praxis an der Leepüntstrasse 5 in Dübendorf suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag. Wir behandeln akute Erkrankungen, Schmerzen, Wunden und Infekte. Labor, Wundversorgung, Eisenzentrum und Ohrenspülung sind vor Ort. Sprechstunde nur mit Termin."}
               </p>
 
               {/* Badges */}
               <div className="flex flex-wrap gap-3 mb-8">
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-sm font-medium border border-border-light dark:border-border-dark shadow-sm">
                   <Clock className="w-4 h-4 text-emerald-600" />
-                  {isEn ? "Urgent Appointments" : "Termin am selben Tag buchen"}
+                  {isEn ? "By appointment only" : "Nur mit Termin"}
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-sm font-medium border border-border-light dark:border-border-dark shadow-sm">
                   <ShieldCheck className="w-4 h-4 text-primary-600" />
-                  {isEn ? "100% Covered by Basic Insurance (KVG)" : "100% KVG-Krankenkassen-anerkannt"}
+                  {isEn ? "Billed via basic insurance (KVG)" : "Abrechnung über die Grundversicherung (KVG)"}
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-sm font-medium border border-border-light dark:border-border-dark shadow-sm">
                   <Activity className="w-4 h-4 text-purple-600" />
@@ -255,10 +247,10 @@ export default async function ArztOhneTerminDuebendorfPage({
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white dark:bg-surface-dark text-text-primary dark:text-text-dark-primary font-semibold border border-border-light dark:border-border-dark hover:border-emerald-500 transition-all shadow-sm"
                 >
                   <Calendar className="w-5 h-5 text-emerald-600" />
-                  <span>{isEn ? "Book Walk-In Slot" : "Terminslot reservieren"}</span>
+                  <span>{isEn ? "Book appointment online" : "Termin online buchen"}</span>
                 </a>
                 <span className="text-sm text-text-muted">
-                  Leepüntstrasse 5, 8600 Dübendorf · Mo, Di, Do, Sa: 09:00–18:00 Uhr
+                  Leepüntstrasse 5, 8600 Dübendorf · {isEn ? "Mon, Tue, Thu, Sat: 09:00–13:00 and 14:00–18:00" : "Mo, Di, Do, Sa: 09:00–13:00 und 14:00–18:00 Uhr"}
                 </span>
               </div>
             </div>
@@ -270,7 +262,7 @@ export default async function ArztOhneTerminDuebendorfPage({
           <div className="container-wide">
             <div className="text-center max-w-3xl mx-auto mb-14">
               <span className="text-emerald-600 dark:text-emerald-400 font-semibold text-sm uppercase tracking-wider">
-                {isEn ? "Emergency & Primary Care in Dübendorf" : "Notfall- & Hausarztleistungen Dübendorf"}
+                {isEn ? "Acute & Primary Care in Dübendorf" : "Akut- & Hausarztleistungen Dübendorf"}
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-text-primary dark:text-text-dark-primary mt-2">
                 {isEn
@@ -279,8 +271,8 @@ export default async function ArztOhneTerminDuebendorfPage({
               </h2>
               <p className="text-text-secondary dark:text-text-dark-secondary mt-4 leading-relaxed">
                 {isEn
-                  ? "Whether you need urgent wound stitches, rapid infection analysis, or an experienced family physician for your routine care, our Dübendorf clinic provides immediate medical attention."
-                  : "Ob plötzliche Schnittverletzung, akuter Infekt mit hohem Fieber oder verlässliche Hausarztbetreuung: An der Leepüntstrasse 5 erhalten Sie eine moderne medizinische Versorgung ohne lange Spital-Notfall-Wartezeiten."}
+                  ? "Whether you need urgent wound stitches, rapid infection analysis, or a family doctor for your routine care: our Dübendorf practice is here for you – by appointment."
+                  : "Ob plötzliche Schnittverletzung, akuter Infekt mit hohem Fieber oder verlässliche Hausarztbetreuung: An der Leepüntstrasse 5 sind wir für Sie da – mit Termin."}
               </p>
             </div>
 
@@ -291,16 +283,16 @@ export default async function ArztOhneTerminDuebendorfPage({
                   <AlertCircle className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-text-primary dark:text-text-dark-primary mb-3">
-                  {isEn ? "Acute Urgent Care & Walk-In" : "Akutbehandlung & Walk-in"}
+                  {isEn ? "Acute Care by Appointment" : "Akutbehandlung mit Termin"}
                 </h3>
                 <p className="text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-4">
                   {isEn
-                    ? "Immediate consultation for flu-like infections, acute bronchitis, severe sore throats, gastrointestinal distress, urinary infections, and acute pain syndromes."
-                    : "Sofortige Behandlung akuter fieberhafter Infekte, Bronchitis, Mandelentzündungen, Magen-Darm-Erkrankungen, Blasenentzündungen und plötzlicher Schmerzzustände."}
+                    ? "Consultation for flu-like infections, acute bronchitis, severe sore throats, gastrointestinal distress, urinary infections, and acute pain syndromes."
+                    : "Behandlung akuter fieberhafter Infekte, Bronchitis, Mandelentzündungen, Magen-Darm-Erkrankungen, Blasenentzündungen und plötzlicher Schmerzzustände."}
                 </p>
                 <ul className="text-xs space-y-1.5 text-text-muted">
                   <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />Keine Überweisung nötig</li>
-                  <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />Kurze Wartezeiten vor Ort</li>
+                  <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />{isEn ? "If possible on the same day" : "Wenn möglich am selben Tag"}</li>
                 </ul>
               </div>
 
@@ -379,25 +371,6 @@ export default async function ArztOhneTerminDuebendorfPage({
                   <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />Für Erwachsene und Kinder</li>
                 </ul>
               </div>
-
-              {/* Feature 6 */}
-              <div className="p-8 rounded-3xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark hover:border-emerald-500/50 transition-all">
-                <div className="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 flex items-center justify-center mb-6">
-                  <Heart className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-text-primary dark:text-text-dark-primary mb-3">
-                  {isEn ? "Urology Consultation (Dr. Alsaaydeh)" : "Urologie (Dr. med. Alsaaydeh)"}
-                </h3>
-                <p className="text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-4">
-                  {isEn
-                    ? "Specialized urological care by FMH board-certified urologist Dr. med. Jamil Alsaaydeh: prostate screenings, kidney stone prevention, and bladder health."
-                    : "Facharztsprechstunde für Urologie unter Leitung von Dr. med. Jamil Alsaaydeh: Prostatadiagnostik, Nierensteine, Blasenbeschwerden und Männergesundheit."}
-                </p>
-                <ul className="text-xs space-y-1.5 text-text-muted">
-                  <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />Facharzt & Belegarzt-Expertise</li>
-                  <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />Diskrete und empathische Abklärung</li>
-                </ul>
-              </div>
             </div>
           </div>
         </section>
@@ -444,16 +417,16 @@ export default async function ArztOhneTerminDuebendorfPage({
               <div className="p-8 rounded-3xl bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark text-center shadow-card">
                 <MapPin className="w-12 h-12 text-emerald-600 mx-auto mb-4" />
                 <h3 className="text-xl font-bold text-text-primary dark:text-text-dark-primary mb-2">
-                  Hausarztpraxis & Walk-in Dübendorf
+                  Hausarztpraxis Dübendorf
                 </h3>
                 <p className="text-text-secondary dark:text-text-dark-secondary mb-4">
                   Leepüntstrasse 5<br />
                   8600 Dübendorf (Zürich Glattal)
                 </p>
                 <div className="p-4 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark text-sm mb-6">
-                  <p className="font-semibold text-text-primary dark:text-text-dark-primary">Öffnungszeiten:</p>
-                  <p className="text-text-secondary dark:text-text-dark-secondary">Mo, Di, Do, Sa: 09:00 – 13:00 & 14:00 – 18:00 Uhr</p>
-                  <p className="text-text-muted text-xs mt-1">Mittwoch & Freitag nach Vereinbarung</p>
+                  <p className="font-semibold text-text-primary dark:text-text-dark-primary">{isEn ? "Opening hours:" : "Öffnungszeiten:"}</p>
+                  <p className="text-text-secondary dark:text-text-dark-secondary">{isEn ? "Mon, Tue, Thu, Sat: 09:00 – 13:00 and 14:00 – 18:00" : "Mo, Di, Do, Sa: 09:00 – 13:00 und 14:00 – 18:00 Uhr"}</p>
+                  <p className="text-text-muted text-xs mt-1">{isEn ? "Wed, Fri, Sun closed · Consultations by appointment only" : "Mi, Fr, So geschlossen · Sprechstunde nur mit Termin"}</p>
                 </div>
                 <a
                   href="https://maps.google.com/?q=Leepüntstrasse+5+8600+D%C3%BCbendorf"
@@ -474,10 +447,10 @@ export default async function ArztOhneTerminDuebendorfPage({
           <div className="container-wide max-w-4xl">
             <div className="text-center mb-12">
               <span className="text-emerald-600 dark:text-emerald-400 font-semibold text-sm uppercase tracking-wider">
-                {isEn ? "Walk-In Questions" : "Häufige Fragen"}
+                {isEn ? "Frequent questions" : "Häufige Fragen"}
               </span>
               <h2 className="text-3xl font-bold text-text-primary dark:text-text-dark-primary mt-2">
-                {isEn ? "Walk-In Medical Care in Dübendorf" : "Fragen zum Arztbesuch nach Voranmeldung in Dübendorf"}
+                {isEn ? "Questions about Acute Appointments in Dübendorf" : "Fragen zum Akuttermin in Dübendorf"}
               </h2>
             </div>
 
@@ -509,12 +482,12 @@ export default async function ArztOhneTerminDuebendorfPage({
         <section className="py-16 bg-gradient-to-r from-emerald-600 to-teal-800 text-white">
           <div className="container-wide text-center max-w-3xl">
             <h2 className="text-3xl font-bold mb-4">
-              {isEn ? "Acute Illness? Come In Today." : "Akute Beschwerden? Kommen Sie heute vorbei."}
+              {isEn ? "Acute symptoms? Call us." : "Akute Beschwerden? Rufen Sie uns an."}
             </h2>
             <p className="text-emerald-100 text-lg mb-8 leading-relaxed">
               {isEn
-                ? "Our clinical team in Dübendorf is ready to assist you. Call ahead or visit us directly at Leepüntstrasse 5."
-                : "Unser Praxisteam in Dübendorf ist für Sie da. Rufen Sie kurz an oder kommen Sie direkt zu uns an die Leepüntstrasse 5."}
+                ? "We look for an appointment as soon as possible, if possible on the same day. Consultations by appointment only."
+                : "Wir suchen einen Termin so rasch wie möglich, wenn möglich am selben Tag. Sprechstunde nur mit Termin."}
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a
@@ -531,7 +504,7 @@ export default async function ArztOhneTerminDuebendorfPage({
                 className="inline-flex items-center gap-2 px-8 py-4 bg-emerald-700/80 hover:bg-emerald-700 text-white rounded-2xl font-bold text-lg border border-white/20 transition-all"
               >
                 <Calendar className="w-5 h-5" />
-                <span>{isEn ? "Book Walk-In Slot" : "Termin online reservieren"}</span>
+                <span>{isEn ? "Book appointment online" : "Termin online buchen"}</span>
               </a>
             </div>
             <p className="text-xs text-emerald-200 mt-6">

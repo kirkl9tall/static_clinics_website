@@ -12,6 +12,8 @@ export interface Clinic {
   zip: string;
   country: string;
   phone: string;
+  /** Separate number for the urology consultation, if there is one. */
+  urologyPhone?: string;
   email: string;
   website: string;
   image: string;
@@ -39,7 +41,11 @@ export interface OpeningHours {
   day: string;
   open: string;
   close: string;
+  /** Set when the day has a break; `open`/`close` are then the outer times. */
+  blocks?: { open: string; close: string }[];
   isClosed?: boolean;
+  /** "Nach Vereinbarung": shown on the page, never in JSON-LD. */
+  byArrangement?: boolean;
 }
 
 // ─── Doctor ────────────────────────────────────────────────
@@ -49,14 +55,11 @@ export interface Doctor {
   name: string;
   title: string;
   specialty: string;
-  certifications: string[];
   languages: string[];
-  experience: number;
   bio: string;
   image: string;
   clinicIds: string[];
   availability: "available" | "limited" | "unavailable";
-  education: string[];
   phone: string;
   email: string;
 }
@@ -126,17 +129,6 @@ export type FAQCategory =
   | "locations"
   | "services"
   | "emergency";
-
-// ─── Testimonial ───────────────────────────────────────────
-export interface Testimonial {
-  id: string;
-  name: string;
-  text: string;
-  rating: number;
-  clinic: string;
-  date: string;
-  avatar: string;
-}
 
 // ─── Navigation ────────────────────────────────────────────
 export interface NavItem {

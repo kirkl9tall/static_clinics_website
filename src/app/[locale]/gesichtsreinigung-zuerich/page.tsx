@@ -258,22 +258,22 @@ export default async function GesichtsreinigungZuerichPage({
     {
       name: "Hausarztpraxis Altstetten",
       addr: "Badenerstrasse 621, 8048 Zürich",
-      tel: "044 244 09 90",
+      tel: "044 244 09 99",
       desc: isEn ? "Central location at Lindenplatz / Altstetten" : "Zentral gelegen am Lindenplatz / Altstetten",
       url: "/clinics/hausarztpraxis-altstetten",
     },
     {
       name: "Hausarztpraxis Seefeld / MedEsthec",
       addr: "Seefeldstrasse 187, 8008 Zürich",
-      tel: "044 244 09 90",
+      tel: "044 422 24 13",
       desc: isEn ? "Zurich Seefeld (Kreis 8), near Tiefenbrunnen" : "Zürich Seefeld (Kreis 8), nahe Bahnhof Tiefenbrunnen",
       url: "/clinics/hausarztpraxis-seefeld",
     },
     {
       name: "Hausarztpraxis Dübendorf",
       addr: "Leepüntstrasse 5, 8600 Dübendorf",
-      tel: "044 244 09 90",
-      desc: isEn ? "Modern practice hub in Dübendorf Zentrum" : "Moderne Praxisklinik im Zentrum von Dübendorf",
+      tel: "044 820 10 20",
+      desc: isEn ? "Modern practice hub in Dübendorf Zentrum" : "Moderne Praxis im Zentrum von Dübendorf",
       url: "/clinics/hausarztpraxis-duebendorf",
     },
   ];

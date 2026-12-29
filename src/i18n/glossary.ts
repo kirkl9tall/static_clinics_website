@@ -2,7 +2,7 @@ import { useLocale } from "next-intl";
 
 /**
  * English translations for short German terms stored in `src/data/*`
- * (clinic service tags, doctor specialties, languages, certifications, education).
+ * (clinic service tags, doctor specialties, languages).
  *
  * The data files are written in German (the default locale). Longer texts
  * (descriptions, bios, service items) live in `messages/*.json`; these short,
@@ -12,12 +12,13 @@ import { useLocale } from "next-intl";
 const EN: Record<string, string> = {
   // Clinic service tags
   Allgemeinmedizin: "General Medicine",
+  Akutsprechstunde: "Acute Consultations",
+  Eisenzentrum: "Iron Centre",
+  Frauengesundheit: "Women's Health",
   Vorsorgeuntersuchungen: "Check-ups",
   Impfungen: "Vaccinations",
   Labor: "Laboratory",
   Kleinchirurgie: "Minor Surgery",
-  Röntgen: "X-Ray",
-  Notfallversorgung: "Emergency Care",
   Präventivmedizin: "Preventive Medicine",
   EKG: "ECG",
   Spirometrie: "Spirometry",
@@ -26,7 +27,7 @@ const EN: Record<string, string> = {
   "Chronische Erkrankungen": "Chronic Conditions",
   Prävention: "Prevention",
   Gesundheitsberatung: "Health Counselling",
-  Botox: "Botox",
+  Faltenbehandlung: "Wrinkle Treatment",
   Filler: "Fillers",
   Hautverjüngung: "Skin Rejuvenation",
   Lasertherapie: "Laser Therapy",
@@ -54,7 +55,10 @@ const EN: Record<string, string> = {
   Körperpflege: "Personal Care",
 
   // Specialties
+  Hausarztmedizin: "Family Medicine",
+  Kardiologie: "Cardiology",
   Urologie: "Urology",
+  "Prävention & Longevity-Medizin": "Prevention & Longevity Medicine",
 
   // Languages
   Deutsch: "German",
@@ -65,24 +69,6 @@ const EN: Record<string, string> = {
   Rumänisch: "Romanian",
   Russisch: "Russian",
   Griechisch: "Greek",
-
-  // Certifications & education
-  "Diplom Allgemeinmedizin": "Diploma in General Medicine",
-  Praxisleitung: "Practice Management",
-  Frauengesundheit: "Women's Health",
-  "Facharzt Allgemeinmedizin": "Specialist in General Medicine",
-  Lehrarzt: "Teaching Physician",
-  "Facharzt Urologie": "Specialist in Urology",
-  Kinderurologie: "Paediatric Urology",
-  Biohacking: "Biohacking",
-  "Metabolische Gesundheit": "Metabolic Health",
-  "Medizinstudium – Allgemeinmedizin": "Medical Degree – General Medicine",
-  Praxismanagement: "Practice Management",
-  "Medizinische Universität – Doktor der Medizin": "Medical University – Doctor of Medicine",
-  "Zertifikat Frauengesundheit": "Certificate in Women's Health",
-  Medizinstudium: "Medical Degree",
-  "Internationale Zusatzausbildungen in Prävention und Biohacking":
-    "International further training in prevention and biohacking",
 };
 
 /** Translate a German data term into the given locale (falls back to the original). */

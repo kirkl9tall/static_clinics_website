@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { Building2, MapPin, Users } from "lucide-react";
+import { Building2, MapPin } from "lucide-react";
 import { clinics, cities } from "@/data/clinics";
 import ClinicCard from "@/components/cards/clinic-card";
 import { useTranslations } from "next-intl";
@@ -35,7 +35,6 @@ export default function ClinicsPage() {
               {([
                 { icon: Building2, label: t("network.stats.praxen") },
                 { icon: MapPin,     label: t("network.stats.staedte") },
-                { icon: Users,      label: t("network.stats.specialists") },
               ] as const).map(({ icon: Icon, label }) => (
                 <div key={label} className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-surface-dark-dim rounded-full border border-border-light dark:border-border-dark text-sm font-medium text-text-secondary dark:text-text-dark-secondary shadow-card">
                   <Icon className="w-4 h-4 text-primary-500" />

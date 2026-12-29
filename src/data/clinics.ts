@@ -3,21 +3,23 @@ import { Clinic, OpeningHours } from "@/types";
 const DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] as const;
 const CLOSED = { open: "", close: "", isClosed: true } as const;
 
-function schedule(hours: Partial<Record<typeof DAYS[number], { open: string; close: string }>>): OpeningHours[] {
+function schedule(hours: Partial<Record<typeof DAYS[number], Omit<OpeningHours, "day">>>): OpeningHours[] {
   return DAYS.map((day) => ({ day, ...(hours[day] ?? CLOSED) }));
 }
 
 const h = (open: string, close: string) => ({ open, close });
-const hb = () => ({ open: "09:00 – 13:00 / 14:00 – 18:00", close: "" });
+/** Several blocks on one day, e.g. a lunch break. */
+const hb = (...blocks: [open: string, close: string][]) => ({
+  open: blocks[0][0],
+  close: blocks[blocks.length - 1][1],
+  blocks: blocks.map(([open, close]) => ({ open, close })),
+});
+const HB_0830 = hb(["08:30", "13:00"], ["14:00", "18:00"]);
+const HB_0900 = hb(["09:00", "13:00"], ["14:00", "18:00"]);
 
 function weekdays(open: string, close: string): OpeningHours[] {
   const hh = h(open, close);
   return schedule({ Monday: hh, Tuesday: hh, Wednesday: hh, Thursday: hh, Friday: hh });
-}
-
-function weekdaysSat(open: string, close: string): OpeningHours[] {
-  const hh = h(open, close);
-  return schedule({ Monday: hh, Tuesday: hh, Wednesday: hh, Thursday: hh, Friday: hh, Saturday: hh });
 }
 
 function allDay(): OpeningHours[] {
@@ -51,7 +53,7 @@ export const clinics: Clinic[] = [
     name: "Hausarztpraxis Seefeld",
     shortName: "Praxis Seefeld",
     description: "Ihre vertraute Hausarztpraxis im Herzen von Zürich Seefeld (8008 Zürich, Seefeldstrasse 187) – Grundversorgung, Eisenzentrum & Frauengesundheit.",
-    longDescription: "Die Hausarztpraxis Seefeld an der Seefeldstrasse 187 ist seit über 15 Jahren für die Bevölkerung im Seefeld und ganz Zürich tätig. Unser Team erfahrener Allgemeinmediziner bietet umfassende Grundversorgung, Eisenzentrum, Check-ups und Akutversorgung in moderner, einladender Umgebung.",
+    longDescription: "Die Hausarztpraxis Seefeld an der Seefeldstrasse 187 ist für die Bevölkerung im Seefeld und ganz Zürich da. Unser Team bietet umfassende Grundversorgung, Eisenzentrum, Check-ups und Akutversorgung in moderner, einladender Umgebung.",
     category: "general-practice",
     address: "Seefeldstrasse 187",
     city: "Zürich",
@@ -61,9 +63,9 @@ export const clinics: Clinic[] = [
     website: "https://www.praxis-seefeld.ch/",
     image: "/images/clinic-seefeld.webp",
     logo: "/jeru5.webp",
-    services: ["Allgemeinmedizin", "Eisenzentrum", "Vorsorgeuntersuchungen", "Frauengesundheit", "Labor & Blutwerte", "Kleinchirurgie", "Röntgen", "Ästhetische Medizin", "PRP Haare & Gesicht", "Gesichtsreinigung", "Gesichtsverjüngung & Anti-Aging"],
+    services: ["Allgemeinmedizin", "Eisenzentrum", "Vorsorgeuntersuchungen", "Frauengesundheit", "Labor & Blutwerte", "Kleinchirurgie", "Ästhetische Medizin", "PRP Haare & Gesicht", "Gesichtsreinigung", "Gesichtsverjüngung & Anti-Aging"],
     openingHours: schedule({
-      Monday: hb(), Tuesday: hb(), Thursday: hb(), Friday: hb(),
+      Monday: HB_0830, Tuesday: HB_0830, Thursday: HB_0830, Friday: HB_0830,
     }),
     coordinates: { lat: 47.3565, lng: 8.5568 },
     accentColor: "#0ea5e9",
@@ -73,8 +75,8 @@ export const clinics: Clinic[] = [
     slug: "hausarztpraxis-duebendorf",
     name: "Hausarztpraxis Dübendorf",
     shortName: "Praxis Dübendorf",
-    description: "Hausarztpraxis Dübendorf – Medizinische Grundversorgung & Notfalltermine an der Leepüntstrasse 5 mit Allgemeinmedizin, Eisenzentrum, Ohrenspülung und Urologie.",
-    longDescription: "Ihre zentrale Hausarztpraxis in Dübendorf an der Leepüntstrasse 5 (Zentrum Dübendorf): Erfahrene Hausärzte, Walk-in Notfallbehandlung nach Voranmeldung, Eisenzentrum, professionelle Ohrenreinigung und urologische Sprechstunde. Schnelle Termine und neue Patienten herzlich willkommen.",
+    description: "Hausarztpraxis Dübendorf – Medizinische Grundversorgung & Akuttermine an der Leepüntstrasse 5 mit Allgemeinmedizin, Eisenzentrum und Ohrenspülung.",
+    longDescription: "Ihre zentrale Hausarztpraxis in Dübendorf an der Leepüntstrasse 5 (Zentrum Dübendorf): Hausarztmedizin, Akutsprechstunde mit Termin, Eisenzentrum und professionelle Ohrenreinigung. Neue Patientinnen und Patienten sind herzlich willkommen.",
     category: "general-practice",
     address: "Leepüntstrasse 5",
     city: "Dübendorf",
@@ -84,9 +86,9 @@ export const clinics: Clinic[] = [
     website: "https://hausarztpraxis-duebendorf.ch/",
     image: "/images/clinic-duebendorf.webp",
     logo: "/jeru2.webp",
-    services: ["Allgemeinmedizin", "Akutsprechstunde", "Eisenzentrum", "Ohrenreinigung & Spülung", "Urologie", "Präventivmedizin", "Labor", "EKG & Spirometrie", "Ästhetische Medizin", "PRP Haarbehandlung", "Professionelle Gesichtsreinigung", "Gesichtsverjüngung & Anti-Aging"],
+    services: ["Allgemeinmedizin", "Akutsprechstunde", "Eisenzentrum", "Ohrenreinigung & Spülung", "Präventivmedizin", "Labor", "EKG & Spirometrie", "Ästhetische Medizin", "PRP Haarbehandlung", "Professionelle Gesichtsreinigung", "Gesichtsverjüngung & Anti-Aging"],
     openingHours: schedule({
-      Monday: hb(), Tuesday: hb(), Thursday: hb(), Saturday: hb(),
+      Monday: HB_0900, Tuesday: HB_0900, Thursday: HB_0900, Saturday: HB_0900,
     }),
     coordinates: { lat: 47.3972, lng: 8.6186 },
     accentColor: "#10b981",
@@ -96,8 +98,8 @@ export const clinics: Clinic[] = [
     slug: "hausarztpraxis-altstetten",
     name: "Hausarztpraxis Altstetten",
     shortName: "Praxis Altstetten",
-    description: "Ärztezentrum & Hausarztpraxis Altstetten an der Badenerstrasse 621 – Grundversorgung, Walk-in Notfall, hauseigene Apotheke, Kardiologie & Praxislabor.",
-    longDescription: "Im Quartier Zürich Altstetten an der Badenerstrasse 621 bieten wir umfassende medizinische Grundversorgung mit erweiterten Spezialdisziplinen: Notfall mit Notfallterminen, Fachärzte für Allgemeine Innere Medizin und Kardiologie FMH (PD Dr. Kassar), Eisenzentrum, Digitales Röntgen und hauseigene Apotheke vor Ort.",
+    description: "Hausarztpraxis Altstetten an der Badenerstrasse 621 – Grundversorgung, Akutsprechstunde mit Termin, hauseigene Apotheke, Kardiologie, Urologie & Praxislabor.",
+    longDescription: "Im Quartier Zürich Altstetten an der Badenerstrasse 621 bieten wir umfassende medizinische Grundversorgung mit weiteren Fachgebieten: Akutsprechstunde mit Termin, Allgemeine Innere Medizin (Dr. med. Amin Zahran), Kardiologie (PD Dr. med. Mohammad Kassar), Urologie (Dr. med. Jamil Alsaaydeh), Eisenzentrum, Praxislabor und hauseigene Apotheke.",
     category: "general-practice",
     ...LOC_BADENERSTR,
     phone: "044 244 09 99",
@@ -105,9 +107,10 @@ export const clinics: Clinic[] = [
     website: "https://praxis-altstetten.ch/",
     image: "/images/clinic-altstetten.webp",
     logo: "/jeru1.webp",
-    services: ["Allgemeinmedizin", "Akutsprechstunde", "Kardiologie FMH", "Funktionsdiagnostik & EKG", "Hauseigene Apotheke", "Eisenzentrum", "Labor", "Impfungen & Reisemedizin", "Ästhetische Medizin", "PRP Haarbehandlung", "Professionelle Gesichtsreinigung", "Gesichtsverjüngung & Anti-Aging"],
+    services: ["Allgemeinmedizin", "Akutsprechstunde", "Kardiologie", "Urologie", "Funktionsdiagnostik & EKG", "Hauseigene Apotheke", "Eisenzentrum", "Labor", "Impfungen & Reisemedizin", "Ästhetische Medizin", "PRP Haarbehandlung", "Professionelle Gesichtsreinigung", "Gesichtsverjüngung & Anti-Aging"],
     openingHours: schedule({
-      Tuesday: hb(), Wednesday: hb(), Thursday: hb(), Friday: hb(), Saturday: hb(),
+      Monday: HB_0830, Tuesday: HB_0830, Wednesday: HB_0830, Thursday: HB_0830, Friday: HB_0830,
+      Saturday: { open: "", close: "", byArrangement: true },
     }),
     accentColor: "#0ea5e9",
   }),
@@ -116,20 +119,21 @@ export const clinics: Clinic[] = [
     slug: "hausarztpraxis-winterthur",
     name: "Hausarztpraxis Winterthur",
     shortName: "Praxis Winterthur",
-    description: "Hausarztpraxis Winterthur (Eichgutpraxis, Eichgutstrasse 1) – Qualitätsmedizin im Herzen von Winterthur mit Walk-in Notfall & persönlicher Betreuung.",
-    longDescription: "Unsere Praxis im Zentrum von Winterthur an der Eichgutstrasse 1 bietet erstklassige Familien- und Allgemeinmedizin unter der Leitung erfahrener Fachärzte (u.a. Dr. med. Amin Zahran). Wir empfangen neue Patientinnen und Patienten und bieten auch kurzfristige Termine sowie Walk-in Konsultationen.",
+    description: "Hausarztpraxis Winterthur (Eichgutpraxis, Eichgutstrasse 1) – Hausarztmedizin, Kardiologie & Urologie im Herzen von Winterthur, Akutsprechstunde mit Termin.",
+    longDescription: "Unsere Praxis im Zentrum von Winterthur an der Eichgutstrasse 1 bietet Familien- und Hausarztmedizin (Dipl. Arzt Awad Abuawad), Kardiologie (PD Dr. med. Mohammad Kassar) und Urologie (Dr. med. Jamil Alsaaydeh). Neue Patientinnen und Patienten sind willkommen. Bei akuten Beschwerden suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag.",
     category: "general-practice",
     address: "Eichgutstrasse 1",
     city: "Winterthur",
     zip: "8400",
     phone: "052 212 35 36",
+    urologyPhone: "052 551 00 49",
     email: "praxis-winterthur@hin.ch",
     website: "https://www.hausarztpraxis-winterthur.ch/",
     image: "/images/clinic-winterthur.webp",
     logo: "/jeru2.webp",
-    services: ["Allgemeinmedizin", "Walk-in Notfall", "Vorsorgeuntersuchungen", "Chronische Erkrankungen", "Labor", "EKG"],
+    services: ["Allgemeinmedizin", "Akutsprechstunde", "Kardiologie", "Urologie", "Vorsorgeuntersuchungen", "Chronische Erkrankungen", "Labor", "EKG"],
     openingHours: schedule({
-      Tuesday: hb(), Wednesday: hb(), Thursday: hb(), Friday: hb(), Saturday: hb(),
+      Monday: HB_0900, Tuesday: HB_0900, Thursday: HB_0900,
     }),
     coordinates: { lat: 47.4997, lng: 8.7278 },
     accentColor: "#10b981",
@@ -140,7 +144,7 @@ export const clinics: Clinic[] = [
     name: "Praxis Felsenau",
     shortName: "Praxis Felsenau",
     description: "Praxis Felsenau in Wald ZH (Rosenthalstrasse 7A) – Ihre moderne Hausarztpraxis mit Akutsprechstunde, Praxislabor & KVG.",
-    longDescription: "Die Praxis Felsenau an der Rosenthalstrasse 7A in Wald ZH gewährleistet die zuverlässige medizinische Grundversorgung für Wald ZH und das gesamte Zürcher Oberland. Unter der Leitung von Dipl. Arzt Awad Abuawad und Dr. med. (RO) Saskia Rodriguez bieten wir Walk-in Notfallbehandlungen nach Voranmeldung, digitales Röntgen, Praxislabor, EKG, Eisenzentrum und verkehrsmedizinische Untersuchungen.",
+    longDescription: "Die Praxis Felsenau an der Rosenthalstrasse 7A in Wald ZH gewährleistet die zuverlässige medizinische Grundversorgung für Wald ZH und das gesamte Zürcher Oberland. Mit Dipl. Arzt Awad Abuawad und Dr. med. (RO) Saskia Rodriguez bieten wir Akutsprechstunden mit Termin, Praxislabor, EKG, Eisenzentrum und verkehrsmedizinische Untersuchungen.",
     category: "general-practice",
     address: "Rosenthalstrasse 7A",
     city: "Wald",
@@ -176,11 +180,11 @@ export const clinics: Clinic[] = [
     website: "https://med-esthec.ch/",
     image: "/images/clinic-medesthec.webp",
     logo: "/jeru4.webp",
-    services: ["Botox", "Filler", "Hautverjüngung", "Lasertherapie", "Körperformung", "PRP-Therapie"],
+    services: ["Faltenbehandlung", "Filler", "Hautverjüngung", "Lasertherapie", "Körperformung", "PRP-Therapie"],
     openingHours: schedule({
       Wednesday: h("14:00", "18:00"),
       Friday: h("14:00", "18:00"),
-      Saturday: h("10:00", "18:00"),
+      Saturday: hb(["10:00", "13:00"], ["14:00", "18:00"]),
     }),
     coordinates: { lat: 47.3565, lng: 8.5568 },
     accentColor: "#d946ef",
@@ -234,8 +238,8 @@ export const clinics: Clinic[] = [
     slug: "urohealth",
     name: "UroHealth Center",
     shortName: "UroHealth",
-    description: "Spezialisiertes Urologiezentrum mit umfassender urologischer Versorgung und modernster Technologie.",
-    longDescription: "UroHealth ist unser spezialisiertes Urologiezentrum mit einem vollständigen Leistungsangebot in der Urologie. Unsere erfahrenen Urologen setzen modernste Technologie für Diagnose und Behandlung ein.",
+    description: "Standort für Urologie.",
+    longDescription: "UroHealth ist unser Standort für Urologie. Moderne Technologie unterstützt Diagnose und Behandlung.",
     category: "urology",
     ...LOC_BAARERSTR,
     email: "urohealth@jerumed.com",
@@ -243,13 +247,7 @@ export const clinics: Clinic[] = [
     image: "/images/clinic-uro.webp",
     logo: "/swisurohealth.webp",
     services: ["Urologische Beratung", "Prostatabehandlung", "Nierensteinbehandlung", "Blasengesundheit", "Männergesundheit"],
-    openingHours: schedule({
-      Monday: h("08:00", "17:00"),
-      Tuesday: h("08:00", "17:00"),
-      Wednesday: h("08:00", "17:00"),
-      Thursday: h("08:00", "17:00"),
-      Friday: h("08:00", "16:00"),
-    }),
+    openingHours: [], // not confirmed: no hours on the page or in JSON-LD
     accentColor: "#6366f1",
   }),
   defineClinic({

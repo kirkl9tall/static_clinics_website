@@ -79,7 +79,7 @@ export const articles: Article[] = [
     content: "Iron deficiency is one of the most common nutritional deficiencies worldwide. Symptoms include persistent fatigue, weakness, dizziness, and pale skin. Our specialized iron infusion therapy can help restore your iron levels quickly and effectively.",
     category: "health-tips",
     image: "/images/news-iron.webp",
-    author: "Dr. Stefano Guicciardini",
+    author: "Praxen Jerumed",
     authorImage: "/images/doctor-1.webp",
     publishedAt: "2025-04-01",
     tags: ["iron-deficiency", "treatment", "health-tips"],

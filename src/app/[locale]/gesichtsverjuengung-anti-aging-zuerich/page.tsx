@@ -36,8 +36,8 @@ export async function generateMetadata({
     : "Gesichtsverjüngung und Anti-Aging Zürich | Jerumed";
 
   const description = isEn
-    ? "Facial rejuvenation & anti-aging treatments in Zurich: Medical wrinkle treatments, skin rejuvenation, Botox, Hyaluron, PRP, and Laser at Jerumed Aesthetics. Book a medical consultation."
-    : "Gesichtsverjüngung und Anti-Aging Zürich: Ärztliche Faltenbehandlung, Hautverjüngung Gesicht, Botox, Hyaluron, PRP, Laser & Biostimulatoren bei Jerumed Ästhetik. Individuelle Beratung buchen.";
+    ? "Facial rejuvenation & anti-aging treatments in Zurich: Medical wrinkle treatments, skin rejuvenation, hyaluronic acid, PRP, and Laser at Jerumed Aesthetics. Book a medical consultation."
+    : "Gesichtsverjüngung und Anti-Aging Zürich: Ärztliche Faltenbehandlung, Hautverjüngung Gesicht, Hyaluron, PRP, Laser & Biostimulatoren bei Jerumed Ästhetik. Individuelle Beratung buchen.";
 
   const keywords = [
     "Gesichtsverjüngung Zürich",
@@ -47,7 +47,7 @@ export async function generateMetadata({
     "Ästhetische Gesichtsbehandlung Zürich",
     "Faltenbehandlung Zürich",
     "Faltenunterspritzung Zürich",
-    "Botox Zürich",
+    "Faltenglättung Zürich",
     "Hyaluron Zürich",
     "Skinbooster Zürich",
     "Endolifting Zürich",
@@ -103,12 +103,12 @@ export default async function GesichtsverjuengungPage({
         {
           question: "Which methods are available for treating fine wrinkles?",
           answer:
-            "Fine superficial wrinkles are typically addressed using skinboosters (low-viscosity hyaluronic acid), cellular PRP therapy, RF microneedling (SecretPro), gentle fruit acid peels, or therapeutic retinol protocols (ZO® Skin Health). Deeper dynamic expression lines are softened with targeted botulinum toxin.",
+            "Fine superficial wrinkles are typically addressed using skinboosters (low-viscosity hyaluronic acid), cellular PRP therapy, RF microneedling (SecretPro), gentle fruit acid peels, or therapeutic retinol protocols (ZO® Skin Health). Which wrinkle treatment is suitable is discussed in a personal medical consultation.",
         },
         {
           question: "How long do the results of facial rejuvenation treatments typically last?",
           answer:
-            "Longevity varies depending on the chosen procedure and individual metabolic rate. Hyaluronic fillers and skinboosters typically last 6 to 12 months; botulinum toxin lasts around 3 to 6 months; and collagen-stimulating treatments like SecretPro, Endolift, or Sculptra build tissue density that can persist for 1 to 2 years.",
+            "Longevity varies depending on the chosen procedure and individual metabolic rate. Hyaluronic fillers and skinboosters typically last 6 to 12 months, and collagen-stimulating treatments like SecretPro, Endolift, or Sculptra build tissue density that can persist for 1 to 2 years.",
         },
         {
           question: "At which Jerumed clinic locations are anti-aging treatments offered?",
@@ -130,12 +130,12 @@ export default async function GesichtsverjuengungPage({
         {
           question: "Welche Verfahren eignen sich speziell für die Behandlung feiner Falten?",
           answer:
-            "Für feine Knitterfältchen und Trockenheitslinien kommen vor allem tiefenhydratisierende Skinbooster, Polynukleotide, die biologische PRP-Eigenbluttherapie, RF-Microneedling (SecretPro) sowie medizinische ZO® Skin Health Pflegeprotokolle in Frage. Mimisch bedingte Linien (z.B. Zornesfalte, Krähenfüsse) werden gezielt mit Botulinumtoxin behandelt.",
+            "Für feine Knitterfältchen und Trockenheitslinien kommen vor allem tiefenhydratisierende Skinbooster, Polynukleotide, die biologische PRP-Eigenbluttherapie, RF-Microneedling (SecretPro) sowie medizinische ZO® Skin Health Pflegeprotokolle in Frage. Welche Faltenbehandlung geeignet ist, wird im persönlichen ärztlichen Gespräch geklärt.",
         },
         {
           question: "Wie lange halten die Resultate einer Anti-Aging Behandlung an?",
           answer:
-            "Die Wirkungsdauer ist verfahrensabhängig und vom individuellen Stoffwechsel bestimmt: Botulinumtoxin wirkt meist ca. 3 bis 6 Monate; Hyaluronsäure und Skinbooster ca. 6 bis 12 Monate; kollageninduzierende Verfahren wie Endolift, SecretPro oder Biostimulatoren (Sculptra®) regen die körpereigene Geweberegeneration über Monate an und halten oft 12 bis 24 Monate an.",
+            "Die Wirkungsdauer ist verfahrensabhängig und vom individuellen Stoffwechsel bestimmt: Hyaluronsäure und Skinbooster ca. 6 bis 12 Monate; kollageninduzierende Verfahren wie Endolift, SecretPro oder Biostimulatoren (Sculptra®) regen die körpereigene Geweberegeneration über Monate an und halten oft 12 bis 24 Monate an.",
         },
         {
           question: "An welchen Standorten wird die Gesichtsverjüngung angeboten?",
@@ -152,10 +152,10 @@ export default async function GesichtsverjuengungPage({
   const procedures = isEn
     ? [
         {
-          title: "Botulinum Toxin (Botox®)",
-          sub: "Targeted relaxation of dynamic expression lines",
-          desc: "Relaxes hyperactive facial muscles responsible for frown lines, forehead furrows, and crow's feet. Helps smooth existing lines and prevents deeper crease formation without freezing natural expression.",
-          areas: "Forehead, glabella (frown lines), crow's feet, perioral lines",
+          title: "Wrinkle Treatment",
+          sub: "Individual medical consultation",
+          desc: "After examining your skin, the doctor discusses with you which wrinkle treatment suits you, including benefits, limits and possible risks.",
+          areas: "Face, according to individual findings",
         },
         {
           title: "Hyaluronic Acid Fillers",
@@ -202,10 +202,10 @@ export default async function GesichtsverjuengungPage({
       ]
     : [
         {
-          title: "Botulinumtoxin (Botox®)",
-          sub: "Gezielte Entspannung mimischer Falten",
-          desc: "Dämpft gezielt die übermässige Aktivität der mimischen Muskulatur an Stirn, Zornesfalte und Augenwinkeln (Krähenfüsse). Glättet bestehende Mimikfalten und beugt einem tieferen Eingraben vor, während die natürliche Mimik erhalten bleibt.",
-          areas: "Zornesfalte, Stirnfalten, Krähenfüsse, Bunny Lines",
+          title: "Faltenbehandlung",
+          sub: "Individuelle ärztliche Beratung",
+          desc: "Nach der Untersuchung Ihrer Haut bespricht die Ärztin oder der Arzt mit Ihnen, welche Faltenbehandlung für Sie geeignet ist – mit Nutzen, Grenzen und möglichen Risiken.",
+          areas: "Gesicht, je nach persönlichem Befund",
         },
         {
           title: "Hyaluronsäure-Filler",
@@ -255,21 +255,21 @@ export default async function GesichtsverjuengungPage({
     {
       name: "Hausarztpraxis Altstetten",
       addr: "Badenerstrasse 621, 8048 Zürich",
-      tel: "044 244 09 90",
-      desc: isEn ? "Central medical hub at Lindenplatz" : "Zentral am Lindenplatz in Zürich Altstetten",
+      tel: "044 244 09 99",
+      desc: isEn ? "Central location at Lindenplatz" : "Zentral am Lindenplatz in Zürich Altstetten",
       url: "/clinics/hausarztpraxis-altstetten",
     },
     {
       name: "Hausarztpraxis Seefeld / MedEsthec",
       addr: "Seefeldstrasse 187, 8008 Zürich",
-      tel: "044 244 09 90",
+      tel: "044 422 24 13",
       desc: isEn ? "Zurich Seefeld (Kreis 8) near Tiefenbrunnen" : "Zürich Seefeld (Kreis 8), nahe Tiefenbrunnen",
       url: "/clinics/hausarztpraxis-seefeld",
     },
     {
       name: "Hausarztpraxis Dübendorf",
       addr: "Leepüntstrasse 5, 8600 Dübendorf",
-      tel: "044 244 09 90",
+      tel: "044 820 10 20",
       desc: isEn ? "Modern practice facility in Dübendorf" : "Moderne Praxis im Zentrum von Dübendorf",
       url: "/clinics/hausarztpraxis-duebendorf",
     },
@@ -288,7 +288,7 @@ export default async function GesichtsverjuengungPage({
       "Ästhetische Gesichtsbehandlung Zürich",
     ],
     description:
-      "Ärztlich fundierte Verfahren zur Gesichtsverjüngung und Anti-Aging-Behandlung in Zürich (Altstetten, Seefeld, Dübendorf): Botox, Hyaluronsäure, Skinbooster, PRP, Endolift und SecretPro. Individuelle Beratung ohne Erfolgsgarantien.",
+      "Ärztlich fundierte Verfahren zur Gesichtsverjüngung und Anti-Aging-Behandlung in Zürich (Altstetten, Seefeld, Dübendorf): Faltenbehandlung, Hyaluronsäure, Skinbooster, PRP, Endolift und SecretPro. Individuelle Beratung ohne Erfolgsgarantien.",
     procedureType: "https://schema.org/NoninvasiveProcedure",
     bodyLocation: "Gesicht",
     provider: {
@@ -468,7 +468,7 @@ export default async function GesichtsverjuengungPage({
                 </h3>
                 <p className="text-text-secondary dark:text-text-dark-secondary leading-relaxed">
                   {isEn
-                    ? "Our medical standard prioritizes retaining your authentic facial expression. Aging is a multi-layered biological process involving skin thinning, muscle tension, and volume shift. A responsible treatment strategy aims for freshness and balance, avoiding unnatural over-correction."
+                    ? "Our medical standard prioritizes retaining your authentic facial expression. Aging is a multi-layered biological process involving skin thinning, loss of elasticity, and volume shift. A responsible treatment strategy aims for freshness and balance, avoiding unnatural over-correction."
                     : "Das Ziel von Jerumed Ästhetik ist die Bewahrung Ihrer unverwechselbaren Mimik und Identität. Hautalterung ist ein mehrdimensionaler Prozess: Die Kollagensynthese verlangsamt sich, die elastischen Fasern ermüden und subkutanes Fettgewebe verlagert sich. Durch schonende, fein abgestimmte Verfahren unterstützen wir die natürliche Geweberegeneration – ohne Überkorrekturen."}
                 </p>
               </div>
@@ -482,7 +482,7 @@ export default async function GesichtsverjuengungPage({
                   <p className="text-xs text-text-secondary dark:text-text-dark-secondary leading-relaxed">
                     {isEn
                       ? "Every face is unique. We analyze your skin elasticity, bone structure, and facial dynamics before recommending any therapy."
-                      : "Jede Haut und jedes Gesicht sind einzigartig. Wir analysieren Elastizität, Gewebestruktur und mimische Dynamik vor jeder Empfehlung."}
+                      : "Jede Haut und jedes Gesicht sind einzigartig. Wir analysieren Elastizität, Gewebestruktur und Hautqualität vor jeder Empfehlung."}
                   </p>
                 </div>
 

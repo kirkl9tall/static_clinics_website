@@ -23,9 +23,7 @@ export default function AboutPage() {
 
   const stats = [
     { value: 5, suffix: "", label: t("stats.practices"), icon: Building2 },
-    { value: 50, suffix: "+", label: t("stats.specialists"), icon: Users },
-    { value: 25, suffix: "K+", label: t("stats.patients"), icon: Heart },
-    { value: 5, suffix: "", label: t("stats.cities"), icon: MapPin },
+    { value: 4, suffix: "", label: t("stats.cities"), icon: MapPin },
   ];
 
   return (
@@ -162,7 +160,7 @@ export default function AboutPage() {
       {/* Stats */}
       <section className="py-20 bg-gradient-to-r from-primary-600 to-emerald-600 text-white">
         <div className="container-wide">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 gap-8 max-w-2xl mx-auto">
             {stats.map((stat, i) => (
               <motion.div
                 key={stat.label}

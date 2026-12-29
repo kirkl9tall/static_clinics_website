@@ -508,7 +508,7 @@ function BookAppointmentInner() {
           {!submitted && (
             <p className="text-center text-xs text-text-muted dark:text-text-dark-muted mt-4">
               {t("help.call")}{" "}
-              <a href="tel:0442240990" className="text-primary-500 hover:underline font-medium">044 244 09 90</a>
+              <a href="tel:+41442440990" className="text-primary-500 hover:underline font-medium">044 244 09 90</a>
               {" "}{t("help.or")}{" "}
               <a href="mailto:jerumed@hin.ch" className="text-primary-500 hover:underline font-medium">jerumed@hin.ch</a>
             </p>

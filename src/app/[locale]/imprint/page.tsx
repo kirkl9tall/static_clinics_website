@@ -114,10 +114,10 @@ export default async function ImprintPage({
                   {isEn ? "Medical Direction & Executive Leadership" : "Medizinische Leitung & Vertretungsberechtigte"}
                 </h2>
                 <p className="leading-relaxed">
-                  <strong>Dipl. Arzt Awad Abuawad</strong> – Ärztliche Leitung & Praxenleitung (Allgemeinmedizin FMH)<br />
-                  <strong>Dr. med. (RO) Saskia Rodriguez</strong> – Stellvertretende Leitung & Fachbereich Frauengesundheit<br />
-                  <strong>Dr. med. Jamil Alsaaydeh</strong> – Fachbereichsleitung Urologie (Facharzt für Urologie & Kinderurologie)<br />
-                  <strong>PD Dr. med. Mohammad Kassar</strong> – Facharzt für Kardiologie FMH & Allgemeine Innere Medizin FMH
+                  <strong>Dipl. Arzt Awad Abuawad</strong> – {isEn ? "General Practitioner (Praktischer Arzt)" : "Praktischer Arzt"}<br />
+                  <strong>Dr. med. (RO) Saskia Rodriguez</strong> – {isEn ? "General Practitioner (Praktische Ärztin)" : "Praktische Ärztin"}<br />
+                  <strong>Dr. med. Jamil Alsaaydeh</strong> – {isEn ? "Specialist in Urology FMH" : "Facharzt für Urologie FMH"}<br />
+                  <strong>PD Dr. med. Mohammad Kassar</strong> – {isEn ? "Specialist in Cardiology, Privatdozent" : "Facharzt für Kardiologie, Privatdozent"}
                 </p>
               </section>
 
@@ -161,7 +161,7 @@ export default async function ImprintPage({
                   <div className="p-4 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
                     <p className="font-semibold text-text-primary dark:text-text-dark-primary">Hausarztpraxis Winterthur</p>
                     <p>Eichgutstrasse 1, 8400 Winterthur</p>
-                    <p>Tel: 052 212 35 36</p>
+                    <p>{isEn ? "Family practice" : "Hausarzt"}: 052 212 35 36 · {isEn ? "Urology" : "Urologie"}: 052 551 00 49</p>
                   </div>
                   <div className="p-4 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
                     <p className="font-semibold text-text-primary dark:text-text-dark-primary">Praxis Felsenau Wald</p>

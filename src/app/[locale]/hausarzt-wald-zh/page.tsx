@@ -16,7 +16,8 @@ import {
   Bus,
   Sparkles,
 } from "lucide-react";
-import { JsonLd, breadcrumbSchema, faqPageSchema } from "@/components/seo/JsonLd";
+import { JsonLd, breadcrumbSchema, faqPageSchema, openingHoursSpecification } from "@/components/seo/JsonLd";
+import { getClinicBySlug } from "@/data/clinics";
 
 export const dynamic = "force-dynamic";
 
@@ -36,8 +37,8 @@ export async function generateMetadata({
     : "Hausarzt Wald ZH – Praxis Felsenau Rosenthalstrasse";
 
   const description = isEn
-    ? "Family doctor clinic Praxis Felsenau in Wald ZH (Rosenthalstrasse 7A): Primary healthcare, check-ups, acute appointments. KVG insurance covered."
-    : "Hausarztpraxis Felsenau in Wald ZH (Rosenthalstrasse 7A): Medizinische Grundversorgung für Wald & Zürcher Oberland. Akuttermine & KVG.";
+    ? "Family doctor clinic Praxis Felsenau in Wald ZH (Rosenthalstrasse 7A): Primary healthcare, check-ups, acute appointments. Consultations by appointment only."
+    : "Hausarztpraxis Felsenau in Wald ZH (Rosenthalstrasse 7A): Medizinische Grundversorgung für Wald & Zürcher Oberland. Sprechstunde nur mit Termin.";
 
   const keywords = [
     "Hausarzt Wald ZH",
@@ -97,9 +98,9 @@ export default async function HausarztWaldZhPage({
             "Yes, we are actively welcoming new patients of all ages from Wald ZH, Laupen, Goldingen, Rüti, and surrounding communities for primary family care.",
         },
         {
-          question: "Are treatments covered by Swiss mandatory basic insurance?",
+          question: "How are the costs billed?",
           answer:
-            "Yes, all consultations, laboratory tests, and medications are billed through Swiss basic health insurance (KVG) across all health insurers.",
+            "Medical treatment is billed through basic insurance (KVG / LAMal) under TARDOC; you pay your deductible and co-payment.",
         },
       ]
     : [
@@ -114,9 +115,9 @@ export default async function HausarztWaldZhPage({
             "Ja, die Praxis Felsenau nimmt gerne neue Patientinnen und Patienten aus Wald ZH, Laupen, Eschenbach, Rüti und dem gesamten Zürcher Oberland auf.",
         },
         {
-          question: "Sind alle Behandlungen über die Grundversicherung (KVG) gedeckt?",
+          question: "Wie werden die Kosten abgerechnet?",
           answer:
-            "Ja, sämtliche Leistungen und Untersuchungen werden über die Grundversicherung (KVG) aller Schweizer Krankenkassen abgerechnet.",
+            "Die ärztliche Behandlung wird über die Grundversicherung (KVG) nach TARDOC abgerechnet; Sie bezahlen Franchise und Selbstbehalt.",
         },
       ];
 
@@ -158,14 +159,7 @@ export default async function HausarztWaldZhPage({
       latitude: 47.2776,
       longitude: 8.9134,
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Wednesday", "Thursday", "Friday"],
-        opens: "09:00",
-        closes: "17:30",
-      },
-    ],
+    openingHoursSpecification: openingHoursSpecification(getClinicBySlug("hausarztpraxis-wald")!.openingHours),
     parentOrganization: {
       "@type": "MedicalOrganization",
       "@id": `${BASE_URL}/#organization`,
@@ -195,7 +189,7 @@ export default async function HausarztWaldZhPage({
 
             <p className="text-lg sm:text-xl text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-8">
               {isEn
-                ? "Your trusted primary healthcare clinic at Rosenthalstrasse 7A, 8636 Wald ZH. Experienced family doctors, acute consultations, preventive check-ups, and laboratory services. KVG covered."
+                ? "Your trusted primary healthcare clinic at Rosenthalstrasse 7A, 8636 Wald ZH. Family medicine, acute consultations by appointment, preventive check-ups and laboratory services for Wald and the Zürcher Oberland."
                 : "Ihre zuverlässige Hausarztpraxis an der Rosenthalstrasse 7A in Wald ZH. Wir bieten ganzheitliche Familienmedizin, Akutbehandlungen, Vorsorgeuntersuchungen und persönliche Betreuung für Wald und das Zürcher Oberland."}
             </p>
 
@@ -237,10 +231,10 @@ export default async function HausarztWaldZhPage({
               <Clock className="w-5 h-5 text-primary-600 shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold text-text-primary dark:text-text-dark-primary">
-                  {isEn ? "Mo, Wed, Thu, Fri: 09:00 – 17:30 (Tue closed)" : "Mo, Mi, Do, Fr: 09:00 – 17:30 (Di geschlossen)"}
+                  {isEn ? "Mon, Wed, Thu, Fri: 09:00 – 17:30 (Tue, Sat, Sun closed)" : "Mo, Mi, Do, Fr: 09:00 – 17:30 (Di, Sa, So geschlossen)"}
                 </p>
                 <p className="text-text-secondary dark:text-text-dark-secondary text-xs mt-0.5">
-                  {isEn ? "By appointment & emergency slots" : "Termine & Notfallkonsultationen"}
+                  {isEn ? "Consultations by appointment only" : "Sprechstunde nur mit Termin"}
                 </p>
               </div>
             </div>
@@ -249,7 +243,7 @@ export default async function HausarztWaldZhPage({
               <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold text-text-primary dark:text-text-dark-primary">
-                  {isEn ? "100% Covered by Swiss KVG" : "100% KVG Grundversicherung"}
+                  {isEn ? "Billed via basic insurance (KVG)" : "Abrechnung über die Grundversicherung (KVG)"}
                 </p>
                 <p className="text-text-secondary dark:text-text-dark-secondary text-xs mt-0.5">
                   {isEn ? "New patients warmly welcome" : "Neue Patientinnen und Patienten willkommen"}
@@ -308,7 +302,7 @@ export default async function HausarztWaldZhPage({
                 icon: Sparkles,
                 title: isEn ? "Driving Fitness Assessments" : "Fahreignungsabklärung (StVA)",
                 desc: isEn
-                  ? "Official medical driving fitness checks for senior drivers and Swiss authorities."
+                  ? "Medical driving fitness checks for senior drivers and Swiss authorities."
                   : "Fahrtauglichkeitsuntersuchungen für Senioren und das Strassenverkehrsamt Zürich.",
               },
               {

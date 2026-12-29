@@ -13,31 +13,30 @@ const OG_IMAGE = `${BASE_URL}/praxen-jerumed.png`;
 
 const siteMeta = {
   de: {
-    title: "Praxen Jerumed – Hausarzt-Netzwerk & Walk-in",
-    description: "Schweizer Ärztenetzwerk Praxen Jerumed in Zürich, Dübendorf, Winterthur, Wald & Zug. Hausarztpraxis, Walk-in & KVG. Jetzt Termin vereinbaren!",
+    title: "Praxen Jerumed – Hausarzt-Netzwerk Zürich",
+    description: "Schweizer Ärztenetzwerk Praxen Jerumed in Zürich, Dübendorf, Winterthur & Wald ZH. Hausarztmedizin, Kardiologie & Urologie. Sprechstunde nur mit Termin.",
     keywords: [
       "Praxen Jerumed", "Jerumed", "Jerumed AG",
       "Hausarzt Zürich", "Hausarzt Dübendorf", "Hausarzt Altstetten", "Hausarzt Seefeld", "Hausarzt Winterthur", "Hausarzt Wald ZH", "Hausarzt Schweiz",
             "Eisenzentrum Zürich", "Eiseninfusion Zürich", "Eisenzentrum Schweiz", "Eisenklinik", "Eisenmangel Spezialist", "Ferinject Infusion",
       "Ear cleaning Zurich", "Ear wax removal Zurich", "Professionelle Ohrenreinigung Zürich", "Ohrenspülung Dübendorf",
-      "Urologe Dübendorf", "Urologe Zug", "Urologie Seefeld", "UroHealth Center", "Dr med Jamil Alsaaydeh",
-      "Ärztezentrum Altstetten", "Praxis Altstetten", "Badenerstrasse 621", "Hausarztpraxis Seefeld", "Seefeldstrasse 187", "Praxis Felsenau Wald", "Eichgutpraxis Winterthur", "Leepüntstrasse Dübendorf",
-      "Dipl Arzt Awad Abuawad", "Dr Saskia Rodriguez", "Dr Amin Zahran", "PD Dr Mohammad Kassar", "Dr Christos Bachtsetzis", "الدكتور عواد",
-      "Ästhetische Medizin Zürich", "MedEsthec", "Botox Seefeld", "Longevity Medizin", "Peptide therapy Switzerland",
-      "Fahreignungsabklärung Zürich", "Arzt Arabisch Zürich", "Zweisprachige Ärzte Zürich", "Allgemeinmedizin FMH"
+      "Urologe Zürich Altstetten", "Urologe Winterthur", "Dr. med. Jamil Alsaaydeh",
+      "Praxis Altstetten", "Badenerstrasse 621", "Hausarztpraxis Seefeld", "Seefeldstrasse 187", "Praxis Felsenau Wald", "Eichgutpraxis Winterthur", "Leepüntstrasse Dübendorf",
+      "Dipl. Arzt Awad Abuawad", "Dr. med. (RO) Saskia Rodriguez", "Dr. med. Amin Zahran", "PD Dr. med. Mohammad Kassar", "Dr. med. (CY) Christos Sergios Bachtsetzis",
+      "Ästhetische Medizin Zürich", "MedEsthec", "Faltenbehandlung Zürich", "Longevity Medizin", "Peptide therapy Switzerland",
+      "Fahreignungsabklärung Zürich", "Arzt Arabisch Zürich", "Zweisprachige Ärzte Zürich"
     ],
     ogLocale: "de_CH",
   },
   en: {
-    title: "Praxen Jerumed – Swiss Family Doctor Network & Walk-in",
-    description: "Top Swiss physician network: English-speaking family doctors & walk-in clinics in Zurich, Dübendorf, Winterthur & Zug. Book appointment online!",
+    title: "Praxen Jerumed – Family Doctor Network Zurich",
+    description: "Swiss physician network Praxen Jerumed in Zurich, Dübendorf, Winterthur & Wald ZH. Family medicine, cardiology & urology. Consultations by appointment only.",
     keywords: [
       "Praxen Jerumed", "Family doctor Zurich", "Doctor Switzerland", "GP Dübendorf", "Doctor Winterthur", "Doctor Wald",
-      "Doctor without appointment Zurich", "Doctor without appointment Winterthur", "Walk in clinic Zurich", "Emergency room alternative Zurich",
       "Iron infusion Zurich", "Iron deficiency clinic Switzerland", "Ear wax removal Zurich", "Ear cleaning Zurich", "Blocked ear treatment Zurich",
-      "Urologist Zurich", "Urology Zug", "UroHealth Switzerland",
-      "English speaking doctor Zurich", "General practitioner Zurich", "Medical center Altstetten", "Family clinic Seefeld",
-      "Dr Awad Abuawad", "Dr Saskia Rodriguez", "Dr Amin Zahran", "Dr Mohammad Kassar", "Dr Jamil Alsaaydeh", "Dr Christos Bachtsetzis"
+      "Urologist Zurich Altstetten", "Urologist Winterthur",
+      "English speaking doctor Zurich", "General practitioner Zurich", "Family clinic Seefeld",
+      "Dipl. Arzt Awad Abuawad", "Dr. med. (RO) Saskia Rodriguez", "Dr. med. Amin Zahran", "PD Dr. med. Mohammad Kassar", "Dr. med. Jamil Alsaaydeh", "Dr. med. (CY) Christos Sergios Bachtsetzis"
     ],
     ogLocale: "en_US",
   },

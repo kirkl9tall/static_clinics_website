@@ -52,6 +52,20 @@ const nextConfig: NextConfig = {
         destination: "https://praxen-jerumed.ch/:path*",
         permanent: true,
       },
+      // Former walk-in pages: consultations are by appointment only
+      { source: "/arzt-ohne-termin-duebendorf", destination: "/de/akuttermin-duebendorf", permanent: true },
+      { source: "/arzt-ohne-termin-duebendorf/", destination: "/de/akuttermin-duebendorf", permanent: true },
+      { source: "/de/arzt-ohne-termin-duebendorf", destination: "/de/akuttermin-duebendorf", permanent: true },
+      { source: "/de/arzt-ohne-termin-duebendorf/", destination: "/de/akuttermin-duebendorf", permanent: true },
+      { source: "/en/arzt-ohne-termin-duebendorf", destination: "/en/akuttermin-duebendorf", permanent: true },
+      { source: "/en/arzt-ohne-termin-duebendorf/", destination: "/en/akuttermin-duebendorf", permanent: true },
+      { source: "/arzt-ohne-termin-winterthur", destination: "/de/akuttermin-winterthur", permanent: true },
+      { source: "/arzt-ohne-termin-winterthur/", destination: "/de/akuttermin-winterthur", permanent: true },
+      { source: "/de/arzt-ohne-termin-winterthur", destination: "/de/akuttermin-winterthur", permanent: true },
+      { source: "/de/arzt-ohne-termin-winterthur/", destination: "/de/akuttermin-winterthur", permanent: true },
+      { source: "/en/arzt-ohne-termin-winterthur", destination: "/en/akuttermin-winterthur", permanent: true },
+      { source: "/en/arzt-ohne-termin-winterthur/", destination: "/en/akuttermin-winterthur", permanent: true },
+
       {
         source: "/praxis-team",
         destination: "/de/team",

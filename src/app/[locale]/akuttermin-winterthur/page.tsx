@@ -16,12 +16,13 @@ import {
   Bus,
   Sparkles,
 } from "lucide-react";
-import { JsonLd, breadcrumbSchema, faqPageSchema } from "@/components/seo/JsonLd";
+import { JsonLd, breadcrumbSchema, faqPageSchema, openingHoursSpecification } from "@/components/seo/JsonLd";
+import { getClinicBySlug } from "@/data/clinics";
 
 export const dynamic = "force-dynamic";
 
 const BASE_URL = "https://praxen-jerumed.ch";
-const SLUG = "arzt-ohne-termin-winterthur";
+const SLUG = "akuttermin-winterthur";
 
 export async function generateMetadata({
   params,
@@ -32,25 +33,23 @@ export async function generateMetadata({
   const isEn = locale === "en";
 
   const title = isEn
-    ? "Doctor Without Appointment Winterthur – Walk-In Clinic"
-    : "Akutsprechstunde Winterthur – Walk-in Notfall Eichgutpraxis";
+    ? "Acute Appointment Winterthur – Family Practice"
+    : "Akuttermin Winterthur – Hausarztpraxis";
 
   const description = isEn
-    ? "Walk-in medical care in Winterthur (Eichgutstrasse 1): Same-day consultation without appointment, Dr. Amin Zahran & team. KVG insurance covered."
-    : "Akutsprechstunde in Winterthur (Eichgutpraxis, Eichgutstrasse 1): Rasche Walk-in Akutbehandlung, Hausarzt Notfall & Wundversorgung. KVG.";
+    ? "Acute symptoms in Winterthur? Consultations by appointment only at Eichgutstrasse 1 – we look for an appointment as soon as possible, if possible on the same day."
+    : "Akute Beschwerden in Winterthur? Sprechstunde nur mit Termin an der Eichgutstrasse 1 – wir suchen einen Termin so rasch wie möglich, wenn möglich am selben Tag.";
 
   const keywords = [
+    "Akuttermin Winterthur",
     "Akutsprechstunde Winterthur",
-    "Walk in Praxis Winterthur",
-    "Sofortarzt Winterthur",
-    "Doctor without appointment Winterthur",
+    "Arzttermin Winterthur",
+    "Acute appointment Winterthur",
     "Hausarztpraxis Winterthur",
     "Eichgutpraxis Winterthur",
     "Eichgutstrasse 1 Winterthur",
-    "Dr Amin Zahran Winterthur",
+    "Dipl. Arzt Awad Abuawad Winterthur",
     "Ear wax removal Winterthur",
-    "Walk in doctor Winterthur",
-    "Notfallpraxis Winterthur",
     "Hausarzt Winterthur",
   ];
 
@@ -64,7 +63,7 @@ export async function generateMetadata({
       url: `${BASE_URL}/${locale}/${SLUG}`,
       siteName: "Praxen Jerumed",
       locale: isEn ? "en_US" : "de_CH",
-      images: [{ url: `${BASE_URL}/praxen-jerumed.png`, width: 1200, height: 630, alt: "Walk-in Praxis Winterthur" }],
+      images: [{ url: `${BASE_URL}/praxen-jerumed.png`, width: 1200, height: 630, alt: "Hausarztpraxis Winterthur" }],
     },
     alternates: {
       canonical: `${BASE_URL}/${locale}/${SLUG}`,
@@ -78,7 +77,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function ArztOhneTerminWinterthurPage({
+export default async function AkutterminWinterthurPage({
   params,
 }: {
   readonly params: Promise<{ locale: string }>;
@@ -89,46 +88,46 @@ export default async function ArztOhneTerminWinterthurPage({
   const faqs = isEn
     ? [
         {
-          question: "Can I see a doctor in Winterthur today without an appointment?",
+          question: "How do I get an acute appointment in Winterthur?",
           answer:
-            "Yes! At Hausarztpraxis Winterthur (Eichgutpraxis, Eichgutstrasse 1, 8400 Winterthur), we welcome walk-in patients during our opening hours without prior booking. We treat acute health issues, painful infections, and injuries promptly.",
+            "Consultations are by appointment only. For acute symptoms we look for an appointment as soon as possible, if possible on the same day. Call 052 212 35 36 or book online. Outside opening hours, call AERZTEFON on 0800 33 66 55 in the canton of Zurich, or 144 if life is in danger.",
         },
         {
-          question: "Who is the lead physician in the Winterthur clinic?",
+          question: "Which doctors work in Winterthur?",
           answer:
-            "Our medical team in Winterthur is led by Dr. med. Amin Zahran, board-certified general practitioner and academic teaching physician, together with an experienced medical team speaking German, Arabic, and English.",
+            "The doctors in Winterthur are Dipl. Arzt Awad Abuawad (general practitioner), PD Dr. med. Mohammad Kassar (specialist in cardiology, Privatdozent) and Dr. med. Jamil Alsaaydeh (specialist in urology FMH). The urology phone number is 052 551 00 49.",
         },
         {
-          question: "What urgent symptoms and treatments are offered?",
+          question: "Which acute symptoms are treated?",
           answer:
             "We treat sudden respiratory infections, high fever, acute stomach or bladder pain, minor wound suturing and care, tick bites, ear blockages (ear wax removal), and provide sick notes and rapid lab analyses.",
         },
         {
-          question: "Are walk-in consultations covered by Swiss basic insurance?",
+          question: "How are the costs billed?",
           answer:
-            "Yes, 100%. All consultations and diagnostic investigations are covered under mandatory Swiss health insurance (KVG) across all insurance providers (Swica, CSS, Helsana, Concordia, Sanitas, etc.).",
+            "Medical treatment is billed through basic insurance (KVG / LAMal) under TARDOC; you pay your deductible and co-payment.",
         },
       ]
     : [
         {
-          question: "Kann ich heute nach Voranmeldung in die Praxis in Winterthur kommen?",
+          question: "Wie erhalte ich in Winterthur einen Akuttermin?",
           answer:
-            "Ja! In der Hausarztpraxis Winterthur (Eichgutpraxis, Eichgutstrasse 1, 8400 Winterthur) behandeln wir akute Beschwerden ohne vorherige Terminabsprache. Kommen Sie einfach während der Sprechstundenzeiten vorbei.",
+            "Die Sprechstunde findet nur mit Termin statt. Bei akuten Beschwerden suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag. Rufen Sie 052 212 35 36 an oder buchen Sie online. Ausserhalb der Öffnungszeiten erreichen Sie im Kanton Zürich das AERZTEFON unter 0800 33 66 55, bei Lebensgefahr wählen Sie 144.",
         },
         {
-          question: "Wer leitet die Praxis in Winterthur?",
+          question: "Welche Ärzte sind in Winterthur tätig?",
           answer:
-            "Die Praxis wird von Dr. med. Amin Zahran, Facharzt für Allgemeinmedizin und anerkannter Lehrarzt, gemeinsam mit einem eingespielten medizinischen Fachteam geführt (Deutsch, Arabisch, Englisch).",
+            "In Winterthur sind Dipl. Arzt Awad Abuawad (Praktischer Arzt), PD Dr. med. Mohammad Kassar (Facharzt für Kardiologie, Privatdozent) und Dr. med. Jamil Alsaaydeh (Facharzt für Urologie FMH) tätig. Die Urologie erreichen Sie unter 052 551 00 49.",
         },
         {
-          question: "Welche Behandlungen werden im Walk-in Notfall durchgeführt?",
+          question: "Welche akuten Beschwerden werden behandelt?",
           answer:
             "Wir behandeln akute Infekte, Fieber, Blasenentzündungen, Schnitt- und Schürfwunden, Ohrenschmerzen & verstopfte Ohren (Ohrenspülung), Zeckenbisse, Rückenschmerzen sowie Arbeitsunfähigkeitszeugnisse (AUZ).",
         },
         {
-          question: "Werden die Kosten von der Grundversicherung (KVG) übernommen?",
+          question: "Wie werden die Kosten abgerechnet?",
           answer:
-            "Ja, sämtliche Konsultationen und Abklärungen werden über die obligatorische Krankenpflegeversicherung (KVG) aller Schweizer Krankenkassen abgerechnet.",
+            "Die ärztliche Behandlung wird über die Grundversicherung (KVG) nach TARDOC abgerechnet; Sie bezahlen Franchise und Selbstbehalt.",
         },
       ];
 
@@ -136,23 +135,23 @@ export default async function ArztOhneTerminWinterthurPage({
     { name: isEn ? "Home" : "Startseite", path: "" },
     { name: isEn ? "Clinics" : "Standorte", path: "/clinics" },
     {
-      name: isEn ? "Walk-In Winterthur" : "Akutsprechstunde Winterthur",
+      name: isEn ? "Acute Appointment Winterthur" : "Akuttermin Winterthur",
       path: `/${SLUG}`,
     },
   ];
 
   const clinicJsonLd = {
     "@context": "https://schema.org",
-    "@type": ["MedicalClinic", "EmergencyService"],
+    "@type": "MedicalClinic",
     "@id": `${BASE_URL}/${locale}/${SLUG}#clinic`,
-    name: "Hausarztpraxis Winterthur – Akutsprechstunde & Walk-in",
+    name: "Hausarztpraxis Winterthur",
     url: `${BASE_URL}/${locale}/${SLUG}`,
     telephone: "052 212 35 36",
     email: "praxis-winterthur@hin.ch",
     description: isEn
-      ? "Walk-in medical emergency clinic in Winterthur Zentrum (Eichgutstrasse 1). Urgent consultations without appointment covered by KVG."
-      : "Walk-in Notfall- und Hausarztpraxis in Winterthur (Eichgutpraxis, Eichgutstrasse 1). Sofortige Behandlung nach Voranmeldung.",
-    medicalSpecialty: ["GeneralPractice", "Emergency"],
+      ? "Family practice in Winterthur (Eichgutpraxis, Eichgutstrasse 1). Consultations by appointment only, acute appointments as soon as possible."
+      : "Hausarztpraxis in Winterthur (Eichgutpraxis, Eichgutstrasse 1). Sprechstunde nur mit Termin, Akuttermine so rasch wie möglich.",
+    medicalSpecialty: ["GeneralPractice", "Cardiovascular", "Urology"],
     isAcceptingNewPatients: true,
     currenciesAccepted: "CHF",
     paymentAccepted: "KVG Grundversicherung, TWINT, Maestro, Mastercard, Visa, Bar",
@@ -170,14 +169,7 @@ export default async function ArztOhneTerminWinterthurPage({
       latitude: 47.4997,
       longitude: 8.7278,
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        opens: "09:00",
-        closes: "18:00",
-      },
-    ],
+    openingHoursSpecification: openingHoursSpecification(getClinicBySlug("hausarztpraxis-winterthur")!.openingHours),
     parentOrganization: {
       "@type": "MedicalOrganization",
       "@id": `${BASE_URL}/#organization`,
@@ -197,18 +189,18 @@ export default async function ArztOhneTerminWinterthurPage({
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-100/80 dark:bg-primary-900/40 text-primary-800 dark:text-primary-300 text-xs sm:text-sm font-semibold mb-6">
               <AlertCircle className="w-4 h-4 text-primary-600 dark:text-primary-400" />
-              <span>{isEn ? "Walk-In Clinic · No Appointment Needed" : "Walk-in Praxis · Keine Voranmeldung nötig"}</span>
+              <span>{isEn ? "Consultations by appointment only" : "Sprechstunde nur mit Termin"}</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-text-primary dark:text-text-dark-primary mb-6">
-              {isEn ? "Doctor Without Appointment Winterthur" : "Akutsprechstunde Winterthur"} –{" "}
-              <span className="gradient-text">{isEn ? "Walk-in Urgent Care" : "Eichgutpraxis Zentrum"}</span>
+              {isEn ? "Acute Appointment Winterthur" : "Akuttermin Winterthur"} –{" "}
+              <span className="gradient-text">{isEn ? "Eichgutpraxis" : "Eichgutpraxis Zentrum"}</span>
             </h1>
 
             <p className="text-lg sm:text-xl text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-8">
               {isEn
-                ? "Immediate medical consultations without booking at Eichgutstrasse 1, 8400 Winterthur. Board-certified general practitioners, wound care, ear cleaning, and rapid diagnostics. Fully covered under Swiss KVG basic insurance."
-                : "Akut erkrankt oder Notfall? In der Hausarztpraxis Winterthur (Eichgutpraxis, Eichgutstrasse 1) behandeln wir Sie zeitnah nach Voranmeldung. Fachärztliche Grundversorgung, Wundversorgung, Notfall-Labor & Ohrenspülung."}
+                ? "Acute symptoms? At Hausarztpraxis Winterthur (Eichgutpraxis, Eichgutstrasse 1) we look for an appointment as soon as possible, if possible on the same day. Primary care, wound care, laboratory & ear irrigation."
+                : "Akute Beschwerden? In der Hausarztpraxis Winterthur (Eichgutpraxis, Eichgutstrasse 1) suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag. Hausärztliche Grundversorgung, Wundversorgung, Labor & Ohrenspülung."}
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
@@ -249,10 +241,10 @@ export default async function ArztOhneTerminWinterthurPage({
               <Clock className="w-5 h-5 text-primary-600 shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold text-text-primary dark:text-text-dark-primary">
-                  {isEn ? "Di – Sa: 09:00 – 13:00 / 14:00 – 18:00" : "Di – Sa: 09:00 – 13:00 / 14:00 – 18:00"}
+                  {isEn ? "Mon, Tue, Thu: 09:00 – 13:00 / 14:00 – 18:00" : "Mo, Di, Do: 09:00 – 13:00 / 14:00 – 18:00"}
                 </p>
                 <p className="text-text-secondary dark:text-text-dark-secondary text-xs mt-0.5">
-                  {isEn ? "Walk-in & scheduled consultations" : "Walk-in & reguläre Sprechstunden"}
+                  {isEn ? "Consultations by appointment only" : "Sprechstunde nur mit Termin"}
                 </p>
               </div>
             </div>
@@ -261,10 +253,10 @@ export default async function ArztOhneTerminWinterthurPage({
               <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold text-text-primary dark:text-text-dark-primary">
-                  {isEn ? "100% Covered by Swiss KVG" : "100% KVG Grundversicherung"}
+                  {isEn ? "Billed via basic insurance (KVG)" : "Abrechnung über die Grundversicherung (KVG)"}
                 </p>
                 <p className="text-text-secondary dark:text-text-dark-secondary text-xs mt-0.5">
-                  {isEn ? "All health insurers · New patients accepted" : "Alle Schweizer Krankenkassen · Neue Patienten willkommen"}
+                  {isEn ? "You pay deductible and co-payment · New patients welcome" : "Sie bezahlen Franchise und Selbstbehalt · Neue Patienten willkommen"}
                 </p>
               </div>
             </div>
@@ -277,12 +269,12 @@ export default async function ArztOhneTerminWinterthurPage({
         <div className="container-wide">
           <div className="max-w-2xl mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-4">
-              {isEn ? "Urgent & Primary Care Services in Winterthur" : "Leistungen der Walk-in Praxis Winterthur"}
+              {isEn ? "Acute & Primary Care in Winterthur" : "Akute Beschwerden & Grundversorgung in Winterthur"}
             </h2>
             <p className="text-text-secondary dark:text-text-dark-secondary">
               {isEn
-                ? "Fast medical care for acute health conditions and family medicine."
-                : "Schnelle medizinische Hilfe bei akuten Beschwerden sowie langfristige hausärztliche Betreuung."}
+                ? "Medical help for acute symptoms and long-term primary care – by appointment."
+                : "Medizinische Hilfe bei akuten Beschwerden sowie langfristige hausärztliche Betreuung – mit Termin."}
             </p>
           </div>
 
@@ -346,36 +338,36 @@ export default async function ArztOhneTerminWinterthurPage({
         </div>
       </section>
 
-      {/* Lead Doctor Section */}
+      {/* Doctor Section */}
       <section className="py-16 bg-gradient-to-r from-primary-900 via-primary-800 to-primary-950 text-white">
         <div className="container-wide">
           <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-8 lg:gap-12">
             <div className="w-32 h-32 md:w-44 md:h-44 rounded-2xl overflow-hidden shrink-0 border-2 border-white/20 shadow-xl bg-white/10">
               <img
-                src="/doc-zahran.webp"
-                alt="Dr. med. Amin Zahran – Hausarzt Winterthur"
+                src="/doc2.webp"
+                alt="Dipl. Arzt Awad Abuawad – Praktischer Arzt"
                 className="w-full h-full object-cover"
               />
             </div>
             <div>
               <p className="text-xs uppercase tracking-widest text-primary-300 font-bold mb-2">
-                {isEn ? "Lead Physician Winterthur" : "Leitender Arzt Winterthur"}
+                {isEn ? "Your doctor in Winterthur" : "Ihr Arzt in Winterthur"}
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold mb-3">Dr. med. Amin Zahran</h2>
+              <h2 className="text-2xl sm:text-3xl font-bold mb-3">Dipl. Arzt Awad Abuawad</h2>
               <p className="text-sm sm:text-base text-primary-100 leading-relaxed mb-4">
                 {isEn
-                  ? "Board-certified general practitioner and academic teaching physician with more than 10 years of clinical experience in Switzerland. Fluent in German, Arabic, and English."
-                  : "Facharzt für Allgemeinmedizin und anerkannter Lehrarzt mit über 10 Jahren klinischer Erfahrung in der Schweiz. Mehrsprachige Sprechstunden auf Deutsch, Arabisch und Englisch."}
+                  ? "General practitioner (Praktischer Arzt). Consultations in German and Arabic. Cardiology with PD Dr. med. Mohammad Kassar and urology with Dr. med. Jamil Alsaaydeh are also available in Winterthur."
+                  : "Praktischer Arzt. Sprechstunde auf Deutsch und Arabisch. In Winterthur gibt es ausserdem Kardiologie mit PD Dr. med. Mohammad Kassar und Urologie mit Dr. med. Jamil Alsaaydeh."}
               </p>
               <div className="flex flex-wrap gap-4 text-xs">
                 <span className="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 font-medium">
-                  {isEn ? "Academic Teaching Physician" : "Akademischer Lehrarzt"}
+                  {isEn ? "General Practitioner" : "Praktischer Arzt"}
                 </span>
                 <span className="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 font-medium">
-                  FMH / AGZ
+                  {isEn ? "Urology: 052 551 00 49" : "Urologie: 052 551 00 49"}
                 </span>
                 <span className="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 font-medium">
-                  {isEn ? "Languages: DE / AR / EN" : "Sprachen: Deutsch, Arabisch, Englisch"}
+                  {isEn ? "Languages: German, Arabic" : "Sprachen: Deutsch, Arabisch"}
                 </span>
               </div>
             </div>
