@@ -1,149 +1,73 @@
 "use client";
 
-import { Link } from "@/navigation";
+// Client component on purpose: links rendered by a server component here caused React hydration error #418
+// when the page data arrived in pieces (busy server). The text is still in the server HTML.
 import Image from "next/image";
-import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
-import { clinics } from "@/data/clinics";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/navigation";
+import { AUMI_URL } from "@/data/network";
+import { practices } from "@/data/practices";
+import { MEDESTHEC_CONTACT_URL } from "@/lib/booking";
+import s from "./site.module.css";
+
+const TOPICS = [
+  "hausarzt-zuerich-altstetten", "hausarzt-zuerich-seefeld", "akuttermin-duebendorf", "akuttermin-winterthur",
+  "hausarzt-wald-zh", "eisenzentrum-zuerich", "ohrenreinigung-zuerich", "urologie-duebendorf-zug",
+  "prp-haare-zuerich", "gesichtsreinigung-zuerich", "gesichtsverjuengung-anti-aging-zuerich",
+] as const;
+
+const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 export default function Footer() {
   const t = useTranslations("footer");
-  const tNav = useTranslations("nav");
-  const tc = useTranslations("common");
+  const place = useTranslations("home.placesLong");
+  const locale = useLocale();
 
   return (
-    <footer className="bg-gray-950 text-gray-300">
-      <div className="container-wide pt-20 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-          {/* Brand */}
-          <div className="lg:col-span-1">
-            <Link href="/" className="inline-flex mb-6">
-              <Image
-                src="/praxen-jerumed.webp"
-                alt={tc("brandAlt")}
-                width={180}
-                height={54}
-                className="h-10 w-auto object-contain"
-              />
-            </Link>
-            <p className="text-sm text-gray-400 leading-relaxed mb-6">{t("description")}</p>
-            <div className="space-y-3 text-sm">
-              <a href="tel:+41442440990" className="flex items-center gap-2 hover:text-primary-400 transition-colors">
-                <Phone className="w-4 h-4 text-primary-500" /> 044 244 09 90
-              </a>
-              <a href="mailto:jerumed@hin.ch" className="flex items-center gap-2 hover:text-primary-400 transition-colors">
-                <Mail className="w-4 h-4 text-primary-500" /> jerumed@hin.ch
-              </a>
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-primary-500" /> Baarerstrasse 82, 6300 Zug
-              </div>
-            </div>
-          </div>
-
-          {/* Our Network */}
+    <footer className={s.footer}>
+      <div className="container-wide">
+        <div className={s.footerGrid}>
           <div>
-            <h3 className="text-white font-semibold mb-6 text-sm uppercase tracking-wider">{t("clinics.title")}</h3>
-            <ul className="space-y-3">
-              {clinics.slice(0, 7).map((clinic) => (
-                <li key={clinic.id}>
-                  <Link href={`/clinics/${clinic.slug}` as "/clinics/[slug]"} className="text-sm text-gray-300 hover:text-primary-400 transition-colors inline-flex items-center gap-1 group py-1">
-                    {clinic.shortName}
-                    {clinic.isComingSoon && <span className="text-[10px] px-1.5 py-0.5 bg-emerald-500/20 text-emerald-400 rounded-full">Soon</span>}
-                    <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </Link>
-                </li>
+            <Image className={s.footerLogo} src="/praxen-jerumed.webp" alt="Praxen Jerumed" width={732} height={341} />
+            <p>{t("description")}</p>
+          </div>
+          <div>
+            <h2>{t("practices")}</h2>
+            <ul>
+              {practices.map((p) => (
+                <li key={p.id}><Link href={`/clinics/${p.slug}`}>{place(p.id)}</Link></li>
               ))}
             </ul>
           </div>
-
-          {/* Quick Links */}
           <div>
-            <h3 className="text-white font-semibold mb-6 text-sm uppercase tracking-wider">{t("links.title")}</h3>
-            <ul className="space-y-3">
-              {([
-                { key: "about", href: "/about" },
-                { key: "services", href: "/services" },
-                { key: "team", href: "/team" },
-                { key: "contact", href: "/contact" },
-              ] as const).map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-gray-300 hover:text-primary-400 transition-colors py-1 inline-block">
-                    {tNav(link.key)}
-                  </Link>
-                </li>
-              ))}
+            <h2>{t("more")}</h2>
+            <ul>
+              <li><Link href="/about">{t("about")}</Link></li>
+              <li><Link href="/services">{t("services")}</Link></li>
+              <li><Link href="/team">{t("team")}</Link></li>
+              <li><Link href="/gallery">{t("gallery")}</Link></li>
+              <li><Link href="/contact">{t("contact")}</Link></li>
+              <li><a href={MEDESTHEC_CONTACT_URL} {...external}>MedEsthec</a></li>
+              <li><a href={AUMI_URL[locale] ?? AUMI_URL.de} {...external}>{t("aumi")}</a></li>
             </ul>
           </div>
-
-          {/* Opening Hours */}
           <div>
-            <h3 className="text-white font-semibold mb-6 text-sm uppercase tracking-wider">{t("contact.title")}</h3>
-            <div className="space-y-2 text-sm">
-              <p className="text-white">{t("hours.title")}</p>
-              <p>{t("hours.note")}</p>
-              <Link href="/clinics" className="inline-flex items-center gap-1 text-primary-400 hover:text-primary-300 transition-colors">
-                {t("hours.link")} <ArrowUpRight className="w-3 h-3" />
-              </Link>
-            </div>
+            <h2>{t("legal")}</h2>
+            <ul>
+              <li><Link href="/imprint">{t("imprint")}</Link></li>
+              <li><Link href="/privacy">{t("privacy")}</Link></li>
+            </ul>
           </div>
         </div>
-      </div>
-
-      {/* Regional Practice Hubs & Specialized Care Links */}
-      <div className="border-t border-gray-900 bg-gray-950/80 py-6">
-        <div className="container-wide">
-          <p className="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-3">
-            Schwerpunkte & Standorte
-          </p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-gray-400">
-            <Link href={"/hausarzt-zuerich-altstetten" as string} className="hover:text-primary-400 transition-colors">
-              Hausarzt Zürich Altstetten
-            </Link>
-            <Link href={"/akuttermin-duebendorf" as string} className="hover:text-primary-400 transition-colors">
-              Akutsprechstunde Dübendorf
-            </Link>
-            <Link href={"/akuttermin-winterthur" as string} className="hover:text-primary-400 transition-colors">
-              Akutsprechstunde Winterthur
-            </Link>
-            <Link href={"/hausarzt-wald-zh" as string} className="hover:text-primary-400 transition-colors">
-              Hausarzt Wald ZH (Praxis Felsenau)
-            </Link>
-            <Link href={"/eisenzentrum-zuerich" as string} className="hover:text-primary-400 transition-colors">
-              Eisenzentrum Zürich & Dübendorf
-            </Link>
-            <Link href={"/ohrenreinigung-zuerich" as string} className="hover:text-primary-400 transition-colors">
-              Ohrenreinigung & Ohrenspülung (Ear Wax Removal)
-            </Link>
-            <Link href={"/urologie-duebendorf-zug" as string} className="hover:text-primary-400 transition-colors">
-              Urologie Altstetten & Winterthur
-            </Link>
-            <Link href={"/hausarzt-zuerich-seefeld" as string} className="hover:text-primary-400 transition-colors">
-              Hausarzt Zürich Seefeld
-            </Link>
-            <Link href={"/prp-haare-zuerich" as string} className="hover:text-primary-400 transition-colors">
-              PRP Haarbehandlung Zürich
-            </Link>
-            <Link href={"/gesichtsreinigung-zuerich" as string} className="hover:text-primary-400 transition-colors">
-              Professionelle Gesichtsreinigung Zürich
-            </Link>
-            <Link href={"/gesichtsverjuengung-anti-aging-zuerich" as string} className="hover:text-primary-400 transition-colors">
-              Gesichtsverjüngung &amp; Anti-Aging Zürich
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      <div className="border-t border-gray-800">
-        <div className="container-wide py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-300">
-          <p className="flex items-center gap-3 flex-wrap">
-            <a href="https://jerumed-nexus.ch" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" title="Praxis-IT & IT-Support Schweiz">Praxis-IT: Jerumed Nexus</a>
-            <span>·</span>
-            <a href="https://jerumed.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Jerumed Shop</a>
-          </p>
-          <div className="flex items-center gap-6">
-            <Link href="/privacy" className="py-2 hover:text-white transition-colors">{t("privacy")}</Link>
-            <Link href="/imprint" className="py-2 hover:text-white transition-colors">{t("imprint")}</Link>
-          </div>
+        <div className={s.topics}>
+          <h2>{t("topics")}</h2>
+          <ul>
+            {TOPICS.map((slug) => (
+              <li key={slug}><Link href={`/${slug}`}>{t(`links.${slug}`)}</Link></li>
+            ))}
+            <li><a href="https://jerumed-nexus.ch" {...external}>{t("itSupport")}</a></li>
+            <li><a href="https://jerumed.com" {...external}>{t("shop")}</a></li>
+          </ul>
         </div>
       </div>
     </footer>

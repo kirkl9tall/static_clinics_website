@@ -1,26 +1,18 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import {
-  MapPin,
-  Phone,
-  Clock,
-  ShieldCheck,
-  Droplets,
-  Activity,
-  CheckCircle2,
-  Calendar,
-  HelpCircle,
-  Sparkles,
-  Zap,
-  Heart,
-  Smile,
-} from "lucide-react";
+import { Cta, Faq, Hero, Items, Places, Section } from "@/components/page/parts";
 import { JsonLd, breadcrumbSchema, faqPageSchema } from "@/components/seo/JsonLd";
+import { CENTRAL_PHONE } from "@/data/network";
+import { practiceOf } from "@/data/practices";
+import { intlPhone } from "@/lib/phone";
 
 export const dynamic = "force-dynamic";
 
 const BASE_URL = "https://praxen-jerumed.ch";
 const SLUG = "eisenzentrum-zuerich";
+
+const altstetten = practiceOf("altstetten");
+const seefeld = practiceOf("seefeld");
+const duebendorf = practiceOf("duebendorf");
 
 export async function generateMetadata({
   params,
@@ -121,7 +113,7 @@ export default async function EisenzentrumZuerichPage({
         {
           question: "At which Jerumed locations in Zurich can I receive an iron infusion?",
           answer:
-            "Our specialized iron deficiency services are offered at three central hubs: Zurich Altstetten (Badenerstrasse 621), Zurich Seefeld (Seefeldstrasse 187), and Dübendorf (Leepüntstrasse 5).",
+            `Our specialized iron deficiency services are offered at three central hubs: Zurich Altstetten (${altstetten.address}), Zurich Seefeld (${seefeld.address}), and Dübendorf (${duebendorf.address}).`,
         },
       ]
     : [
@@ -148,7 +140,7 @@ export default async function EisenzentrumZuerichPage({
         {
           question: "An welchen Standorten in Zürich kann ich eine Eiseninfusion erhalten?",
           answer:
-            "Wir bieten das spezialisierte Eisenzentrum an drei Standorten an: in Zürich Altstetten (Badenerstrasse 621), in Zürich Seefeld (Seefeldstrasse 187) und in Dübendorf (Leepüntstrasse 5).",
+            `Wir bieten das spezialisierte Eisenzentrum an drei Standorten an: in Zürich Altstetten (${altstetten.address}), in Zürich Seefeld (${seefeld.address}) und in Dübendorf (${duebendorf.address}).`,
         },
       ];
 
@@ -165,7 +157,7 @@ export default async function EisenzentrumZuerichPage({
       "@type": "MedicalOrganization",
       "@id": `${BASE_URL}/#organization`,
       name: "Praxen Jerumed",
-      telephone: "+41 44 244 09 90",
+      telephone: intlPhone(CENTRAL_PHONE),
       url: BASE_URL,
     },
   };
@@ -182,311 +174,101 @@ export default async function EisenzentrumZuerichPage({
       <JsonLd data={breadcrumbSchema(locale, breadcrumbs)} />
       <JsonLd data={faqPageSchema(faqs)} />
 
-      <div className="min-h-screen bg-surface-dim dark:bg-surface-dark-dim">
-        {/* Hero Section */}
-        <section className="gradient-hero py-20 lg:py-28 border-b border-border-light dark:border-border-dark">
-          <div className="container-wide">
-            <div className="max-w-4xl">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-rose-50 dark:bg-rose-500/10 rounded-full mb-6">
-                <Droplets className="w-4 h-4 text-rose-600 dark:text-rose-400" />
-                <span className="text-sm font-semibold text-rose-700 dark:text-rose-300">
-                  Eisenzentrum Zürich (Altstetten & Seefeld) & Dübendorf
-                </span>
-              </div>
+      <Hero
+        eyebrow="Eisenzentrum Zürich (Altstetten & Seefeld) & Dübendorf"
+        title={isEn ? "Iron Infusion Clinic" : "Eisenzentrum Zürich:"}
+        accent={isEn ? "Zurich & Dübendorf" : "Eiseninfusionen & Ferritinlabor"}
+        lead={isEn
+          ? "Reclaim your vitality and focus. Chronic exhaustion, morning tiredness, and brain fog are frequently caused by depleted iron stores. At Praxen Jerumed, we provide same-day ferritin laboratory tests and comfortable intravenous Ferinject infusions under medical supervision. Consultations by appointment only."
+          : "Müde, erschöpft oder antriebslos? Eisenmangel gehört zu den häufigsten Ursachen chronischer Erschöpfung in der Schweiz – besonders bei Frauen, Sportlern und nach Infektionen. In unserem spezialisierten Eisenzentrum in Zürich und Dübendorf bestimmen wir Ihren Ferritinspiegel sofort im Praxislabor und füllen Ihre Eisenspeicher mit ärztlich überwachten Ferinject-Kurzinfusionen rasch auf. Sprechstunde nur mit Termin."}
+        badges={isEn
+          ? ["Recognised by health insurance (KVG)", "Same-Day Ferritin Blood Test", "Rapid 15-Min Ferinject Infusion"]
+          : ["Krankenkassen-anerkannt (KVG)", "Ferritin-Schnellanalyse vor Ort", "15 Min. Kurzinfusion im Ruheraum"]}
+        actions={[
+          { label: isEn ? "Book Iron Consultation" : "Eisensprechstunde online buchen", book: true },
+          { label: CENTRAL_PHONE, tel: CENTRAL_PHONE },
+        ]}
+        info="Standorte: Zürich Altstetten · Zürich Seefeld · Dübendorf"
+      />
 
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-text-primary dark:text-text-dark-primary mb-6 leading-tight">
-                {isEn ? (
-                  <>
-                    Iron Infusion Clinic <span className="gradient-text">Zurich & Dübendorf</span>
-                  </>
-                ) : (
-                  <>
-                    Eisenzentrum Zürich: <span className="gradient-text">Eiseninfusionen & Ferritinlabor</span>
-                  </>
-                )}
-              </h1>
+      <Section
+        tint
+        eyebrow={isEn ? "Symptoms & Laboratory Assessment" : "Symptome & Labordiagnostik"}
+        title={isEn ? "Do You Suffer From Iron Depletion?" : "Typische Anzeichen eines Eisenmangels"}
+        text={isEn
+          ? "Iron is essential for oxygen transport in the blood and mitochondrial energy production in every cell. When iron reserves fall below critical thresholds, patients frequently experience a cluster of debilitating symptoms."
+          : "Eisen ist der lebensnotwendige Baustein für das Hämoglobin und die Energieversorgung jeder einzelnen Körperzelle. Ein Mangel führt schleichend zu einem Leistungsabfall, der mit Eisentabletten oft nur quälend langsam behoben werden kann."}
+      >
+        <Items
+          cols={4}
+          items={[
+            { title: "Chronische Erschöpfung", text: "Ständige Müdigkeit trotz ausreichendem Schlaf, morgendliche Abgeschlagenheit und Antriebslosigkeit im Alltag." },
+            { title: "Konzentrationsstörungen", text: "Vergesslichkeit, Brain Fog (Gehirnnebel), mentale Trägheit und verminderte Leistungsfähigkeit bei der Arbeit." },
+            { title: "Körperliche Symptome", text: "Kopfschmerzen, Schwindel, Kurzatmigkeit bei Treppensteigen, Kälteempfindlichkeit und Frösteln." },
+            { title: "Haare, Haut & Nägel", text: "Diffuser Haarausfall, brüchige Fingernägel, eingerissene Mundwinkel (Rhagaden) und blasse Hautfarbe." },
+          ]}
+        />
+      </Section>
 
-              <p className="text-xl text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-8">
-                {isEn
-                  ? "Reclaim your vitality and focus. Chronic exhaustion, morning tiredness, and brain fog are frequently caused by depleted iron stores. At Praxen Jerumed, we provide same-day ferritin laboratory tests and comfortable intravenous Ferinject infusions under medical supervision. Consultations by appointment only."
-                  : "Müde, erschöpft oder antriebslos? Eisenmangel gehört zu den häufigsten Ursachen chronischer Erschöpfung in der Schweiz – besonders bei Frauen, Sportlern und nach Infektionen. In unserem spezialisierten Eisenzentrum in Zürich und Dübendorf bestimmen wir Ihren Ferritinspiegel sofort im Praxislabor und füllen Ihre Eisenspeicher mit ärztlich überwachten Ferinject-Kurzinfusionen rasch auf. Sprechstunde nur mit Termin."}
-              </p>
+      <Section
+        eyebrow={isEn ? "Clinical Advantages" : "Warum eine Eiseninfusion statt Tabletten?"}
+        title={isEn ? "Targeted Replenishment with Maximum Bioavailability" : "Effektiver Ausgleich ohne Magen-Darm-Belastung"}
+      >
+        <Items
+          cols={2}
+          items={[
+            {
+              title: "Eisentabletten (Oral): Häufige Probleme",
+              cons: true,
+              points: [
+                "Nur 5 bis 10% des Eisens wird über den Darm tatsächlich aufgenommen.",
+                "Häufige Nebenwirkungen: Übelkeit, Magenbrennen, Verstopfung oder Durchfall.",
+                "Oft sind monatelange Einnahmen nötig, um nennenswerte Effekte zu erzielen.",
+              ],
+            },
+            {
+              title: "Ferinject-Kurzinfusion (Intravenös): Der moderne Standard",
+              points: [
+                "100% Bioverfügbarkeit: Gelangt direkt ins Blut zu den Bildungsstätten der roten Blutkörperchen.",
+                "Keinerlei Magenbeschwerden: Umgeht den Verdauungstrakt vollständig.",
+                "Schnelle Erholung: Speicher werden in 1–2 Sitzungen komplett aufgefüllt.",
+              ],
+            },
+          ]}
+        />
+      </Section>
 
-              {/* Badges */}
-              <div className="flex flex-wrap gap-3 mb-8">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-sm font-medium border border-border-light dark:border-border-dark shadow-sm">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                  {isEn ? "Recognised by health insurance (KVG)" : "Krankenkassen-anerkannt (KVG)"}
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-sm font-medium border border-border-light dark:border-border-dark shadow-sm">
-                  <Activity className="w-4 h-4 text-primary-600" />
-                  {isEn ? "Same-Day Ferritin Blood Test" : "Ferritin-Schnellanalyse vor Ort"}
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-sm font-medium border border-border-light dark:border-border-dark shadow-sm">
-                  <Zap className="w-4 h-4 text-amber-600" />
-                  {isEn ? "Rapid 15-Min Ferinject Infusion" : "15 Min. Kurzinfusion im Ruheraum"}
-                </span>
-              </div>
+      <Section
+        tint
+        eyebrow={isEn ? "Locations & Access" : "Unsere Eisenzentren im Grossraum Zürich"}
+        title={isEn ? "Three Convenient Locations Across Zurich" : "Drei Standorte für Ihre Eisentherapie"}
+      >
+        <Places
+          items={[
+            { id: "altstetten", title: "Zürich Altstetten", note: "Tram 2 / Bus 31 / Bahnhof Altstetten" },
+            { id: "duebendorf", title: "Dübendorf", note: "Bahnhof Dübendorf & Stettbach · Glattal / Zürich Nordost" },
+            { id: "seefeld", title: "Zürich Seefeld", note: "Tram 11, 15 Haltestelle Wildbachstrasse" },
+          ]}
+        />
+      </Section>
 
-              {/* CTAs */}
-              <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href="tel:+41442440990"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-rose-600 text-white font-semibold hover:bg-rose-700 transition-all shadow-md hover:shadow-lg"
-                >
-                  <Phone className="w-5 h-5" />
-                  <span>044 244 09 90</span>
-                </a>
-                <a
-                  href="https://app.arzt-direkt.de/hausarztpraxis-zuerich/booking"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white dark:bg-surface-dark text-text-primary dark:text-text-dark-primary font-semibold border border-border-light dark:border-border-dark hover:border-rose-500 transition-all shadow-sm"
-                >
-                  <Calendar className="w-5 h-5 text-rose-600" />
-                  <span>{isEn ? "Book Iron Consultation" : "Eisensprechstunde online buchen"}</span>
-                </a>
-                <span className="text-sm text-text-muted">
-                  Standorte: Zürich Altstetten · Zürich Seefeld · Dübendorf
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
+      <Faq
+        eyebrow={isEn ? "FAQ" : "Häufige Fragen"}
+        title={isEn ? "Questions About Iron Infusions" : "Fragen zur Eiseninfusion & Kostenübernahme"}
+        items={faqs}
+      />
 
-        {/* Symptoms & Diagnosis */}
-        <section className="py-16 bg-white dark:bg-surface-dark">
-          <div className="container-wide">
-            <div className="text-center max-w-3xl mx-auto mb-14">
-              <span className="text-rose-600 dark:text-rose-400 font-semibold text-sm uppercase tracking-wider">
-                {isEn ? "Symptoms & Laboratory Assessment" : "Symptome & Labordiagnostik"}
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-text-primary dark:text-text-dark-primary mt-2">
-                {isEn ? "Do You Suffer From Iron Depletion?" : "Typische Anzeichen eines Eisenmangels"}
-              </h2>
-              <p className="text-text-secondary dark:text-text-dark-secondary mt-4 leading-relaxed">
-                {isEn
-                  ? "Iron is essential for oxygen transport in the blood and mitochondrial energy production in every cell. When iron reserves fall below critical thresholds, patients frequently experience a cluster of debilitating symptoms."
-                  : "Eisen ist der lebensnotwendige Baustein für das Hämoglobin und die Energieversorgung jeder einzelnen Körperzelle. Ein Mangel führt schleichend zu einem Leistungsabfall, der mit Eisentabletten oft nur quälend langsam behoben werden kann."}
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="p-6 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
-                <Zap className="w-8 h-8 text-amber-500 mb-4" />
-                <h3 className="font-bold text-lg text-text-primary dark:text-text-dark-primary mb-2">
-                  Chronische Erschöpfung
-                </h3>
-                <p className="text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed">
-                  Ständige Müdigkeit trotz ausreichendem Schlaf, morgendliche Abgeschlagenheit und Antriebslosigkeit im Alltag.
-                </p>
-              </div>
-
-              <div className="p-6 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
-                <Activity className="w-8 h-8 text-primary-500 mb-4" />
-                <h3 className="font-bold text-lg text-text-primary dark:text-text-dark-primary mb-2">
-                  Konzentrationsstörungen
-                </h3>
-                <p className="text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed">
-                  Vergesslichkeit, Brain Fog (Gehirnnebel), mentale Trägheit und verminderte Leistungsfähigkeit bei der Arbeit.
-                </p>
-              </div>
-
-              <div className="p-6 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
-                <Heart className="w-8 h-8 text-rose-500 mb-4" />
-                <h3 className="font-bold text-lg text-text-primary dark:text-text-dark-primary mb-2">
-                  Körperliche Symptome
-                </h3>
-                <p className="text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed">
-                  Kopfschmerzen, Schwindel, Kurzatmigkeit bei Treppensteigen, Kälteempfindlichkeit und Frösteln.
-                </p>
-              </div>
-
-              <div className="p-6 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
-                <Sparkles className="w-8 h-8 text-purple-500 mb-4" />
-                <h3 className="font-bold text-lg text-text-primary dark:text-text-dark-primary mb-2">
-                  Haare, Haut & Nägel
-                </h3>
-                <p className="text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed">
-                  Diffuser Haarausfall, brüchige Fingernägel, eingerissene Mundwinkel (Rhagaden) und blasse Hautfarbe.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Why Infusion over Tablets */}
-        <section className="py-16 bg-surface-dim dark:bg-surface-dark-dim border-t border-border-light dark:border-border-dark">
-          <div className="container-wide max-w-5xl">
-            <div className="bg-white dark:bg-surface-dark rounded-3xl p-8 md:p-12 shadow-card border border-border-light dark:border-border-dark">
-              <span className="text-rose-600 dark:text-rose-400 font-semibold text-sm uppercase tracking-wider">
-                {isEn ? "Clinical Advantages" : "Warum eine Eiseninfusion statt Tabletten?"}
-              </span>
-              <h2 className="text-2xl md:text-3xl font-bold text-text-primary dark:text-text-dark-primary mt-2 mb-6">
-                {isEn
-                  ? "Targeted Replenishment with Maximum Bioavailability"
-                  : "Effektiver Ausgleich ohne Magen-Darm-Belastung"}
-              </h2>
-
-              <div className="grid md:grid-cols-2 gap-8 text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed">
-                <div>
-                  <h3 className="text-lg font-bold text-text-primary dark:text-text-dark-primary mb-2">
-                    Eisentabletten (Oral): Häufige Probleme
-                  </h3>
-                  <ul className="space-y-2 text-text-secondary dark:text-text-dark-secondary">
-                    <li className="flex items-start gap-2">
-                      <span className="text-rose-500 font-bold shrink-0">✕</span>
-                      <span>Nur 5 bis 10% des Eisens wird über den Darm tatsächlich aufgenommen.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-rose-500 font-bold shrink-0">✕</span>
-                      <span>Häufige Nebenwirkungen: Übelkeit, Magenbrennen, Verstopfung oder Durchfall.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-rose-500 font-bold shrink-0">✕</span>
-                      <span>Oft sind monatelange Einnahmen nötig, um nennenswerte Effekte zu erzielen.</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="text-lg font-bold text-text-primary dark:text-text-dark-primary mb-2">
-                    Ferinject-Kurzinfusion (Intravenös): Der moderne Standard
-                  </h3>
-                  <ul className="space-y-2 text-text-secondary dark:text-text-dark-secondary">
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span><strong>100% Bioverfügbarkeit:</strong> Gelangt direkt ins Blut zu den Bildungsstätten der roten Blutkörperchen.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span><strong>Keinerlei Magenbeschwerden:</strong> Umgeht den Verdauungstrakt vollständig.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span><strong>Schnelle Erholung:</strong> Speicher werden in 1–2 Sitzungen komplett aufgefüllt.</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Practice Locations for Iron Therapy */}
-        <section className="py-16 bg-white dark:bg-surface-dark border-t border-border-light dark:border-border-dark">
-          <div className="container-wide max-w-5xl">
-            <div className="text-center mb-12">
-              <span className="text-rose-600 dark:text-rose-400 font-semibold text-sm uppercase tracking-wider">
-                {isEn ? "Locations & Access" : "Unsere Eisenzentren im Grossraum Zürich"}
-              </span>
-              <h2 className="text-3xl font-bold text-text-primary dark:text-text-dark-primary mt-2">
-                {isEn ? "Three Convenient Locations Across Zurich" : "Drei Standorte für Ihre Eisentherapie"}
-              </h2>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              {/* Hub 1 */}
-              <div className="p-6 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
-                <MapPin className="w-6 h-6 text-rose-600 mb-3" />
-                <h3 className="font-bold text-lg text-text-primary dark:text-text-dark-primary mb-1">Zürich Altstetten</h3>
-                <p className="text-xs text-text-secondary dark:text-text-dark-secondary mb-3">Badenerstrasse 621, 8048 Zürich</p>
-                <p className="text-xs text-text-muted mb-4">Tram 2 / Bus 31 / Bahnhof Altstetten</p>
-                <a href="tel:+41442440999" className="text-sm font-semibold text-rose-600 hover:underline">044 244 09 99</a>
-              </div>
-
-              {/* Hub 2 */}
-              <div className="p-6 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
-                <MapPin className="w-6 h-6 text-rose-600 mb-3" />
-                <h3 className="font-bold text-lg text-text-primary dark:text-text-dark-primary mb-1">Dübendorf</h3>
-                <p className="text-xs text-text-secondary dark:text-text-dark-secondary mb-3">Leepüntstrasse 5, 8600 Dübendorf</p>
-                <p className="text-xs text-text-muted mb-4">Bahnhof Dübendorf & Stettbach · Glattal / Zürich Nordost</p>
-                <a href="tel:+41448201020" className="text-sm font-semibold text-rose-600 hover:underline">044 820 10 20</a>
-              </div>
-
-              {/* Hub 3 */}
-              <div className="p-6 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light dark:border-border-dark">
-                <MapPin className="w-6 h-6 text-rose-600 mb-3" />
-                <h3 className="font-bold text-lg text-text-primary dark:text-text-dark-primary mb-1">Zürich Seefeld</h3>
-                <p className="text-xs text-text-secondary dark:text-text-dark-secondary mb-3">Seefeldstrasse 187, 8008 Zürich</p>
-                <p className="text-xs text-text-muted mb-4">Tram 11, 15 Haltestelle Wildbachstrasse</p>
-                <a href="tel:+41444222413" className="text-sm font-semibold text-rose-600 hover:underline">044 422 24 13</a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ Section */}
-        <section className="py-16 bg-surface-dim dark:bg-surface-dark-dim border-t border-border-light dark:border-border-dark">
-          <div className="container-wide max-w-4xl">
-            <div className="text-center mb-12">
-              <span className="text-rose-600 dark:text-rose-400 font-semibold text-sm uppercase tracking-wider">
-                {isEn ? "FAQ" : "Häufige Fragen"}
-              </span>
-              <h2 className="text-3xl font-bold text-text-primary dark:text-text-dark-primary mt-2">
-                {isEn ? "Questions About Iron Infusions" : "Fragen zur Eiseninfusion & Kostenübernahme"}
-              </h2>
-            </div>
-
-            <div className="space-y-4">
-              {faqs.map((faq, index) => (
-                <details
-                  key={index}
-                  className="group bg-white dark:bg-surface-dark rounded-2xl border border-border-light dark:border-border-dark p-6 [&_summary::-webkit-details-marker]:hidden transition-all"
-                >
-                  <summary className="flex items-center justify-between cursor-pointer list-none font-bold text-lg text-text-primary dark:text-text-dark-primary">
-                    <span className="flex items-center gap-3">
-                      <HelpCircle className="w-5 h-5 text-rose-600 shrink-0" />
-                      {faq.question}
-                    </span>
-                    <span className="transition group-open:rotate-180 text-rose-600 shrink-0 ml-4">
-                      ▼
-                    </span>
-                  </summary>
-                  <p className="mt-4 text-text-secondary dark:text-text-dark-secondary leading-relaxed pl-8 border-l-2 border-rose-500/30 text-base">
-                    {faq.answer}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Final CTA Bar */}
-        <section className="py-16 bg-gradient-to-r from-rose-600 to-rose-900 text-white">
-          <div className="container-wide text-center max-w-3xl">
-            <h2 className="text-3xl font-bold mb-4">
-              {isEn ? "Feel Energetic Again. Book Your Iron Test." : "Schluss mit Müdigkeit: Ferritinspiegel jetzt prüfen lassen."}
-            </h2>
-            <p className="text-rose-100 text-lg mb-8 leading-relaxed">
-              {isEn
-                ? "Book your blood test or infusion consultation online in just two minutes. We will gladly analyze your values."
-                : "Sichern Sie sich Ihren Beratungstermin bequem online oder rufen Sie uns direkt an. Unser Ärzteteam berät Sie kompetent und persönlich."}
-            </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <a
-                href="tel:+41442440990"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-white text-rose-900 rounded-2xl font-bold text-lg hover:bg-rose-50 transition-all shadow-xl"
-              >
-                <Phone className="w-5 h-5 text-rose-600" />
-                <span>044 244 09 90</span>
-              </a>
-              <a
-                href="https://app.arzt-direkt.de/hausarztpraxis-zuerich/booking"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-rose-800/80 hover:bg-rose-800 text-white rounded-2xl font-bold text-lg border border-white/20 transition-all"
-              >
-                <Calendar className="w-5 h-5" />
-                <span>{isEn ? "Book Appointment Online" : "Online Termin buchen"}</span>
-              </a>
-            </div>
-            <p className="text-xs text-rose-200 mt-6">
-              Fachlich geprüft durch die Praxenleitung Jerumed · Schweizer Heilmittelgesetz-konform (HMG)
-            </p>
-          </div>
-        </section>
-      </div>
+      <Cta
+        title={isEn ? "Feel Energetic Again. Book Your Iron Test." : "Schluss mit Müdigkeit: Ferritinspiegel jetzt prüfen lassen."}
+        text={isEn
+          ? "Book your blood test or infusion consultation online in just two minutes. We will gladly analyze your values."
+          : "Sichern Sie sich Ihren Beratungstermin bequem online oder rufen Sie uns direkt an. Unser Ärzteteam berät Sie kompetent und persönlich."}
+        actions={[
+          { label: isEn ? "Book Appointment Online" : "Online Termin buchen", book: true },
+          { label: CENTRAL_PHONE, tel: CENTRAL_PHONE },
+        ]}
+        note="Fachlich geprüft durch die Praxenleitung Jerumed · Schweizer Heilmittelgesetz-konform (HMG)"
+      />
     </>
   );
 }

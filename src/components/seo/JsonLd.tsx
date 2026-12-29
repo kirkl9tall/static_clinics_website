@@ -1,4 +1,5 @@
-import type { OpeningHours } from "@/types";
+import { telHref } from "@/lib/phone";
+import type { Clinic, OpeningHours } from "@/types";
 
 // Renders a <script type="application/ld+json"> tag for structured data.
 // Pass any valid schema.org object as `data`.
@@ -47,7 +48,7 @@ export const organizationSchema = {
     "@type": "ContactPoint",
     telephone: "+41-44-244-09-90",
     contactType: "customer service",
-    availableLanguage: ["German", "English", "Arabic", "Spanish", "French", "Romanian"],
+    availableLanguage: ["German", "English", "French", "Spanish", "Romanian", "Arabic", "Russian", "Greek"],
   },
   sameAs: [
     "https://praxen-jerumed.ch",
@@ -136,6 +137,31 @@ export function clinicSchema(
       "@id": `${BASE_URL}/#organization`,
       name: "Praxen Jerumed",
     },
+  };
+}
+
+/** Short MedicalClinic schema for the home page: contact data and hours, no claims. Same @id as clinicSchema. */
+export function practiceSchema(clinic: Clinic, locale: string = "de") {
+  const url = `${BASE_URL}/${locale}/clinics/${clinic.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "@id": `${url}#clinic`,
+    name: clinic.name,
+    url,
+    sameAs: clinic.website,
+    telephone: telHref(clinic.phone).replace("tel:", ""),
+    email: clinic.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: clinic.address,
+      postalCode: clinic.zip,
+      addressLocality: clinic.city,
+      addressRegion: "ZH",
+      addressCountry: "CH",
+    },
+    openingHoursSpecification: openingHoursSpecification(clinic.openingHours),
+    parentOrganization: { "@id": `${BASE_URL}/#organization` },
   };
 }
 

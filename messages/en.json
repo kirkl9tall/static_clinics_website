@@ -1,187 +1,184 @@
 {
   "nav": {
-    "home": "Home",
-    "about": "About Us",
-    "team": "Team",
+    "label": "Main menu",
+    "menu": "Menu",
+    "close": "Close",
+    "skip": "Skip to content",
+    "home": "home page",
+    "clinics": "Practices",
     "services": "Services",
-    "clinics": "Clinics",
-    "gallery": "Gallery",
-    "news": "News",
-    "faq": "FAQs",
+    "team": "Team",
+    "faq": "FAQ",
     "contact": "Contact",
-    "bookAppointment": "Book Appointment",
-    "allClinics": "All Clinics",
-    "allServices": "All Services",
-    "prpHair": "PRP Hair Treatment",
-    "facialCleansing": "Facial Cleansing",
-    "facialRejuvenation": "Facial Rejuvenation & Anti-Aging",
-    "ironCentre": "Iron Centre",
-    "earCleaning": "Ear Cleaning & Irrigation"
+    "book": "Book appointment",
+    "bookMedesthec": "Contact MedEsthec",
+    "call": "Call a practice",
+    "language": "Language",
+    "danger": "Danger to life",
+    "appointmentOnly": "Consultations by appointment only",
+    "quick": "Quick access"
   },
   "home": {
     "hero": {
-      "badge": "Your Family Doctor Network in Switzerland",
-      "title": "Praxen Jerumed – Family Practices & Iron Centre in",
-      "titleHighlight": "Zurich, Dübendorf, Winterthur & Wald ZH",
-      "subtitle": "Primary care, acute consultations by appointment, Iron Centre, cardiology, urology & aesthetics for the whole family. Consultations by appointment only.",
-      "ctaPrimary": "Book Appointment",
-      "ctaSecondary": "Explore Our Clinics"
+      "title": "Your family doctor in Zurich, Dübendorf, Winterthur and Wald ZH",
+      "text": "Five practices, one team. New patients from all Swiss health insurers are welcome.",
+      "book": "Book appointment online",
+      "practices": "Meet our practices"
     },
-    "about": {
-      "badge": "About Praxen Jerumed",
-      "title": "Excellence in Healthcare",
-      "titleHighlight": "meets Innovation",
-      "description": "Our company was formed from the merger of highly specialized clinics. We provide comprehensive medical care with state-of-the-art technology and a dedicated team of experienced physicians.",
-      "cta": "Learn More About Us",
-      "values": {
-        "trust": {
-          "title": "Trust",
-          "description": "Your health is our priority. We rely on trustful cooperation and transparent communication."
+    "week": {
+      "caption": "Opening days of the five practices",
+      "practice": "Practice",
+      "phone": "Phone",
+      "open": "open",
+      "arrangement": "by arrangement",
+      "closed": "closed",
+      "today": "today",
+      "and": "and",
+      "note": "Consultations by appointment only. Different hours apply on public holidays."
+    },
+    "status": {
+      "open": "Open now until {time}",
+      "later": "Today from {time}",
+      "arrangement": "Today by arrangement",
+      "closedNowTomorrow": "Closed now, open again tomorrow from {time}",
+      "closedNow": "Closed now, open again {day} from {time}",
+      "closedTodayTomorrow": "Closed today, open again tomorrow from {time}",
+      "closedToday": "Closed today, open again {day} from {time}",
+      "holiday": "Public holiday: please call",
+      "closedNowDate": "Closed now, open again on {date} from {time}",
+      "closedTodayDate": "Closed today, open again on {date} from {time}"
+    },
+    "places": {
+      "altstetten": "Altstetten",
+      "seefeld": "Seefeld",
+      "duebendorf": "Dübendorf",
+      "winterthur": "Winterthur",
+      "wald": "Wald ZH"
+    },
+    "placesLong": {
+      "altstetten": "Zurich Altstetten",
+      "seefeld": "Zurich Seefeld",
+      "duebendorf": "Dübendorf",
+      "winterthur": "Winterthur",
+      "wald": "Wald ZH (Felsenau)"
+    },
+    "practices": {
+      "title": "Our five family practices in the canton of Zurich",
+      "text": "Each practice has its own team and its own focus areas. Your doctors work together across all locations: if you need a cardiology or urology assessment, it is never far away.",
+      "imageAlt": "Reception of the Zurich Altstetten practice at Badenerstrasse 621",
+      "book": "Book in {place}",
+      "focus": "Focus areas",
+      "languages": "Languages",
+      "travel": "Getting here",
+      "more": "All about the {place} practice",
+      "items": {
+        "altstetten": {
+          "title": "Family doctor in Zurich Altstetten",
+          "p1": "Altstetten offers the widest range of our five practices. Alongside family medicine you will find cardiology with PD Dr. med. Mohammad Kassar and urology with Dr. med. Jamil Alsaaydeh.",
+          "p2": "Laboratory, resting and exercise ECG and lung function tests are available on site. After your consultation you receive prescribed medication directly from the practice pharmacy. Altstetten is the only Jerumed practice open every day from Monday to Friday.",
+          "focus": "Cardiology, urology, practice pharmacy, iron infusions, ear irrigation",
+          "travel": "Zurich district 9. Tram 2 and Zurich Altstetten station within walking distance."
         },
-        "competence": {
-          "title": "Competence",
-          "description": "Our physicians and specialists are highly qualified and always up to date with the latest medical research."
+        "seefeld": {
+          "title": "Family doctor in Zurich Seefeld",
+          "p1": "The practice in district 8 is your point of contact for Seefeld, Riesbach and Tiefenbrunnen. Dr. med. Amin Zahran, specialist in general internal medicine, and Dipl. Arzt Awad Abuawad care for you with acute complaints and chronic conditions.",
+          "p2": "The focus is on prevention, check-ups and the assessment of iron deficiency. Dr. med. (CY) Christos Sergios Bachtsetzis advises you on prevention and longevity medicine. MedEsthec, our practice for aesthetic medicine, is at the same address.",
+          "focus": "Check-ups, iron infusions, vaccinations, longevity medicine",
+          "travel": "Tram 11 or 15 to Wildbachstrasse. Tiefenbrunnen station (S6, S16) within walking distance."
         },
-        "access": {
-          "title": "Access",
-          "description": "We provide you with fast access to high-quality medical services in a pleasant and modern atmosphere."
+        "duebendorf": {
+          "title": "Family doctor in Dübendorf",
+          "p1": "No time to see a doctor during the week? Dübendorf is our only practice with regular consultation hours on Saturdays, from {open1} to {close1} and from {open2} to {close2}.",
+          "p2": "Dr. med. (RO) Saskia Rodriguez and Dipl. Arzt Awad Abuawad care for families, young people and seniors from Dübendorf, Stettbach and Wallisellen. The practice treats cuts, irrigates blocked ears and treats iron deficiency with infusions.",
+          "focus": "Saturday consultations, wound care, ear irrigation, iron infusions",
+          "travel": "About 5 minutes on foot from Dübendorf station (S9, S14). Parking at the practice."
         },
-        "care": {
-          "title": "Care",
-          "description": "Holistic care tailored to your personal needs and wellbeing."
+        "winterthur": {
+          "title": "Family doctor in Winterthur",
+          "p1": "The Eichgutpraxis is a few minutes on foot from Winterthur main station. Family medicine, cardiology and urology work under one roof here: Dipl. Arzt Awad Abuawad, PD Dr. med. Mohammad Kassar and Dr. med. Jamil Alsaaydeh.",
+          "p2": "High blood pressure, heart complaints, asthma or bladder problems can be assessed and followed up in one place, with laboratory, ECG and lung function tests on site. Urology has its own number: <tel>{urologyPhone}</tel>.",
+          "focus": "Cardiology, urology, lung function, traffic medicine",
+          "travel": "A few minutes on foot from Winterthur main station. Car parks nearby."
+        },
+        "wald": {
+          "title": "Family doctor in Wald ZH",
+          "p1": "Praxis Felsenau is the family practice for Wald, Laupen, Rüti and the Zurich Oberland. Dr. med. (RO) Saskia Rodriguez and Dipl. Arzt Awad Abuawad care for all generations here.",
+          "p2": "The practice is open four days a week from {open1} to {close1} without a lunch break. Laboratory, long-term ECG and lung function tests are on site, as is the practice pharmacy. If you need a medical examination for your driving licence, you can have it done here.",
+          "focus": "Practice pharmacy, long-term ECG, traffic medicine, ear irrigation",
+          "travel": "Wald ZH station (S26) within walking distance. Free parking in front of the building."
         }
       }
-    },
-    "network": {
-      "badge": "Our Network",
-      "title": "Our Locations in the Zurich Region:",
-      "titleHighlight": "General Medicine & Urology Near You",
-      "subtitle": "Discover our network of modern locations, ready to serve all your medical needs professionally and personally.",
-      "cta": "View All Clinics"
     },
     "services": {
-      "badge": "Our Services",
-      "title": "From Aesthetic Medicine to Longevity –",
-      "titleHighlight": "the Full Jerumed Spectrum in One Place",
-      "subtitle": "From primary care to specialized treatment – we offer you a wide range of medical services.",
-      "cta": "View All Services"
+      "title": "Which service is available at which practice?",
+      "text": "For acute symptoms we look for an appointment as soon as possible, if possible on the same day. X-ray: assessment and referral.",
+      "caption": "Services of the five practices",
+      "service": "Service",
+      "yes": "yes",
+      "no": "no",
+      "rows": {
+        "family": "Family medicine and prevention",
+        "lab": "Laboratory",
+        "ecg": "ECG",
+        "traffic": "Traffic medicine",
+        "iron": "Iron infusions",
+        "lung": "Lung function",
+        "ear": "Ear irrigation",
+        "pharmacy": "Practice pharmacy",
+        "cardiology": "Cardiology",
+        "urology": "Urology",
+        "longevity": "Longevity medicine"
+      },
+      "medesthec": "We offer aesthetic medicine in Zurich Seefeld at <link>MedEsthec</link>."
     },
     "team": {
-      "badge": "Our Team",
-      "title": "Our Medical Team:",
-      "titleHighlight": "Personally Here for You",
-      "subtitle": "Experienced physicians and specialists who are passionate about your health.",
-      "cta": "Meet Our Team"
+      "title": "Doctors who speak your language",
+      "allPractices": "at all 5 practices"
     },
-    "news": {
-      "badge": "News",
-      "title": "Latest Updates from",
-      "titleHighlight": "Our Practices",
-      "subtitle": "Stay informed with the latest health news and updates from Praxen Jerumed.",
-      "cta": "View All Posts"
+    "iron": {
+      "title": "Assessing and treating iron deficiency",
+      "text": "Tired, exhausted, unable to concentrate? Iron deficiency can be the reason. We measure your ferritin in our practice laboratory, look for the cause and discuss with you whether tablets are enough or an iron infusion makes sense.",
+      "button": "To the Iron Centre",
+      "imageAlt": "Iron infusion at the practice"
     },
     "faq": {
-      "badge": "FAQ",
-      "title": "Your Questions,",
-      "titleHighlight": "Our Answers",
-      "all": "All",
-      "categories": {
-        "appointments": "Appointments",
-        "insurance": "Insurance",
-        "locations": "Locations",
-        "services": "Services",
-        "emergency": "Emergency"
-      },
-      "items": {
-        "1": {
+      "title": "Frequently asked questions",
+      "items": [
+        {
           "question": "How do I book an appointment?",
-          "answer": "You can book an appointment through our website, by calling the respective practice directly, or using our online booking system. Consultations are by appointment only. For acute symptoms we look for an appointment as soon as possible, if possible on the same day."
+          "answer": "Online via arzt-direkt or by phone directly with your practice. Consultations are by appointment only."
         },
-        "2": {
-          "question": "What insurance do you accept?",
-          "answer": "We accept all major Swiss health insurance providers. Both basic (KVG) and supplementary insurance plans are welcome. Please bring your insurance card to your first visit."
+        {
+          "question": "I have suddenly fallen ill. What do I do?",
+          "answer": "Call us: we look for an appointment as soon as possible, if possible on the same day. Outside opening hours, AERZTEFON helps you on {aerztefon}. If life is in danger, call {emergency}."
         },
-        "3": {
-          "question": "What are the opening hours?",
-          "answer": "Opening hours vary by practice. You will find them on the page of the respective practice. Consultations by appointment only."
+        {
+          "question": "Which health insurers do you accept?",
+          "answer": "We treat patients of all Swiss health insurers. Family doctor services are billed through basic insurance; you pay your deductible and co-payment."
         },
-        "4": {
+        {
           "question": "Do I need a referral?",
-          "answer": "For general practice consultations, no referral is needed. For specialist services, a referral from your general practitioner may be required depending on your insurance model."
+          "answer": "Not for the family practice. For cardiology or urology you may need a referral, depending on your insurance model."
         },
-        "5": {
+        {
           "question": "What should I bring to my first appointment?",
-          "answer": "Please bring your health insurance card, a valid ID, any relevant medical records, a list of current medications, and any referral letters if applicable."
+          "answer": "Your health insurance card, a list of your medication, your vaccination record and, if available, earlier reports or laboratory results."
         },
-        "6": {
-          "question": "What do I do in an emergency?",
-          "answer": "For acute symptoms, please call us: we look for an appointment as soon as possible, if possible on the same day. Outside opening hours, call AERZTEFON on 0800 33 66 55 in the canton of Zurich. If life is in danger, call 144."
-        },
-        "7": {
-          "question": "Can I get my lab results online?",
-          "answer": "Lab results are typically discussed with your doctor during a follow-up consultation. We are implementing a patient portal for digital access to results."
-        },
-        "8": {
-          "question": "Are your clinics wheelchair accessible?",
-          "answer": "Yes, all our clinics are designed to be fully accessible, including wheelchair access, accessible parking, and adapted facilities."
-        },
-        "9": {
-          "question": "How can I cancel an appointment?",
-          "answer": "Please cancel at least 24 hours in advance by calling the clinic directly. Late cancellations or no-shows may incur a fee."
-        },
-        "11": {
-          "question": "What languages do your doctors speak?",
-          "answer": "Depending on the doctor, our multilingual team speaks German, English, French, Spanish, Romanian, Arabic, Russian and Greek."
-        },
-        "12": {
-          "question": "Do you treat children?",
-          "answer": "Yes, our general practices provide pediatric care for children of all ages. For specialized pediatric care, we can provide appropriate referrals."
+        {
+          "question": "Which languages do your doctors speak?",
+          "answer": "Depending on the doctor: German, English, French, Spanish, Romanian, Arabic, Russian and Greek."
         }
-      }
+      ]
+    },
+    "insurance": {
+      "title": "Family doctor model",
+      "text": "With a Jerumed practice as your first point of contact you usually pay a lower premium. Aumi, an external service, compares the health insurers.",
+      "link": "Compare premiums at aumi"
     },
     "contact": {
-      "badge": "Contact",
-      "title": "Get in",
-      "titleHighlight": "Touch",
-      "subtitle": "We are here for you. Contact us by phone, email, or visit us at one of our clinics.",
-      "callUs": "Call Us",
-      "emailUs": "Email Us",
-      "visitUs": "Visit Us",
-      "locations": "5 Locations",
-      "bookCta": "Book an Appointment",
-      "contactCta": "Contact Us"
-    },
-    "partner": {
-      "title": "Pay less for health insurance —",
-      "titleHighlight": "with your family doctor",
-      "description": "With the family doctor model, your Jerumed practice is your first point of contact – and in return you pay a lower premium. aumi compares Swiss health insurers and helps you find the cover that fits.",
-      "benefits": {
-        "familyDoctor": {
-          "title": "Family doctor model",
-          "text": "Choose a Jerumed practice as your first point of contact and save on your premium."
-        },
-        "compare": {
-          "title": "Compare in minutes",
-          "text": "Premiums, benefits and supplementary insurance from all major Swiss insurers side by side."
-        },
-        "switch": {
-          "title": "Switch digitally",
-          "text": "Quote, application and cancellation handled online by licensed advisors."
-        }
-      },
-      "cta": "Compare premiums with aumi",
-      "disclaimer": "External service by aumi.ch. Praxen Jerumed does not provide insurance advice.",
-      "visual": {
-        "label": "Basic insurance – monthly premium",
-        "standard": "Standard model",
-        "familyDoctor": "Family doctor model",
-        "note": "Same basic benefits, lower premium"
-      },
-      "teaser": {
-        "label": "Pay less for health insurance",
-        "hint": "With the family doctor model",
-        "close": "Hide"
-      }
+      "title": "We are here for you",
+      "phone": "General information",
+      "email": "Email, not for emergencies"
     }
   },
   "about": {
@@ -628,23 +625,33 @@
     "medesthecLink": "Contact MedEsthec"
   },
   "footer": {
-    "description": "Praxen Jerumed – Your network for comprehensive healthcare in Switzerland.",
-    "links": {
-      "title": "Quick Links"
-    },
-    "clinics": {
-      "title": "Our Clinics"
-    },
-    "contact": {
-      "title": "Contact"
-    },
-    "copyright": "All rights reserved.",
-    "privacy": "Privacy Policy",
+    "description": "Family practices in Zurich, Dübendorf, Winterthur and Wald ZH.",
+    "practices": "Practices",
+    "more": "More",
+    "legal": "Legal",
+    "about": "About us",
+    "services": "Services",
+    "team": "Team",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "aumi": "Compare premiums (aumi)",
     "imprint": "Imprint",
-    "hours": {
-      "title": "Opening hours vary by practice",
-      "note": "Consultations by appointment only",
-      "link": "View our practices"
+    "privacy": "Privacy policy",
+    "topics": "Focus areas and locations",
+    "itSupport": "Practice IT: Jerumed Nexus",
+    "shop": "Jerumed Shop",
+    "links": {
+      "hausarzt-zuerich-altstetten": "Family doctor Zurich Altstetten",
+      "hausarzt-zuerich-seefeld": "Family doctor Zurich Seefeld",
+      "akuttermin-duebendorf": "Acute consultations Dübendorf",
+      "akuttermin-winterthur": "Acute consultations Winterthur",
+      "hausarzt-wald-zh": "Family doctor Wald ZH (Praxis Felsenau)",
+      "eisenzentrum-zuerich": "Iron Centre Zurich & Dübendorf",
+      "ohrenreinigung-zuerich": "Ear cleaning & ear wax removal",
+      "urologie-duebendorf-zug": "Urology Altstetten & Winterthur",
+      "prp-haare-zuerich": "PRP hair treatment Zurich",
+      "gesichtsreinigung-zuerich": "Professional facial cleansing Zurich",
+      "gesichtsverjuengung-anti-aging-zuerich": "Facial rejuvenation & anti-aging Zurich"
     }
   },
   "doctors": {
@@ -708,8 +715,23 @@
       "Saturday": "Saturday",
       "Sunday": "Sunday"
     },
+    "daysShort": {
+      "Monday": "Mon",
+      "Tuesday": "Tue",
+      "Wednesday": "Wed",
+      "Thursday": "Thu",
+      "Friday": "Fri",
+      "Saturday": "Sat",
+      "Sunday": "Sun"
+    },
     "profilePhoto": "Profile photo – {name}",
     "visitWebsiteOf": "Visit {name} website",
     "brandAlt": "Praxen Jerumed – your healthcare network in Switzerland"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist or no longer exists. Call us if you cannot find something.",
+    "home": "Home page",
+    "practices": "Our practices"
   }
 }

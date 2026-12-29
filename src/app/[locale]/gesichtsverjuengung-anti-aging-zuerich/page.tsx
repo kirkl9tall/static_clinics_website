@@ -1,27 +1,18 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import {
-  MapPin,
-  Phone,
-  Clock,
-  ShieldCheck,
-  Sparkles,
-  CheckCircle2,
-  Calendar,
-  HelpCircle,
-  Zap,
-  ChevronRight,
-  Info,
-  Layers,
-  HeartHandshake,
-  AlertCircle,
-} from "lucide-react";
+import { Cta, Faq, Hero, Items, Places, Section } from "@/components/page/parts";
 import { JsonLd, breadcrumbSchema, faqPageSchema } from "@/components/seo/JsonLd";
+import { CENTRAL_PHONE } from "@/data/network";
+import { practiceOf } from "@/data/practices";
+import { intlPhone } from "@/lib/phone";
 
 export const dynamic = "force-dynamic";
 
 const BASE_URL = "https://praxen-jerumed.ch";
 const SLUG = "gesichtsverjuengung-anti-aging-zuerich";
+
+const altstetten = practiceOf("altstetten");
+const seefeld = practiceOf("seefeld");
+const duebendorf = practiceOf("duebendorf");
 
 export async function generateMetadata({
   params,
@@ -113,12 +104,12 @@ export default async function GesichtsverjuengungPage({
         {
           question: "At which Jerumed clinic locations are anti-aging treatments offered?",
           answer:
-            "Treatments and consultations are provided across our modern medical practices in Zurich Altstetten (Badenerstrasse 621), Zurich Seefeld (Seefeldstrasse 187), and Dübendorf (Leepüntstrasse 5).",
+            `Treatments and consultations are provided across our modern medical practices in Zurich Altstetten (${altstetten.address}), Zurich Seefeld (${seefeld.address}), and Dübendorf (${duebendorf.address}).`,
         },
         {
           question: "How can I book a personal medical consultation?",
           answer:
-            "You can book an appointment online anytime via our central digital booking tool or call our medical reception at 044 244 09 90.",
+            `You can book an appointment online anytime via our central digital booking tool or call our medical reception at ${CENTRAL_PHONE}.`,
         },
       ]
     : [
@@ -140,12 +131,12 @@ export default async function GesichtsverjuengungPage({
         {
           question: "An welchen Standorten wird die Gesichtsverjüngung angeboten?",
           answer:
-            "Unsere ästhetisch-medizinischen Behandlungen stehen Ihnen an den Standorten Zürich Altstetten (Badenerstrasse 621), Zürich Seefeld (Seefeldstrasse 187) sowie Dübendorf (Leepüntstrasse 5) zur Verfügung.",
+            `Unsere ästhetisch-medizinischen Behandlungen stehen Ihnen an den Standorten Zürich Altstetten (${altstetten.address}), Zürich Seefeld (${seefeld.address}) sowie Dübendorf (${duebendorf.address}) zur Verfügung.`,
         },
         {
           question: "Wie vereinbare ich einen Termin für eine Beratung?",
           answer:
-            "Einen Termin für eine fundierte ärztliche Beratung können Sie jederzeit online über unser Buchungssystem oder telefonisch unter 044 244 09 90 vereinbaren.",
+            `Einen Termin für eine fundierte ärztliche Beratung können Sie jederzeit online über unser Buchungssystem oder telefonisch unter ${CENTRAL_PHONE} vereinbaren.`,
         },
       ];
 
@@ -253,27 +244,21 @@ export default async function GesichtsverjuengungPage({
 
   const locations = [
     {
-      name: "Hausarztpraxis Altstetten",
-      addr: "Badenerstrasse 621, 8048 Zürich",
-      tel: "044 244 09 99",
-      desc: isEn ? "Central location at Lindenplatz" : "Zentral am Lindenplatz in Zürich Altstetten",
-      url: "/clinics/hausarztpraxis-altstetten",
+      id: "altstetten",
+      title: "Hausarztpraxis Altstetten",
+      note: isEn ? "Central location at Lindenplatz" : "Zentral am Lindenplatz in Zürich Altstetten",
     },
     {
-      name: "Hausarztpraxis Seefeld / MedEsthec",
-      addr: "Seefeldstrasse 187, 8008 Zürich",
-      tel: "044 422 24 13",
-      desc: isEn ? "Zurich Seefeld (Kreis 8) near Tiefenbrunnen" : "Zürich Seefeld (Kreis 8), nahe Tiefenbrunnen",
-      url: "/clinics/hausarztpraxis-seefeld",
+      id: "seefeld",
+      title: "Hausarztpraxis Seefeld / MedEsthec",
+      note: isEn ? "Zurich Seefeld (Kreis 8) near Tiefenbrunnen" : "Zürich Seefeld (Kreis 8), nahe Tiefenbrunnen",
     },
     {
-      name: "Hausarztpraxis Dübendorf",
-      addr: "Leepüntstrasse 5, 8600 Dübendorf",
-      tel: "044 820 10 20",
-      desc: isEn ? "Modern practice facility in Dübendorf" : "Moderne Praxis im Zentrum von Dübendorf",
-      url: "/clinics/hausarztpraxis-duebendorf",
+      id: "duebendorf",
+      title: "Hausarztpraxis Dübendorf",
+      note: isEn ? "Modern practice facility in Dübendorf" : "Moderne Praxis im Zentrum von Dübendorf",
     },
-  ];
+  ] as const;
 
   const serviceJsonLd = {
     "@context": "https://schema.org",
@@ -295,7 +280,7 @@ export default async function GesichtsverjuengungPage({
       "@type": "MedicalOrganization",
       "@id": `${BASE_URL}/#organization`,
       name: "Praxen Jerumed – Jerumed Ästhetik",
-      telephone: "+41 44 244 09 90",
+      telephone: intlPhone(CENTRAL_PHONE),
       url: BASE_URL,
     },
   };
@@ -312,333 +297,109 @@ export default async function GesichtsverjuengungPage({
       <JsonLd data={breadcrumbSchema(locale, breadcrumbs)} />
       <JsonLd data={faqPageSchema(faqs)} />
 
-      <div className="min-h-screen bg-surface-dim dark:bg-surface-dark-dim">
-        {/* Hero Section */}
-        <section className="gradient-hero py-20 lg:py-28 border-b border-border-light dark:border-border-dark">
-          <div className="container-wide">
-            <div className="max-w-4xl">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary-50 dark:bg-primary-500/10 rounded-full mb-6 border border-primary-200/50 dark:border-primary-500/20">
-                <Sparkles className="w-4 h-4 text-primary-600 dark:text-primary-400" />
-                <span className="text-sm font-semibold text-primary-700 dark:text-primary-300">
-                  {isEn
-                    ? "Jerumed Aesthetics · Medical Anti-Aging & Skin Rejuvenation"
-                    : "Jerumed Ästhetik · Ärztliche Gesichtsverjüngung Zürich"}
-                </span>
-              </div>
+      <Hero
+        eyebrow={isEn ? "Jerumed Aesthetics · Medical Anti-Aging & Skin Rejuvenation" : "Jerumed Ästhetik · Ärztliche Gesichtsverjüngung Zürich"}
+        title={isEn ? "Facial Rejuvenation and Anti-Aging Zurich:" : "Gesichtsverjüngung und Anti-Aging Zürich:"}
+        accent={isEn ? "Medical Solutions for Youthful Skin" : "Moderne Verfahren für frische Ausstrahlung"}
+        lead={isEn
+          ? "Discover evidence-based medical treatments for facial rejuvenation, treatment of fine lines, and skin quality improvement. Provided under experienced medical supervision across our clinics in Zurich Altstetten, Seefeld, and Dübendorf."
+          : "Entdecken Sie evidenzbasierte, ärztlich geleitete Methoden für Gesichtsverjüngung Zürich, gezielte Anti-Aging Behandlung Zürich und die nachhaltige Behandlung feiner Falten. An unseren vernetzten Standorten in Altstetten, Seefeld und Dübendorf."}
+        badges={["Gesichtsverjüngung Zürich", "Anti-Aging Behandlung Zürich", "Hautverjüngung Gesicht", "Behandlung feiner Falten", "Ästhetische Gesichtsbehandlung Zürich"]}
+        actions={[
+          { label: isEn ? "Book Medical Consultation Online" : "Ärztliche Beratung online vereinbaren", book: true },
+          { label: CENTRAL_PHONE, tel: CENTRAL_PHONE },
+        ]}
+        notice={
+          <>
+            <strong>{isEn ? "Medical Information & Transparent Consultation:" : "Ärztlicher Hinweis zu Behandlungsergebnissen:"}</strong>{" "}
+            {isEn
+              ? "Biological tissue response, treatment longevity, and visual improvements vary individually based on personal skin condition, age, genetics, and lifestyle. In strict accordance with Swiss medical regulations, no guaranteed rejuvenation or success promises can be made. A comprehensive in-person medical evaluation is conducted prior to every treatment to establish realistic expectations."
+              : "Die Wirkung, Haltbarkeit und das optische Ergebnis ästhetisch-medizinischer Behandlungen sind individuell und hängen von persönlichen Faktoren wie Hautbeschaffenheit, Alter, Lebensstil und genetischer Veranlagung ab. Es dürfen und können keine garantierten Verjüngungs- oder Behandlungserfolge versprochen werden. Vor jeder Behandlung erfolgt eine ausführliche ärztliche Beratung zur Festlegung realistischer Therapieziele."}
+          </>
+        }
+      />
 
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-text-primary dark:text-text-dark-primary mb-6 leading-tight">
-                {isEn ? (
-                  <>
-                    Facial Rejuvenation and Anti-Aging Zurich:{" "}
-                    <span className="gradient-text">Medical Solutions for Youthful Skin</span>
-                  </>
-                ) : (
-                  <>
-                    Gesichtsverjüngung und Anti-Aging Zürich:{" "}
-                    <span className="gradient-text">Moderne Verfahren für frische Ausstrahlung</span>
-                  </>
-                )}
-              </h1>
+      <Section
+        tint
+        title={isEn ? "Actually Offered Rejuvenation Procedures" : "Tatsächlich angebotene Verfahren der Gesichtsverjüngung"}
+        text={isEn
+          ? "Each treatment method targets specific layers of the skin and facial anatomy. Our physicians develop a tailored concept combining these modalities to match your personal aesthetic desires."
+          : "Jedes Verfahren setzt an einer spezifischen anatomischen Schicht an – von der oberflächlichen Zellschicht über die Dermis bis hin zum subdermalen Stützgewebe. Bei Jerumed Ästhetik werden die folgenden Methoden einzeln oder in sinnvollen Kombinationen eingesetzt:"}
+      >
+        <Items
+          cols={2}
+          items={procedures.map((proc, idx) => ({
+            eyebrow: isEn ? `Procedure 0${idx + 1}` : `Verfahren 0${idx + 1}`,
+            title: proc.title,
+            sub: proc.sub,
+            text: proc.desc,
+            note: `${isEn ? "Target Areas: " : "Typische Areale: "}${proc.areas}`,
+          }))}
+        />
+      </Section>
 
-              <p className="text-xl text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-6">
-                {isEn
-                  ? "Discover evidence-based medical treatments for facial rejuvenation, treatment of fine lines, and skin quality improvement. Provided under experienced medical supervision across our clinics in Zurich Altstetten, Seefeld, and Dübendorf."
-                  : "Entdecken Sie evidenzbasierte, ärztlich geleitete Methoden für Gesichtsverjüngung Zürich, gezielte Anti-Aging Behandlung Zürich und die nachhaltige Behandlung feiner Falten. An unseren vernetzten Standorten in Altstetten, Seefeld und Dübendorf."}
-              </p>
+      <Section
+        level={3}
+        eyebrow={isEn ? "Medical Philosophy" : "Behandlungsphilosophie"}
+        title={isEn ? "Subtle, Natural Harmony Without Artificial Changes" : "Natürliche Ästhetik statt künstlicher Veränderung"}
+        text={isEn
+          ? "Our medical standard prioritizes retaining your authentic facial expression. Aging is a multi-layered biological process involving skin thinning, loss of elasticity, and volume shift. A responsible treatment strategy aims for freshness and balance, avoiding unnatural over-correction."
+          : "Das Ziel von Jerumed Ästhetik ist die Bewahrung Ihrer unverwechselbaren Mimik und Identität. Hautalterung ist ein mehrdimensionaler Prozess: Die Kollagensynthese verlangsamt sich, die elastischen Fasern ermüden und subkutanes Fettgewebe verlagert sich. Durch schonende, fein abgestimmte Verfahren unterstützen wir die natürliche Geweberegeneration – ohne Überkorrekturen."}
+      >
+        <Items
+          level={4}
+          items={[
+            {
+              title: isEn ? "Individual Assessment" : "Individuelle Beurteilung",
+              text: isEn
+                ? "Every face is unique. We analyze your skin elasticity, bone structure, and facial dynamics before recommending any therapy."
+                : "Jede Haut und jedes Gesicht sind einzigartig. Wir analysieren Elastizität, Gewebestruktur und Hautqualität vor jeder Empfehlung.",
+            },
+            {
+              title: isEn ? "Multi-Layered Concept" : "Mehrschichtiges Konzept",
+              text: isEn
+                ? "Addressing superficial texture with skinboosters or lasers, and deeper volume with biostimulators or hyaluronic acid."
+                : "Gezielte Behandlung oberflächlicher Knitterfalten mit Skinboostern/PRP und tieferer Volumenverluste mit Fillern oder Biostimulatoren.",
+            },
+            {
+              title: isEn ? "Safety & Transparency" : "Sicherheit & Transparenz",
+              text: isEn
+                ? "Strict clinical hygiene, CE-certified premium medical products, and clear explanations of realistic biological outcomes."
+                : "Strengste klinische Hygienestandards, ausschliesslich CE-zertifizierte Originalprodukte und offene Aufklärung ohne leere Versprechungen.",
+            },
+          ]}
+        />
+      </Section>
 
-              {/* Mandatory Medical Compliance Disclaimer: No Guarantees */}
-              <div className="p-6 rounded-2xl bg-amber-500/10 border-l-4 border-l-amber-500 border border-amber-500/20 mb-8 backdrop-blur-sm">
-                <div className="flex items-start gap-3">
-                  <AlertCircle className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
-                  <div className="text-sm text-text-primary dark:text-text-dark-primary leading-relaxed">
-                    <strong>
-                      {isEn ? "Medical Information & Transparent Consultation:" : "Ärztlicher Hinweis zu Behandlungsergebnissen:"}
-                    </strong>{" "}
-                    {isEn
-                      ? "Biological tissue response, treatment longevity, and visual improvements vary individually based on personal skin condition, age, genetics, and lifestyle. In strict accordance with Swiss medical regulations, no guaranteed rejuvenation or success promises can be made. A comprehensive in-person medical evaluation is conducted prior to every treatment to establish realistic expectations."
-                      : "Die Wirkung, Haltbarkeit und das optische Ergebnis ästhetisch-medizinischer Behandlungen sind individuell und hängen von persönlichen Faktoren wie Hautbeschaffenheit, Alter, Lebensstil und genetischer Veranlagung ab. Es dürfen und können keine garantierten Verjüngungs- oder Behandlungserfolge versprochen werden. Vor jeder Behandlung erfolgt eine ausführliche ärztliche Beratung zur Festlegung realistischer Therapieziele."}
-                  </div>
-                </div>
-              </div>
+      <Section
+        tint
+        level={3}
+        title={isEn ? "Consultation Locations: Zurich Altstetten, Seefeld & Dübendorf" : "Standorte für Ihre Gesichtsverjüngung & Anti-Aging Beratung"}
+        text={isEn
+          ? "Our aesthetic medicine physicians welcome you across 3 accessible clinic locations:"
+          : "Besuchen Sie uns an einem unserer modernen Standorte im Grossraum Zürich:"}
+      >
+        <Places level={4} items={[...locations]} more={isEn ? "Clinic Details" : "Standort"} />
+      </Section>
 
-              {/* Keyword Badges */}
-              <div className="flex flex-wrap gap-2.5 mb-8">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-xs font-medium border border-border-light dark:border-border-dark shadow-sm">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-primary-600" />
-                  Gesichtsverjüngung Zürich
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-xs font-medium border border-border-light dark:border-border-dark shadow-sm">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-primary-600" />
-                  Anti-Aging Behandlung Zürich
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-xs font-medium border border-border-light dark:border-border-dark shadow-sm">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-primary-600" />
-                  Hautverjüngung Gesicht
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-xs font-medium border border-border-light dark:border-border-dark shadow-sm">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-primary-600" />
-                  Behandlung feiner Falten
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-surface-dark rounded-xl text-xs font-medium border border-border-light dark:border-border-dark shadow-sm">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-primary-600" />
-                  Ästhetische Gesichtsbehandlung Zürich
-                </span>
-              </div>
+      <Faq
+        level={3}
+        title={isEn ? "Frequently Asked Questions" : "Häufige Fragen zu Anti-Aging & Gesichtsverjüngung"}
+        text={isEn ? "Transparent answers regarding procedures, longevity, and realistic expectations." : "Wichtige Fragen zu Verfahren, Haltbarkeit und realistischen Ergebnissen."}
+        items={faqs}
+      />
 
-              {/* CTAs */}
-              <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
-                <a
-                  href="https://app.arzt-direkt.de/hausarztpraxis-zuerich/booking"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-8 py-4 gradient-primary text-white font-semibold rounded-2xl shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 hover:-translate-y-0.5 transition-all text-center flex items-center justify-center gap-2"
-                >
-                  <Calendar className="w-5 h-5" />
-                  {isEn ? "Book Medical Consultation Online" : "Ärztliche Beratung online vereinbaren"}
-                </a>
-                <a
-                  href="tel:+41442440990"
-                  className="px-8 py-4 bg-white dark:bg-surface-dark text-text-primary dark:text-text-dark-primary font-semibold rounded-2xl border border-border-light dark:border-border-dark hover:bg-surface-dim dark:hover:bg-surface-dark-dim transition-all text-center flex items-center justify-center gap-2"
-                >
-                  <Phone className="w-5 h-5 text-primary-600" />
-                  044 244 09 90
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Individual Treatment Methods Explained */}
-        <section className="py-16 lg:py-24">
-          <div className="container-wide">
-            <div className="max-w-3xl mb-12">
-              <h2 className="text-3xl font-bold text-text-primary dark:text-text-dark-primary mb-4">
-                {isEn
-                  ? "Actually Offered Rejuvenation Procedures"
-                  : "Tatsächlich angebotene Verfahren der Gesichtsverjüngung"}
-              </h2>
-              <p className="text-lg text-text-secondary dark:text-text-dark-secondary leading-relaxed">
-                {isEn
-                  ? "Each treatment method targets specific layers of the skin and facial anatomy. Our physicians develop a tailored concept combining these modalities to match your personal aesthetic desires."
-                  : "Jedes Verfahren setzt an einer spezifischen anatomischen Schicht an – von der oberflächlichen Zellschicht über die Dermis bis hin zum subdermalen Stützgewebe. Bei Jerumed Ästhetik werden die folgenden Methoden einzeln oder in sinnvollen Kombinationen eingesetzt:"}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-              {procedures.map((proc, idx) => (
-                <div
-                  key={idx}
-                  className="p-8 rounded-3xl bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="inline-block px-3 py-1 bg-primary-100 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 text-xs font-semibold rounded-full mb-3">
-                      {isEn ? `Procedure 0${idx + 1}` : `Verfahren 0${idx + 1}`}
-                    </div>
-                    <h3 className="text-xl font-bold text-text-primary dark:text-text-dark-primary mb-1">
-                      {proc.title}
-                    </h3>
-                    <p className="text-sm font-semibold text-primary-600 dark:text-primary-400 mb-3">
-                      {proc.sub}
-                    </p>
-                    <p className="text-sm text-text-secondary dark:text-text-dark-secondary leading-relaxed mb-4">
-                      {proc.desc}
-                    </p>
-                  </div>
-                  <div className="pt-4 border-t border-border-light/60 dark:border-border-dark/60 text-xs text-text-muted">
-                    <span className="font-semibold text-text-primary dark:text-text-dark-primary">
-                      {isEn ? "Target Areas: " : "Typische Areale: "}
-                    </span>
-                    {proc.areas}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Principles of Natural Rejuvenation & Individual Assessment */}
-            <div className="p-8 lg:p-12 rounded-3xl bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark shadow-sm mb-16">
-              <div className="max-w-3xl mb-8">
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold rounded-full mb-3">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  {isEn ? "Medical Philosophy" : "Behandlungsphilosophie"}
-                </div>
-                <h3 className="text-2xl md:text-3xl font-bold text-text-primary dark:text-text-dark-primary mb-3">
-                  {isEn
-                    ? "Subtle, Natural Harmony Without Artificial Changes"
-                    : "Natürliche Ästhetik statt künstlicher Veränderung"}
-                </h3>
-                <p className="text-text-secondary dark:text-text-dark-secondary leading-relaxed">
-                  {isEn
-                    ? "Our medical standard prioritizes retaining your authentic facial expression. Aging is a multi-layered biological process involving skin thinning, loss of elasticity, and volume shift. A responsible treatment strategy aims for freshness and balance, avoiding unnatural over-correction."
-                    : "Das Ziel von Jerumed Ästhetik ist die Bewahrung Ihrer unverwechselbaren Mimik und Identität. Hautalterung ist ein mehrdimensionaler Prozess: Die Kollagensynthese verlangsamt sich, die elastischen Fasern ermüden und subkutanes Fettgewebe verlagert sich. Durch schonende, fein abgestimmte Verfahren unterstützen wir die natürliche Geweberegeneration – ohne Überkorrekturen."}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="p-6 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light/60 dark:border-border-dark/60">
-                  <HeartHandshake className="w-8 h-8 text-primary-600 mb-3" />
-                  <h4 className="font-bold text-text-primary dark:text-text-dark-primary mb-2">
-                    {isEn ? "Individual Assessment" : "Individuelle Beurteilung"}
-                  </h4>
-                  <p className="text-xs text-text-secondary dark:text-text-dark-secondary leading-relaxed">
-                    {isEn
-                      ? "Every face is unique. We analyze your skin elasticity, bone structure, and facial dynamics before recommending any therapy."
-                      : "Jede Haut und jedes Gesicht sind einzigartig. Wir analysieren Elastizität, Gewebestruktur und Hautqualität vor jeder Empfehlung."}
-                  </p>
-                </div>
-
-                <div className="p-6 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light/60 dark:border-border-dark/60">
-                  <Layers className="w-8 h-8 text-emerald-600 mb-3" />
-                  <h4 className="font-bold text-text-primary dark:text-text-dark-primary mb-2">
-                    {isEn ? "Multi-Layered Concept" : "Mehrschichtiges Konzept"}
-                  </h4>
-                  <p className="text-xs text-text-secondary dark:text-text-dark-secondary leading-relaxed">
-                    {isEn
-                      ? "Addressing superficial texture with skinboosters or lasers, and deeper volume with biostimulators or hyaluronic acid."
-                      : "Gezielte Behandlung oberflächlicher Knitterfalten mit Skinboostern/PRP und tieferer Volumenverluste mit Fillern oder Biostimulatoren."}
-                  </p>
-                </div>
-
-                <div className="p-6 rounded-2xl bg-surface-dim dark:bg-surface-dark-dim border border-border-light/60 dark:border-border-dark/60">
-                  <ShieldCheck className="w-8 h-8 text-amber-600 mb-3" />
-                  <h4 className="font-bold text-text-primary dark:text-text-dark-primary mb-2">
-                    {isEn ? "Safety & Transparency" : "Sicherheit & Transparenz"}
-                  </h4>
-                  <p className="text-xs text-text-secondary dark:text-text-dark-secondary leading-relaxed">
-                    {isEn
-                      ? "Strict clinical hygiene, CE-certified premium medical products, and clear explanations of realistic biological outcomes."
-                      : "Strengste klinische Hygienestandards, ausschliesslich CE-zertifizierte Originalprodukte und offene Aufklärung ohne leere Versprechungen."}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Clinic Locations */}
-            <div className="mb-16">
-              <div className="max-w-3xl mb-8">
-                <h3 className="text-2xl md:text-3xl font-bold text-text-primary dark:text-text-dark-primary mb-3">
-                  {isEn
-                    ? "Consultation Locations: Zurich Altstetten, Seefeld & Dübendorf"
-                    : "Standorte für Ihre Gesichtsverjüngung & Anti-Aging Beratung"}
-                </h3>
-                <p className="text-text-secondary dark:text-text-dark-secondary leading-relaxed">
-                  {isEn
-                    ? "Our aesthetic medicine physicians welcome you across 3 accessible clinic locations:"
-                    : "Besuchen Sie uns an einem unserer modernen Standorte im Grossraum Zürich:"}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {locations.map((loc, idx) => (
-                  <div
-                    key={idx}
-                    className="p-6 rounded-2xl bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark flex flex-col justify-between shadow-sm"
-                  >
-                    <div>
-                      <div className="flex items-center gap-2 mb-3">
-                        <MapPin className="w-5 h-5 text-primary-600 flex-shrink-0" />
-                        <h4 className="font-bold text-text-primary dark:text-text-dark-primary">
-                          {loc.name}
-                        </h4>
-                      </div>
-                      <p className="text-sm text-text-secondary dark:text-text-dark-secondary mb-2">
-                        {loc.addr}
-                      </p>
-                      <p className="text-xs text-text-muted mb-4">{loc.desc}</p>
-                    </div>
-                    <div className="pt-4 border-t border-border-light dark:border-border-dark flex items-center justify-between">
-                      <a
-                        href={`tel:${loc.tel.replace(/\s+/g, "")}`}
-                        className="text-sm font-semibold text-text-primary dark:text-text-dark-primary flex items-center gap-1 hover:text-primary-600"
-                      >
-                        <Phone className="w-3.5 h-3.5 text-primary-500" />
-                        {loc.tel}
-                      </a>
-                      <Link
-                        href={loc.url as string}
-                        className="text-xs text-primary-600 hover:text-primary-700 font-medium inline-flex items-center gap-1"
-                      >
-                        {isEn ? "Clinic Details" : "Standort"}
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* FAQ Section */}
-            <div className="p-8 lg:p-12 rounded-3xl bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark shadow-sm">
-              <div className="flex items-center gap-3 mb-8">
-                <div className="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 flex items-center justify-center">
-                  <HelpCircle className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold text-text-primary dark:text-text-dark-primary">
-                    {isEn ? "Frequently Asked Questions" : "Häufige Fragen zu Anti-Aging & Gesichtsverjüngung"}
-                  </h3>
-                  <p className="text-sm text-text-secondary dark:text-text-dark-secondary">
-                    {isEn
-                      ? "Transparent answers regarding procedures, longevity, and realistic expectations."
-                      : "Wichtige Fragen zu Verfahren, Haltbarkeit und realistischen Ergebnissen."}
-                  </p>
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                {faqs.map((faq, idx) => (
-                  <details
-                    key={idx}
-                    className="group border border-border-light dark:border-border-dark rounded-2xl p-6 open:bg-surface-dim/50 dark:open:bg-surface-dark-dim/50 transition-colors"
-                  >
-                    <summary className="font-semibold text-lg text-text-primary dark:text-text-dark-primary cursor-pointer list-none flex items-center justify-between gap-4">
-                      <span>{faq.question}</span>
-                      <ChevronRight className="w-5 h-5 text-text-muted group-open:rotate-90 transition-transform flex-shrink-0" />
-                    </summary>
-                    <p className="mt-4 text-text-secondary dark:text-text-dark-secondary leading-relaxed border-t border-border-light/60 dark:border-border-dark/60 pt-4">
-                      {faq.answer}
-                    </p>
-                  </details>
-                ))}
-              </div>
-            </div>
-
-            {/* Bottom CTA Banner */}
-            <div className="mt-16 p-8 lg:p-12 rounded-3xl gradient-primary text-white text-center relative overflow-hidden shadow-xl shadow-primary-500/20">
-              <div className="max-w-2xl mx-auto relative z-10">
-                <h3 className="text-3xl font-bold mb-4">
-                  {isEn
-                    ? "Personal Medical Consultation for Facial Rejuvenation"
-                    : "Persönliche ärztliche Beratung zur Gesichtsverjüngung"}
-                </h3>
-                <p className="text-blue-100 text-lg mb-8 leading-relaxed">
-                  {isEn
-                    ? "Schedule an appointment with our experienced aesthetic physicians in Zurich Altstetten, Seefeld, or Dübendorf."
-                    : "Lassen Sie sich individuell und unverbindlich von unseren erfahrenen Ärztinnen und Ärzten zu den Möglichkeiten für Ihr Hautbild beraten."}
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <a
-                    href="https://app.arzt-direkt.de/hausarztpraxis-zuerich/booking"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-8 py-4 bg-white text-primary-700 font-bold rounded-2xl hover:bg-blue-50 transition-colors shadow-md inline-flex items-center justify-center gap-2"
-                  >
-                    <Calendar className="w-5 h-5" />
-                    {isEn ? "Book Consultation Online" : "Termin online buchen"}
-                  </a>
-                  <a
-                    href="tel:+41442440990"
-                    className="px-8 py-4 bg-primary-800/80 hover:bg-primary-800 text-white font-bold rounded-2xl transition-colors border border-white/20 inline-flex items-center justify-center gap-2"
-                  >
-                    <Phone className="w-5 h-5" />
-                    044 244 09 90
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
+      <Cta
+        level={3}
+        title={isEn ? "Personal Medical Consultation for Facial Rejuvenation" : "Persönliche ärztliche Beratung zur Gesichtsverjüngung"}
+        text={isEn
+          ? "Schedule an appointment with our experienced aesthetic physicians in Zurich Altstetten, Seefeld, or Dübendorf."
+          : "Lassen Sie sich individuell und unverbindlich von unseren erfahrenen Ärztinnen und Ärzten zu den Möglichkeiten für Ihr Hautbild beraten."}
+        actions={[
+          { label: isEn ? "Book Consultation Online" : "Termin online buchen", book: true },
+          { label: CENTRAL_PHONE, tel: CENTRAL_PHONE },
+        ]}
+      />
     </>
   );
 }
-

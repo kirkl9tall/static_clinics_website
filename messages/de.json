@@ -1,187 +1,184 @@
 {
   "nav": {
-    "home": "Start",
-    "about": "Über uns",
-    "team": "Team",
-    "services": "Angebote",
+    "label": "Hauptmenü",
+    "menu": "Menü",
+    "close": "Schliessen",
+    "skip": "Zum Inhalt",
+    "home": "Startseite",
     "clinics": "Praxen",
-    "gallery": "Galerie",
-    "news": "News",
-    "faq": "FAQs",
+    "services": "Leistungen",
+    "team": "Team",
+    "faq": "Fragen",
     "contact": "Kontakt",
-    "bookAppointment": "Termin vereinbaren",
-    "allClinics": "Alle Praxen",
-    "allServices": "Alle Leistungen",
-    "prpHair": "PRP Haarbehandlung",
-    "facialCleansing": "Gesichtsreinigung",
-    "facialRejuvenation": "Gesichtsverjüngung & Anti-Aging",
-    "ironCentre": "Eisenzentrum",
-    "earCleaning": "Ohrenreinigung & Spülung"
+    "book": "Termin buchen",
+    "bookMedesthec": "Kontakt MedEsthec",
+    "call": "Praxis anrufen",
+    "language": "Sprache",
+    "danger": "Lebensgefahr",
+    "appointmentOnly": "Sprechstunde nur mit Termin",
+    "quick": "Schnellzugriff"
   },
   "home": {
     "hero": {
-      "badge": "Ihr Hausarzt-Netzwerk in der Schweiz",
-      "title": "Praxen Jerumed – Hausarztpraxen & Eisenzentrum in",
-      "titleHighlight": "Zürich, Dübendorf, Winterthur & Wald ZH",
-      "subtitle": "Medizinische Grundversorgung, Akutsprechstunde mit Termin, Eisenzentrum, Kardiologie, Urologie & Ästhetik für die ganze Familie. Sprechstunde nur mit Termin.",
-      "ctaPrimary": "Termin vereinbaren",
-      "ctaSecondary": "Unsere Praxen entdecken"
+      "title": "Ihr Hausarzt in Zürich, Dübendorf, Winterthur und Wald ZH",
+      "text": "Fünf Praxen, ein Team. Neue Patientinnen und Patienten aller Schweizer Krankenkassen sind willkommen.",
+      "book": "Termin online buchen",
+      "practices": "Praxen kennenlernen"
     },
-    "about": {
-      "badge": "Über Praxen Jerumed",
-      "title": "Exzellenz im Gesundheitswesen",
-      "titleHighlight": "trifft Innovation",
-      "description": "Unser Unternehmen ist aus dem Zusammenschluss hochspezialisierter Kliniken entstanden. Wir bieten umfassende medizinische Versorgung mit modernster Technik und einem engagierten Team aus erfahrenen Ärzten.",
-      "cta": "Mehr über uns",
-      "values": {
-        "trust": {
-          "title": "Vertrauen",
-          "description": "Ihre Gesundheit liegt uns am Herzen. Wir setzen auf vertrauensvolle Zusammenarbeit und transparente Kommunikation."
+    "week": {
+      "caption": "Öffnungstage der fünf Praxen",
+      "practice": "Praxis",
+      "phone": "Telefon",
+      "open": "geöffnet",
+      "arrangement": "nach Vereinbarung",
+      "closed": "geschlossen",
+      "today": "heute",
+      "and": "und",
+      "note": "Sprechstunde nur mit Termin. An Feiertagen gelten andere Zeiten."
+    },
+    "status": {
+      "open": "Jetzt geöffnet bis {time}",
+      "later": "Heute ab {time}",
+      "arrangement": "Heute nach Vereinbarung",
+      "closedNowTomorrow": "Jetzt geschlossen, wieder morgen ab {time}",
+      "closedNow": "Jetzt geschlossen, wieder {day} ab {time}",
+      "closedTodayTomorrow": "Heute geschlossen, wieder morgen ab {time}",
+      "closedToday": "Heute geschlossen, wieder {day} ab {time}",
+      "holiday": "Feiertag: bitte rufen Sie an",
+      "closedNowDate": "Jetzt geschlossen, wieder am {date} ab {time}",
+      "closedTodayDate": "Heute geschlossen, wieder am {date} ab {time}"
+    },
+    "places": {
+      "altstetten": "Altstetten",
+      "seefeld": "Seefeld",
+      "duebendorf": "Dübendorf",
+      "winterthur": "Winterthur",
+      "wald": "Wald ZH"
+    },
+    "placesLong": {
+      "altstetten": "Zürich-Altstetten",
+      "seefeld": "Zürich-Seefeld",
+      "duebendorf": "Dübendorf",
+      "winterthur": "Winterthur",
+      "wald": "Wald ZH (Felsenau)"
+    },
+    "practices": {
+      "title": "Unsere fünf Hausarztpraxen im Kanton Zürich",
+      "text": "Jede Praxis hat ihr eigenes Team und ihre eigenen Schwerpunkte. Ihre Ärztinnen und Ärzte arbeiten standortübergreifend zusammen: Braucht es eine Abklärung in Kardiologie oder Urologie, bleiben die Wege kurz.",
+      "imageAlt": "Empfang der Hausarztpraxis Zürich-Altstetten an der Badenerstrasse 621",
+      "book": "Termin in {place} buchen",
+      "focus": "Schwerpunkte",
+      "languages": "Sprachen",
+      "travel": "Anreise",
+      "more": "Alles zur Praxis {place}",
+      "items": {
+        "altstetten": {
+          "title": "Hausarzt in Zürich-Altstetten",
+          "p1": "Altstetten hat das breiteste Angebot unserer fünf Praxen. Neben der Hausarztsprechstunde finden Sie hier die Kardiologie mit PD Dr. med. Mohammad Kassar und die Urologie mit Dr. med. Jamil Alsaaydeh.",
+          "p2": "Labor, Ruhe- und Belastungs-EKG und Lungenfunktion sind in der Praxis. Verordnete Medikamente erhalten Sie nach dem Arztgespräch gleich aus der Praxisapotheke. Als einzige Jerumed-Praxis ist Altstetten von Montag bis Freitag jeden Tag geöffnet.",
+          "focus": "Kardiologie, Urologie, Praxisapotheke, Eiseninfusionen, Ohrenspülung",
+          "travel": "Zürich Kreis 9. Tram 2 und Bahnhof Zürich Altstetten in Gehdistanz."
         },
-        "competence": {
-          "title": "Kompetenz",
-          "description": "Unsere Ärzte und Fachkräfte sind hochqualifiziert und immer auf dem neuesten Stand der medizinischen Forschung."
+        "seefeld": {
+          "title": "Hausarzt in Zürich-Seefeld",
+          "p1": "Die Praxis im Kreis 8 ist Ihre Anlaufstelle für das Seefeld, Riesbach und Tiefenbrunnen. Dr. med. Amin Zahran, Facharzt für Allgemeine Innere Medizin, und Dipl. Arzt Awad Abuawad betreuen Sie bei akuten Beschwerden und chronischen Krankheiten.",
+          "p2": "Schwerpunkte sind Vorsorge, Check-ups und die Abklärung von Eisenmangel. Dr. med. (CY) Christos Sergios Bachtsetzis berät Sie zu Prävention und Longevity-Medizin. An derselben Adresse finden Sie auch MedEsthec, unsere Praxis für ästhetische Medizin.",
+          "focus": "Check-ups, Eiseninfusionen, Impfungen, Longevity-Medizin",
+          "travel": "Tram 11 oder 15 bis Wildbachstrasse. Bahnhof Tiefenbrunnen (S6, S16) in Gehdistanz."
         },
-        "access": {
-          "title": "Zugang",
-          "description": "Wir bieten Ihnen schnellen Zugang zu hochwertigen medizinischen Leistungen in einer angenehmen, modernen Atmosphäre."
+        "duebendorf": {
+          "title": "Hausarzt in Dübendorf",
+          "p1": "Unter der Woche keine Zeit für den Arzt? Dübendorf ist unsere einzige Praxis mit fester Sprechstunde am Samstag, von {open1} bis {close1} und von {open2} bis {close2}.",
+          "p2": "Dr. med. (RO) Saskia Rodriguez und Dipl. Arzt Awad Abuawad betreuen Familien, Jugendliche und Seniorinnen und Senioren aus Dübendorf, Stettbach und Wallisellen. Die Praxis versorgt Schnittwunden, spült verstopfte Ohren und behandelt Eisenmangel mit Infusionen.",
+          "focus": "Samstagssprechstunde, Wundversorgung, Ohrenspülung, Eiseninfusionen",
+          "travel": "Rund 5 Gehminuten vom Bahnhof Dübendorf (S9, S14). Parkplätze bei der Praxis."
         },
-        "care": {
-          "title": "Fürsorge",
-          "description": "Ganzheitliche Betreuung, die auf Ihre persönlichen Bedürfnisse zugeschnitten ist."
+        "winterthur": {
+          "title": "Hausarzt in Winterthur",
+          "p1": "Die Eichgutpraxis liegt wenige Gehminuten vom Hauptbahnhof Winterthur. Hausarzt, Kardiologie und Urologie arbeiten hier unter einem Dach: Dipl. Arzt Awad Abuawad, PD Dr. med. Mohammad Kassar und Dr. med. Jamil Alsaaydeh.",
+          "p2": "So lassen sich Bluthochdruck, Herzbeschwerden, Asthma oder Blasenprobleme am selben Ort abklären und begleiten, mit Labor, EKG und Lungenfunktion in der Praxis. Die Urologie hat eine eigene Nummer: <tel>{urologyPhone}</tel>.",
+          "focus": "Kardiologie, Urologie, Lungenfunktion, Verkehrsmedizin",
+          "travel": "Wenige Gehminuten vom Hauptbahnhof Winterthur. Parkhäuser in der Nähe."
+        },
+        "wald": {
+          "title": "Hausarzt in Wald ZH",
+          "p1": "Die Praxis Felsenau ist die Hausarztpraxis für Wald, Laupen, Rüti und das Zürcher Oberland. Dr. med. (RO) Saskia Rodriguez und Dipl. Arzt Awad Abuawad betreuen hier alle Generationen.",
+          "p2": "Die Praxis ist an vier Tagen durchgehend von {open1} bis {close1} geöffnet, ohne Mittagspause. Labor, Langzeit-EKG und Lungenfunktion sind vor Ort, ebenso die Praxisapotheke. Wer für den Führerausweis eine ärztliche Untersuchung braucht, kann sie hier machen lassen.",
+          "focus": "Praxisapotheke, Langzeit-EKG, Verkehrsmedizin, Ohrenspülung",
+          "travel": "Bahnhof Wald ZH (S26) in Gehdistanz. Gratisparkplätze vor dem Haus."
         }
       }
-    },
-    "network": {
-      "badge": "Unser Netzwerk",
-      "title": "Unsere Standorte in der Zürich-Region:",
-      "titleHighlight": "Allgemeinmedizin & Urologie in Ihrer Nähe",
-      "subtitle": "Entdecken Sie unser Netzwerk moderner Standorte, bereit, alle Ihre medizinischen Bedürfnisse professionell und persönlich zu betreuen.",
-      "cta": "Alle Praxen anzeigen"
     },
     "services": {
-      "badge": "Unsere Leistungen",
-      "title": "Von Ästhetischer Medizin bis Longevity –",
-      "titleHighlight": "das Jerumed-Spektrum an einem Ort",
-      "subtitle": "Von der Grundversorgung bis zur spezialisierten Behandlung – wir bieten Ihnen ein breites Spektrum an medizinischen Leistungen.",
-      "cta": "Alle Leistungen anzeigen"
+      "title": "Welche Leistung finden Sie in welcher Praxis?",
+      "text": "Bei akuten Beschwerden suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag. Röntgen: Abklärung und Zuweisung.",
+      "caption": "Leistungen der fünf Praxen",
+      "service": "Leistung",
+      "yes": "ja",
+      "no": "nein",
+      "rows": {
+        "family": "Hausarztmedizin und Vorsorge",
+        "lab": "Labor",
+        "ecg": "EKG",
+        "traffic": "Verkehrsmedizin",
+        "iron": "Eiseninfusionen",
+        "lung": "Lungenfunktion",
+        "ear": "Ohrenspülung",
+        "pharmacy": "Praxisapotheke",
+        "cardiology": "Kardiologie",
+        "urology": "Urologie",
+        "longevity": "Longevity-Medizin"
+      },
+      "medesthec": "Ästhetische Medizin bieten wir in Zürich-Seefeld bei <link>MedEsthec</link> an."
     },
     "team": {
-      "badge": "Unser Team",
-      "title": "Unser Ärzteteam:",
-      "titleHighlight": "persönlich für Sie da",
-      "subtitle": "Erfahrene Ärzte und Fachkräfte, die sich mit Leidenschaft für Ihre Gesundheit einsetzen.",
-      "cta": "Unser Team kennenlernen"
+      "title": "Ärztinnen und Ärzte, die Ihre Sprache sprechen",
+      "allPractices": "in allen 5 Praxen"
     },
-    "news": {
-      "badge": "Neuigkeiten",
-      "title": "Aktuelles aus",
-      "titleHighlight": "unseren Praxen",
-      "subtitle": "Bleiben Sie informiert mit den neuesten Gesundheitsnachrichten und Updates von Praxen Jerumed.",
-      "cta": "Alle Beiträge anzeigen"
+    "iron": {
+      "title": "Eisenmangel abklären und behandeln",
+      "text": "Müde, erschöpft, unkonzentriert? Dahinter kann ein Eisenmangel stecken. Wir messen Ihr Ferritin im Praxislabor, suchen die Ursache und besprechen mit Ihnen, ob Tabletten genügen oder eine Eiseninfusion sinnvoll ist.",
+      "button": "Zum Eisenzentrum",
+      "imageAlt": "Eiseninfusion in der Praxis"
     },
     "faq": {
-      "badge": "Häufige Fragen",
-      "title": "Ihre Fragen,",
-      "titleHighlight": "unsere Antworten",
-      "all": "Alle",
-      "categories": {
-        "appointments": "Termine",
-        "insurance": "Versicherung",
-        "locations": "Standorte",
-        "services": "Leistungen",
-        "emergency": "Notfall"
-      },
-      "items": {
-        "1": {
-          "question": "Wie kann ich einen Termin buchen?",
-          "answer": "Sie können einen Termin über unsere Website, telefonisch direkt in der jeweiligen Praxis oder über unser Online-Buchungssystem vereinbaren. Die Sprechstunde findet nur mit Termin statt. Bei akuten Beschwerden suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag."
+      "title": "Häufige Fragen",
+      "items": [
+        {
+          "question": "Wie buche ich einen Termin?",
+          "answer": "Online über arzt-direkt oder telefonisch direkt in Ihrer Praxis. Die Sprechstunde findet nur mit Termin statt."
         },
-        "2": {
-          "question": "Welche Versicherungen akzeptieren Sie?",
-          "answer": "Wir akzeptieren alle grossen Schweizer Krankenkassen. Sowohl Grundversicherungen (KVG) als auch Zusatzversicherungen sind willkommen. Bitte bringen Sie Ihre Versicherungskarte zum ersten Besuch mit."
+        {
+          "question": "Ich bin plötzlich krank. Was mache ich?",
+          "answer": "Rufen Sie uns an: Wir suchen einen Termin so rasch wie möglich, wenn möglich am selben Tag. Ausserhalb der Öffnungszeiten hilft das AERZTEFON unter {aerztefon}. Bei Lebensgefahr wählen Sie {emergency}."
         },
-        "3": {
-          "question": "Was sind die Öffnungszeiten?",
-          "answer": "Die Öffnungszeiten sind je nach Praxis verschieden. Sie finden sie auf der Seite der jeweiligen Praxis. Sprechstunde nur mit Termin."
+        {
+          "question": "Welche Krankenkassen akzeptieren Sie?",
+          "answer": "Wir behandeln Patientinnen und Patienten aller Schweizer Krankenkassen. Hausärztliche Leistungen werden über die Grundversicherung abgerechnet; Sie bezahlen Franchise und Selbstbehalt."
         },
-        "4": {
+        {
           "question": "Benötige ich eine Überweisung?",
-          "answer": "Für allgemeinmedizinische Konsultationen ist keine Überweisung erforderlich. Für Facharztleistungen kann je nach Versicherungsmodell eine Überweisung Ihres Hausarztes notwendig sein."
+          "answer": "Für die Hausarztpraxis nicht. Für die Kardiologie oder Urologie kann je nach Versicherungsmodell eine Überweisung nötig sein."
         },
-        "5": {
+        {
           "question": "Was soll ich zum ersten Termin mitbringen?",
-          "answer": "Bitte bringen Sie Ihre Krankenkassenkarte, einen gültigen Ausweis, relevante medizinische Unterlagen, eine Liste aktueller Medikamente und ggf. Überweisungsschreiben mit."
+          "answer": "Ihre Versichertenkarte, eine Liste Ihrer Medikamente, Ihren Impfausweis und, falls vorhanden, frühere Berichte oder Laborresultate."
         },
-        "6": {
-          "question": "Was mache ich im Notfall?",
-          "answer": "Bei akuten Beschwerden rufen Sie uns bitte an: Wir suchen einen Termin so rasch wie möglich, wenn möglich am selben Tag. Ausserhalb der Öffnungszeiten erreichen Sie im Kanton Zürich das AERZTEFON unter 0800 33 66 55. Bei Lebensgefahr wählen Sie 144."
-        },
-        "7": {
-          "question": "Kann ich meine Laborbefunde online einsehen?",
-          "answer": "Laborbefunde werden in der Regel im Rahmen einer Nachsorgekonsultation mit Ihrem Arzt besprochen. Wir implementieren ein Patientenportal für den digitalen Zugriff auf Befunde."
-        },
-        "8": {
-          "question": "Sind Ihre Praxen rollstuhlgerecht?",
-          "answer": "Ja, alle unsere Praxen sind vollständig barrierefrei gestaltet, einschliesslich Rollstuhlzugang, barrierefreien Parkplätzen und angepassten Einrichtungen."
-        },
-        "9": {
-          "question": "Wie kann ich einen Termin absagen?",
-          "answer": "Bitte sagen Sie mindestens 24 Stunden im Voraus direkt in der Praxis ab. Späte Absagen oder Nichterscheinen können eine Gebühr verursachen."
-        },
-        "11": {
+        {
           "question": "Welche Sprachen sprechen Ihre Ärzte?",
-          "answer": "Unser mehrsprachiges Team spricht je nach Arzt oder Ärztin Deutsch, Englisch, Französisch, Spanisch, Rumänisch, Arabisch, Russisch und Griechisch."
-        },
-        "12": {
-          "question": "Behandeln Sie auch Kinder?",
-          "answer": "Ja, unsere Allgemeinpraxen bieten pädiatrische Versorgung für Kinder aller Altersgruppen an. Bei spezialisierter Kinderheilkunde können wir entsprechende Überweisungen ausstellen."
+          "answer": "Je nach Ärztin oder Arzt Deutsch, Englisch, Französisch, Spanisch, Rumänisch, Arabisch, Russisch und Griechisch."
         }
-      }
+      ]
+    },
+    "insurance": {
+      "title": "Hausarztmodell",
+      "text": "Mit einer Jerumed-Praxis als erster Anlaufstelle bezahlen Sie in der Regel eine tiefere Prämie. Aumi, ein externer Dienst, vergleicht die Krankenkassen.",
+      "link": "Prämien bei aumi vergleichen"
     },
     "contact": {
-      "badge": "Kontakt",
-      "title": "Sprechen Sie",
-      "titleHighlight": "mit uns",
-      "subtitle": "Wir sind für Sie da. Kontaktieren Sie uns per Telefon, E-Mail oder besuchen Sie uns in einer unserer Praxen.",
-      "callUs": "Rufen Sie uns an",
-      "emailUs": "Schreiben Sie uns",
-      "visitUs": "Besuchen Sie uns",
-      "locations": "5 Standorte",
-      "bookCta": "Termin vereinbaren",
-      "contactCta": "Kontaktieren Sie uns"
-    },
-    "partner": {
-      "title": "Weniger Prämie bezahlen –",
-      "titleHighlight": "mit Ihrem Hausarzt",
-      "description": "Im Hausarztmodell ist Ihre Jerumed-Praxis die erste Anlaufstelle – dafür zahlen Sie eine tiefere Prämie. aumi vergleicht die Schweizer Krankenkassen und hilft Ihnen, die passende Versicherung zu finden.",
-      "benefits": {
-        "familyDoctor": {
-          "title": "Hausarztmodell",
-          "text": "Wählen Sie eine Jerumed-Praxis als erste Anlaufstelle und sparen Sie bei der Prämie."
-        },
-        "compare": {
-          "title": "In wenigen Minuten vergleichen",
-          "text": "Prämien, Leistungen und Zusatzversicherungen der grossen Schweizer Krankenkassen im Überblick."
-        },
-        "switch": {
-          "title": "Digital wechseln",
-          "text": "Offerte, Antrag und Kündigung online – begleitet von lizenzierten Beratern."
-        }
-      },
-      "cta": "Prämien mit aumi vergleichen",
-      "disclaimer": "Externer Dienst von aumi.ch. Praxen Jerumed bietet keine Versicherungsberatung an.",
-      "visual": {
-        "label": "Grundversicherung – Monatsprämie",
-        "standard": "Standardmodell",
-        "familyDoctor": "Hausarztmodell",
-        "note": "Gleiche Grundleistungen, tiefere Prämie"
-      },
-      "teaser": {
-        "label": "Weniger Krankenkassenprämie zahlen",
-        "hint": "Mit dem Hausarztmodell",
-        "close": "Ausblenden"
-      }
+      "title": "Wir sind für Sie da",
+      "phone": "Allgemeine Auskunft",
+      "email": "E-Mail, nicht für Notfälle"
     }
   },
   "about": {
@@ -628,23 +625,33 @@
     "medesthecLink": "Kontakt MedEsthec"
   },
   "footer": {
-    "description": "Praxen Jerumed – Ihr Netzwerk für umfassende Gesundheitsversorgung in der Schweiz.",
-    "links": {
-      "title": "Schnelllinks"
-    },
-    "clinics": {
-      "title": "Unsere Praxen"
-    },
-    "contact": {
-      "title": "Kontakt"
-    },
-    "copyright": "Alle Rechte vorbehalten.",
-    "privacy": "Datenschutz",
+    "description": "Hausarztpraxen in Zürich, Dübendorf, Winterthur und Wald ZH.",
+    "practices": "Praxen",
+    "more": "Mehr",
+    "legal": "Rechtliches",
+    "about": "Über uns",
+    "services": "Leistungen",
+    "team": "Team",
+    "gallery": "Galerie",
+    "contact": "Kontakt",
+    "aumi": "Prämien vergleichen (aumi)",
     "imprint": "Impressum",
-    "hours": {
-      "title": "Öffnungszeiten je nach Praxis",
-      "note": "Sprechstunde nur mit Termin",
-      "link": "Zu den Praxen"
+    "privacy": "Datenschutz",
+    "topics": "Schwerpunkte und Standorte",
+    "itSupport": "Praxis-IT: Jerumed Nexus",
+    "shop": "Jerumed Shop",
+    "links": {
+      "hausarzt-zuerich-altstetten": "Hausarzt Zürich Altstetten",
+      "hausarzt-zuerich-seefeld": "Hausarzt Zürich Seefeld",
+      "akuttermin-duebendorf": "Akutsprechstunde Dübendorf",
+      "akuttermin-winterthur": "Akutsprechstunde Winterthur",
+      "hausarzt-wald-zh": "Hausarzt Wald ZH (Praxis Felsenau)",
+      "eisenzentrum-zuerich": "Eisenzentrum Zürich & Dübendorf",
+      "ohrenreinigung-zuerich": "Ohrenreinigung & Ohrenspülung",
+      "urologie-duebendorf-zug": "Urologie Altstetten & Winterthur",
+      "prp-haare-zuerich": "PRP Haarbehandlung Zürich",
+      "gesichtsreinigung-zuerich": "Professionelle Gesichtsreinigung Zürich",
+      "gesichtsverjuengung-anti-aging-zuerich": "Gesichtsverjüngung & Anti-Aging Zürich"
     }
   },
   "doctors": {
@@ -708,8 +715,23 @@
       "Saturday": "Samstag",
       "Sunday": "Sonntag"
     },
+    "daysShort": {
+      "Monday": "Mo",
+      "Tuesday": "Di",
+      "Wednesday": "Mi",
+      "Thursday": "Do",
+      "Friday": "Fr",
+      "Saturday": "Sa",
+      "Sunday": "So"
+    },
     "profilePhoto": "Profilfoto – {name}",
     "visitWebsiteOf": "Website von {name} besuchen",
     "brandAlt": "Praxen Jerumed – Ihr Gesundheitsnetzwerk in der Schweiz"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "text": "Diese Seite gibt es nicht oder nicht mehr. Rufen Sie uns an, wenn Sie etwas nicht finden.",
+    "home": "Zur Startseite",
+    "practices": "Unsere Praxen"
   }
 }
