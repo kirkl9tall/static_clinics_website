@@ -34,7 +34,8 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
       education: [
         "Staatsexamen in Deutschland (2014)",
         "Anerkennung in der Schweiz (2016)",
-        "Eidgenössischer Titel Praktischer Arzt (2018)"
+        "Eidgenössischer Titel Praktischer Arzt (2018)",
+        "Fähigkeitsausweis Praxislabor (KHM)"
       ],
       faqs: [
         {
@@ -76,7 +77,8 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
       education: [
         "State examination in Germany (2014)",
         "Recognition in Switzerland (2016)",
-        "Federal title Praktischer Arzt (2018)"
+        "Federal title Praktischer Arzt (2018)",
+        "Certificate of competence in practice laboratory (KHM)"
       ],
       faqs: [
         {
@@ -117,7 +119,12 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Praxiseigene Labordiagnostik",
         "Mehrsprachige Betreuung für internationale Patientinnen und Patienten (Doctora en Zúrich)"
       ],
-      education: [],
+      education: [
+        "Staatsexamen in Rumänien (2015)",
+        "Anerkennung in der Schweiz (2017)",
+        "Eidgenössischer Weiterbildungstitel Praktische Ärztin",
+        "Fähigkeitsausweis Praxislabor (KHM)"
+      ],
       faqs: [
         {
           question: "An welchen Standorten praktiziert Dr. med. (RO) Saskia Rodriguez?",
@@ -155,7 +162,12 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "On-site laboratory diagnostics",
         "Multilingual care for international patients (Doctora que habla español en Zúrich)"
       ],
-      education: [],
+      education: [
+        "State examination in Romania (2015)",
+        "Recognition in Switzerland (2017)",
+        "Federal postgraduate title Praktische Ärztin",
+        "Certificate of competence in practice laboratory (KHM)"
+      ],
       faqs: [
         {
           question: "At which practices does Dr. med. (RO) Saskia Rodriguez see patients?",
@@ -194,7 +206,12 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Kardiovaskuläre Vorsorgeuntersuchungen und Herzinfarkt-Prävention",
         "Kardiologische Konsultationen auf Deutsch, Arabisch und Englisch"
       ],
-      education: [],
+      education: [
+        "Staatsexamen in Deutschland (2015)",
+        "Anerkennung in der Schweiz (2017)",
+        "Eidgenössischer Facharzttitel Kardiologie (2023)",
+        "Privatdozent"
+      ],
       faqs: [
         {
           question: "Benötige ich eine Überweisung für die kardiologische Sprechstunde?",
@@ -231,7 +248,12 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Cardiovascular check-ups and heart attack prevention",
         "Cardiology consultations in German, Arabic and English"
       ],
-      education: [],
+      education: [
+        "State examination in Germany (2015)",
+        "Recognition in Switzerland (2017)",
+        "Federal specialist title in Cardiology (2023)",
+        "Privatdozent"
+      ],
       faqs: [
         {
           question: "Do I need a referral for a cardiology consultation?",
@@ -270,7 +292,10 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Diagnostik in der Praxis: Labor, EKG und Spirometrie (Lungenfunktion)",
         "Sprechstunden auf Deutsch und Arabisch"
       ],
-      education: [],
+      education: [
+        "Eidgenössischer Facharzttitel Allgemeine Innere Medizin (2004)",
+        "Fähigkeitsausweis Praxislabor (KHM)"
+      ],
       faqs: [
         {
           question: "An welchen Standorten praktiziert Dr. med. Amin Zahran?",
@@ -307,7 +332,10 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "In-practice diagnostics: laboratory, ECG and spirometry (lung function)",
         "Consultations in German and Arabic"
       ],
-      education: [],
+      education: [
+        "Federal specialist title in General Internal Medicine (2004)",
+        "Certificate of competence in practice laboratory (KHM)"
+      ],
       faqs: [
         {
           question: "At which practices does Dr. med. Amin Zahran work?",
@@ -345,7 +373,11 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Urologische Onkologie: Nachsorge bei Prostata-, Blasen- und Nierentumoren",
         "Urologische Beratung auf Deutsch, Englisch, Russisch und Arabisch"
       ],
-      education: [],
+      education: [
+        "Medizinstudium in Charkiw, Ukraine",
+        "Promotion (2006)",
+        "Facharzt für Urologie FMH"
+      ],
       faqs: [
         {
           question: "An welchen Standorten führt Dr. Alsaaydeh Sprechstunden durch?",
@@ -381,7 +413,11 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Urological oncology: follow-up for prostate, bladder and kidney tumours",
         "Urological consultations in German, English, Russian and Arabic"
       ],
-      education: [],
+      education: [
+        "Medical studies in Kharkiv, Ukraine",
+        "Doctorate (2006)",
+        "Specialist in Urology FMH"
+      ],
       faqs: [
         {
           question: "At which practices does Dr. Alsaaydeh hold consultations?",
@@ -420,7 +456,10 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Mikronährstoffdiagnostik und personalisierte Supplementierungspläne",
         "Betreuung auf Deutsch, Englisch und Griechisch"
       ],
-      education: [],
+      education: [
+        "Ärztliches Diplom in Zypern (2021)",
+        "Anerkennung in der Schweiz (Dezember 2021)"
+      ],
       faqs: [
         {
           question: "Was bedeutet Longevity-Medizin in der Praxis?",
@@ -457,7 +496,10 @@ export const doctorProfiles: Record<string, { de: LocalizedDoctorProfile; en: Lo
         "Micronutrient diagnostics and personalised supplementation plans",
         "Consultations in German, English and Greek"
       ],
-      education: [],
+      education: [
+        "Medical diploma in Cyprus (2021)",
+        "Recognition in Switzerland (December 2021)"
+      ],
       faqs: [
         {
           question: "What does longevity medicine mean in practice?",
