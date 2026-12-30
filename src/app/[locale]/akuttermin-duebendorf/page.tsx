@@ -98,6 +98,11 @@ export default async function AkutterminDuebendorfPage({
           answer:
             `Our clinic is located in central Dübendorf at ${duebendorf.address}. We are within 5 minutes walking distance from Dübendorf train station and conveniently connected to Stettbach station by bus. Dedicated visitor parking spaces are available right at the building.`,
         },
+        {
+          question: "Can I collect my prescribed medications immediately?",
+          answer:
+            "Yes. After the consultation you receive prescribed medication directly from our practice pharmacy.",
+        },
       ]
     : [
         {
@@ -124,6 +129,11 @@ export default async function AkutterminDuebendorfPage({
           question: `Wie erreiche ich die Praxis an der ${duebendorf.address} in Dübendorf?`,
           answer:
             `Die Praxis liegt im Herzen von Dübendorf an der ${duebendorf.address}. Sie liegt rund 5 Gehminuten vom Bahnhof Dübendorf (S9, S14). Vom Bahnhof Stettbach erreichen Sie uns mit dem Bus. Parkplätze für Besucher stehen unmittelbar vor der Praxis zur Verfügung.`,
+        },
+        {
+          question: "Kann ich verordnete Medikamente direkt mitnehmen?",
+          answer:
+            "Ja. Verordnete Medikamente erhalten Sie nach der Konsultation direkt aus unserer Praxisapotheke.",
         },
       ];
 

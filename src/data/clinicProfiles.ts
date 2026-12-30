@@ -148,7 +148,8 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "Ambulante Wundversorgung mit moderner Naht- und Klebetechnik bei Schnittverletzungen",
         "Eisenzentrum: Eiseninfusionen bei nachgewiesenem Ferritinmangel",
         "Professionelle Ohrspülung und Otoskopie bei verstopften Gehörgängen",
-        "Fahreignungsuntersuchungen für das Strassenverkehrsamt (Stufen 1 bis 3)"
+        "Fahreignungsuntersuchungen für das Strassenverkehrsamt (Stufen 1 bis 3)",
+        "Hauseigene Praxisapotheke zur direkten Medikamentenabgabe"
       ],
       medicalSpectrum: [
         {
@@ -187,6 +188,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           question: "In welchen Sprachen findet die Sprechstunde in Dübendorf statt?",
           answer: "Dr. med. (RO) Saskia Rodriguez spricht Deutsch, Spanisch, Englisch, Französisch und Rumänisch, Dipl. Arzt Awad Abuawad spricht Deutsch und Arabisch."
+        },
+        {
+          question: "Kann ich verordnete Medikamente direkt mitnehmen?",
+          answer: "Ja. Verordnete Medikamente erhalten Sie nach der Konsultation direkt aus unserer Praxisapotheke."
         }
       ]
     },
@@ -200,7 +205,8 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "Outpatient wound care and minor surgical suture repair for lacerations and minor trauma",
         "Dedicated Iron Centre for monitored iron infusions",
         "Professional otoscopic ear cleaning and irrigation for blocked ears",
-        "Driver fitness assessments for the road traffic office (levels 1 to 3)"
+        "Driver fitness assessments for the road traffic office (levels 1 to 3)",
+        "In-house pharmacy for immediate on-site dispensing of prescribed medications"
       ],
       medicalSpectrum: [
         {
@@ -239,6 +245,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           question: "Which languages are spoken in Dübendorf?",
           answer: "Dr. med. (RO) Saskia Rodriguez speaks German, Spanish, English, French and Romanian; Dipl. Arzt Awad Abuawad speaks German and Arabic."
+        },
+        {
+          question: "Can I collect my prescribed medications immediately?",
+          answer: "Yes. After the consultation you receive prescribed medication directly from our practice pharmacy."
         }
       ]
     }
@@ -255,7 +265,8 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "Infusionssuite für Eiseninfusionen und Vitalstoff-Drips",
         "Longevity- und Vitalstofftherapien (u.a. hochdosiertes Vitamin C, NAD+, Glutathion)",
         "Allergietests, Impfberatung und reisemedizinische Vorsorge",
-        "Modernste digitale Praxisverwaltung mit kurzen Wartezeiten"
+        "Modernste digitale Praxisverwaltung mit kurzen Wartezeiten",
+        "Hauseigene Praxisapotheke zur direkten Medikamentenabgabe"
       ],
       medicalSpectrum: [
         {
@@ -298,6 +309,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           question: "Werden die Behandlungen von der Grundversicherung bezahlt?",
           answer: "Die ärztliche Behandlung wird über die Grundversicherung (KVG) nach TARDOC abgerechnet; Sie bezahlen Franchise und Selbstbehalt."
+        },
+        {
+          question: "Kann ich verordnete Medikamente direkt mitnehmen?",
+          answer: "Ja. Verordnete Medikamente erhalten Sie nach der Konsultation direkt aus unserer Praxisapotheke."
         }
       ]
     },
@@ -312,7 +327,8 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "Dedicated infusion suite for monitored iron infusions and vital drips",
         "Longevity and cellular health therapies (high-dose Vitamin C, NAD+, Glutathione)",
         "Allergy testing, travel medicine, and immunization record verification",
-        "Digital health record system ensuring minimal waiting times and coordinated care"
+        "Digital health record system ensuring minimal waiting times and coordinated care",
+        "In-house pharmacy for immediate on-site dispensing of prescribed medications"
       ],
       medicalSpectrum: [
         {
@@ -355,6 +371,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           question: "Are treatments covered by Swiss basic insurance (KVG)?",
           answer: "Medical treatment is billed through basic insurance (KVG / LAMal) under TARDOC; you pay your deductible and co-payment."
+        },
+        {
+          question: "Can I collect my prescribed medications immediately?",
+          answer: "Yes. After the consultation you receive prescribed medication directly from our practice pharmacy."
         }
       ]
     }
@@ -385,7 +405,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
           description: "Strukturierte Betreuung bei Bluthochdruck, Diabetes, Asthma und COPD inklusive Spirometrie und individueller Medikamentenabstimmung."
         }
       ],
-      patientJourney: "Sie buchen Ihren Termin online oder telefonisch. Bei akuten Beschwerden suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag. Bringen Sie bitte Ihre Krankenkassenkarte mit.",
+      patientJourney: "Sie buchen Ihren Termin online oder telefonisch. Bei akuten Beschwerden suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag. Bringen Sie bitte Ihre Krankenkassenkarte mit. In Winterthur gibt es keine Praxisapotheke. Sie erhalten nach der Konsultation ein Rezept.",
       insuranceAndBilling: "Die ärztliche Behandlung wird über die Grundversicherung (KVG) nach TARDOC abgerechnet; Sie bezahlen Franchise und Selbstbehalt.",
       transitAndArrival: {
         publicTransit: "Zentrale Lage im Herzen von Winterthur: Nur 3 Minuten zu Fuss vom Hauptbahnhof Winterthur entfernt (alle S-Bahn-Linien und Fernzüge). Bushaltestellen in unmittelbarer Nähe.",
@@ -408,6 +428,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           question: "Sind die Leistungen über die Grundversicherung abgedeckt?",
           answer: "Die ärztliche Behandlung wird über die Grundversicherung (KVG) nach TARDOC abgerechnet; Sie bezahlen Franchise und Selbstbehalt."
+        },
+        {
+          question: "Gibt es in Winterthur eine Praxisapotheke?",
+          answer: "In Winterthur gibt es keine Praxisapotheke. Sie erhalten nach der Konsultation ein Rezept."
         }
       ]
     },
@@ -436,7 +460,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
           description: "Coordinated care for hypertension, diabetes, and respiratory conditions with on-site spirometry and personalized medical management."
         }
       ],
-      patientJourney: "Book your appointment online or by phone. For acute symptoms we look for an appointment as soon as possible, if possible on the same day. Please have your Swiss health insurance card ready at check-in.",
+      patientJourney: "Book your appointment online or by phone. For acute symptoms we look for an appointment as soon as possible, if possible on the same day. Please have your Swiss health insurance card ready at check-in. There is no practice pharmacy in Winterthur. You receive a prescription after the consultation.",
       insuranceAndBilling: "Medical treatment is billed through basic insurance (KVG / LAMal) under TARDOC; you pay your deductible and co-payment.",
       transitAndArrival: {
         publicTransit: "Superbly located 3 minutes on foot from Winterthur Central Railway Station (all S-Bahn lines and intercity trains). Multiple local bus lines stop nearby.",
@@ -459,6 +483,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           question: "Are consultations covered by Swiss health insurance?",
           answer: "Medical treatment is billed through basic insurance (KVG / LAMal) under TARDOC; you pay your deductible and co-payment."
+        },
+        {
+          question: "Is there a practice pharmacy in Winterthur?",
+          answer: "There is no practice pharmacy in Winterthur. You receive a prescription after the consultation."
         }
       ]
     }
@@ -530,6 +558,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           question: "Sind die Leistungen über die Grundversicherung (KVG) abgedeckt?",
           answer: "Die ärztliche Behandlung wird über die Grundversicherung (KVG) nach TARDOC abgerechnet; Sie bezahlen Franchise und Selbstbehalt."
+        },
+        {
+          question: "Kann ich verordnete Medikamente direkt mitnehmen?",
+          answer: "Ja. Verordnete Medikamente erhalten Sie nach der Konsultation direkt aus unserer Praxisapotheke."
         }
       ]
     },
@@ -599,6 +631,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           question: "Are treatments covered by Swiss basic insurance (KVG)?",
           answer: "Medical treatment is billed through basic insurance (KVG / LAMal) under TARDOC; you pay your deductible and co-payment."
+        },
+        {
+          question: "Can I collect my prescribed medications immediately?",
+          answer: "Yes. After the consultation you receive prescribed medication directly from our practice pharmacy."
         }
       ]
     }
