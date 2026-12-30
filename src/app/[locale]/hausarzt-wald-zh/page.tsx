@@ -89,6 +89,11 @@ export default async function HausarztWaldZhPage({
           answer:
             "Medical treatment is billed through basic insurance (KVG / LAMal) under TARDOC; you pay your deductible and co-payment.",
         },
+        {
+          question: "Can I collect my prescribed medications immediately?",
+          answer:
+            "Yes. After the consultation you receive prescribed medication directly from our practice pharmacy.",
+        },
       ]
     : [
         {
@@ -105,6 +110,11 @@ export default async function HausarztWaldZhPage({
           question: "Wie werden die Kosten abgerechnet?",
           answer:
             "Die ärztliche Behandlung wird über die Grundversicherung (KVG) nach TARDOC abgerechnet; Sie bezahlen Franchise und Selbstbehalt.",
+        },
+        {
+          question: "Kann ich verordnete Medikamente direkt mitnehmen?",
+          answer:
+            "Ja. Verordnete Medikamente erhalten Sie nach der Konsultation direkt aus unserer Praxisapotheke.",
         },
       ];
 

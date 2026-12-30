@@ -63,7 +63,7 @@ export const clinics: Clinic[] = [
     website: "https://www.praxis-seefeld.ch/",
     image: "/images/clinic-seefeld.webp",
     logo: "/jeru5.webp",
-    services: ["Allgemeinmedizin", "Eisenzentrum", "Vorsorgeuntersuchungen", "Frauengesundheit", "Labor & Blutwerte", "Kleinchirurgie", "Ästhetische Medizin", "PRP Haare & Gesicht", "Gesichtsreinigung", "Gesichtsverjüngung & Anti-Aging"],
+    services: ["Allgemeinmedizin", "Eisenzentrum", "Vorsorgeuntersuchungen", "Frauengesundheit", "Labor & Blutwerte", "Hauseigene Apotheke", "Kleinchirurgie", "Ästhetische Medizin", "PRP Haare & Gesicht", "Gesichtsreinigung", "Gesichtsverjüngung & Anti-Aging"],
     openingHours: schedule({
       Monday: HB_0830, Tuesday: HB_0830, Thursday: HB_0830, Friday: HB_0830,
     }),
@@ -86,7 +86,7 @@ export const clinics: Clinic[] = [
     website: "https://hausarztpraxis-duebendorf.ch/",
     image: "/images/clinic-duebendorf.webp",
     logo: "/jeru2.webp",
-    services: ["Allgemeinmedizin", "Akutsprechstunde", "Eisenzentrum", "Ohrenreinigung & Spülung", "Präventivmedizin", "Labor", "EKG & Spirometrie", "Ästhetische Medizin", "PRP Haarbehandlung", "Professionelle Gesichtsreinigung", "Gesichtsverjüngung & Anti-Aging"],
+    services: ["Allgemeinmedizin", "Akutsprechstunde", "Eisenzentrum", "Ohrenreinigung & Spülung", "Präventivmedizin", "Labor", "EKG & Spirometrie", "Hauseigene Apotheke", "Ästhetische Medizin", "PRP Haarbehandlung", "Professionelle Gesichtsreinigung", "Gesichtsverjüngung & Anti-Aging"],
     openingHours: schedule({
       Monday: HB_0900, Tuesday: HB_0900, Thursday: HB_0900, Saturday: HB_0900,
     }),

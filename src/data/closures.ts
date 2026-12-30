@@ -7,4 +7,10 @@ import type { PracticeId } from "@/data/practices";
  *
  * Example: { practice: "seefeld", from: "2027-07-19", to: "2027-07-30" },
  */
-export const closures: { practice: PracticeId; from: string; to: string }[] = [];
+export const closures: { practice: PracticeId; from: string; to: string }[] = [
+  { practice: "altstetten", from: "2026-12-31", to: "2026-12-31" },
+  { practice: "seefeld", from: "2026-12-31", to: "2026-12-31" },
+  { practice: "duebendorf", from: "2026-12-31", to: "2026-12-31" },
+  { practice: "winterthur", from: "2026-12-31", to: "2026-12-31" },
+  { practice: "wald", from: "2026-12-31", to: "2026-12-31" },
+];

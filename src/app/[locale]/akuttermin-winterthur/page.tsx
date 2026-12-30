@@ -94,6 +94,11 @@ export default async function AkutterminWinterthurPage({
           answer:
             "Medical treatment is billed through basic insurance (KVG / LAMal) under TARDOC; you pay your deductible and co-payment.",
         },
+        {
+          question: "Is there a practice pharmacy in Winterthur?",
+          answer:
+            "There is no practice pharmacy in Winterthur. You receive a prescription after the consultation.",
+        },
       ]
     : [
         {
@@ -115,6 +120,11 @@ export default async function AkutterminWinterthurPage({
           question: "Wie werden die Kosten abgerechnet?",
           answer:
             "Die ärztliche Behandlung wird über die Grundversicherung (KVG) nach TARDOC abgerechnet; Sie bezahlen Franchise und Selbstbehalt.",
+        },
+        {
+          question: "Gibt es in Winterthur eine Praxisapotheke?",
+          answer:
+            "In Winterthur gibt es keine Praxisapotheke. Sie erhalten nach der Konsultation ein Rezept.",
         },
       ];
 

@@ -101,6 +101,11 @@ export default async function HausarztSeefeldPage({
           answer:
             `The practice is conveniently located at ${seefeld.address}, 8008 Zurich. Tram lines 11 and 15 stop within 2 minutes walk at 'Wildbachstrasse'. Tiefenbrunnen train station is only a short walk or one tram stop away.`,
         },
+        {
+          question: "Can I collect my prescribed medications immediately?",
+          answer:
+            "Yes. After the consultation you receive prescribed medication directly from our practice pharmacy.",
+        },
       ]
     : [
         {
@@ -127,6 +132,11 @@ export default async function HausarztSeefeldPage({
           question: "Wie erreiche ich die Praxis mit dem öffentlichen Verkehr?",
           answer:
             `Die Praxis befindet sich an der ${seefeld.address} im Zürcher Kreis 8. Mit den Tramlinien 11 und 15 erreichen Sie uns bequem über die Haltestelle 'Wildbachstrasse' (nur 2 Gehminuten). Der Bahnhof Tiefenbrunnen liegt wenige Minuten entfernt.`,
+        },
+        {
+          question: "Kann ich verordnete Medikamente direkt mitnehmen?",
+          answer:
+            "Ja. Verordnete Medikamente erhalten Sie nach der Konsultation direkt aus unserer Praxisapotheke.",
         },
       ];
 
