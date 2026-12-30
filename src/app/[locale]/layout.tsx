@@ -1,24 +1,26 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import Navbar from "@/components/layout/navbar";
+import EmergencyBar from "@/components/layout/emergency-bar";
+import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
+import BottomBar from "@/components/layout/bottom-bar";
+import site from "@/components/layout/site.module.css";
 import Script from "next/script";
-import InsuranceTeaser from "@/components/layout/insurance-teaser";
 
 const BASE_URL = "https://praxen-jerumed.ch";
 const OG_IMAGE = `${BASE_URL}/praxen-jerumed.png`;
 
 const siteMeta = {
   de: {
-    title: "Praxen Jerumed – Hausarzt-Netzwerk Zürich",
-    description: "Schweizer Ärztenetzwerk Praxen Jerumed in Zürich, Dübendorf, Winterthur & Wald ZH. Hausarztmedizin, Kardiologie & Urologie. Sprechstunde nur mit Termin.",
+    title: "Hausarzt in Zürich, Dübendorf, Winterthur, Wald | Jerumed",
+    description: "Fünf Hausarztpraxen im Kanton Zürich: Altstetten, Seefeld, Dübendorf, Winterthur und Wald ZH. Öffnungszeiten, Ärzte und Leistungen. Termin online buchen.",
     keywords: [
       "Praxen Jerumed", "Jerumed", "Jerumed AG",
       "Hausarzt Zürich", "Hausarzt Dübendorf", "Hausarzt Altstetten", "Hausarzt Seefeld", "Hausarzt Winterthur", "Hausarzt Wald ZH", "Hausarzt Schweiz",
-            "Eisenzentrum Zürich", "Eiseninfusion Zürich", "Eisenzentrum Schweiz", "Eisenklinik", "Eisenmangel Spezialist", "Ferinject Infusion",
+            "Eisenzentrum Zürich", "Eiseninfusion Zürich", "Eisenzentrum Schweiz", "Eisenklinik", "Eisenmangel Spezialist",
       "Ear cleaning Zurich", "Ear wax removal Zurich", "Professionelle Ohrenreinigung Zürich", "Ohrenspülung Dübendorf",
       "Urologe Zürich Altstetten", "Urologe Winterthur", "Dr. med. Jamil Alsaaydeh",
       "Praxis Altstetten", "Badenerstrasse 621", "Hausarztpraxis Seefeld", "Seefeldstrasse 187", "Praxis Felsenau Wald", "Eichgutpraxis Winterthur", "Leepüntstrasse Dübendorf",
@@ -29,8 +31,8 @@ const siteMeta = {
     ogLocale: "de_CH",
   },
   en: {
-    title: "Praxen Jerumed – Family Doctor Network Zurich",
-    description: "Swiss physician network Praxen Jerumed in Zurich, Dübendorf, Winterthur & Wald ZH. Family medicine, cardiology & urology. Consultations by appointment only.",
+    title: "Family doctor in Zurich, Dübendorf, Winterthur, Wald | Jerumed",
+    description: "Five family practices in the canton of Zurich: Altstetten, Seefeld, Dübendorf, Winterthur and Wald ZH. Opening hours, doctors and services. Book online.",
     keywords: [
       "Praxen Jerumed", "Family doctor Zurich", "Doctor Switzerland", "GP Dübendorf", "Doctor Winterthur", "Doctor Wald",
       "Iron infusion Zurich", "Iron deficiency clinic Switzerland", "Ear wax removal Zurich", "Ear cleaning Zurich", "Blocked ear treatment Zurich",
@@ -86,13 +88,15 @@ export async function generateMetadata({
   };
 }
 
-import { Inter } from "next/font/google";
+import { Hanken_Grotesk } from "next/font/google";
 
-const inter = Inter({
+const hanken = Hanken_Grotesk({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-hanken",
 });
+
+export const viewport: Viewport = { themeColor: "#24346a", colorScheme: "light" };
 
 export default async function LocaleLayout({
   children,
@@ -108,24 +112,18 @@ export default async function LocaleLayout({
   }
 
   const messages = await getMessages();
+  const t = await getTranslations({ locale, namespace: "nav" });
 
   return (
-    <html lang={locale} className={inter.variable} suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();
-            `,
-          }}
-        />
-      </head>
+    <html lang={locale} className={hanken.variable}>
       <body className="font-sans antialiased">
         <NextIntlClientProvider messages={messages}>
-          <Navbar />
-          <InsuranceTeaser />
-          <main role="main" className="min-h-screen">{children}</main>
+          <a className={site.skip} href="#main">{t("skip")}</a>
+          <EmergencyBar />
+          <Header />
+          <main id="main" tabIndex={-1} className="min-h-screen outline-none">{children}</main>
           <Footer />
+          <BottomBar />
         </NextIntlClientProvider>
         <Script
           strategy="lazyOnload"

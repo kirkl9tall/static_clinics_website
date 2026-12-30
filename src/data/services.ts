@@ -1,4 +1,5 @@
 import { Service } from "@/types";
+import { practicesWith } from "./practices";
 
 export const services: Service[] = [
   {
@@ -22,7 +23,7 @@ export const services: Service[] = [
     icon: "Heart",
     category: "cardiology",
     image: "/images/service-cardiology.webp",
-    clinicIds: ["altstetten", "winterthur", "seefeld"],
+    clinicIds: practicesWith("ecg"),
     features: ["EKG", "Belastungs-EKG", "Herzmonitoring", "Risikoabschätzung", "Prävention"],
   },
   {
@@ -34,7 +35,7 @@ export const services: Service[] = [
     icon: "Wind",
     category: "pulmonology",
     image: "/images/service-pulmonology.webp",
-    clinicIds: ["duebendorf", "altstetten"],
+    clinicIds: practicesWith("lung"),
     features: ["Spirometrie", "Lungenfunktionstests", "Asthmabehandlung", "COPD-Betreuung"],
   },
   {
@@ -46,7 +47,7 @@ export const services: Service[] = [
     icon: "FlaskConical",
     category: "laboratory",
     image: "/images/service-lab.webp",
-    clinicIds: ["seefeld", "duebendorf", "altstetten", "winterthur"],
+    clinicIds: practicesWith("lab"),
     features: ["Blutanalysen", "Urindiagnostik", "Schnelle Resultate", "Allergietests", "Hormonwerte"],
   },
   {
@@ -54,7 +55,7 @@ export const services: Service[] = [
     slug: "aesthetische-medizin",
     name: "Ästhetische Medizin",
     shortDescription: "Nicht-invasive und minimal-invasive Schönheitsbehandlungen bei MedEsthec – von Faltenbehandlung & Filler über Laser bis zu Körperformung und Vaginaler Verjüngung.",
-    longDescription: "MedEsthec bietet ein umfassendes Spektrum ästhetisch-medizinischer Behandlungen unter erfahrener ärztlicher Aufsicht. Zu den Leistungen zählen: Hyaluronsäure-Filler (Lippen, Wangen, Jawline, Tränenrinne), Faltenbehandlung, RF-Microneedling & CO₂-Laser (SecretPro), Biorevitalisation & Skinbooster, Mesotherapie, Hylase-Korrektur, Endolifting, Sculptra & Biostimulatoren, Radiofrequenz SECTUM, Polynukleotide, permanente Laser-Haarentfernung, Vaginale Verjüngung sowie personalisierte DR. FIDEM DRIPs (Nährstoffinfusionen) und medizinische Hautpflege mit ZO® Skin Health.",
+    longDescription: "MedEsthec bietet ein umfassendes Spektrum ästhetisch-medizinischer Behandlungen unter erfahrener ärztlicher Aufsicht. Zu den Leistungen zählen: Hyaluronsäure-Filler (Lippen, Wangen, Jawline, Tränenrinne), Faltenbehandlung, RF-Microneedling & CO₂-Laser (SecretPro), Biorevitalisation & Skinbooster, Mesotherapie, Filler-Korrektur, Endolifting, Sculptra & Biostimulatoren, Radiofrequenz SECTUM, Polynukleotide, permanente Laser-Haarentfernung, Vaginale Verjüngung sowie personalisierte DR. FIDEM DRIPs (Nährstoffinfusionen) und medizinische Hautpflege mit ZO® Skin Health.",
     icon: "Sparkles",
     category: "beauty",
     image: "/images/service-beauty.webp",
@@ -70,7 +71,7 @@ export const services: Service[] = [
     icon: "Pill",
     category: "pharmacy",
     image: "/images/service-pharmacy.webp",
-    clinicIds: ["altstetten", "wald"],
+    clinicIds: practicesWith("pharmacy"),
     features: ["Verschreibungen", "OTC-Medikamente", "Nahrungsergänzung", "Medikationsberatung"],
   },
   {
@@ -82,7 +83,7 @@ export const services: Service[] = [
     icon: "Shield",
     category: "preventive",
     image: "/images/service-preventive.webp",
-    clinicIds: ["seefeld", "duebendorf", "altstetten", "winterthur", "wald"],
+    clinicIds: practicesWith("family"),
     features: ["Gesundheitsscreening", "Impfprogramme", "Reisemedizin", "Wellnessberatung"],
   },
   {
@@ -102,24 +103,24 @@ export const services: Service[] = [
     slug: "eisenmangel",
     name: "Eisenzentrum & Eiseninfusionen",
     shortDescription: "Spezialisiertes Eisenzentrum in Zürich, Dübendorf, Seefeld & Wald ZH – rasche Eiseninfusionen bei Müdigkeit, Erschöpfung und Eisenmangel.",
-    longDescription: "Das Eisenzentrum von Praxen Jerumed ist Ihre erste Adresse für fundierte Diagnostik und rasche intravenöse Therapie von Eisenmangel (Ferinject) in Zürich Altstetten, Dübendorf, Seefeld und Wald ZH (Praxis Felsenau). Schnelle Laborbefunde und wirksame Behandlung gegen chronische Erschöpfung.",
+    longDescription: "Das Eisenzentrum von Praxen Jerumed ist Ihre erste Adresse für fundierte Diagnostik und Eiseninfusionen bei Eisenmangel in Zürich Altstetten, Dübendorf, Seefeld und Wald ZH (Praxis Felsenau). Nebenwirkungen sind möglich, selten auch schwere allergische Reaktionen. Nach der Infusion bleiben Sie mindestens 30 Minuten zur Beobachtung; planen Sie etwa eine Stunde ein.",
     icon: "Droplets",
     category: "general",
     image: "/images/service-iron.webp",
-    clinicIds: ["seefeld", "duebendorf", "altstetten", "wald"],
-    features: ["Eisenzentrum Zürich & Wald ZH", "Ärztliche Eiseninfusion (Ferinject)", "Ferritin & Labor Sofortanalyse", "Behandlung chronischer Müdigkeit", "Krankenkassen-anerkannt (KVG)"],
+    clinicIds: practicesWith("iron"),
+    features: ["Eisenzentrum Zürich & Wald ZH", "Ärztlich überwachte Eiseninfusion", "Ferritin & Labor Sofortanalyse", "Behandlung chronischer Müdigkeit", "Krankenkassen-anerkannt (KVG)"],
   },
   {
     id: "ear-cleaning",
     slug: "ohrenspuelung",
     name: "Professionelle Ohrenreinigung & Ear Wax Removal",
     shortDescription: "Sanfte Ohrenspülung und professionelle Cerumen-Entfernung in Zürich, Dübendorf, Altstetten und Wald ZH (Ear Wax Removal).",
-    longDescription: "Verstopftes Ohr oder Hörminderung? Unsere Praxen in Dübendorf, Altstetten und Wald ZH bieten professionelle Ohrenreinigung und schonende Ohrenspülung (Ear irrigation & wax removal) – schnell, schmerzfrei und hygienisch nach höchsten medizinischen Standards.",
+    longDescription: "Verstopftes Ohr oder dumpfes Hören? Unsere Praxen in Dübendorf, Altstetten und Wald ZH bieten professionelle Ohrenreinigung und schonende Ohrenspülung (Ear irrigation & wax removal) – hygienisch nach höchsten medizinischen Standards. Bei plötzlichem Hörverlust lassen Sie sich bitte sofort ärztlich untersuchen.",
     icon: "Droplets",
     category: "general",
     image: "/images/service-ear.webp",
-    clinicIds: ["duebendorf", "altstetten", "wald"],
-    features: ["Ear Wax Removal", "Sanfte Ohrenspülung & Reinigung", "Sofortige Hörbefreiung", "Schmerzfrei & sicher", "Für Erwachsene & Kinder"],
+    clinicIds: practicesWith("ear"),
+    features: ["Ear Wax Removal", "Sanfte Ohrenspülung & Reinigung", "Untersuchung vor und nach der Spülung", "Nur mit Termin", "Für Erwachsene & Kinder"],
   },
   {
     id: "urology",
@@ -130,7 +131,7 @@ export const services: Service[] = [
     icon: "Shield",
     category: "urology",
     image: "/images/service-uro.webp",
-    clinicIds: ["altstetten", "winterthur", "urohealth"],
+    clinicIds: practicesWith("urology"),
     features: ["Urologische Vorsorge", "Prostatabehandlung & Check-up", "Nierensteinbehandlung", "Blasen- & Beckenbodengesundheit", "Männergesundheit"],
   },
   {
@@ -142,20 +143,20 @@ export const services: Service[] = [
     icon: "Leaf",
     category: "longevity",
     image: "/images/service-longevity.webp",
-    clinicIds: ["altstetten"],
+    clinicIds: practicesWith("longevity"),
     features: ["NAD+-Infusionen & Glutathion Drips", "Peptidtherapie Schweiz", "Ozon-Autohämotherapie", "Hochdosis Vitamin C", "PRP-Eigenbluttherapie", "Rotlicht- & PEMF-Therapie", "Hormonoptimierung & Longevity"],
   },
   {
     id: "driving-fitness",
     slug: "fahreignung",
-    name: "Fahreignungsabklärung Stufen 1–3",
-    shortDescription: "Medizinische Beurteilung der Fahreignung nach gesetzlichen Anforderungen der Schweiz (StVA) für Stufen 1, 2 und 3.",
-    longDescription: "Wir führen die behördlich anerkannte medizinische Fahreignungsabklärung für das Strassenverkehrsamt (StVA Zürich & Schweiz) für die Stufen 1, 2 und 3 durch – unter anderem durch Dipl. Arzt Awad Abuawad und Dr. med. (RO) Saskia Rodriguez.",
+    name: "Fahreignungsabklärung Stufen 1 bis 3",
+    shortDescription: "Medizinische Beurteilung der Fahreignung nach gesetzlichen Anforderungen der Schweiz (StVA) für Stufen 1 bis 3.",
+    longDescription: "Wir führen die behördlich anerkannte medizinische Fahreignungsabklärung für das Strassenverkehrsamt (StVA Zürich & Schweiz) für die Stufen 1 bis 3 durch – unter anderem durch Dipl. Arzt Awad Abuawad und Dr. med. (RO) Saskia Rodriguez.",
     icon: "Shield",
     category: "general",
     image: "/images/service-driving.webp",
-    clinicIds: ["altstetten", "seefeld", "duebendorf", "wald", "winterthur"],
-    features: ["Stufen 1, 2 und 3", "Senioren ab 75 & Berufschauffeure", "Behördliche Auflagen & Vorerkrankungen", "Strassenverkehrsamt-konform (StVA)", "Anerkannte Verkehrsmediziner"],
+    clinicIds: practicesWith("traffic"),
+    features: ["Stufen 1 bis 3", "Senioren ab 75 & Berufschauffeure", "Behördliche Auflagen & Vorerkrankungen", "Strassenverkehrsamt-konform (StVA)", "Anerkannte Verkehrsmediziner"],
   },
 ];
 
