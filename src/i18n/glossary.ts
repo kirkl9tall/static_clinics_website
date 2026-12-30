@@ -21,6 +21,7 @@ const EN: Record<string, string> = {
   Kleinchirurgie: "Minor Surgery",
   Präventivmedizin: "Preventive Medicine",
   EKG: "ECG",
+  "Funktionsdiagnostik & EKG": "Function Diagnostics & ECG",
   Spirometrie: "Spirometry",
   Apotheke: "Pharmacy",
   Reisemedizin: "Travel Medicine",

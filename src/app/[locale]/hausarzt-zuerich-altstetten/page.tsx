@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Block, Cta, Facts, Faq, Hero, Items, PracticeLine, Section, Split, Visit } from "@/components/page/parts";
 import { JsonLd, breadcrumbSchema, faqPageSchema, openingHoursSpecification } from "@/components/seo/JsonLd";
-import { practiceOf } from "@/data/practices";
+import { ALTSTETTEN_TRAVEL, practiceOf } from "@/data/practices";
 import { intlPhone } from "@/lib/phone";
 
 export const dynamic = "force-dynamic";
@@ -100,9 +100,9 @@ export default async function HausarztAltstettenPage({
             "The doctors in Altstetten are Dr. med. (RO) Saskia Rodriguez (general practitioner), Dipl. Arzt Awad Abuawad (general practitioner), Dr. med. Amin Zahran (specialist in general internal medicine), PD Dr. med. Mohammad Kassar (specialist in cardiology, Privatdozent), Dr. med. Jamil Alsaaydeh (specialist in urology FMH) and Dr. med. (CY) Christos Sergios Bachtsetzis (physician, prevention & longevity medicine).",
         },
         {
-          question: "How do I reach the practice by public transport or car?",
+          question: "How do I reach the practice by public transport?",
           answer:
-            `We are located directly at ${altstetten.address}, 8048 Zurich. Tram 2 stops right nearby at 'Kappeli' or 'Bachmattstrasse', Bus 31 stops at 'Micafil', and Zurich-Altstetten train station is just a 5-minute walk. Dedicated patient parking is available directly in front of the building.`,
+            `We are located at ${altstetten.address}, 8048 Zurich. ${ALTSTETTEN_TRAVEL.en}.`,
         },
       ]
     : [
@@ -127,9 +127,9 @@ export default async function HausarztAltstettenPage({
             "In Altstetten sind Dr. med. (RO) Saskia Rodriguez (Praktische Ärztin), Dipl. Arzt Awad Abuawad (Praktischer Arzt), Dr. med. Amin Zahran (Facharzt für Allgemeine Innere Medizin), PD Dr. med. Mohammad Kassar (Facharzt für Kardiologie, Privatdozent), Dr. med. Jamil Alsaaydeh (Facharzt für Urologie FMH) und Dr. med. (CY) Christos Sergios Bachtsetzis (Arzt, Prävention & Longevity-Medizin) tätig.",
         },
         {
-          question: "Wie erreiche ich die Praxis mit ÖV oder Auto in Zürich Altstetten?",
+          question: "Wie erreiche ich die Praxis in Zürich Altstetten mit dem öffentlichen Verkehr?",
           answer:
-            `Die Praxis liegt verkehrsgünstig an der ${altstetten.address} (8048 Zürich). Mit dem Tram 2 erreichen Sie uns über die Haltestellen 'Bachmattstrasse' oder 'Kappeli', mit dem Bus 31 via 'Micafil'. Der Bahnhof Zürich Altstetten ist nur wenige Gehminuten entfernt. Eigene Besucherparkplätze stehen direkt vor der Praxis zur Verfügung.`,
+            `Die Praxis liegt an der ${altstetten.address}, 8048 Zürich. ${ALTSTETTEN_TRAVEL.de}.`,
         },
       ];
 
@@ -143,8 +143,9 @@ export default async function HausarztAltstettenPage({
     telephone: intlPhone(altstetten.phone),
     email: altstetten.email,
     image: `${BASE_URL}/praxen-jerumed.png`,
-    description:
-      `Hausärztliche Grundversorgung, Kardiologie, Urologie, Praxislabor und hauseigene Apotheke an der ${altstetten.address} in 8048 Zürich. Sprechstunde nur mit Termin.`,
+    description: isEn
+      ? `Primary care, cardiology, urology, laboratory and in-house pharmacy at ${altstetten.address} in 8048 Zurich. Consultations by appointment only.`
+      : `Hausärztliche Grundversorgung, Kardiologie, Urologie, Praxislabor und hauseigene Apotheke an der ${altstetten.address} in 8048 Zürich. Sprechstunde nur mit Termin.`,
     isAcceptingNewPatients: true,
     medicalSpecialty: ["GeneralPractice", "Cardiovascular", "Urology"],
     address: {
@@ -181,7 +182,7 @@ export default async function HausarztAltstettenPage({
       <JsonLd data={faqPageSchema(faqs)} />
 
       <Hero
-        eyebrow={`Zürich Altstetten (Kreis 9) · ${altstetten.address}`}
+        eyebrow={`${isEn ? "Zurich Altstetten (district 9)" : "Zürich Altstetten (Kreis 9)"} · ${altstetten.address}`}
         title={isEn ? "Family Doctor" : "Hausarztpraxis"}
         accent={isEn ? "Zurich Altstetten" : "Zürich Altstetten"}
         lead={isEn
@@ -199,7 +200,7 @@ export default async function HausarztAltstettenPage({
 
       <Section
         tint
-        eyebrow={isEn ? "Clinical Services in Zurich Kreis 9" : "Leistungsspektrum Zürich Kreis 9"}
+        eyebrow={isEn ? "Clinical Services in Zurich District 9" : "Leistungsspektrum Zürich Kreis 9"}
         title={isEn ? "Comprehensive Healthcare for You and Your Family" : "Umfassende Grundversorgung & Fachärzte unter einem Dach"}
         text={isEn
           ? "At our Altstetten practice, we combine general family medicine with specialized internal medicine, cardiology, on-site diagnostic technology, and direct medication dispensing."
@@ -212,42 +213,42 @@ export default async function HausarztAltstettenPage({
               text: isEn
                 ? "Care for chronic illnesses (diabetes, hypertension, asthma), annual health check-ups, preventive screenings, vaccination advice, and travel medicine."
                 : "Diagnostik und Therapie akuter sowie chronischer Erkrankungen (Bluthochdruck, Diabetes, Asthma), Vorsorgeuntersuchungen, Check-ups, Impfberatung und Reisemedizin.",
-              points: ["Hausarztmodell & KVG anerkannt", "Fahreignungsabklärung StVA (Stufe 1 & 2)"],
+              points: isEn ? ["Family doctor model & KVG accepted", "Driving fitness assessments StVA (levels 1 to 3)"] : ["Hausarztmodell & KVG anerkannt", "Fahreignungsabklärung StVA (Stufen 1 bis 3)"],
             },
             {
               title: isEn ? "Acute Consultations by Appointment" : "Akutsprechstunde mit Termin",
               text: isEn
                 ? "Care for acute infections, fever, gastrointestinal symptoms, minor burns, sprains, and cut wounds requiring stitches or dressings. We look for an appointment as soon as possible, if possible on the same day."
                 : "Ärztliche Versorgung bei akuten Schmerzen, Infekten, Magen-Darm-Beschwerden, Wundversorgung, Nähten und kleineren Verletzungen. Wir suchen einen Termin so rasch wie möglich, wenn möglich am selben Tag.",
-              points: ["Schnittwunden & chirurgische Verbände", "Sofortige Laboranalyse vor Ort"],
+              points: isEn ? ["Cuts & surgical dressings", "Immediate laboratory analysis on site"] : ["Schnittwunden & chirurgische Verbände", "Sofortige Laboranalyse vor Ort"],
             },
             {
               title: isEn ? "Cardiology (PD Dr. med. Kassar)" : "Kardiologie (PD Dr. med. Kassar)",
               text: isEn
                 ? "Cardiovascular examinations by PD Dr. med. Mohammad Kassar: resting and stress ECG, cardiac risk assessment, arrhythmia diagnosis, and hypertension control."
                 : "Kardiologie durch PD Dr. med. Mohammad Kassar: Ruhe- und Belastungs-EKG, Herzrhythmusstörungen, Abklärung von Herzgeräuschen, KHK und Herzinsuffizienz.",
-              points: ["Ergometrie & 24h-Blutdruckmonitoring", "Kardiovaskuläre Risiko-Checks"],
+              points: isEn ? ["Exercise ECG & 24h blood pressure monitoring", "Cardiovascular risk checks"] : ["Ergometrie & 24h-Blutdruckmonitoring", "Kardiovaskuläre Risiko-Checks"],
             },
             {
               title: isEn ? "Function Diagnostics" : "Funktionsdiagnostik",
               text: isEn
                 ? "Basic cardiac and pulmonary diagnostics on site: resting and long-term ECG and spirometry. X-ray: assessment & referral."
                 : "Kardiologische und pulmonale Basisdiagnostik direkt vor Ort: Ruhe- und Langzeit-EKG sowie Spirometrie. Röntgen: Abklärung & Zuweisung.",
-              points: ["Sofortbefunde während der Konsultation", isEn ? "X-ray: assessment & referral" : "Röntgen: Abklärung & Zuweisung"],
+              points: [isEn ? "Immediate findings during the consultation" : "Sofortbefunde während der Konsultation", isEn ? "X-ray: assessment & referral" : "Röntgen: Abklärung & Zuweisung"],
             },
             {
               title: isEn ? "Iron Deficiency Clinic & Infusions" : "Eisenzentrum & Infusionen",
               text: isEn
-                ? "Targeted blood ferritin analysis and medically supervised intravenous iron infusions (Ferinject) for rapid recovery from chronic fatigue, brain fog, and iron depletion."
-                : "Fundierte Ferritin-Diagnostik im Praxislabor und ärztlich überwachte intravenöse Ferinject-Infusionen bei Erschöpfung, Haarausfall und chronischem Eisenmangel.",
-              points: ["KVG-anerkannt bei Indikation", "Schmerzfreie Kurzinfusion im Ruheraum"],
+                ? "Targeted blood ferritin analysis and medically supervised iron infusions for iron deficiency with chronic fatigue or brain fog. Side effects are possible, rarely also severe allergic reactions."
+                : "Fundierte Ferritin-Diagnostik im Praxislabor und ärztlich überwachte Eiseninfusionen bei Eisenmangel mit Erschöpfung oder Haarausfall. Nebenwirkungen sind möglich, selten auch schwere allergische Reaktionen.",
+              points: isEn ? ["KVG-recognised when medically indicated", "Plan about one hour, including at least 30 minutes of observation"] : ["KVG-anerkannt bei Indikation", "Etwa eine Stunde einplanen, davon mindestens 30 Minuten Beobachtung"],
             },
             {
               title: isEn ? "In-House Practice Pharmacy" : "Hauseigene Apotheke vor Ort",
               text: isEn
                 ? "Prescription and OTC medications dispensed immediately following your medical consultation. No need to look for an external pharmacy when you feel unwell."
                 : "Direkte Abgabe aller verordneten Medikamente direkt nach dem Arztgespräch. Sie erhalten Antibiotika, Schmerzmittel und Dauermedikation sofort vor Ort mit.",
-              points: ["Direkte Abrechnung mit der Krankenkasse", "Persönliche Einnahmeberatung"],
+              points: isEn ? ["Billed directly to your health insurance", "Personal advice on taking your medication"] : ["Direkte Abrechnung mit der Krankenkasse", "Persönliche Einnahmeberatung"],
             },
           ]}
         />
@@ -266,7 +267,7 @@ export default async function HausarztAltstettenPage({
               text: isEn
                 ? "Dipl. Arzt Awad Abuawad looks after patients in primary care. Consultations are held in German and Arabic (طبيب عربي في زيورخ)."
                 : "Dipl. Arzt Awad Abuawad betreut Patientinnen und Patienten in der hausärztlichen Grundversorgung. Die Sprechstunde findet auf Deutsch und Arabisch statt (طبيب عربي في زيورخ).",
-              points: ["Schwerpunkte: Akutmedizin, Chronikerbetreuung, Vorsorgeuntersuchungen, Fahreignungsabklärung.", "Sprachen: Deutsch, Arabisch"],
+              points: isEn ? ["Focus: acute care, chronic conditions, check-ups, driving fitness assessments.", "Languages: German, Arabic"] : ["Schwerpunkte: Akutmedizin, Chronikerbetreuung, Vorsorgeuntersuchungen, Fahreignungsabklärung.", "Sprachen: Deutsch, Arabisch"],
             },
             {
               title: "PD Dr. med. Mohammad Kassar",
@@ -274,7 +275,7 @@ export default async function HausarztAltstettenPage({
               text: isEn
                 ? `PD Dr. med. Mohammad Kassar carries out cardiovascular diagnostics directly at ${altstetten.address}.`
                 : `PD Dr. med. Mohammad Kassar führt Herz-Kreislauf-Diagnostik direkt an der ${altstetten.address} durch.`,
-              points: ["Schwerpunkte: Kardiologie, Bluthochdruck, Herzrhythmusstörungen, Ergometrie.", "Sprachen: Deutsch, Arabisch, Englisch"],
+              points: isEn ? ["Focus: cardiology, high blood pressure, arrhythmias, exercise ECG.", "Languages: German, Arabic, English"] : ["Schwerpunkte: Kardiologie, Bluthochdruck, Herzrhythmusstörungen, Ergometrie.", "Sprachen: Deutsch, Arabisch, Englisch"],
             },
           ]}
         />
@@ -284,31 +285,26 @@ export default async function HausarztAltstettenPage({
         tint
         side={
           <Visit
-            id="altstetten" title="Hausarztpraxis Zürich Altstetten" area="Kreis 9"
+            id="altstetten" title="Hausarztpraxis Zürich Altstetten" area={isEn ? "district 9" : "Kreis 9"}
             hoursTitle={isEn ? "Opening hours:" : "Öffnungszeiten:"}
             note={isEn ? "Consultations by appointment only" : "Sprechstunde nur mit Termin"}
-            route="Google Maps Route öffnen"
+            route={isEn ? "Open route in Google Maps" : "Google Maps Route öffnen"}
           />
         }
       >
         <Block
           eyebrow={isEn ? "Directions & Accessibility" : "Standort & Anreise"}
-          title={isEn ? "Easy Access in Zurich Altstetten" : `Optimal erreichbar an der ${altstetten.address}`}
+          title={isEn ? "Easy Access in Zurich Altstetten" : `Unsere Praxis an der ${altstetten.address}`}
           text={isEn
-            ? "Our practice is centrally located in Zurich Kreis 9 between Altstetten and Albisrieden. The practice is wheelchair accessible (barrier-free) with elevator access."
-            : `Unsere Praxis liegt im Herzen von Zürich Altstetten (Kreis 9) an der ${altstetten.address}, optimal angebunden an den öffentlichen Nahverkehr und das Zürcher Strassennetz. Die Praxisräume sind rollstuhlgängig und barrierefrei.`}
+            ? "Our practice is located in Zurich district 9. The practice is wheelchair accessible (barrier-free) with elevator access."
+            : `Unsere Praxis liegt in Zürich Altstetten (Kreis 9) an der ${altstetten.address}. Die Praxisräume sind rollstuhlgängig und barrierefrei.`}
         >
           <Facts
             items={[
               {
                 term: isEn ? "Public Transit (VBZ):" : "Öffentlicher Verkehr (VBZ / SBB):",
-                text: [
-                  "Tram 2: Haltestelle Kappeli oder Bachmattstrasse (2 Min. Fussweg)",
-                  "Bus 31: Haltestelle Micafil (direkt vor Ort)",
-                  "S-Bahn: Bahnhof Zürich Altstetten (S5, S11, S12, S14, S19) – ca. 7 Min. Gehdistanz",
-                ],
+                text: ALTSTETTEN_TRAVEL[isEn ? "en" : "de"],
               },
-              { term: isEn ? "Parking:" : "Parkplätze:", text: `Kostenlose Besucherparkplätze befinden sich direkt vor der Praxis an der ${altstetten.address}.` },
             ]}
           />
         </Block>
@@ -329,7 +325,7 @@ export default async function HausarztAltstettenPage({
           { label: isEn ? "Book Online" : "Online Termin buchen", book: true },
           { label: altstetten.phone, tel: altstetten.phone },
         ]}
-        note="Fachlich geprüft durch Dipl. Arzt Awad Abuawad · Schweizer Heilmittelgesetz-konform (HMG)"
+        note={isEn ? "Medically reviewed by Dipl. Arzt Awad Abuawad · Compliant with the Swiss Therapeutic Products Act (HMG)" : "Fachlich geprüft durch Dipl. Arzt Awad Abuawad · Schweizer Heilmittelgesetz-konform (HMG)"}
       />
     </>
   );

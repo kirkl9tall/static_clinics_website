@@ -17,7 +17,7 @@ export function JsonLd({ data }: { readonly data: Record<string, unknown> }) {
 const BASE_URL = "https://praxen-jerumed.ch";
 
 /** Site-wide Organization schema — include in the root layout or home page. */
-export const organizationSchema = {
+export const organizationSchema = (locale: string) => ({
   "@context": "https://schema.org",
   "@type": "MedicalOrganization",
   "@id": `${BASE_URL}/#organization`,
@@ -26,8 +26,9 @@ export const organizationSchema = {
   alternateName: ["Jerumed Praxen", "Jerumed AG", "Praxengruppe Jerumed"],
   url: BASE_URL,
   logo: `${BASE_URL}/praxen-jerumed.webp`,
-  description:
-    "Praxen Jerumed ist ein Schweizer Ärztenetzwerk mit Hausarztpraxen in Zürich, Dübendorf, Winterthur und Wald ZH. Akutsprechstunde mit Termin, Eisenzentrum, Kardiologie, Urologie & Ästhetik.",
+  description: locale === "en"
+    ? "Praxen Jerumed is a Swiss network of doctors with family practices in Zurich, Dübendorf, Winterthur and Wald ZH. Acute consultations by appointment, Iron Centre, cardiology, urology & aesthetics."
+    : "Praxen Jerumed ist ein Schweizer Ärztenetzwerk mit Hausarztpraxen in Zürich, Dübendorf, Winterthur und Wald ZH. Akutsprechstunde mit Termin, Eisenzentrum, Kardiologie, Urologie & Ästhetik.",
   medicalSpecialty: [
     "GeneralPractice",
     "Urology",
@@ -62,7 +63,7 @@ export const organizationSchema = {
     "https://praxis-felsenau.ch/",
     "https://swissurohealth.ch/",
   ],
-};
+});
 
 /**
  * One entry per block of opening time, so a lunch break gives two entries.
@@ -101,7 +102,9 @@ export function clinicSchema(
     coordinates: { lat: number; lng: number };
     openingHours: OpeningHours[];
   },
-  locale: string = "de"
+  locale: string = "de",
+  /** Whether treatment is billed through basic insurance (KVG). */
+  hasKvg = true
 ) {
   const hours = openingHoursSpecification(clinic.openingHours);
 
@@ -117,7 +120,7 @@ export function clinicSchema(
     image: `${BASE_URL}/praxen-jerumed.webp`,
     isAcceptingNewPatients: true,
     currenciesAccepted: "CHF",
-    paymentAccepted: "KVG Grundversicherung, Zusatzversicherung, TWINT, Kreditkarte, Bar",
+    paymentAccepted: `${hasKvg ? "KVG Grundversicherung, Zusatzversicherung, " : ""}TWINT, Kreditkarte, Bar`,
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
@@ -175,6 +178,7 @@ export function serviceSchema(
   },
   locale: string = "de"
 ) {
+  const isEn = locale === "en";
   return {
     "@context": "https://schema.org",
     "@type": "MedicalProcedure",
@@ -192,59 +196,65 @@ export function serviceSchema(
       ? {
           hasOfferCatalog: {
             "@type": "OfferCatalog",
-            name: "Verkehrsmedizinische Untersuchungen & Fahreignung (Stufen 1–3)",
+            name: isEn ? "Traffic Medicine Examinations & Driving Fitness (Levels 1 to 3)" : "Verkehrsmedizinische Untersuchungen & Fahreignung (Stufen 1 bis 3)",
             itemListElement: [
               {
                 "@type": "Offer",
-                name: "Verkehrsmedizinische Untersuchung Stufe 1",
-                description:
-                  "Gesetzlich vorgeschriebene verkehrsmedizinische Kontrolluntersuchung alle 2 Jahre für Senioren ab 75 Jahren (Kat. A, A1, B, B1, F, G, M) gemäss SVG.",
-                category: "Verkehrsmedizin",
+                name: isEn ? "Traffic medicine examination level 1" : "Verkehrsmedizinische Untersuchung Stufe 1",
+                description: isEn
+                  ? "Medical check required by law every 2 years for drivers aged 75 and over (cat. A, A1, B, B1, F, G, M) under the Road Traffic Act (SVG)."
+                  : "Gesetzlich vorgeschriebene verkehrsmedizinische Kontrolluntersuchung alle 2 Jahre für Senioren ab 75 Jahren (Kat. A, A1, B, B1, F, G, M) gemäss SVG.",
+                category: isEn ? "Traffic medicine" : "Verkehrsmedizin",
                 url: `${BASE_URL}/${locale}/services/${service.slug}`,
                 priceCurrency: "CHF",
               },
               {
                 "@type": "Offer",
-                name: "Verkehrsmedizinische Untersuchung Stufe 2",
-                description:
-                  "Periodische verkehrsmedizinische Eignungsprüfung der 2. medizinischen Gruppe für Berufschauffeure (LKW Kat. C/C1, Bus Kat. D/D1, Taxi BPT, Ambulanz) gemäss SVG.",
-                category: "Verkehrsmedizin",
+                name: isEn ? "Traffic medicine examination level 2" : "Verkehrsmedizinische Untersuchung Stufe 2",
+                description: isEn
+                  ? "Periodic medical fitness examination of the 2nd medical group for professional drivers (lorry cat. C/C1, bus cat. D/D1, taxi BPT, ambulance) under the Road Traffic Act (SVG)."
+                  : "Periodische verkehrsmedizinische Eignungsprüfung der 2. medizinischen Gruppe für Berufschauffeure (LKW Kat. C/C1, Bus Kat. D/D1, Taxi BPT, Ambulanz) gemäss SVG.",
+                category: isEn ? "Traffic medicine" : "Verkehrsmedizin",
                 url: `${BASE_URL}/${locale}/services/${service.slug}`,
                 priceCurrency: "CHF",
               },
               {
                 "@type": "Offer",
-                name: "Verkehrsmedizinische Untersuchung Stufe 3",
-                description:
-                  "Spezialisierte verkehrsmedizinische Abklärung bei Vorerkrankungen (Herz, Diabetes, Schlaganfall, Epilepsie) und behördliche Auflagen nach Führerausweisentzug.",
-                category: "Verkehrsmedizin",
+                name: isEn ? "Traffic medicine examination level 3" : "Verkehrsmedizinische Untersuchung Stufe 3",
+                description: isEn
+                  ? "Specialised assessment for pre-existing conditions (heart, diabetes, stroke, epilepsy) and requirements set by the authorities after a licence withdrawal."
+                  : "Spezialisierte verkehrsmedizinische Abklärung bei Vorerkrankungen (Herz, Diabetes, Schlaganfall, Epilepsie) und behördliche Auflagen nach Führerausweisentzug.",
+                category: isEn ? "Traffic medicine" : "Verkehrsmedizin",
                 url: `${BASE_URL}/${locale}/services/${service.slug}`,
                 priceCurrency: "CHF",
               },
               {
                 "@type": "Offer",
-                name: "Fahreignungsuntersuchung",
-                description:
-                  "Amtlich anerkannte Beurteilung der Fahreignung nach den Richtlinien des Strassenverkehrsamtes (StVA) und der Schweizerischen Gesellschaft für Rechtsmedizin (SGRM).",
-                category: "Verkehrsmedizin",
+                name: isEn ? "Driving fitness examination" : "Fahreignungsuntersuchung",
+                description: isEn
+                  ? "Recognised assessment of driving fitness according to the guidelines of the road traffic office (StVA) and the Swiss Society of Legal Medicine (SGRM)."
+                  : "Amtlich anerkannte Beurteilung der Fahreignung nach den Richtlinien des Strassenverkehrsamtes (StVA) und der Schweizerischen Gesellschaft für Rechtsmedizin (SGRM).",
+                category: isEn ? "Traffic medicine" : "Verkehrsmedizin",
                 url: `${BASE_URL}/${locale}/services/${service.slug}`,
                 priceCurrency: "CHF",
               },
               {
                 "@type": "Offer",
-                name: "Strassenverkehrsuntersuchung",
-                description:
-                  "Behördliche Kontrolluntersuchung für das Strassenverkehrsamt (StVA Zürich & Schweiz) mit Sehtest, Hörtest, kognitiver Prüfung und Attestausstellung.",
-                category: "Verkehrsmedizin",
+                name: isEn ? "Road traffic examination" : "Strassenverkehrsuntersuchung",
+                description: isEn
+                  ? "Examination for the road traffic office (StVA Zurich & Switzerland) with eye test, hearing test, cognitive test and certificate."
+                  : "Behördliche Kontrolluntersuchung für das Strassenverkehrsamt (StVA Zürich & Schweiz) mit Sehtest, Hörtest, kognitiver Prüfung und Attestausstellung.",
+                category: isEn ? "Traffic medicine" : "Verkehrsmedizin",
                 url: `${BASE_URL}/${locale}/services/${service.slug}`,
                 priceCurrency: "CHF",
               },
               {
                 "@type": "Offer",
-                name: "Ärztliche Untersuchung für den Führerausweis",
-                description:
-                  "Offizielle ärztliche Eignungsuntersuchung zur Erteilung, Verlängerung oder Wiedererteilung des Führerausweises bei Dipl. Arzt Awad Abuawad und Dr. med. (RO) Saskia Rodriguez.",
-                category: "Verkehrsmedizin",
+                name: isEn ? "Medical examination for the driving licence" : "Ärztliche Untersuchung für den Führerausweis",
+                description: isEn
+                  ? "Medical fitness examination for issuing, renewing or regaining a driving licence with Dipl. Arzt Awad Abuawad and Dr. med. (RO) Saskia Rodriguez."
+                  : "Offizielle ärztliche Eignungsuntersuchung zur Erteilung, Verlängerung oder Wiedererteilung des Führerausweises bei Dipl. Arzt Awad Abuawad und Dr. med. (RO) Saskia Rodriguez.",
+                category: isEn ? "Traffic medicine" : "Verkehrsmedizin",
                 url: `${BASE_URL}/${locale}/services/${service.slug}`,
                 priceCurrency: "CHF",
               },

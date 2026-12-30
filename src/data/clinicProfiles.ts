@@ -1,3 +1,5 @@
+import { ALTSTETTEN_TRAVEL } from "./practices";
+
 export interface LocalizedClinicProfile {
   name: string;
   tagline: string;
@@ -8,7 +10,7 @@ export interface LocalizedClinicProfile {
   insuranceAndBilling: string;
   transitAndArrival: {
     publicTransit: string;
-    drivingAndParking: string;
+    drivingAndParking?: string;
     accessibility: string;
   };
   faqs: { question: string; answer: string }[];
@@ -25,7 +27,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "Kardiologische Funktionsdiagnostik: 12-Kanal-Ruhe-EKG, Ergometrie (Belastungs-EKG), 24h-Holter-EKG",
         "24-Stunden-Blutdruckmessung (ABDM) zur präzisen medikamentösen Blutdruckeinstellung",
         "Integrierte Hausapotheke für die direkte Aushändigung ärztlich verordneter Medikamente",
-        "Eisenzentrum: Kurzinfusionen mit Ferinject bei Ferritinmangel und chronischer Erschöpfung",
+        "Eisenzentrum: Eiseninfusionen bei Ferritinmangel und chronischer Erschöpfung",
         "Wundversorgungs- und Kleinchirurgieraum für Schnittverletzungen, Abszesse und Nahtentfernungen"
       ],
       medicalSpectrum: [
@@ -43,14 +45,13 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           title: "Eisenzentrum & Infusionstherapie",
-          description: "Gezielte Diagnostik von Eisenmangel und Blutarmut mittels Ferritin-Soforttest und ärztlich überwachte Infusionstherapie mit Ferinject zur schnellen Behebung von Müdigkeit und Leistungseinbussen."
+          description: "Gezielte Diagnostik von Eisenmangel und Blutarmut mittels Ferritin-Soforttest und ärztlich überwachte Eiseninfusionen. Nebenwirkungen sind möglich, selten auch schwere allergische Reaktionen."
         }
       ],
       patientJourney: "Sie buchen Ihren Termin online oder telefonisch. Bei akuten Beschwerden suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag. Bitte bringen Sie Ihre Schweizer Krankenversicherungskarte (KVG) und einen gültigen Lichtbildausweis mit. Nach der Konsultation erhalten Sie verordnete Medikamente direkt an unserer Praxisapotheke.",
       insuranceAndBilling: "Die ärztliche Behandlung wird über die Grundversicherung (KVG) nach TARDOC abgerechnet; Sie bezahlen Franchise und Selbstbehalt. Wir akzeptieren alle Modelle: freie Arztwahl, Hausarztmodell, HMO und Telmed.",
       transitAndArrival: {
-        publicTransit: "Direkt erreichbar mit Tram 2 bis zur Haltestelle «Farbhof» (1 Minute Fussweg) oder mit den Buslinien 31, 35 und 78 bis Haltestelle Farbhof. Der Bahnhof Zürich Altstetten (S-Bahn S5, S11, S12, S14, S19) liegt nur wenige Minuten entfernt.",
-        drivingAndParking: "Öffentliche Parkplätze (blaue und weisse Zone) sowie Besucherparkplätze in den umliegenden Parkhäusern an der Badenerstrasse vorhanden.",
+        publicTransit: ALTSTETTEN_TRAVEL.de,
         accessibility: "Die Praxis ist rollstuhlgängig und verfügt über einen ebenerdigen Aufzug für einen barrierefreien Zugang."
       },
       faqs: [
@@ -85,7 +86,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "Advanced cardiovascular diagnostics: 12-lead resting ECG, bicycle ergometry stress testing, 24h Holter ECG",
         "24-hour ambulatory blood pressure monitoring (ABPM) for precise hypertension management",
         "Fully licensed on-site pharmacy allowing immediate dispensing of prescribed medications",
-        "Specialized Iron Centre providing monitored Ferinject infusions for iron deficiency anemia",
+        "Specialized Iron Centre providing monitored iron infusions for iron deficiency anemia",
         "Dedicated minor surgery suite for acute wound closure, stitches, abscess drainage, and dressing changes"
       ],
       medicalSpectrum: [
@@ -103,14 +104,13 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           title: "Iron Centre & Infusion Therapy",
-          description: "Fast-track diagnosis of ferritin deficiency with same-day blood analysis and physician-monitored intravenous Ferinject infusions to restore vitality, combat fatigue, and improve focus."
+          description: "Fast-track diagnosis of ferritin deficiency with same-day blood analysis and physician-monitored iron infusions. Side effects are possible, rarely also severe allergic reactions."
         }
       ],
       patientJourney: "Book your appointment online or by phone. For acute symptoms we look for an appointment as soon as possible, if possible on the same day. Please bring your Swiss health insurance card (KVG / LAMal) and photo ID. Any prescribed pharmaceuticals can be collected directly at our on-site pharmacy upon leaving your consultation.",
       insuranceAndBilling: "Medical treatment is billed through basic insurance (KVG / LAMal) under TARDOC; you pay your deductible and co-payment. We accommodate all insurance models: standard free choice, family doctor (Hausarztmodell), HMO, and Telmed.",
       transitAndArrival: {
-        publicTransit: "Directly connected via Tram Line 2 at the «Farbhof» stop (1-minute walk) or Bus Lines 31, 35, and 78. Zurich Altstetten Railway Station (S-Bahn S5, S11, S12, S14, S19) is only a few minutes away.",
-        drivingAndParking: "Public parking spaces (blue and white zones) and visitor parking spaces in adjacent parking garages along Badenerstrasse.",
+        publicTransit: ALTSTETTEN_TRAVEL.en,
         accessibility: "The clinic is fully wheelchair-accessible with step-free elevator access from the street level."
       },
       faqs: [
@@ -141,14 +141,14 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
     de: {
       name: "Hausarztpraxis Dübendorf",
       tagline: "Ihre Hausarztpraxis und Akutversorgung an der Leepüntstrasse 5 im Zentrum von Dübendorf",
-      overview: "Die Hausarztpraxis Dübendorf an der Leepüntstrasse 5 ist Ihre Anlaufstelle für hausärztliche Grundversorgung und akute Beschwerden in Dübendorf, Stettbach, Wallisellen und Umgebung. In der Praxis sind Dr. med. (RO) Saskia Rodriguez (Praktische Ärztin) und Dipl. Arzt Awad Abuawad (Praktischer Arzt) tätig. Ergänzt wird das hausärztliche Angebot durch das Eisenzentrum für Eiseninfusionen (Ferinject) und professionelle Ohrenspülungen. Sprechstunde nur mit Termin.",
+      overview: "Die Hausarztpraxis Dübendorf an der Leepüntstrasse 5 ist Ihre Anlaufstelle für hausärztliche Grundversorgung und akute Beschwerden in Dübendorf, Stettbach, Wallisellen und Umgebung. In der Praxis sind Dr. med. (RO) Saskia Rodriguez (Praktische Ärztin) und Dipl. Arzt Awad Abuawad (Praktischer Arzt) tätig. Ergänzt wird das hausärztliche Angebot durch das Eisenzentrum für Eiseninfusionen und professionelle Ohrenspülungen. Sprechstunde nur mit Termin.",
       facilitiesAndEquipment: [
         "Praxiseigenes Notfall-Schnelllabor für Sofortergebnisse (CRP, Troponin, Blutbild, Urinstatus)",
         "12-Kanal-Ruhe-EKG zur schnellen Abklärung von Herz-Kreislauf-Symptomen",
         "Ambulante Wundversorgung mit moderner Naht- und Klebetechnik bei Schnittverletzungen",
-        "Eisenzentrum: Kurzinfusionen mit Ferinject bei nachgewiesenem Ferritinmangel",
+        "Eisenzentrum: Eiseninfusionen bei nachgewiesenem Ferritinmangel",
         "Professionelle Ohrspülung und Otoskopie bei verstopften Gehörgängen",
-        "Fahreignungsuntersuchungen für das Strassenverkehrsamt (Stufen 1, 2 und Senioren)"
+        "Fahreignungsuntersuchungen für das Strassenverkehrsamt (Stufen 1 bis 3)"
       ],
       medicalSpectrum: [
         {
@@ -161,13 +161,13 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           title: "Eisenzentrum & Infusionstherapie",
-          description: "Gezielte Diagnose von Eisenmangel und Erschöpfung mit anschliessender intravenöser Verabreichung von Ferinject unter ärztlicher Aufsicht."
+          description: "Gezielte Diagnose von Eisenmangel und Erschöpfung mit anschliessender Eiseninfusion unter ärztlicher Aufsicht. Nebenwirkungen sind möglich, selten auch schwere allergische Reaktionen."
         }
       ],
       patientJourney: "Sie buchen Ihren Termin online oder telefonisch. Bei akuten Beschwerden suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag. Bitte halten Sie Ihre Versichertenkarte bereit.",
       insuranceAndBilling: "Die ärztliche Behandlung wird über die Grundversicherung (KVG) nach TARDOC abgerechnet; Sie bezahlen Franchise und Selbstbehalt.",
       transitAndArrival: {
-        publicTransit: "In Gehdistanz zum Bahnhof Dübendorf (S-Bahn S9, S14) sowie nur wenige Minuten vom Verkehrsknotenpunkt Bahnhof Stettbach entfernt. Buslinien 752 und 754 halten in unmittelbarer Nähe.",
+        publicTransit: "Rund 5 Gehminuten vom Bahnhof Dübendorf (S9, S14) und nur wenige Minuten vom Verkehrsknotenpunkt Bahnhof Stettbach entfernt. Bushaltestellen in unmittelbarer Nähe.",
         drivingAndParking: "Kundenparkplätze direkt vor dem Praxisgebäude an der Leepüntstrasse 5 sowie Parkmöglichkeiten in der blauen Zone.",
         accessibility: "Barrierefreier, ebenerdiger Praxiseingang mit breiten Türen und rollstuhlgängigem Behandlungszimmer."
       },
@@ -178,7 +178,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           question: "Bietet die Praxis Dübendorf Ohrenspülungen an?",
-          answer: "Ja, wir führen professionelle, schmerzfreie Ohrenreinigungen und Ohrspülungen bei verstopften Gehörgängen und Hörverminderung direkt vor Ort durch."
+          answer: "Ja, wir führen professionelle Ohrenreinigungen und Ohrspülungen bei verstopften Gehörgängen direkt vor Ort durch. Bei plötzlichem Hörverlust lassen Sie sich bitte sofort ärztlich untersuchen."
         },
         {
           question: "Werden Konsultationen von der Krankenkasse bezahlt?",
@@ -193,14 +193,14 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
     en: {
       name: "Medical Practice Dübendorf",
       tagline: "Your family practice for primary and acute care at Leepüntstrasse 5 in central Dübendorf",
-      overview: "Hausarztpraxis Dübendorf on Leepüntstrasse 5 is your point of contact for primary care and acute complaints in Dübendorf, Stettbach, Wallisellen and the surrounding area. The doctors at the practice are Dr. med. (RO) Saskia Rodriguez (general practitioner) and Dipl. Arzt Awad Abuawad (general practitioner). The Iron Centre for Ferinject infusions and professional ear irrigation complete the primary care services. Consultations by appointment only.",
+      overview: "Hausarztpraxis Dübendorf on Leepüntstrasse 5 is your point of contact for primary care and acute complaints in Dübendorf, Stettbach, Wallisellen and the surrounding area. The doctors at the practice are Dr. med. (RO) Saskia Rodriguez (general practitioner) and Dipl. Arzt Awad Abuawad (general practitioner). The Iron Centre for iron infusions and professional ear irrigation complete the primary care services. Consultations by appointment only.",
       facilitiesAndEquipment: [
         "In-clinic rapid laboratory for immediate diagnostics (CRP, blood count, troponin, urine analysis)",
         "12-lead electrocardiogram (ECG) for immediate cardiovascular screening",
         "Outpatient wound care and minor surgical suture repair for lacerations and minor trauma",
-        "Dedicated Iron Centre for monitored intravenous Ferinject infusions",
+        "Dedicated Iron Centre for monitored iron infusions",
         "Professional otoscopic ear cleaning and irrigation for blocked ears",
-        "Official driver fitness examinations for Swiss road traffic licensing (StVA)"
+        "Driver fitness assessments for the road traffic office (levels 1 to 3)"
       ],
       medicalSpectrum: [
         {
@@ -213,13 +213,13 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           title: "Iron Centre Infusion Therapy",
-          description: "Accurate ferritin blood tests followed by supervised Ferinject intravenous infusions to treat chronic exhaustion, brain fog, and iron deficiency anemia."
+          description: "Accurate ferritin blood tests followed by supervised iron infusions for iron deficiency. Side effects are possible, rarely also severe allergic reactions."
         }
       ],
       patientJourney: "Book your appointment online or by phone. For acute symptoms we look for an appointment as soon as possible, if possible on the same day. Please present your Swiss health insurance card at reception.",
       insuranceAndBilling: "Medical treatment is billed through basic insurance (KVG / LAMal) under TARDOC; you pay your deductible and co-payment.",
       transitAndArrival: {
-        publicTransit: "Located near Dübendorf railway station (S9, S14) and only minutes from Stettbach transportation hub. Bus lines 752 and 754 stop nearby.",
+        publicTransit: "About 5 minutes on foot from Dübendorf station (S9, S14) and only minutes from Stettbach transportation hub. Bus stops nearby.",
         drivingAndParking: "Patient parking bays available directly outside the practice on Leepüntstrasse 5, with ample blue zone parking nearby.",
         accessibility: "Step-free, wheelchair-friendly entrance and wide consultation rooms designed for barrier-free mobility."
       },
@@ -230,7 +230,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           question: "Do you offer ear wax removal in Dübendorf?",
-          answer: "Yes, our physicians perform gentle, safe, and effective medical ear irrigation and cleaning for blocked ears and hearing discomfort."
+          answer: "Yes, our physicians perform gentle medical ear irrigation and cleaning for blocked ears. If you have sudden hearing loss, please see a doctor immediately."
         },
         {
           question: "Are treatments covered by Swiss health insurance?",
@@ -252,7 +252,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "Praxiseigenes Labor für direkte Blutbild-, Entzündungs- und Stoffwechselanalysen",
         "Ruhe-EKG und kardiovaskuläre Vorsorgediagnostik",
         "Spezialisierte Frauengesundheits-Sprechstunde mit gezielter Hormondiagnostik",
-        "Infusionssuite für intravenöse Eiseninfusionen (Ferinject) und Vitalstoff-Drips",
+        "Infusionssuite für Eiseninfusionen und Vitalstoff-Drips",
         "Longevity- und Vitalstofftherapien (u.a. hochdosiertes Vitamin C, NAD+, Glutathion)",
         "Allergietests, Impfberatung und reisemedizinische Vorsorge",
         "Modernste digitale Praxisverwaltung mit kurzen Wartezeiten"
@@ -268,7 +268,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           title: "Eisenzentrum Seefeld",
-          description: "Schnelle Ferritin-Bestimmung und ärztlich überwachte Ferinject-Infusionen für mehr Energie, Konzentration und Vitalität bei Eisenmangel."
+          description: "Schnelle Ferritin-Bestimmung und ärztlich überwachte Eiseninfusionen bei Eisenmangel. Nebenwirkungen sind möglich, selten auch schwere allergische Reaktionen."
         },
         {
           title: "Longevity & Vitalitätstherapien",
@@ -293,7 +293,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           question: "Wie läuft eine Eiseninfusion in Seefeld ab?",
-          answer: "Nach einer Blutentnahme zur Bestimmung Ihres Ferritinwerts wird die Ferinject-Infusion in unserer ruhigen Infusionssuite in ca. 15–20 Minuten verabreicht."
+          answer: "Nach einer Blutentnahme zur Bestimmung Ihres Ferritinwerts wird die Eiseninfusion in unserer ruhigen Infusionssuite verabreicht. Danach bleiben Sie mindestens 30 Minuten zur Beobachtung. Planen Sie etwa eine Stunde ein. Nebenwirkungen sind möglich, selten auch schwere allergische Reaktionen."
         },
         {
           question: "Werden die Behandlungen von der Grundversicherung bezahlt?",
@@ -309,7 +309,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "In-house laboratory for rapid blood counts, inflammation markers, and metabolic profiles",
         "12-lead ECG and cardiovascular health screening facilities",
         "Specialized women's health consultation room with dedicated hormonal diagnostics",
-        "Dedicated infusion suite for monitored Ferinject iron infusions and vital drips",
+        "Dedicated infusion suite for monitored iron infusions and vital drips",
         "Longevity and cellular health therapies (high-dose Vitamin C, NAD+, Glutathione)",
         "Allergy testing, travel medicine, and immunization record verification",
         "Digital health record system ensuring minimal waiting times and coordinated care"
@@ -325,7 +325,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           title: "Iron Centre Seefeld",
-          description: "Rapid ferritin level testing and supervised Ferinject infusions to restore energy, vitality, and mental sharpness in cases of iron deficiency."
+          description: "Rapid ferritin level testing and supervised iron infusions for iron deficiency. Side effects are possible, rarely also severe allergic reactions."
         },
         {
           title: "Longevity & Vitality Therapies",
@@ -350,7 +350,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           question: "How does the iron infusion process work in Seefeld?",
-          answer: "Following a confirmatory ferritin blood test, Ferinject is administered in our comfortable infusion suite in approximately 15–20 minutes under medical supervision."
+          answer: "Following a confirmatory ferritin blood test, the iron infusion is given in our infusion suite under medical supervision. Afterwards you stay for at least 30 minutes for observation. Please plan about one hour. Side effects are possible, rarely also severe allergic reactions."
         },
         {
           question: "Are treatments covered by Swiss basic insurance (KVG)?",
@@ -369,8 +369,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "12-Kanal-Ruhe-EKG und Langzeit-Blutdruckmessung",
         "Lungenfunktionsprüfung (Spirometrie) bei Asthma und chronischer Bronchitis (COPD)",
         "Ambulante Wundversorgung, Verbände und kleinchirurgische Eingriffe",
-        "Eisenzentrum: Diagnostik und Verabreichung von Ferinject-Infusionen",
-        "Fahreignungsuntersuchungen für das Strassenverkehrsamt (StVA Zürich)"
+        "Fahreignungsuntersuchungen für das Strassenverkehrsamt (StVA Zürich, Stufen 1 bis 3)"
       ],
       medicalSpectrum: [
         {
@@ -384,10 +383,6 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           title: "Chronikerbetreuung & Lungenfunktion",
           description: "Strukturierte Betreuung bei Bluthochdruck, Diabetes, Asthma und COPD inklusive Spirometrie und individueller Medikamentenabstimmung."
-        },
-        {
-          title: "Eisenzentrum & Vitalität",
-          description: "Schnelltest auf Eisenmangel und ärztlich begleitete Ferinject-Infusionen zur raschen Wiederherstellung von Leistungsfähigkeit und Wohlbefinden."
         }
       ],
       patientJourney: "Sie buchen Ihren Termin online oder telefonisch. Bei akuten Beschwerden suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag. Bringen Sie bitte Ihre Krankenkassenkarte mit.",
@@ -408,7 +403,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           question: "Werden Fahrtauglichkeitsuntersuchungen durchgeführt?",
-          answer: "Ja, wir führen offizielle Fahreignungsabklärungen der Stufen 1, 2 und Seniorenprüfungen für das Strassenverkehrsamt durch."
+          answer: "Ja, wir führen Fahreignungsabklärungen der Stufen 1 bis 3 für das Strassenverkehrsamt durch."
         },
         {
           question: "Sind die Leistungen über die Grundversicherung abgedeckt?",
@@ -425,8 +420,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "12-lead resting ECG and 24-hour ambulatory blood pressure monitoring",
         "Spirometry lung function testing for asthma, allergies, and COPD",
         "Outpatient wound management, surgical sutures, and dressing changes",
-        "Dedicated Iron Centre with supervised Ferinject intravenous therapy",
-        "Certified driving fitness evaluations for the Swiss Road Traffic Office (StVA)"
+        "Driver fitness assessments levels 1 to 3 for the road traffic office (StVA)"
       ],
       medicalSpectrum: [
         {
@@ -440,10 +434,6 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           title: "Chronic Care & Respiratory Testing",
           description: "Coordinated care for hypertension, diabetes, and respiratory conditions with on-site spirometry and personalized medical management."
-        },
-        {
-          title: "Iron Centre Infusion Therapy",
-          description: "Fast-track diagnosis of iron deficiency followed by supervised Ferinject intravenous infusions to restore energy and relieve exhaustion."
         }
       ],
       patientJourney: "Book your appointment online or by phone. For acute symptoms we look for an appointment as soon as possible, if possible on the same day. Please have your Swiss health insurance card ready at check-in.",
@@ -464,7 +454,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           question: "Do you conduct official senior driver fitness tests?",
-          answer: "Yes, we perform official medical driving fitness exams required by the Swiss Road Traffic Office (StVA) efficiently."
+          answer: "Yes, we carry out medical driving fitness assessments levels 1 to 3 for the road traffic office (StVA)."
         },
         {
           question: "Are consultations covered by Swiss health insurance?",
@@ -483,7 +473,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "Ruhe- und Langzeit-EKG sowie Lungenfunktionsprüfung (Spirometrie)",
         "Akutsprechstunde mit Termin & moderne Wundversorgung",
         "Eisenzentrum & Infusionstherapie bei Ferritinmangel und Erschöpfung",
-        "Fahreignungsabklärungen Stufe 1 bis 3 (StVA)",
+        "Fahreignungsabklärungen Stufen 1 bis 3 (StVA)",
         "Sanfte Gehörgangsreinigung & professionelle Ohrenspülung",
         "Hauseigene Praxisapotheke zur direkten Medikamentenabgabe"
       ],
@@ -509,7 +499,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
           description: "Langzeitmanagement bei Bluthochdruck, Diabetes mellitus, Herzerkrankungen und Asthma sowie altersgerechte Medikationsabstimmung."
         },
         {
-          title: "Fahreignungsabklärung (Stufen 1–3)",
+          title: "Fahreignungsabklärung (Stufen 1 bis 3)",
           description: "Behördlich anerkannte verkehrsmedizinische Untersuchungen für Senioren (ab 75) und Berufschauffeure nach den Richtlinien des Strassenverkehrsamtes."
         }
       ],
@@ -551,7 +541,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "In-house point-of-care laboratory for rapid blood, urine, and infection markers (CRP, Troponin, D-Dimer)",
         "Resting and ambulatory ECG as well as pulmonary function testing (spirometry)",
         "Acute consultations by appointment & wound care",
-        "Iron Centre: Rapid ferritin diagnosis & intravenous Ferinject infusions",
+        "Iron Centre: Rapid ferritin diagnosis & iron infusions",
         "Driver fitness assessments levels 1 to 3 (StVA)",
         "Gentle ear irrigation & professional ear wax removal",
         "In-house pharmacy for immediate on-site dispensing of prescribed medications"
@@ -578,7 +568,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
           description: "Careful long-term management of hypertension, diabetes, cardiac disorders, and respiratory conditions with tailored medication reviews."
         },
         {
-          title: "Driver Fitness Assessments (Levels 1–3)",
+          title: "Driver Fitness Assessments (Levels 1 to 3)",
           description: "Medical examinations for senior drivers (age 75+) and professional commercial drivers compliant with Swiss road traffic authorities."
         }
       ],
@@ -623,7 +613,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "Flexibles digitales Video-Zystoskop für schmerzarme Blasenspiegelungen",
         "Uroflowmetrie zur exakten Harnstrahlmessung bei Prostatabeschwerden",
         "Spezialisiertes Uro-Labor für PSA-Bestimmung und mikrobiologische Urindiagnostik",
-        "Eingriffsraum für ambulante kleinchirurgische Operationen und schmerzfreie Vasektomien",
+        "Eingriffsraum für ambulante kleinchirurgische Operationen und Vasektomien",
         "Diskrete Sprechzimmer mit Fokus auf Privatsphäre und Patientenkomfort"
       ],
       medicalSpectrum: [
@@ -633,7 +623,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           title: "Nieren- & Harnleitersteine",
-          description: "Schonende Abklärung und moderne medikamentöse sowie interventionelle Therapie bei akuten Nierenkoliken und Steinleiden."
+          description: "Schonende Abklärung und medikamentöse Behandlung bei akuten Nierenkoliken und Steinleiden."
         },
         {
           title: "Männergesundheit & Andrologie",
@@ -641,11 +631,11 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           title: "Ambulante Vasektomie (Sterilisation)",
-          description: "Schonende, schmerzfreie Samenleiterunterbindung in lokaler Betäubung für eine dauerhafte, sichere Empfängnisverhütung."
+          description: "Schonende Samenleiterunterbindung in lokaler Betäubung für eine dauerhafte, sichere Empfängnisverhütung."
         }
       ],
       patientJourney: "Buchen Sie Ihren Termin diskret online oder telefonisch. Für eine urologische Konsultation ist keine Überweisung erforderlich (ausser bei spezifischen Hausarztmodellen).",
-      insuranceAndBilling: "Medizinisch notwendige urologische Abklärungen werden über die Grundversicherung (KVG) nach TARDOC abgerechnet; Sie bezahlen Franchise und Selbstbehalt. Die Vasektomie ist eine Selbstzahlerleistung zu transparenten Fixpreisen.",
+      insuranceAndBilling: "Die Vasektomie ist eine Selbstzahlerleistung zu transparenten Fixpreisen.",
       transitAndArrival: {
         publicTransit: "Standort Zug: Baarerstrasse 82, nur 4 Gehminuten vom Bahnhof Zug entfernt.",
         drivingAndParking: "Öffentliche Parkhäuser in direkter Gehdistanz in Zug (z.B. Parkhaus Bundesplatz, Parkhaus Metalli).",
@@ -661,12 +651,8 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
           answer: "Männern ab 45 Jahren (bei familiärer Vorbelastung ab 40) wird eine jährliche Vorsorgeuntersuchung empfohlen."
         },
         {
-          question: "Werden urologische Behandlungen von der Krankenkasse bezahlt?",
-          answer: "Medizinisch notwendige urologische Abklärungen und Therapien werden über die Grundversicherung (KVG) nach TARDOC abgerechnet; Sie bezahlen Franchise und Selbstbehalt."
-        },
-        {
           question: "Wie läuft eine ambulante Vasektomie ab?",
-          answer: "Die Vasektomie erfolgt schmerzfrei in lokaler Betäubung und dauert etwa 30 Minuten. Nach einer kurzen Ruhephase können Sie nach Hause zurückkehren."
+          answer: "Die Vasektomie erfolgt in lokaler Betäubung und dauert etwa 30 Minuten. Nach einer kurzen Ruhephase können Sie nach Hause zurückkehren."
         }
       ]
     },
@@ -701,7 +687,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         }
       ],
       patientJourney: "Book your confidential consultation online or by phone. No formal referral is necessary unless required by your specific Swiss insurance policy model.",
-      insuranceAndBilling: "Medically necessary urological assessments are billed through basic insurance (KVG / LAMal) under TARDOC; you pay your deductible and co-payment. Vasectomies are self-pay.",
+      insuranceAndBilling: "Vasectomies are self-pay.",
       transitAndArrival: {
         publicTransit: "Zug Clinic: Baarerstrasse 82, a 4-minute walk from Zug Railway Station.",
         drivingAndParking: "Public parking garages nearby in Zug (Parkhaus Metalli, Parkhaus Bundesplatz).",
@@ -717,12 +703,8 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
           answer: "We recommend men start annual prostate evaluations at age 45 (or 40 with a positive family history)."
         },
         {
-          question: "Are urological treatments covered by Swiss health insurance?",
-          answer: "Medically necessary urological assessments and treatments are billed through basic insurance (KVG / LAMal) under TARDOC; you pay your deductible and co-payment."
-        },
-        {
           question: "What does an outpatient vasectomy involve?",
-          answer: "An outpatient vasectomy is performed painlessly under local anesthesia in approximately 30 minutes, allowing you to return home shortly afterwards."
+          answer: "An outpatient vasectomy is performed under local anesthesia in approximately 30 minutes, allowing you to return home shortly afterwards."
         }
       ]
     }
@@ -836,7 +818,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           question: "What are the benefits of Longevity IV Infusions?",
-          answer: "By bypassing digestive degradation, intravenous infusions deliver 100% bioavailability of cellular antioxidants like glutathione and NAD+, boosting cellular defense, recovery, and collagen synthesis."
+          answer: "By bypassing digestive degradation, intravenous infusions deliver cellular antioxidants like glutathione and NAD+, boosting cellular defense, recovery, and collagen synthesis."
         }
       ]
     }

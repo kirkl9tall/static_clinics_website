@@ -22,24 +22,24 @@ const serviceMetaOverrides: Record<string, {
   "eisenmangel": {
     de: {
       title: "Eisenzentrum & Eiseninfusionen",
-      description: "Eisenzentrum Zürich Altstetten, Dübendorf & Seefeld: Ferritin-Schnelltest und Ferinject-Eiseninfusionen bei chronischer Erschöpfung. KVG.",
-      keywords: ["Eiseninfusion Zürich", "Eisenzentrum", "Eisenzentrum Zürich", "Eisenklinik Schweiz", "Eisenmangel Spezialist", "Ferinject Infusion", "Eisenzentrum in der Nähe", "Eisenzentrum Schweiz"]
+      description: "Eisenzentrum Zürich Altstetten, Seefeld, Dübendorf & Wald ZH: Ferritin-Schnelltest und Eiseninfusionen bei Eisenmangel. Nur mit Termin. KVG.",
+      keywords: ["Eiseninfusion Zürich", "Eisenzentrum", "Eisenzentrum Zürich", "Eisenklinik Schweiz", "Eisenmangel Spezialist", "Eisenzentrum in der Nähe", "Eisenzentrum Schweiz"]
     },
     en: {
       title: "Iron Centre & Iron Infusions",
-      description: "Iron Centre in Zurich & Dübendorf: Same-day ferritin blood tests & Ferinject iron infusions for chronic fatigue. By appointment.",
-      keywords: ["Iron infusion Zurich", "Iron deficiency clinic Switzerland", "Iron clinic Zurich", "Ferinject Switzerland"]
+      description: "Iron Centre in Zurich Altstetten, Seefeld, Dübendorf & Wald ZH: Same-day ferritin blood tests & iron infusions. By appointment.",
+      keywords: ["Iron infusion Zurich", "Iron deficiency clinic Switzerland", "Iron clinic Zurich", "Iron infusion Switzerland"]
     }
   },
   "ohrenspuelung": {
     de: {
       title: "Ohrenreinigung & Ohrenspülung",
-      description: "Sanfte Ohrenspülung & professionelle Cerumen-Entfernung in Zürich, Dübendorf & Altstetten: Schmerzfrei & rasch bei verstopftem Ohr.",
+      description: "Sanfte Ohrenspülung & professionelle Cerumen-Entfernung in Zürich Altstetten, Dübendorf & Wald ZH bei verstopftem Ohr. Nur mit Termin.",
       keywords: ["Ear wax removal Zurich", "Ear cleaning Zurich", "Professionelle Ohrenreinigung", "Ohrenspülung Zürich", "Ear syringing Zurich", "Blocked ear treatment Zurich", "Ohrenschmalz entfernen"]
     },
     en: {
       title: "Ear Wax Removal & Ear Cleaning",
-      description: "Gentle ear irrigation and professional ear wax removal clinic in Zurich and Dübendorf. Fast, painless relief for blocked ears.",
+      description: "Gentle ear irrigation and professional ear wax removal in Zurich Altstetten, Dübendorf & Wald ZH for blocked ears. By appointment only.",
       keywords: ["Ear wax removal Zurich", "Ear cleaning Zurich", "Ear irrigation Zurich", "Ear syringing Zurich", "Blocked ear treatment Zurich"]
     }
   },
@@ -81,8 +81,8 @@ const serviceMetaOverrides: Record<string, {
   },
   "fahreignung": {
     de: {
-      title: "Strassenverkehrsuntersuchung Zürich & Verkehrsmedizin Stufen 1–3 | Jerumed",
-      description: "Amtlich anerkannte Strassenverkehrsuntersuchung Zürich, Stufe 2 & Stufe 3 in Altstetten, Seefeld, Dübendorf, Winterthur & Felsenau. Fahreignungsuntersuchung online buchen!",
+      title: "Strassenverkehrsuntersuchung Zürich & Verkehrsmedizin Stufen 1 bis 3 | Jerumed",
+      description: "Amtlich anerkannte Strassenverkehrsuntersuchung Zürich, Stufen 1 bis 3 in Altstetten, Seefeld, Dübendorf, Winterthur & Felsenau. Fahreignungsuntersuchung online buchen!",
       keywords: [
         "Strassenverkehrsuntersuchung Zürich",
         "Strassenverkehrsuntersuchung Stufe 2 Zürich",
@@ -91,15 +91,15 @@ const serviceMetaOverrides: Record<string, {
         "Fahreignungsuntersuchung Zürich",
         "Verkehrsmedizin Stufe 3 Altstetten",
         "Verkehrsmedizin Stufe 3 Seefeld",
-        "Verkehrsmedizin Stufe 3 felsenau",
+        "Verkehrsmedizin Stufe 3 Felsenau",
         "Strassenverkehrsuntersuchung Dübendorf",
-        "Strassenverkehrsuntersuchung winterthur",
+        "Strassenverkehrsuntersuchung Winterthur",
         "Verkehrsmedizinische Untersuchung in meiner Nähe"
       ]
     },
     en: {
-      title: "Traffic Medicine Assessments – Levels 1, 2 and 3",
-      description: "Traffic medicine driving fitness assessments Levels 1, 2 & 3 in Zurich-Altstetten, Seefeld, Winterthur, Felsenau & Dübendorf. Recognized doctors.",
+      title: "Traffic Medicine Assessments – Levels 1 to 3",
+      description: "Traffic medicine driving fitness assessments levels 1 to 3 in Zurich-Altstetten, Seefeld, Winterthur, Felsenau & Dübendorf. Recognized doctors.",
       keywords: ["Traffic medicine assessments", "Driving fitness assessment Zurich", "Medical fitness to drive Switzerland", "StVA examination"]
     }
   }
@@ -205,7 +205,7 @@ export default async function ServicePage({ params }: { readonly params: Promise
         )}
       </Split>
 
-      {service.slug === "fahreignung" && <DrivingFitness />}
+      {service.slug === "fahreignung" && <DrivingFitness locale={isEn ? "en" : "de"} />}
 
       <Section tint={service.slug !== "fahreignung"} title={t("detail.whereToFind")}>
         <Items

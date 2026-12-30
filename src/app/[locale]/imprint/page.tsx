@@ -71,8 +71,8 @@ export default async function ImprintPage({
         <p>
           <strong>Praxen Jerumed / Jerumed AG</strong><br />
           {HEAD_OFFICE.address}<br />
-          {HEAD_OFFICE.zip} {HEAD_OFFICE.city}, Schweiz<br />
-          Unternehmens-Identifikationsnummer (UID): CHE-367.653.649
+          {HEAD_OFFICE.zip} {HEAD_OFFICE.city}, {isEn ? "Switzerland" : "Schweiz"}<br />
+          {isEn ? "Company identification number (UID)" : "Unternehmens-Identifikationsnummer (UID)"}: CHE-367.653.649
         </p>
       </section>
         <section>
@@ -80,16 +80,16 @@ export default async function ImprintPage({
           {isEn ? "Contact & Inquiries" : "Kontakt & Kommunikation"}
         </h2>
           <p>
-            <strong>Telefon Zentrale:</strong> {intlPhone(CENTRAL_PHONE)}
+            <strong>{isEn ? "Main phone number:" : "Telefon Zentrale:"}</strong> {intlPhone(CENTRAL_PHONE)}
           </p>
           <p>
-            <strong>E-Mail (Allgemein):</strong>{" "}
+            <strong>{isEn ? "Email (general):" : "E-Mail (Allgemein):"}</strong>{" "}
             <a href="mailto:kontakt@jerumed.com">
               kontakt@jerumed.com
             </a>
           </p>
           <p>
-            <strong>HIN-gesicherte E-Mail (Medizinisch):</strong>{" "}
+            <strong>{isEn ? "HIN-secured email (medical):" : "HIN-gesicherte E-Mail (Medizinisch):"}</strong>{" "}
             <a href={`mailto:${CENTRAL_EMAIL}`}>
               {CENTRAL_EMAIL}
             </a>
@@ -112,13 +112,13 @@ export default async function ImprintPage({
         </h2>
         <ul>
           <li>
-            <strong>Kanton Zürich:</strong> Gesundheitsdirektion des Kantons Zürich (GD ZH), Stampfenbachstrasse 30, 8090 Zürich
+            <strong>{isEn ? "Canton of Zurich:" : "Kanton Zürich:"}</strong> Gesundheitsdirektion des Kantons Zürich (GD ZH), Stampfenbachstrasse 30, 8090 Zürich
           </li>
           <li>
-            <strong>Kanton Zug:</strong> Direktion des Innern, Amt für Gesundheit Kanton Zug, Aabachstrasse 5, 6300 Zug
+            <strong>{isEn ? "Canton of Zug:" : "Kanton Zug:"}</strong> Direktion des Innern, Amt für Gesundheit Kanton Zug, Aabachstrasse 5, 6300 Zug
           </li>
           <li>
-            <strong>Berufsverband:</strong> FMH (Verbindung der Schweizer Ärztinnen und Ärzte) & AGZ (Ärztegesellschaft des Kantons Zürich)
+            <strong>{isEn ? "Professional association:" : "Berufsverband:"}</strong> FMH (Verbindung der Schweizer Ärztinnen und Ärzte) & AGZ (Ärztegesellschaft des Kantons Zürich)
           </li>
         </ul>
       </section>
@@ -131,13 +131,13 @@ export default async function ImprintPage({
                 <p>{fullAddress(p)}</p>
                 {p.urologyPhone
                   ? <p>{isEn ? "Family practice" : "Hausarzt"}: {p.phone} · {isEn ? "Urology" : "Urologie"}: {p.urologyPhone}</p>
-                  : <p>Tel: {p.phone}</p>}
+                  : <p>{isEn ? "Phone" : "Tel"}: {p.phone}</p>}
               </div>
             ))}
             <div>
               <p><strong>UroHealth Center Zug</strong></p>
               <p>{fullAddress(HEAD_OFFICE)}</p>
-              <p>Tel: {HEAD_OFFICE.phone}</p>
+              <p>{isEn ? "Phone" : "Tel"}: {HEAD_OFFICE.phone}</p>
             </div>
           </Pairs>
         </section>

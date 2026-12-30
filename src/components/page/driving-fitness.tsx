@@ -5,82 +5,86 @@ import { fullAddress } from "@/lib/address";
 import { Actions, Checks, Facts, Items, Section } from "./parts";
 
 /** Order and names of the locations as they are used for this examination. */
-const locations: { id: PracticeId; place: string; short: string; title: string; url: string }[] = [
-  { id: "altstetten", place: "Zürich Altstetten", short: "Verkehrsmedizin Stufe 3 Altstetten", title: "Verkehrsmedizin Stufe 3 Altstetten (Hausarztpraxis Altstetten)", url: "https://praxis-altstetten.ch/verkehrsmedizin" },
-  { id: "seefeld", place: "Zürich Seefeld", short: "Verkehrsmedizin Stufe 3 Seefeld", title: "Verkehrsmedizin Stufe 3 Seefeld (Praxis Seefeld)", url: "https://www.praxis-seefeld.ch/verkehrsmedizin" },
-  { id: "duebendorf", place: "Dübendorf", short: "Strassenverkehrsuntersuchung Dübendorf", title: "Strassenverkehrsuntersuchung Dübendorf (Hausarztpraxis Dübendorf)", url: "https://hausarztpraxis-duebendorf.ch/verkehrsmedizin" },
-  { id: "winterthur", place: "Winterthur", short: "Strassenverkehrsuntersuchung winterthur", title: "Strassenverkehrsuntersuchung winterthur (Hausarztpraxis Winterthur)", url: "https://www.hausarztpraxis-winterthur.ch/verkehrsmedizin" },
-  { id: "wald", place: "Felsenau & Wald ZH", short: "Verkehrsmedizin Stufe 3 felsenau", title: "Verkehrsmedizin Stufe 3 felsenau (Praxis Felsenau Wald ZH)", url: "https://praxis-felsenau.ch/verkehrsmedizin" },
+const locations: { id: PracticeId; place: string; short: string; title: string; en: string; url: string }[] = [
+  { id: "altstetten", place: "Zürich Altstetten", short: "Verkehrsmedizin Stufe 3 Altstetten", title: "Verkehrsmedizin Stufe 3 Altstetten (Hausarztpraxis Altstetten)", en: "Zurich Altstetten (Hausarztpraxis Altstetten)", url: "https://praxis-altstetten.ch/verkehrsmedizin" },
+  { id: "seefeld", place: "Zürich Seefeld", short: "Verkehrsmedizin Stufe 3 Seefeld", title: "Verkehrsmedizin Stufe 3 Seefeld (Praxis Seefeld)", en: "Zurich Seefeld (Praxis Seefeld)", url: "https://www.praxis-seefeld.ch/verkehrsmedizin" },
+  { id: "duebendorf", place: "Dübendorf", short: "Strassenverkehrsuntersuchung Dübendorf", title: "Strassenverkehrsuntersuchung Dübendorf (Hausarztpraxis Dübendorf)", en: "Dübendorf (Hausarztpraxis Dübendorf)", url: "https://hausarztpraxis-duebendorf.ch/verkehrsmedizin" },
+  { id: "winterthur", place: "Winterthur", short: "Strassenverkehrsuntersuchung Winterthur", title: "Strassenverkehrsuntersuchung Winterthur (Hausarztpraxis Winterthur)", en: "Winterthur (Hausarztpraxis Winterthur)", url: "https://www.hausarztpraxis-winterthur.ch/verkehrsmedizin" },
+  { id: "wald", place: "Felsenau & Wald ZH", short: "Verkehrsmedizin Stufe 3 Felsenau", title: "Verkehrsmedizin Stufe 3 Felsenau (Praxis Felsenau Wald ZH)", en: "Wald ZH (Praxis Felsenau Wald ZH)", url: "https://praxis-felsenau.ch/verkehrsmedizin" },
 ];
 
-/** Extra sections of the service page "Fahreignung" (German text in both languages). */
-export default function DrivingFitness() {
+/** Extra sections of the service page "Fahreignung". */
+export default function DrivingFitness({ locale }: { locale: "de" | "en" }) {
+  const isEn = locale === "en";
   return (
     <>
       <Section
         tint
-        eyebrow="Offizielle StVA Untersuchungsstelle"
-        title="Strassenverkehrsuntersuchung Zürich & Verkehrsmedizinische Untersuchung (Stufen 1–3)"
-        text="Die Jerumed-Praxen bieten verkehrsmedizinische Fahreignungsuntersuchungen und amtliche Strassenverkehrsuntersuchungen der Stufen 1, 2 und 3 an fünf Standorten im Kanton Zürich an:"
+        eyebrow={isEn ? "Traffic Medicine" : "Verkehrsmedizin"}
+        title={isEn ? "Road Traffic Examinations Zurich & Traffic Medicine Assessments (Levels 1 to 3)" : "Strassenverkehrsuntersuchung Zürich & Verkehrsmedizinische Untersuchung (Stufen 1 bis 3)"}
+        text={isEn ? "The Jerumed practices offer medical driving fitness assessments and road traffic examinations levels 1 to 3 at five locations in the canton of Zurich:" : "Die Jerumed-Praxen bieten verkehrsmedizinische Fahreignungsuntersuchungen und amtliche Strassenverkehrsuntersuchungen der Stufen 1 bis 3 an fünf Standorten im Kanton Zürich an:"}
         after={
           <>
-            <p>Die Untersuchungen erfolgen durch entsprechend anerkannte Ärzte, darunter <strong>Dipl. Arzt Awad Abuawad</strong> und <strong>Dr. med. (RO) Saskia Rodriguez</strong>.</p>
-            <p>Patientinnen und Patienten können ihren Termin am gewünschten Standort vereinbaren.</p>
-            <Actions items={[{ label: "Jetzt Termin für Ihre verkehrsmedizinische Untersuchung buchen", book: true }]} />
+            <p>{isEn ? "The assessments are carried out by appropriately recognised doctors, including" : "Die Untersuchungen erfolgen durch entsprechend anerkannte Ärzte, darunter"} <strong>Dipl. Arzt Awad Abuawad</strong> {isEn ? "and" : "und"} <strong>Dr. med. (RO) Saskia Rodriguez</strong>.</p>
+            <p>{isEn ? "Patients can book their appointment at the location of their choice." : "Patientinnen und Patienten können ihren Termin am gewünschten Standort vereinbaren."}</p>
+            <Actions items={[{ label: isEn ? "Book your traffic medicine assessment now" : "Jetzt Termin für Ihre verkehrsmedizinische Untersuchung buchen", book: true }]} />
           </>
         }
       >
-        <Checks items={practices.map((p) => `${locations.find((l) => l.id === p.id)!.short} – ${fullAddress(p)}`)} />
+        <Checks items={practices.map((p) => {
+          const l = locations.find((loc) => loc.id === p.id)!;
+          return `${isEn ? l.en : l.short} – ${fullAddress(p)}`;
+        })} />
       </Section>
 
-      <Section level={3} title="Die einzelnen Untersuchungsstufen im Überblick">
+      <Section level={3} title={isEn ? "The Examination Levels at a Glance" : "Die einzelnen Untersuchungsstufen im Überblick"}>
         <Items
           level={4}
           items={[
             {
-              eyebrow: "Stufe 1",
-              title: "Senioren ab 75 Jahren",
-              text: "Gesetzliche Kontrolluntersuchung alle 2 Jahre für private Führerausweisinhaber (Kategorien A, A1, B, B1, F, G, M).",
-              points: ["Überprüfung Sehschärfe & Gesichtsfeld", "Hörtest & Beweglichkeit", "Kognitive & psychomotorische Tests"],
+              eyebrow: isEn ? "Level 1" : "Stufe 1",
+              title: isEn ? "Seniors Aged 75 and Over" : "Senioren ab 75 Jahren",
+              text: isEn ? "Examination required by law every 2 years for private licence holders (categories A, A1, B, B1, F, G, M)." : "Gesetzliche Kontrolluntersuchung alle 2 Jahre für private Führerausweisinhaber (Kategorien A, A1, B, B1, F, G, M).",
+              points: isEn ? ["Check of visual acuity & field of vision", "Hearing test & mobility", "Cognitive & psychomotor tests"] : ["Überprüfung Sehschärfe & Gesichtsfeld", "Hörtest & Beweglichkeit", "Kognitive & psychomotorische Tests"],
             },
             {
-              eyebrow: "Stufe 2",
-              title: "Strassenverkehrsuntersuchung Stufe 2 Zürich (Berufschauffeure)",
-              text: "Periodische Abklärung der 2. medizinischen Gruppe für Lastwagen (C, C1), Busse (D, D1), Taxis (BPT) und Ambulanz im Rahmen der Strassenverkehrsuntersuchung Stufe 2 Zürich.",
-              points: ["Strenge Sehanforderungen & Urin-Check", "Herz-Kreislauf-Risikoanalyse", "5- bzw. 3-Jahres-Intervalle"],
+              eyebrow: isEn ? "Level 2" : "Stufe 2",
+              title: isEn ? "Road Traffic Examination Level 2 (Professional Drivers)" : "Strassenverkehrsuntersuchung Stufe 2 Zürich (Berufschauffeure)",
+              text: isEn ? "Periodic assessment of the 2nd medical group for lorries (C, C1), buses (D, D1), taxis (BPT) and ambulances." : "Periodische Abklärung der 2. medizinischen Gruppe für Lastwagen (C, C1), Busse (D, D1), Taxis (BPT) und Ambulanz im Rahmen der Strassenverkehrsuntersuchung Stufe 2 Zürich.",
+              points: isEn ? ["Strict vision requirements & urine check", "Cardiovascular risk analysis", "Every 5 or 3 years"] : ["Strenge Sehanforderungen & Urin-Check", "Herz-Kreislauf-Risikoanalyse", "5- bzw. 3-Jahres-Intervalle"],
             },
             {
-              eyebrow: "Stufe 3",
-              title: "Strassenverkehrsuntersuchung Stufe 3 Zürich (Spezifische Auflagen)",
-              text: "Untersuchungen bei Vorerkrankungen (Diabetes, Herzinfarkt, Schlaganfall) oder behördlichen Auflagen nach Entzug im Rahmen der Strassenverkehrsuntersuchung Stufe 3 Zürich.",
-              points: ["Fachärztliche Begutachtung", "Beurteilung der Hypoglykämie-Gefahr", "Behördliche Wiederzulassung"],
+              eyebrow: isEn ? "Level 3" : "Stufe 3",
+              title: isEn ? "Road Traffic Examination Level 3 (Special Requirements)" : "Strassenverkehrsuntersuchung Stufe 3 Zürich (Spezifische Auflagen)",
+              text: isEn ? "Examinations for pre-existing conditions (diabetes, heart attack, stroke) or requirements set by the authorities after a licence withdrawal." : "Untersuchungen bei Vorerkrankungen (Diabetes, Herzinfarkt, Schlaganfall) oder behördlichen Auflagen nach Entzug im Rahmen der Strassenverkehrsuntersuchung Stufe 3 Zürich.",
+              points: isEn ? ["Specialist medical assessment", "Assessment of the risk of hypoglycaemia", "Return to driving after a decision by the authorities"] : ["Fachärztliche Begutachtung", "Beurteilung der Hypoglykämie-Gefahr", "Behördliche Wiederzulassung"],
             },
           ]}
         />
       </Section>
 
-      <Section tint level={3} title="Erforderliche Unterlagen – Checkliste für Ihren Termin">
+      <Section tint level={3} title={isEn ? "Documents You Need – Checklist for Your Appointment" : "Erforderliche Unterlagen – Checkliste für Ihren Termin"}>
         <Facts
           items={[
-            { term: "Offizielles Aufgebotsformular", text: "Vom kantonalen Strassenverkehrsamt (StVA) im Original mitgebracht." },
-            { term: "Amtlicher Lichtbildausweis", text: "Gültige Schweizer Identitätskarte (ID) oder Reisepass." },
-            { term: "Aktueller Führerausweis", text: "Führerausweis im Original zur Verifizierung vorlegen." },
-            { term: "Sehhilfen & Brillenpass", text: "Ihre Brille oder Kontaktlinsen inklusive aktuellem Brillenpass/Sehtest." },
-            { term: "Aktuelle Medikamentenliste", text: "Aufstellung aller regelmässig eingenommenen Präparate mit Dosierung." },
-            { term: "Medizinische Vorbefunde", text: "Berichte bei chronischen Erkrankungen (z. B. Herz, Diabetes, Neurologie)." },
+            { term: isEn ? "Official request form" : "Offizielles Aufgebotsformular", text: isEn ? "The original from the cantonal road traffic office (StVA)." : "Vom kantonalen Strassenverkehrsamt (StVA) im Original mitgebracht." },
+            { term: isEn ? "Official photo ID" : "Amtlicher Lichtbildausweis", text: isEn ? "Valid Swiss identity card (ID) or passport." : "Gültige Schweizer Identitätskarte (ID) oder Reisepass." },
+            { term: isEn ? "Current driving licence" : "Aktueller Führerausweis", text: isEn ? "Please show the original for verification." : "Führerausweis im Original zur Verifizierung vorlegen." },
+            { term: isEn ? "Glasses & prescription card" : "Sehhilfen & Brillenpass", text: isEn ? "Your glasses or contact lenses, including your current prescription card or eye test." : "Ihre Brille oder Kontaktlinsen inklusive aktuellem Brillenpass/Sehtest." },
+            { term: isEn ? "Current list of medication" : "Aktuelle Medikamentenliste", text: isEn ? "All medication you take regularly, with the dosage." : "Aufstellung aller regelmässig eingenommenen Präparate mit Dosierung." },
+            { term: isEn ? "Previous medical reports" : "Medizinische Vorbefunde", text: isEn ? "Reports on chronic conditions (e.g. heart, diabetes, neurology)." : "Berichte bei chronischen Erkrankungen (z. B. Herz, Diabetes, Neurologie)." },
           ]}
         />
       </Section>
 
-      <Section level={3} title="Untersuchungsablauf – Schritt für Schritt">
+      <Section level={3} title={isEn ? "The Examination – Step by Step" : "Untersuchungsablauf – Schritt für Schritt"}>
         <Items
           cols={4}
           level={4}
           items={[
-            { number: "01", title: "Anamnese", text: "Überprüfung Ihrer Unterlagen, Abklärung der Krankengeschichte und Erfassung eingenommener Medikamente." },
-            { number: "02", title: "Seh- & Hörtest", text: "Standardisierte Prüfung von Sehschärfe, Gesichtsfeld, Dämmerungssehen und Hörvermögen gemäss StVA-Richtlinien." },
-            { number: "03", title: "Körperlicher Check", text: "Messung von Blutdruck & Puls, neurologische Reflexprüfung, Mobilitätstest und kognitive Kurztestung." },
-            { number: "04", title: "StVA-Zeugnis", text: "Abschliessende Befundbesprechung, Ausstellung des amtlichen Attests und direkte Freigabe für das Amt." },
+            { number: "01", title: isEn ? "Medical History" : "Anamnese", text: isEn ? "Check of your documents, your medical history and the medication you take." : "Überprüfung Ihrer Unterlagen, Abklärung der Krankengeschichte und Erfassung eingenommener Medikamente." },
+            { number: "02", title: isEn ? "Eye & Hearing Test" : "Seh- & Hörtest", text: isEn ? "Standardised tests of visual acuity, field of vision, twilight vision and hearing according to the StVA guidelines." : "Standardisierte Prüfung von Sehschärfe, Gesichtsfeld, Dämmerungssehen und Hörvermögen gemäss StVA-Richtlinien." },
+            { number: "03", title: isEn ? "Physical Check" : "Körperlicher Check", text: isEn ? "Blood pressure & pulse, neurological reflexes, mobility test and short cognitive test." : "Messung von Blutdruck & Puls, neurologische Reflexprüfung, Mobilitätstest und kognitive Kurztestung." },
+            { number: "04", title: isEn ? "StVA Certificate" : "StVA-Zeugnis", text: isEn ? "Discussion of the findings, issue of the certificate and direct release to the authority." : "Abschliessende Befundbesprechung, Ausstellung des amtlichen Attests und direkte Freigabe für das Amt." },
           ]}
         />
       </Section>
@@ -88,21 +92,21 @@ export default function DrivingFitness() {
       <Section
         tint
         level={3}
-        title="Standorte für Ihre verkehrsmedizinische Untersuchung"
-        text="Sie suchen eine verkehrsmedizinische Untersuchung in meiner Nähe oder eine Fahreignungsuntersuchung Zürich? Wählen Sie Ihren gewünschten Standort im Kanton Zürich – alle Praxen verfügen über amtlich anerkannte Verkehrsmediziner (Dipl. Arzt Awad Abuawad & Dr. med. (RO) Saskia Rodriguez):"
+        title={isEn ? "Locations for Your Traffic Medicine Assessment" : "Standorte für Ihre verkehrsmedizinische Untersuchung"}
+        text={isEn ? "Choose your location in the canton of Zurich. The assessments are carried out by appropriately recognised doctors, including Dipl. Arzt Awad Abuawad and Dr. med. (RO) Saskia Rodriguez:" : "Sie suchen eine verkehrsmedizinische Untersuchung in meiner Nähe oder eine Fahreignungsuntersuchung Zürich? Wählen Sie Ihren gewünschten Standort im Kanton Zürich – alle Praxen verfügen über amtlich anerkannte Verkehrsmediziner (Dipl. Arzt Awad Abuawad & Dr. med. (RO) Saskia Rodriguez):"}
       >
         <Items
           level={4}
           items={locations.map((l) => {
             const p = practiceOf(l.id);
             return {
-              eyebrow: l.place,
-              title: l.title,
+              eyebrow: isEn ? l.place.replace("Zürich", "Zurich") : l.place,
+              title: isEn ? l.en : l.title,
               text: fullAddress(p),
               actions: [
                 { label: p.phone, tel: p.phone },
-                { label: "Standort-Details", about: l.place, href: l.url },
-                { label: "Buchen", about: l.place, book: true },
+                { label: isEn ? "Location details" : "Standort-Details", about: l.place, href: l.url },
+                { label: isEn ? "Book" : "Buchen", about: l.place, book: true },
               ],
             };
           })}

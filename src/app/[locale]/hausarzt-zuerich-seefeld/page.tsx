@@ -25,7 +25,7 @@ export async function generateMetadata({
     : "Hausarzt Zürich Seefeld – Praxis Seefeldstrasse";
 
   const description = isEn
-    ? `Family doctor in Zurich Seefeld (${seefeld.address}): Primary care, prevention & Iron Centre in Kreis 8. Consultations by appointment only.`
+    ? `Family doctor in Zurich Seefeld (${seefeld.address}): Primary care, prevention & Iron Centre in district 8. Consultations by appointment only.`
     : `Hausarztpraxis Zürich Seefeld (${seefeld.address}): Grundversorgung, Vorsorge & Eisenzentrum im Kreis 8. Sprechstunde nur mit Termin.`;
 
   const keywords = [
@@ -79,7 +79,7 @@ export default async function HausarztSeefeldPage({
         {
           question: "Are new patients accepted at Hausarztpraxis Seefeld?",
           answer:
-            "Yes, we welcome new patients living or working in Zurich Seefeld, Riesbach, Kreis 8, and the wider Zurich lake area. You can easily register online or by phone.",
+            "Yes, we welcome new patients living or working in Zurich Seefeld, Riesbach, district 8, and the wider Zurich lake area. You can easily register online or by phone.",
         },
         {
           question: "Which health insurance models are accepted?",
@@ -121,7 +121,7 @@ export default async function HausarztSeefeldPage({
         {
           question: `Welche Schwerpunkte bietet die Praxis an der ${seefeld.address}?`,
           answer:
-            "Unser Leistungsspektrum umfasst die klassische Allgemeinmedizin, Frauengesundheit (gynäkologische Vorsorge, Abstriche), das spezialisierte Eisenzentrum mit Ferinject-Infusionen, praxiseigene Blutanalysen, EKG, Lungenfunktion, Impfungen und umfassende Check-ups.",
+            "Unser Leistungsspektrum umfasst die klassische Allgemeinmedizin, Frauengesundheit (gynäkologische Vorsorge, Abstriche), das spezialisierte Eisenzentrum mit Eiseninfusionen, praxiseigene Blutanalysen, EKG, Impfungen und umfassende Check-ups.",
         },
         {
           question: "Wie erreiche ich die Praxis mit dem öffentlichen Verkehr?",
@@ -140,8 +140,9 @@ export default async function HausarztSeefeldPage({
     telephone: intlPhone(seefeld.phone),
     email: seefeld.email,
     image: `${BASE_URL}/praxen-jerumed.png`,
-    description:
-      `Ihre persönliche Hausarztpraxis im Zürcher Seefeld an der ${seefeld.address} (8008 Zürich). Allgemeinmedizin, Vorsorge und Eisenzentrum. Sprechstunde nur mit Termin.`,
+    description: isEn
+      ? `Your personal family practice in Zurich Seefeld at ${seefeld.address} (8008 Zurich). General medicine, prevention and Iron Centre. Consultations by appointment only.`
+      : `Ihre persönliche Hausarztpraxis im Zürcher Seefeld an der ${seefeld.address} (8008 Zürich). Allgemeinmedizin, Vorsorge und Eisenzentrum. Sprechstunde nur mit Termin.`,
     isAcceptingNewPatients: true,
     medicalSpecialty: ["GeneralPractice", "PrimaryCare"],
     address: {
@@ -178,11 +179,11 @@ export default async function HausarztSeefeldPage({
       <JsonLd data={faqPageSchema(faqs)} />
 
       <Hero
-        eyebrow={`Zürich Seefeld (Kreis 8) · ${seefeld.address} · 8008 Zürich`}
+        eyebrow={`${isEn ? "Zurich Seefeld (district 8)" : "Zürich Seefeld (Kreis 8)"} · ${seefeld.address} · 8008 Zürich`}
         title={isEn ? "Family Doctor" : "Hausarztpraxis"}
         accent={isEn ? "Zurich Seefeld" : "Zürich Seefeld"}
         lead={isEn
-          ? `Attentive, personalized medical care in the heart of Zurich's Kreis 8. Our practice at ${seefeld.address} combines primary care with prevention, women's health and the Iron Centre. Consultations in German, Arabic, English and Greek, depending on the doctor. New patients with any Swiss health insurance (KVG) are welcome. Consultations by appointment only.`
+          ? `Attentive, personalized medical care in the heart of Zurich's district 8. Our practice at ${seefeld.address} combines primary care with prevention, women's health and the Iron Centre. Consultations in German, Arabic, English and Greek, depending on the doctor. New patients with any Swiss health insurance (KVG) are welcome. Consultations by appointment only.`
           : `Ihre persönliche Hausarztpraxis an der ${seefeld.address} im Zürcher Seefeld (Kreis 8). Wir verbinden hausärztliche Grundversorgung mit Prävention, Frauengesundheit und Eisenzentrum. Sprechstunde je nach Arzt auf Deutsch, Arabisch, Englisch und Griechisch. Neue Patientinnen und Patienten aller Krankenkassen (KVG) willkommen. Sprechstunde nur mit Termin.`}
         badges={isEn
           ? ["All Swiss Insurances (KVG/VVG)", "Women's Health & Prevention", "Accepting New Patients"]
@@ -205,32 +206,42 @@ export default async function HausarztSeefeldPage({
         <Items
           items={[
             {
-              title: "Allgemeinmedizin & Hausarzt",
-              text: "Erste Anlaufstelle bei allen gesundheitlichen Fragen: Abklärung und Behandlung akuter Infekte, Betreuung chronischer Krankheiten, Blutdruck-Einstellung und Vorsorge.",
-              points: ["Hausarztmodell aller Krankenkassen", "Umfassende Gesundheits-Check-ups"],
+              title: isEn ? "General Medicine & Family Doctor" : "Allgemeinmedizin & Hausarzt",
+              text: isEn
+                ? "Your first point of contact for all health questions: assessment and treatment of acute infections, care for chronic conditions, blood pressure management and prevention."
+                : "Erste Anlaufstelle bei allen gesundheitlichen Fragen: Abklärung und Behandlung akuter Infekte, Betreuung chronischer Krankheiten, Blutdruck-Einstellung und Vorsorge.",
+              points: isEn ? ["Family doctor model of all health insurers", "Comprehensive health check-ups"] : ["Hausarztmodell aller Krankenkassen", "Umfassende Gesundheits-Check-ups"],
             },
             {
-              title: "Frauengesundheit & Vorsorge",
-              text: "Grundversorgung in der Frauengesundheit: Krebsvorsorge (Pap-Abstrich), Beratung bei Menstruations- und Wechseljahresbeschwerden, Verhütungsberatung.",
-              points: ["Gynäkologische Basisvorsorge", "Persönliche Beratung"],
+              title: isEn ? "Women's Health & Prevention" : "Frauengesundheit & Vorsorge",
+              text: isEn
+                ? "Primary care in women's health: cancer screening (Pap smear), advice on menstrual and menopausal complaints, contraception advice."
+                : "Grundversorgung in der Frauengesundheit: Krebsvorsorge (Pap-Abstrich), Beratung bei Menstruations- und Wechseljahresbeschwerden, Verhütungsberatung.",
+              points: isEn ? ["Basic gynaecological check-ups", "Personal advice"] : ["Gynäkologische Basisvorsorge", "Persönliche Beratung"],
             },
             {
-              title: "Eisenzentrum Seefeld",
-              text: "Ferritin-Diagnostik im Praxislabor und ärztlich überwachte intravenöse Eiseninfusionen (Ferinject) zur raschen Steigerung von Vitalität und Leistungsfähigkeit bei chronischer Erschöpfung.",
-              points: ["KVG-Krankenkassen-anerkannt", "Entspannter Infusionsbereich"],
+              title: isEn ? "Iron Centre Seefeld" : "Eisenzentrum Seefeld",
+              text: isEn
+                ? "Ferritin test in the practice laboratory and medically supervised iron infusions for iron deficiency. Side effects are possible, rarely also severe allergic reactions."
+                : "Ferritin-Diagnostik im Praxislabor und ärztlich überwachte Eiseninfusionen bei Eisenmangel. Nebenwirkungen sind möglich, selten auch schwere allergische Reaktionen.",
+              points: isEn ? ["Recognised by health insurance (KVG)", "Plan about one hour, including at least 30 minutes of observation"] : ["KVG-Krankenkassen-anerkannt", "Etwa eine Stunde einplanen, davon mindestens 30 Minuten Beobachtung"],
             },
             {
-              title: "Labor & EKG vor Ort",
-              text: "Praxislabor für rasche Blutwerte (Entzündungsparameter CRP, Blutzucker, Cholesterin, Ferritin), Urindiagnostik sowie Ruhe-EKG zur Herz-Kreislauf-Kontrolle.",
-              points: ["Sofortresultate in der Sprechstunde", "Verlässliche Diagnosestellung"],
+              title: isEn ? "Laboratory & ECG on Site" : "Labor & EKG vor Ort",
+              text: isEn
+                ? "Practice laboratory for fast blood values (inflammation marker CRP, blood sugar, cholesterol, ferritin), urine tests and resting ECG for cardiovascular checks."
+                : "Praxislabor für rasche Blutwerte (Entzündungsparameter CRP, Blutzucker, Cholesterin, Ferritin), Urindiagnostik sowie Ruhe-EKG zur Herz-Kreislauf-Kontrolle.",
+              points: isEn ? ["Immediate results during the consultation", "Reliable diagnosis"] : ["Sofortresultate in der Sprechstunde", "Verlässliche Diagnosestellung"],
             },
             {
-              title: "Prävention & Reisemedizin",
-              text: "Impfberatung nach Schweizer Impfplan, Reiseberatung vor Auslandsaufenthalten, Tetanusauffrischung sowie kardiovaskuläre Risikobeurteilung für jedes Alter.",
-              points: ["Individuelle Reiseimpfungen", "Vorsorgepläne für Sie & Ihre Familie"],
+              title: isEn ? "Prevention & Travel Medicine" : "Prävention & Reisemedizin",
+              text: isEn
+                ? "Vaccination advice according to the Swiss schedule, travel advice before trips abroad, tetanus boosters and cardiovascular risk assessment for every age."
+                : "Impfberatung nach Schweizer Impfplan, Reiseberatung vor Auslandsaufenthalten, Tetanusauffrischung sowie kardiovaskuläre Risikobeurteilung für jedes Alter.",
+              points: isEn ? ["Individual travel vaccinations", "Prevention plans for you & your family"] : ["Individuelle Reiseimpfungen", "Vorsorgepläne für Sie & Ihre Familie"],
             },
             {
-              title: "Mehrsprachige Sprechstunden",
+              title: isEn ? "Consultations in Several Languages" : "Mehrsprachige Sprechstunden",
               text: isEn
                 ? "Depending on the doctor, consultations are held in German, Arabic, English and Greek."
                 : "Je nach Arzt findet die Sprechstunde auf Deutsch, Arabisch, Englisch und Griechisch statt.",
@@ -250,8 +261,8 @@ export default async function HausarztSeefeldPage({
         <Facts
           items={[
             { term: isEn ? "Doctors" : "Ärzte", text: "Dipl. Arzt Awad Abuawad · Dr. med. Amin Zahran · Dr. med. (CY) Christos Sergios Bachtsetzis" },
-            { term: "Sprachen:", text: "Deutsch, Arabisch, Englisch, Griechisch" },
-            { term: "Standort:", text: `${fullAddress(seefeld)} (Kreis 8)` },
+            { term: isEn ? "Languages:" : "Sprachen:", text: isEn ? "German, Arabic, English, Greek" : "Deutsch, Arabisch, Englisch, Griechisch" },
+            { term: isEn ? "Location:" : "Standort:", text: `${fullAddress(seefeld)} (${isEn ? "district 8" : "Kreis 8"})` },
           ]}
         />
       </Section>
@@ -260,10 +271,10 @@ export default async function HausarztSeefeldPage({
         tint
         side={
           <Visit
-            id="seefeld" title="Hausarztpraxis Zürich Seefeld" area="Kreis 8"
+            id="seefeld" title="Hausarztpraxis Zürich Seefeld" area={isEn ? "district 8" : "Kreis 8"}
             hoursTitle={isEn ? "Opening hours:" : "Öffnungszeiten:"}
             note={isEn ? "Consultations by appointment only" : "Sprechstunde nur mit Termin"}
-            route="Google Maps Route öffnen"
+            route={isEn ? "Open route in Google Maps" : "Google Maps Route öffnen"}
           />
         }
       >
@@ -277,14 +288,20 @@ export default async function HausarztSeefeldPage({
           <Facts
             items={[
               {
-                term: "Öffentlicher Verkehr (VBZ / SBB):",
-                text: [
-                  "Tram 11 & 15: Haltestelle Wildbachstrasse (2 Min. Fussweg)",
-                  "Bus 33: Haltestelle Fröhlichstrasse",
-                  "S-Bahn: Bahnhof Zürich Tiefenbrunnen (S6, S16) – ca. 7 Gehminuten",
-                ],
+                term: isEn ? "Public Transit (VBZ / SBB):" : "Öffentlicher Verkehr (VBZ / SBB):",
+                text: isEn
+                  ? [
+                      "Tram 11 & 15: Wildbachstrasse stop (2 minutes on foot)",
+                      "Bus 33: Fröhlichstrasse stop",
+                      "S-Bahn: Zurich Tiefenbrunnen station (S6, S16) – about 7 minutes on foot",
+                    ]
+                  : [
+                      "Tram 11 & 15: Haltestelle Wildbachstrasse (2 Min. Fussweg)",
+                      "Bus 33: Haltestelle Fröhlichstrasse",
+                      "S-Bahn: Bahnhof Zürich Tiefenbrunnen (S6, S16) – ca. 7 Gehminuten",
+                    ],
               },
-              { term: "Parkmöglichkeiten:", text: "Blaue Zone und Parkplätze entlang der Seefeldstrasse und in den umliegenden Quartierstrassen vorhanden." },
+              { term: isEn ? "Parking:" : "Parkmöglichkeiten:", text: isEn ? "Blue zone and parking spaces along Seefeldstrasse and in the surrounding streets." : "Blaue Zone und Parkplätze entlang der Seefeldstrasse und in den umliegenden Quartierstrassen vorhanden." },
             ]}
           />
         </Block>
@@ -305,7 +322,7 @@ export default async function HausarztSeefeldPage({
           { label: isEn ? "Book Online" : "Online Termin buchen", book: true },
           { label: seefeld.phone, tel: seefeld.phone },
         ]}
-        note="Schweizer Heilmittelgesetz-konform (HMG)"
+        note={isEn ? "Compliant with the Swiss Therapeutic Products Act (HMG)" : "Schweizer Heilmittelgesetz-konform (HMG)"}
       />
     </>
   );

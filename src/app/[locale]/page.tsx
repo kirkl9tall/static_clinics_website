@@ -32,7 +32,7 @@ export default async function Home({ params }: { readonly params: Promise<{ loca
 
   return (
     <div className={s.home}>
-      <JsonLd data={organizationSchema} />
+      <JsonLd data={organizationSchema(locale)} />
       <JsonLd data={webSiteSchema} />
       {practices.map((p) => <JsonLd key={p.id} data={practiceSchema(p, locale)} />)}
       <JsonLd data={faqPageSchema(faqs)} />

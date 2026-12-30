@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Cta, Faq, Hero, Items, Places, Section } from "@/components/page/parts";
 import { JsonLd, breadcrumbSchema, faqPageSchema } from "@/components/seo/JsonLd";
 import { CENTRAL_PHONE } from "@/data/network";
-import { practiceOf } from "@/data/practices";
+import { ALTSTETTEN_TRAVEL, practiceOf } from "@/data/practices";
 import { intlPhone } from "@/lib/phone";
 
 export const dynamic = "force-dynamic";
@@ -36,7 +36,7 @@ export async function generateMetadata({
     "PRP gegen Haarausfall",
     "Eigenbluttherapie Haare",
     "Haarwachstum Behandlung Zürich",
-    "PRP Haarbehandlung Altstetten, Seefeld und Dübendorf felsenau",
+    "PRP Haarbehandlung Altstetten, Seefeld, Dübendorf und Felsenau",
     "PRP Haare Zürich Altstetten",
     "PRP Seefeld",
     "PRP Dübendorf",
@@ -96,9 +96,9 @@ export default async function PRPHaareZuerichPage({
             "Platelet-Rich Plasma (PRP) is obtained by centrifuging your own blood to isolate platelets packed with natural bioactive growth factors (PDGF, VEGF, EGF). When injected into the scalp, PRP stimulates microcirculation, revitalizes dormant hair follicles, and promotes healthy cellular hair regeneration.",
         },
         {
-          question: "Is PRP hair treatment safe and free of allergic reactions?",
+          question: "Can PRP hair treatment cause allergic reactions or side effects?",
           answer:
-            "Yes, absolutely. Because PRP uses 100% autologous blood without any synthetic foreign additives, allergic reactions, rejection, or biocompatibility issues are virtually eliminated.",
+            "Allergic reactions are rare because your own blood is used. As with any injection, however, side effects are possible.",
         },
         {
           question: "How many PRP sessions are recommended for optimal hair growth?",
@@ -125,7 +125,7 @@ export default async function PRPHaareZuerichPage({
         {
           question: "Besteht bei der PRP-Behandlung ein Allergierisiko?",
           answer:
-            "Nein. Da ausschliesslich körpereigenes Blut ohne chemische oder körperfremde Fremdstoffe verwendet wird, sind Unverträglichkeiten oder allergische Reaktionen ausgeschlossen.",
+            "Allergische Reaktionen sind selten, weil Ihr eigenes Blut verwendet wird. Wie bei jeder Injektion sind aber Nebenwirkungen möglich.",
         },
         {
           question: "Wie viele Sitzungen sind für ein spürbares Haarwachstum notwendig?",
@@ -148,19 +148,23 @@ export default async function PRPHaareZuerichPage({
     "@context": "https://schema.org",
     "@type": "MedicalProcedure",
     "@id": `${BASE_URL}/de/${SLUG}#procedure`,
-    name: "PRP Haarbehandlung Zürich | Eigenbluttherapie bei Haarausfall | Jerumed",
-    alternateName: [
-      "PRP Haare Zürich",
-      "PRP gegen Haarausfall",
-      "Eigenbluttherapie Haare",
-      "Haarwachstum Behandlung Zürich",
-      "PRP Haarbehandlung Altstetten, Seefeld und Dübendorf felsenau",
-    ],
-    description:
-      "Die PRP-Eigenbluttherapie ist eine Behandlungsmethode, bei der aufbereitetes, plättchenreiches Plasma in die Kopfhaut eingebracht wird. Sie kann bei bestimmten Formen des Haarausfalls unterstützend eingesetzt werden. Ob eine Behandlung sinnvoll ist, wird individuell beurteilt.",
-    howPerformed:
-      "Venöse Blutentnahme, Aufbereitung des plättchenreichen Plasmas mittels Zentrifugation und gezielte Mikroinjektionen in die betroffenen Areale der Kopfhaut.",
-    bodyLocation: "Kopfhaut",
+    name: isEn ? "PRP Hair Treatment Zurich | Platelet-Rich Plasma Hair Loss Therapy | Jerumed" : "PRP Haarbehandlung Zürich | Eigenbluttherapie bei Haarausfall | Jerumed",
+    alternateName: isEn
+      ? ["PRP hair Zurich", "PRP for hair loss", "Autologous blood therapy for hair", "PRP hair treatment Altstetten, Seefeld, Dübendorf and Felsenau"]
+      : [
+          "PRP Haare Zürich",
+          "PRP gegen Haarausfall",
+          "Eigenbluttherapie Haare",
+          "Haarwachstum Behandlung Zürich",
+          "PRP Haarbehandlung Altstetten, Seefeld, Dübendorf und Felsenau",
+        ],
+    description: isEn
+      ? "PRP autologous blood therapy is a treatment method in which processed, platelet-rich plasma is injected into the scalp. It can be used supportively in certain forms of hair loss. Whether a treatment is appropriate is assessed individually."
+      : "Die PRP-Eigenbluttherapie ist eine Behandlungsmethode, bei der aufbereitetes, plättchenreiches Plasma in die Kopfhaut eingebracht wird. Sie kann bei bestimmten Formen des Haarausfalls unterstützend eingesetzt werden. Ob eine Behandlung sinnvoll ist, wird individuell beurteilt.",
+    howPerformed: isEn
+      ? "Blood sample from a vein, preparation of the platelet-rich plasma in a centrifuge and targeted micro-injections into the affected areas of the scalp."
+      : "Venöse Blutentnahme, Aufbereitung des plättchenreichen Plasmas mittels Zentrifugation und gezielte Mikroinjektionen in die betroffenen Areale der Kopfhaut.",
+    bodyLocation: isEn ? "Scalp" : "Kopfhaut",
     procedureType: "https://schema.org/NoninvasiveProcedure",
     provider: {
       "@type": "MedicalOrganization",
@@ -196,8 +200,8 @@ export default async function PRPHaareZuerichPage({
           ? "Combat hair loss and stimulate natural hair growth with autologous Platelet-Rich Plasma. Available across all Jerumed practice hubs in Zurich Altstetten, Seefeld, Dübendorf, and Praxis Felsenau in Wald ZH."
           : "Stärken Sie Ihre Haarwurzeln mit der körpereigenen Kraft des Blutes. In den Praxen Jerumed bieten wir die schonende PRP-Behandlung an vier vernetzten Standorten in Zürich Altstetten, Zürich Seefeld, Dübendorf sowie in der Praxis Felsenau (Wald ZH) an."}
         badges={isEn
-          ? ["100% Autologous & Biocompatible", "Natural Growth Factors", "Medical Assessment by Doctors"]
-          : ["100% körpereigen & biologisch", "Aktive Wachstumsfaktoren", "Ärztliche Indikationsstellung"]}
+          ? ["From Your Own Blood", "Natural Growth Factors", "Medical Assessment by Doctors"]
+          : ["Aus Ihrem eigenen Blut", "Aktive Wachstumsfaktoren", "Ärztliche Indikationsstellung"]}
         actions={[
           { label: isEn ? "Book Consultation Online" : "Beratungstermin online buchen", book: true },
           { label: CENTRAL_PHONE, tel: CENTRAL_PHONE },
@@ -284,12 +288,12 @@ export default async function PRPHaareZuerichPage({
       >
         <Places
           cols={4}
-          more="Details & Anreise"
+          more={isEn ? "Details & directions" : "Details & Anreise"}
           items={[
-            { id: "altstetten", title: "Zürich Altstetten", sub: "Hausarztpraxis Altstetten", area: "3 Min. ab Bahnhof" },
-            { id: "seefeld", title: "Zürich Seefeld", sub: "Hausarztpraxis am Seefeld / MedEsthec", area: "Kreis 8" },
-            { id: "duebendorf", title: "Dübendorf", sub: "Hausarztpraxis Dübendorf", area: "nahe Stettbach" },
-            { id: "wald", title: "Wald ZH (Felsenau)", sub: "Praxis Felsenau", area: "Zürcher Oberland" },
+            { id: "altstetten", title: "Zürich Altstetten", sub: "Hausarztpraxis Altstetten", area: ALTSTETTEN_TRAVEL[isEn ? "en" : "de"] },
+            { id: "seefeld", title: "Zürich Seefeld", sub: "Hausarztpraxis am Seefeld / MedEsthec", area: isEn ? "district 8" : "Kreis 8" },
+            { id: "duebendorf", title: "Dübendorf", sub: "Hausarztpraxis Dübendorf", area: isEn ? "near Stettbach" : "nahe Stettbach" },
+            { id: "wald", title: "Wald ZH (Felsenau)", sub: "Praxis Felsenau", area: isEn ? "Zurich Oberland" : "Zürcher Oberland" },
           ]}
         />
       </Section>

@@ -77,7 +77,7 @@
           "p1": "Altstetten offers the widest range of our five practices. Alongside family medicine you will find cardiology with PD Dr. med. Mohammad Kassar and urology with Dr. med. Jamil Alsaaydeh.",
           "p2": "Laboratory, resting and exercise ECG and lung function tests are available on site. After your consultation you receive prescribed medication directly from the practice pharmacy. Altstetten is the only Jerumed practice open every day from Monday to Friday.",
           "focus": "Cardiology, urology, practice pharmacy, iron infusions, ear irrigation",
-          "travel": "Zurich district 9. Tram 2 and Zurich Altstetten station within walking distance."
+          "travel": "Tram 2 and Altstetten station within walking distance."
         },
         "seefeld": {
           "title": "Family doctor in Zurich Seefeld",
@@ -194,7 +194,7 @@
     },
     "vision": {
       "title": "Our Vision",
-      "description": "To become Switzerland's most trusted and comprehensive healthcare network — setting new standards for patient experience, clinical quality, and integrated care delivery across every region we serve."
+      "description": "To set new standards for patient experience, clinical quality, and integrated care delivery across every region we serve."
     },
     "values": {
       "badge": "What We Stand For",
@@ -217,35 +217,6 @@
         "description": "Our network model ensures seamless coordination between specialists, clinics, and services across Switzerland."
       }
     },
-    "timeline": {
-      "2008": {
-        "title": "Founded Hausarztpraxis Seefeld",
-        "description": "Opened our first clinic in the heart of Zürich Seefeld, establishing the foundation of the Jerumed healthcare philosophy."
-      },
-      "2012": {
-        "title": "Expanded to Dübendorf",
-        "description": "Bringing comprehensive primary care to the growing community of Dübendorf with modern facilities."
-      },
-      "2015": {
-        "title": "Opened Altstetten Location",
-        "description": "Extended our reach into Zürich Altstetten with an in-house pharmacy and expanded diagnostic capabilities."
-      },
-      "2018": {
-        "title": "Launched MedEsthec",
-        "description": "Introduced premium aesthetic medicine services to complement our clinical network."
-      },
-      "2020": {
-        "title": "Winterthur Clinic Opened",
-        "description": "Continued growing during challenging times, expanding quality healthcare access to Winterthur."
-      },
-      "2024": {
-        "title": "5 Practices in Switzerland",
-        "description": "Our network now comprises 5 practices in Zurich, Dübendorf, Winterthur and Wald ZH."
-      },
-      "badge": "Our Journey",
-      "title": "Building a Healthcare Legacy",
-      "subtitle": "Key milestones in the growth of the Praxen Jerumed network."
-    },
     "teamCta": {
       "title": "The People Behind Our Care",
       "subtitle": "Our network is only as strong as the dedicated physicians and staff who bring it to life every day.",
@@ -261,7 +232,7 @@
       "badge": "Contact",
       "title": "Get in",
       "titleHighlight": "Touch",
-      "subtitle": "Our team is here to help. Reach out with any questions, appointment requests, or feedback."
+      "subtitle": "Our team is here to help. Reach out with any questions or feedback."
     },
     "info": {
       "phone": "Phone",
@@ -354,7 +325,7 @@
       "beautyTreatments": {
         "name": "Aesthetic Medicine",
         "shortDescription": "Non-invasive and minimally invasive aesthetic treatments at MedEsthec – wrinkle treatment & fillers, laser, body contouring, and vaginal rejuvenation.",
-        "longDescription": "MedEsthec offers a comprehensive range of aesthetic medical treatments under experienced medical supervision. Services include: Hyaluronic acid fillers (lips, cheeks, jawline, tear troughs), wrinkle treatment, RF Microneedling & CO₂ Laser (SecretPro), Biorevitalization & Skinboosters, Mesotherapy, Hyaluronidase correction, Endolifting, Sculptra & Biostimulators, Radiofrequency SECTUM, Polynucleotides, permanent laser hair removal, Vaginal Rejuvenation, personalised DR. FIDEM DRIPs (nutrient infusions), and medical skincare with ZO® Skin Health.",
+        "longDescription": "MedEsthec offers a comprehensive range of aesthetic medical treatments under experienced medical supervision. Services include: Hyaluronic acid fillers (lips, cheeks, jawline, tear troughs), wrinkle treatment, RF Microneedling & CO₂ Laser (SecretPro), Biorevitalization & Skinboosters, Mesotherapy, Filler correction, Endolifting, Sculptra & Biostimulators, Radiofrequency SECTUM, Polynucleotides, permanent laser hair removal, Vaginal Rejuvenation, personalised DR. FIDEM DRIPs (nutrient infusions), and medical skincare with ZO® Skin Health.",
         "features": [
           "Hyaluronic Acid Fillers",
           "Wrinkle Treatment",
@@ -404,11 +375,11 @@
       },
       "ironTherapy": {
         "name": "Iron Centre & Iron Infusions",
-        "shortDescription": "Specialized Iron Centre in Zurich, Dübendorf & Seefeld – fast iron infusions for fatigue and iron deficiency.",
-        "longDescription": "The Praxen Jerumed Iron Centre is your primary destination for comprehensive diagnosis and intravenous iron therapy (Ferinject) in Zurich Altstetten, Dübendorf, and Seefeld. Fast lab results and effective treatment for chronic exhaustion.",
+        "shortDescription": "Specialized Iron Centre in Zurich Altstetten, Seefeld, Dübendorf & Wald ZH – iron infusions for iron deficiency.",
+        "longDescription": "The Praxen Jerumed Iron Centre is your primary destination for comprehensive diagnosis and iron infusions for iron deficiency in Zurich Altstetten, Seefeld, Dübendorf and Wald ZH. Side effects are possible, rarely also severe allergic reactions. After the infusion you stay for at least 30 minutes for observation; please plan about one hour.",
         "features": [
-          "Iron Centre Zurich & Dübendorf",
-          "Medical Iron Infusion (Ferinject)",
+          "Iron Centre Zurich, Dübendorf & Wald ZH",
+          "Medically supervised iron infusion",
           "Ferritin Same-Day Lab Analysis",
           "Chronic Fatigue Treatment",
           "Recognised by health insurance (KVG)"
@@ -416,13 +387,13 @@
       },
       "earCleaning": {
         "name": "Professional Ear Wax Removal & Ear Cleaning",
-        "shortDescription": "Gentle ear irrigation and professional cerumen removal in Zurich, Dübendorf, and Altstetten (Ear Wax Removal Zurich).",
-        "longDescription": "Suffering from a blocked ear or reduced hearing? Our clinics in Dübendorf and Altstetten provide professional ear cleaning and gentle ear irrigation (ear syringing & wax removal) – fast, painless, and performed to the highest medical hygiene standards.",
+        "shortDescription": "Gentle ear irrigation and professional cerumen removal in Zurich Altstetten, Dübendorf and Wald ZH (Ear Wax Removal Zurich).",
+        "longDescription": "Suffering from a blocked ear or muffled hearing? Our practices in Dübendorf, Altstetten and Wald ZH provide professional ear cleaning and gentle ear irrigation (ear syringing & wax removal), performed to the highest medical hygiene standards. If you have sudden hearing loss, please see a doctor immediately.",
         "features": [
           "Ear Wax Removal Zurich",
           "Gentle Ear Irrigation & Cleaning",
-          "Instant Relief for Blocked Ears",
-          "Painless & Safe",
+          "Examination before and after the irrigation",
+          "By appointment only",
           "For Adults & Children"
         ]
       },
@@ -439,9 +410,9 @@
         ]
       },
       "drivingFitness": {
-        "name": "Driver Fitness Assessments – Levels 1, 2 and 3",
-        "shortDescription": "Medical driver fitness assessments levels 1, 2 and 3 for the road traffic office (StVA) at all Jerumed locations.",
-        "longDescription": "The Jerumed practices offer medical driver fitness assessments levels 1, 2 and 3 in Zurich Altstetten, Zurich Seefeld, Winterthur, Felsenau and Dübendorf. The assessments are carried out by appropriately recognised doctors, including Dipl. Arzt Awad Abuawad and Dr. med. (RO) Saskia Rodriguez. Patients can book their appointment at the location of their choice.",
+        "name": "Driver Fitness Assessments – Levels 1 to 3",
+        "shortDescription": "Medical driver fitness assessments levels 1 to 3 for the road traffic office (StVA) at all Jerumed locations.",
+        "longDescription": "The Jerumed practices offer medical driver fitness assessments levels 1 to 3 in Zurich Altstetten, Zurich Seefeld, Winterthur, Felsenau and Dübendorf. The assessments are carried out by appropriately recognised doctors, including Dipl. Arzt Awad Abuawad and Dr. med. (RO) Saskia Rodriguez. Patients can book their appointment at the location of their choice.",
         "features": [
           "Level 1: seniors aged 75 and over (cat. A, B)",
           "Level 2: professional drivers (lorry, bus, taxi)",

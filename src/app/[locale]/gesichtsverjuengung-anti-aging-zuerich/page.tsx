@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Cta, Faq, Hero, Items, Places, Section } from "@/components/page/parts";
 import { JsonLd, breadcrumbSchema, faqPageSchema } from "@/components/seo/JsonLd";
 import { CENTRAL_PHONE } from "@/data/network";
-import { practiceOf } from "@/data/practices";
+import { ALTSTETTEN_TRAVEL, practiceOf } from "@/data/practices";
 import { intlPhone } from "@/lib/phone";
 
 export const dynamic = "force-dynamic";
@@ -163,7 +163,7 @@ export default async function GesichtsverjuengungPage({
         {
           title: "PRP Autologous Blood Therapy (Vampire Lift)",
           sub: "Natural biological tissue regeneration",
-          desc: "Uses bioactive platelet-rich plasma derived from your own blood. Natural growth factors stimulate fibroblasts, microcirculation, and endogenous collagen production without synthetic foreign substances.",
+          desc: "Uses bioactive platelet-rich plasma derived from your own blood. Natural growth factors stimulate fibroblasts, microcirculation, and the body's own collagen production. Allergic reactions are rare because your own blood is used. As with any injection, however, side effects are possible.",
           areas: "Full face, under-eye tear troughs, neck, scalp",
         },
         {
@@ -187,7 +187,7 @@ export default async function GesichtsverjuengungPage({
         {
           title: "Medical ZO® Skin Health Protocols",
           sub: "Dermatological cellular renewal according to Dr. Zein Obagi",
-          desc: "Prescription-grade therapeutic active complexes (high-dose retinol, AHAs, antioxidants) that normalize cellular turnover, stabilize the barrier, and diminish photoaging.",
+          desc: "Active complexes with retinol, AHAs and antioxidants that normalize cellular turnover, stabilize the barrier, and diminish photoaging.",
           areas: "Comprehensive daily facial medical regimen",
         },
       ]
@@ -213,7 +213,7 @@ export default async function GesichtsverjuengungPage({
         {
           title: "PRP-Eigenbluttherapie (Vampir-Lifting)",
           sub: "Biologische Zellerneuerung durch körpereigene Wachstumsfaktoren",
-          desc: "Aus einer kleinen Menge zentrifugiertem Eigenblut gewonnenes thrombozytenreiches Plasma regt Fibroblasten zur Neubildung von Kollagen und Elastin an – 100 % biologisch und frei von Fremdstoffen.",
+          desc: "Aus einer kleinen Menge zentrifugiertem Eigenblut gewonnenes thrombozytenreiches Plasma regt Fibroblasten zur Neubildung von Kollagen und Elastin an. Allergische Reaktionen sind selten, weil Ihr eigenes Blut verwendet wird. Wie bei jeder Injektion sind aber Nebenwirkungen möglich.",
           areas: "Gesicht, Augenringe (Tränenrinne), Hals, Kopfhaut",
         },
         {
@@ -246,12 +246,12 @@ export default async function GesichtsverjuengungPage({
     {
       id: "altstetten",
       title: "Hausarztpraxis Altstetten",
-      note: isEn ? "Central location at Lindenplatz" : "Zentral am Lindenplatz in Zürich Altstetten",
+      note: ALTSTETTEN_TRAVEL[isEn ? "en" : "de"],
     },
     {
       id: "seefeld",
       title: "Hausarztpraxis Seefeld / MedEsthec",
-      note: isEn ? "Zurich Seefeld (Kreis 8) near Tiefenbrunnen" : "Zürich Seefeld (Kreis 8), nahe Tiefenbrunnen",
+      note: isEn ? "Zurich Seefeld (district 8), near Tiefenbrunnen" : "Zürich Seefeld (Kreis 8), nahe Tiefenbrunnen",
     },
     {
       id: "duebendorf",
@@ -264,18 +264,21 @@ export default async function GesichtsverjuengungPage({
     "@context": "https://schema.org",
     "@type": "MedicalProcedure",
     "@id": `${BASE_URL}/de/${SLUG}#procedure`,
-    name: "Gesichtsverjüngung und Anti-Aging Zürich | Jerumed",
-    alternateName: [
-      "Gesichtsverjüngung Zürich",
-      "Anti-Aging Behandlung Zürich",
-      "Hautverjüngung Gesicht",
-      "Behandlung feiner Falten",
-      "Ästhetische Gesichtsbehandlung Zürich",
-    ],
-    description:
-      "Ärztlich fundierte Verfahren zur Gesichtsverjüngung und Anti-Aging-Behandlung in Zürich (Altstetten, Seefeld, Dübendorf): Faltenbehandlung, Hyaluronsäure, Skinbooster, PRP, Endolift und SecretPro. Individuelle Beratung ohne Erfolgsgarantien.",
+    name: isEn ? "Facial Rejuvenation and Anti-Aging Zurich | Jerumed" : "Gesichtsverjüngung und Anti-Aging Zürich | Jerumed",
+    alternateName: isEn
+      ? ["Facial rejuvenation Zurich", "Anti-aging treatment Zurich", "Facial skin rejuvenation", "Treatment of fine lines", "Aesthetic facial treatment Zurich"]
+      : [
+          "Gesichtsverjüngung Zürich",
+          "Anti-Aging Behandlung Zürich",
+          "Hautverjüngung Gesicht",
+          "Behandlung feiner Falten",
+          "Ästhetische Gesichtsbehandlung Zürich",
+        ],
+    description: isEn
+      ? "Medical procedures for facial rejuvenation and anti-aging in Zurich (Altstetten, Seefeld, Dübendorf): wrinkle treatment, hyaluronic acid, skinboosters, PRP, Endolift and SecretPro. Individual advice, no guaranteed results."
+      : "Ärztlich fundierte Verfahren zur Gesichtsverjüngung und Anti-Aging-Behandlung in Zürich (Altstetten, Seefeld, Dübendorf): Faltenbehandlung, Hyaluronsäure, Skinbooster, PRP, Endolift und SecretPro. Individuelle Beratung ohne Erfolgsgarantien.",
     procedureType: "https://schema.org/NoninvasiveProcedure",
-    bodyLocation: "Gesicht",
+    bodyLocation: isEn ? "Face" : "Gesicht",
     provider: {
       "@type": "MedicalOrganization",
       "@id": `${BASE_URL}/#organization`,
@@ -304,7 +307,9 @@ export default async function GesichtsverjuengungPage({
         lead={isEn
           ? "Discover evidence-based medical treatments for facial rejuvenation, treatment of fine lines, and skin quality improvement. Provided under experienced medical supervision across our clinics in Zurich Altstetten, Seefeld, and Dübendorf."
           : "Entdecken Sie evidenzbasierte, ärztlich geleitete Methoden für Gesichtsverjüngung Zürich, gezielte Anti-Aging Behandlung Zürich und die nachhaltige Behandlung feiner Falten. An unseren vernetzten Standorten in Altstetten, Seefeld und Dübendorf."}
-        badges={["Gesichtsverjüngung Zürich", "Anti-Aging Behandlung Zürich", "Hautverjüngung Gesicht", "Behandlung feiner Falten", "Ästhetische Gesichtsbehandlung Zürich"]}
+        badges={isEn
+          ? ["Facial Rejuvenation Zurich", "Anti-Aging Treatment Zurich", "Skin Rejuvenation", "Treatment of Fine Lines", "Aesthetic Facial Treatment Zurich"]
+          : ["Gesichtsverjüngung Zürich", "Anti-Aging Behandlung Zürich", "Hautverjüngung Gesicht", "Behandlung feiner Falten", "Ästhetische Gesichtsbehandlung Zürich"]}
         actions={[
           { label: isEn ? "Book Medical Consultation Online" : "Ärztliche Beratung online vereinbaren", book: true },
           { label: CENTRAL_PHONE, tel: CENTRAL_PHONE },
@@ -321,7 +326,7 @@ export default async function GesichtsverjuengungPage({
 
       <Section
         tint
-        title={isEn ? "Actually Offered Rejuvenation Procedures" : "Tatsächlich angebotene Verfahren der Gesichtsverjüngung"}
+        title={isEn ? "Our Rejuvenation Procedures" : "Unsere Verfahren zur Gesichtsverjüngung"}
         text={isEn
           ? "Each treatment method targets specific layers of the skin and facial anatomy. Our physicians develop a tailored concept combining these modalities to match your personal aesthetic desires."
           : "Jedes Verfahren setzt an einer spezifischen anatomischen Schicht an – von der oberflächlichen Zellschicht über die Dermis bis hin zum subdermalen Stützgewebe. Bei Jerumed Ästhetik werden die folgenden Methoden einzeln oder in sinnvollen Kombinationen eingesetzt:"}

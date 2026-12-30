@@ -87,7 +87,7 @@ export default async function UrologiePage({
         {
           question: "What treatments are available for acute kidney stones?",
           answer:
-            "We provide rapid diagnostic ultrasound and imaging to locate the stone, followed by pain management, medication to facilitate spontaneous stone passage, or minimally invasive surgical extraction when indicated.",
+            "We provide rapid diagnostic ultrasound and imaging to locate the stone, followed by pain management and medication to help the stone pass on its own.",
         },
         {
           question: "Which languages are spoken during consultations?",
@@ -114,7 +114,7 @@ export default async function UrologiePage({
         {
           question: "Wie wird bei akuten Nierensteinen und Nierenkoliken geholfen?",
           answer:
-            "Wir führen eine umgehende Ultraschall- und Urindiagnostik durch, leiten eine rasche Schmerztherapie ein und unterstützen den spontanen Steinabgang medikamentös oder planen minimal-invasive Eingriffe bei grösseren Steinen.",
+            "Wir führen eine umgehende Ultraschall- und Urindiagnostik durch, leiten eine rasche Schmerztherapie ein und unterstützen den spontanen Steinabgang medikamentös.",
         },
         {
           question: "Welche Sprachen spricht Dr. med. Jamil Alsaaydeh?",
@@ -135,8 +135,9 @@ export default async function UrologiePage({
     name: "Dr. med. Jamil Alsaaydeh",
     url: `${BASE_URL}/${locale}/${SLUG}`,
     medicalSpecialty: "Urology",
-    description:
-      "Facharzt für Urologie FMH. Urologische Sprechstunde in Zürich Altstetten und Winterthur, nur mit Termin.",
+    description: isEn
+      ? "Specialist in urology FMH. Urology consultations in Zurich Altstetten and Winterthur, by appointment only."
+      : "Facharzt für Urologie FMH. Urologische Sprechstunde in Zürich Altstetten und Winterthur, nur mit Termin.",
     telephone: intlPhone(winterthur.urologyPhone!),
     isAcceptingNewPatients: true,
     worksFor: {
@@ -209,31 +210,39 @@ export default async function UrologiePage({
         eyebrow={isEn ? "Clinical Services" : "Urologisches Leistungsspektrum"}
         title={isEn ? "Modern Diagnostic & Therapeutic Care" : "Moderne Diagnostik & schonende Therapien"}
         text={isEn
-          ? "We offer modern, minimally invasive solutions for the entire spectrum of urological health in a calm and confidential atmosphere."
+          ? "Urological conditions call for precision and trust. We advise you discreetly and according to current medical knowledge."
           : "Urologische Erkrankungen verlangen hohe fachliche Präzision und ein tiefes Vertrauensverhältnis. Wir beraten Sie diskret und nach modernstem medizinischen Wissensstand."}
       >
         <Items
           cols={2}
           items={[
             {
-              title: "Prostatadiagnostik & Vorsorge",
-              text: "Ganzheitlicher Prostata-Check-up, PSA-Wert-Bestimmung, Ultraschall der Prostata sowie Abklärung und medikamentöse Therapie bei gutartiger Prostatavergrösserung (BPH) und häufigem nächtlichem Wasserlassen.",
-              points: ["Früherkennung von Prostatakarzinomen", "Miktionsbeschwerden schonend lindern"],
+              title: isEn ? "Prostate Diagnostics & Check-ups" : "Prostatadiagnostik & Vorsorge",
+              text: isEn
+                ? "Prostate check-up, PSA test, ultrasound of the prostate, and assessment and medication for benign prostate enlargement (BPH) and frequent urination at night."
+                : "Ganzheitlicher Prostata-Check-up, PSA-Wert-Bestimmung, Ultraschall der Prostata sowie Abklärung und medikamentöse Therapie bei gutartiger Prostatavergrösserung (BPH) und häufigem nächtlichem Wasserlassen.",
+              points: isEn ? ["Early detection of prostate cancer", "Gentle relief of urination problems"] : ["Früherkennung von Prostatakarzinomen", "Miktionsbeschwerden schonend lindern"],
             },
             {
-              title: "Nierensteine & Harnsteine",
-              text: "Rasche Akutabklärung bei Nierenkoliken, bildgebende Sonographie zur Steinlokalisation, medikamentöse Litholyse sowie endourologische minimal-invasive Steinentfernung (Ureterorenoskopie / URS).",
-              points: ["Schmerzlinderung bei akuten Koliken", "Rezidivprophylaxe & Ernährungsberatung"],
+              title: isEn ? "Kidney & Urinary Stones" : "Nierensteine & Harnsteine",
+              text: isEn
+                ? "Rapid assessment of kidney colic, ultrasound to locate the stone, and treatment with medication."
+                : "Rasche Akutabklärung bei Nierenkoliken, bildgebende Sonographie zur Steinlokalisation und medikamentöse Behandlung.",
+              points: isEn ? ["Pain relief for acute colic", "Prevention of new stones & dietary advice"] : ["Schmerzlinderung bei akuten Koliken", "Rezidivprophylaxe & Ernährungsberatung"],
             },
             {
-              title: "Blasengesundheit & Inkontinenz",
-              text: "Umfassende Diagnostik bei wiederkehrenden Harnwegsinfekten bei Frauen und Männern, Reizblase, Dranginkontinenz und Belastungsinkontinenz. Individuelle Therapiepläne für Lebensqualität im Alltag.",
-              points: ["Diagnostik für Frauen und Männer", "Moderne medikamentöse Therapien"],
+              title: isEn ? "Bladder Health & Incontinence" : "Blasengesundheit & Inkontinenz",
+              text: isEn
+                ? "Diagnostics for recurrent urinary tract infections in women and men, overactive bladder, urge incontinence and stress incontinence. Individual treatment plans for quality of life."
+                : "Umfassende Diagnostik bei wiederkehrenden Harnwegsinfekten bei Frauen und Männern, Reizblase, Dranginkontinenz und Belastungsinkontinenz. Individuelle Therapiepläne für Lebensqualität im Alltag.",
+              points: isEn ? ["Diagnostics for women and men", "Modern treatment with medication"] : ["Diagnostik für Frauen und Männer", "Moderne medikamentöse Therapien"],
             },
             {
-              title: "Männergesundheit & Andrologie",
-              text: "Spezialisierte Sprechstunde bei Potenzstörungen (erektile Dysfunktion), Testosteronmangel (Hypogonadismus / Andropause), Libidoverlust und Fertilitätsabklärungen bei Kinderwunsch.",
-              points: ["Hormonstatus & gezielte Substitution", "Diskrete, vertrauensvolle Atmosphäre"],
+              title: isEn ? "Men's Health & Andrology" : "Männergesundheit & Andrologie",
+              text: isEn
+                ? "Consultations for erectile dysfunction, testosterone deficiency (hypogonadism / andropause), loss of libido and fertility assessments."
+                : "Spezialisierte Sprechstunde bei Potenzstörungen (erektile Dysfunktion), Testosteronmangel (Hypogonadismus / Andropause), Libidoverlust und Fertilitätsabklärungen bei Kinderwunsch.",
+              points: isEn ? ["Hormone status & targeted replacement", "Discreet, confidential atmosphere"] : ["Hormonstatus & gezielte Substitution", "Diskrete, vertrauensvolle Atmosphäre"],
             },
           ]}
         />
@@ -250,8 +259,8 @@ export default async function UrologiePage({
           <Facts
             items={[
               { term: isEn ? "Title" : "Titel", text: isEn ? "Specialist in Urology FMH" : "Facharzt für Urologie FMH" },
-              { term: "Sprachen:", text: "Deutsch, Englisch, Russisch, Arabisch" },
-              { term: "Standorte:", text: `Zürich Altstetten (${altstetten.address}) & Winterthur (${winterthur.address})` },
+              { term: isEn ? "Languages:" : "Sprachen:", text: isEn ? "German, English, Russian, Arabic" : "Deutsch, Englisch, Russisch, Arabisch" },
+              { term: isEn ? "Locations:" : "Standorte:", text: `Zürich Altstetten (${altstetten.address}) & Winterthur (${winterthur.address})` },
             ]}
           />
         </Block>
@@ -273,7 +282,7 @@ export default async function UrologiePage({
           { label: `${winterthur.urologyPhone} (Winterthur)`, tel: winterthur.urologyPhone },
           { label: `${altstetten.phone} (Altstetten)`, tel: altstetten.phone },
         ]}
-        note="Fachlich geprüft durch Dr. med. Jamil Alsaaydeh (Facharzt für Urologie FMH) · Schweizer Heilmittelgesetz-konform (HMG)"
+        note={isEn ? "Medically reviewed by Dr. med. Jamil Alsaaydeh (specialist in urology FMH) · Compliant with the Swiss Therapeutic Products Act (HMG)" : "Fachlich geprüft durch Dr. med. Jamil Alsaaydeh (Facharzt für Urologie FMH) · Schweizer Heilmittelgesetz-konform (HMG)"}
       />
     </>
   );

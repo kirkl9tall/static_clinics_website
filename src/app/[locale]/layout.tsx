@@ -20,7 +20,7 @@ const siteMeta = {
     keywords: [
       "Praxen Jerumed", "Jerumed", "Jerumed AG",
       "Hausarzt Zürich", "Hausarzt Dübendorf", "Hausarzt Altstetten", "Hausarzt Seefeld", "Hausarzt Winterthur", "Hausarzt Wald ZH", "Hausarzt Schweiz",
-            "Eisenzentrum Zürich", "Eiseninfusion Zürich", "Eisenzentrum Schweiz", "Eisenklinik", "Eisenmangel Spezialist", "Ferinject Infusion",
+            "Eisenzentrum Zürich", "Eiseninfusion Zürich", "Eisenzentrum Schweiz", "Eisenklinik", "Eisenmangel Spezialist",
       "Ear cleaning Zurich", "Ear wax removal Zurich", "Professionelle Ohrenreinigung Zürich", "Ohrenspülung Dübendorf",
       "Urologe Zürich Altstetten", "Urologe Winterthur", "Dr. med. Jamil Alsaaydeh",
       "Praxis Altstetten", "Badenerstrasse 621", "Hausarztpraxis Seefeld", "Seefeldstrasse 187", "Praxis Felsenau Wald", "Eichgutpraxis Winterthur", "Leepüntstrasse Dübendorf",

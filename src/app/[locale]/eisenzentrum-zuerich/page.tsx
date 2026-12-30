@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Cta, Faq, Hero, Items, Places, Section } from "@/components/page/parts";
 import { JsonLd, breadcrumbSchema, faqPageSchema } from "@/components/seo/JsonLd";
 import { CENTRAL_PHONE } from "@/data/network";
-import { practiceOf } from "@/data/practices";
+import { ALTSTETTEN_TRAVEL, practiceOf } from "@/data/practices";
 import { intlPhone } from "@/lib/phone";
 
 export const dynamic = "force-dynamic";
@@ -13,6 +13,7 @@ const SLUG = "eisenzentrum-zuerich";
 const altstetten = practiceOf("altstetten");
 const seefeld = practiceOf("seefeld");
 const duebendorf = practiceOf("duebendorf");
+const wald = practiceOf("wald");
 
 export async function generateMetadata({
   params,
@@ -23,18 +24,18 @@ export async function generateMetadata({
   const isEn = locale === "en";
 
   const title = isEn
-    ? "Iron Infusion Center Zurich – Ferinject Therapy"
+    ? "Iron Infusion Center Zurich & Dübendorf"
     : "Eisenzentrum Zürich & Dübendorf – Eiseninfusionen";
 
   const description = isEn
-    ? "Specialized iron center in Zurich & Dübendorf: Rapid ferritin blood test & Ferinject iron infusions for fatigue. By appointment."
-    : "Eisenzentrum Zürich (Altstetten, Seefeld) & Dübendorf: Ferritin-Schnelltest & ärztliche Ferinject-Eiseninfusionen bei Müdigkeit. Nur mit Termin.";
+    ? "Iron center in Zurich Altstetten, Seefeld, Dübendorf & Wald ZH: Rapid ferritin blood test & iron infusions for iron deficiency. By appointment."
+    : "Eisenzentrum Zürich (Altstetten, Seefeld), Dübendorf & Wald ZH: Ferritin-Schnelltest & ärztliche Eiseninfusionen bei Eisenmangel. Nur mit Termin.";
 
   const keywords = isEn
     ? [
         "Iron infusion Zurich",
         "Iron center Zurich",
-        "Ferinject infusion Switzerland",
+        "Iron infusion Switzerland",
         "Iron deficiency specialist near me",
         "Iron clinic Zurich",
         "Ferritin blood test Zurich",
@@ -48,12 +49,12 @@ export async function generateMetadata({
         "Eisenklinik",
         "Eisenzentrum Schweiz",
         "Eisenmangel Spezialist in der Nähe",
-        "Ferinject Infusion Zürich",
         "Kosten Eiseninfusion Schweiz",
-        "Wie schnell wirkt Eiseninfusion Ferinject",
+        "Wie schnell wirkt eine Eiseninfusion",
         "Eisenzentrum Dübendorf",
         "Eiseninfusion Seefeld",
         "Eiseninfusion Altstetten",
+        "Eiseninfusion Wald ZH",
       ];
 
   return {
@@ -91,14 +92,14 @@ export default async function EisenzentrumZuerichPage({
   const faqs = isEn
     ? [
         {
-          question: "When is an intravenous iron infusion (Ferinject) medically indicated?",
+          question: "When is an intravenous iron infusion medically indicated?",
           answer:
             "An intravenous iron infusion is recommended when oral iron tablets are poorly tolerated (causing nausea, stomach cramps, or constipation), when absorption in the gastrointestinal tract is insufficient, or when severe iron deficiency requires a rapid replenishment of bodily iron stores to alleviate debilitating exhaustion.",
         },
         {
           question: "How quickly do iron infusions work against chronic fatigue?",
           answer:
-            "Most patients experience a noticeable boost in physical energy, improved mental concentration, and reduced sleepiness within 7 to 14 days following their Ferinject infusion, as cellular ferritin levels and hemoglobin synthesis normalize.",
+            "Most patients experience a noticeable boost in physical energy, improved mental concentration, and reduced sleepiness within 7 to 14 days following their iron infusion, as cellular ferritin levels and hemoglobin synthesis normalize.",
         },
         {
           question: "How are the costs billed?",
@@ -108,19 +109,24 @@ export default async function EisenzentrumZuerichPage({
         {
           question: "How is the infusion administered and how long does an appointment take?",
           answer:
-            "The infusion is administered comfortably in our quiet relaxation room under continuous medical supervision. The infusion itself takes approximately 15 to 20 minutes, followed by a short 20-minute resting period to ensure complete well-being before heading home or back to work.",
+            "The iron infusion is given through a vein under medical supervision. Afterwards you stay at the practice for at least 30 minutes for observation. Please plan about one hour in total.",
+        },
+        {
+          question: "What side effects can an iron infusion have?",
+          answer:
+            "Side effects are possible, rarely also severe allergic reactions. That is why you stay at the practice for at least 30 minutes after the infusion for observation.",
         },
         {
           question: "At which Jerumed locations in Zurich can I receive an iron infusion?",
           answer:
-            `Our specialized iron deficiency services are offered at three central hubs: Zurich Altstetten (${altstetten.address}), Zurich Seefeld (${seefeld.address}), and Dübendorf (${duebendorf.address}).`,
+            `Iron infusions are offered at four practices: Zurich Altstetten (${altstetten.address}), Zurich Seefeld (${seefeld.address}), Dübendorf (${duebendorf.address}) and Wald ZH (Praxis Felsenau, ${wald.address}).`,
         },
       ]
     : [
         {
-          question: "Wann ist eine intravenöse Eiseninfusion (Ferinject) medizinisch sinnvoll?",
+          question: "Wann ist eine intravenöse Eiseninfusion medizinisch sinnvoll?",
           answer:
-            "Eine intravenöse Eiseninfusion ist angezeigt, wenn Eisenspeicher rasch aufgefüllt werden müssen, wenn orale Eisentabletten zu Magen-Darm-Beschwerden (Übelkeit, Verstopfung, Bauchkrämpfe) führen oder wenn die Aufnahme über den Darm ungenügend ist. Ferinject umgeht den Magen-Darm-Trakt und füllt die zellulären Depots direkt auf.",
+            "Eine intravenöse Eiseninfusion ist angezeigt, wenn Eisenspeicher rasch aufgefüllt werden müssen, wenn orale Eisentabletten zu Magen-Darm-Beschwerden (Übelkeit, Verstopfung, Bauchkrämpfe) führen oder wenn die Aufnahme über den Darm ungenügend ist. Die Eiseninfusion umgeht den Magen-Darm-Trakt.",
         },
         {
           question: "Wie schnell wirkt eine Eiseninfusion gegen chronische Müdigkeit?",
@@ -135,12 +141,17 @@ export default async function EisenzentrumZuerichPage({
         {
           question: "Wie läuft die Infusion ab und wie lange dauert der Termin?",
           answer:
-            "Die Ferinject-Kurzinfusion wird in unserem ruhigen Infusionsbereich schmerzfrei über eine feine Venenverweilkanüle verabreicht. Die Infusion dauert rund 15 bis 20 Minuten, gefolgt von einer kurzen 20-minütigen Ruhephase zur ärztlichen Überwachung. Insgesamt dauert der Termin ca. 45 Minuten.",
+            "Die Eiseninfusion wird unter ärztlicher Aufsicht über eine Vene verabreicht. Danach bleiben Sie mindestens 30 Minuten zur Beobachtung in der Praxis. Planen Sie insgesamt etwa eine Stunde ein.",
+        },
+        {
+          question: "Welche Nebenwirkungen kann eine Eiseninfusion haben?",
+          answer:
+            "Nebenwirkungen sind möglich, selten auch schwere allergische Reaktionen. Deshalb bleiben Sie nach der Infusion mindestens 30 Minuten zur Beobachtung in der Praxis.",
         },
         {
           question: "An welchen Standorten in Zürich kann ich eine Eiseninfusion erhalten?",
           answer:
-            `Wir bieten das spezialisierte Eisenzentrum an drei Standorten an: in Zürich Altstetten (${altstetten.address}), in Zürich Seefeld (${seefeld.address}) und in Dübendorf (${duebendorf.address}).`,
+            `Wir bieten das spezialisierte Eisenzentrum an vier Standorten an: in Zürich Altstetten (${altstetten.address}), in Zürich Seefeld (${seefeld.address}), in Dübendorf (${duebendorf.address}) und in Wald ZH (Praxis Felsenau, ${wald.address}).`,
         },
       ];
 
@@ -148,11 +159,13 @@ export default async function EisenzentrumZuerichPage({
     "@context": "https://schema.org",
     "@type": "MedicalProcedure",
     "@id": `${BASE_URL}/de/${SLUG}#procedure`,
-    name: "Eisenzentrum & Eiseninfusionen (Ferinject) Zürich – Praxen Jerumed",
-    description:
-      "Spezialisierte Diagnostik von Eisenmangel und ärztlich überwachte intravenöse Ferinject-Infusionen in Zürich Altstetten, Dübendorf und Seefeld.",
-    howPerformed:
-      "Venöse Blutentnahme zur Ferritin- und Transferrin-Analyse im Praxislabor, anschliessende intravenöse Ferinject-Kurzinfusion unter ärztlicher Aufsicht.",
+    name: isEn ? "Iron Centre & Iron Infusions Zurich – Praxen Jerumed" : "Eisenzentrum & Eiseninfusionen Zürich – Praxen Jerumed",
+    description: isEn
+      ? "Diagnosis of iron deficiency and medically supervised iron infusions in Zurich Altstetten, Seefeld, Dübendorf and Wald ZH."
+      : "Spezialisierte Diagnostik von Eisenmangel und ärztlich überwachte Eiseninfusionen in Zürich Altstetten, Seefeld, Dübendorf und Wald ZH.",
+    howPerformed: isEn
+      ? "Blood sample for ferritin and transferrin analysis in the practice laboratory, followed by an iron infusion under medical supervision and at least 30 minutes of observation."
+      : "Venöse Blutentnahme zur Ferritin- und Transferrin-Analyse im Praxislabor, anschliessend Eiseninfusion unter ärztlicher Aufsicht und mindestens 30 Minuten Beobachtung.",
     provider: {
       "@type": "MedicalOrganization",
       "@id": `${BASE_URL}/#organization`,
@@ -175,20 +188,20 @@ export default async function EisenzentrumZuerichPage({
       <JsonLd data={faqPageSchema(faqs)} />
 
       <Hero
-        eyebrow="Eisenzentrum Zürich (Altstetten & Seefeld) & Dübendorf"
+        eyebrow={isEn ? "Iron Centre Zurich (Altstetten & Seefeld), Dübendorf & Wald ZH" : "Eisenzentrum Zürich (Altstetten & Seefeld), Dübendorf & Wald ZH"}
         title={isEn ? "Iron Infusion Clinic" : "Eisenzentrum Zürich:"}
         accent={isEn ? "Zurich & Dübendorf" : "Eiseninfusionen & Ferritinlabor"}
         lead={isEn
-          ? "Reclaim your vitality and focus. Chronic exhaustion, morning tiredness, and brain fog are frequently caused by depleted iron stores. At Praxen Jerumed, we provide same-day ferritin laboratory tests and comfortable intravenous Ferinject infusions under medical supervision. Consultations by appointment only."
-          : "Müde, erschöpft oder antriebslos? Eisenmangel gehört zu den häufigsten Ursachen chronischer Erschöpfung in der Schweiz – besonders bei Frauen, Sportlern und nach Infektionen. In unserem spezialisierten Eisenzentrum in Zürich und Dübendorf bestimmen wir Ihren Ferritinspiegel sofort im Praxislabor und füllen Ihre Eisenspeicher mit ärztlich überwachten Ferinject-Kurzinfusionen rasch auf. Sprechstunde nur mit Termin."}
+          ? "Tired, exhausted or lacking drive? Chronic exhaustion, morning tiredness, and brain fog can be caused by depleted iron stores. At Praxen Jerumed, we provide same-day ferritin laboratory tests and iron infusions under medical supervision. Consultations by appointment only."
+          : "Müde, erschöpft oder antriebslos? Eisenmangel gehört zu den häufigsten Ursachen chronischer Erschöpfung in der Schweiz – besonders bei Frauen, Sportlern und nach Infektionen. In unserem spezialisierten Eisenzentrum in Zürich, Dübendorf und Wald ZH bestimmen wir Ihren Ferritinspiegel sofort im Praxislabor und behandeln einen Eisenmangel, wenn nötig, mit ärztlich überwachten Eiseninfusionen. Sprechstunde nur mit Termin."}
         badges={isEn
-          ? ["Recognised by health insurance (KVG)", "Same-Day Ferritin Blood Test", "Rapid 15-Min Ferinject Infusion"]
-          : ["Krankenkassen-anerkannt (KVG)", "Ferritin-Schnellanalyse vor Ort", "15 Min. Kurzinfusion im Ruheraum"]}
+          ? ["Recognised by health insurance (KVG)", "Same-Day Ferritin Blood Test", "Plan about one hour"]
+          : ["Krankenkassen-anerkannt (KVG)", "Ferritin-Schnellanalyse vor Ort", "Etwa eine Stunde einplanen"]}
         actions={[
           { label: isEn ? "Book Iron Consultation" : "Eisensprechstunde online buchen", book: true },
           { label: CENTRAL_PHONE, tel: CENTRAL_PHONE },
         ]}
-        info="Standorte: Zürich Altstetten · Zürich Seefeld · Dübendorf"
+        info={isEn ? "Locations: Zurich Altstetten · Zurich Seefeld · Dübendorf · Wald ZH" : "Standorte: Zürich Altstetten · Zürich Seefeld · Dübendorf · Wald ZH"}
       />
 
       <Section
@@ -202,37 +215,49 @@ export default async function EisenzentrumZuerichPage({
         <Items
           cols={4}
           items={[
-            { title: "Chronische Erschöpfung", text: "Ständige Müdigkeit trotz ausreichendem Schlaf, morgendliche Abgeschlagenheit und Antriebslosigkeit im Alltag." },
-            { title: "Konzentrationsstörungen", text: "Vergesslichkeit, Brain Fog (Gehirnnebel), mentale Trägheit und verminderte Leistungsfähigkeit bei der Arbeit." },
-            { title: "Körperliche Symptome", text: "Kopfschmerzen, Schwindel, Kurzatmigkeit bei Treppensteigen, Kälteempfindlichkeit und Frösteln." },
-            { title: "Haare, Haut & Nägel", text: "Diffuser Haarausfall, brüchige Fingernägel, eingerissene Mundwinkel (Rhagaden) und blasse Hautfarbe." },
+            { title: isEn ? "Chronic Exhaustion" : "Chronische Erschöpfung", text: isEn ? "Constant tiredness despite enough sleep, morning fatigue and lack of drive in everyday life." : "Ständige Müdigkeit trotz ausreichendem Schlaf, morgendliche Abgeschlagenheit und Antriebslosigkeit im Alltag." },
+            { title: isEn ? "Poor Concentration" : "Konzentrationsstörungen", text: isEn ? "Forgetfulness, brain fog, mental sluggishness and reduced performance at work." : "Vergesslichkeit, Brain Fog (Gehirnnebel), mentale Trägheit und verminderte Leistungsfähigkeit bei der Arbeit." },
+            { title: isEn ? "Physical Symptoms" : "Körperliche Symptome", text: isEn ? "Headaches, dizziness, shortness of breath when climbing stairs, sensitivity to cold and shivering." : "Kopfschmerzen, Schwindel, Kurzatmigkeit bei Treppensteigen, Kälteempfindlichkeit und Frösteln." },
+            { title: isEn ? "Hair, Skin & Nails" : "Haare, Haut & Nägel", text: isEn ? "Diffuse hair loss, brittle fingernails, cracked corners of the mouth and pale skin." : "Diffuser Haarausfall, brüchige Fingernägel, eingerissene Mundwinkel (Rhagaden) und blasse Hautfarbe." },
           ]}
         />
       </Section>
 
       <Section
-        eyebrow={isEn ? "Clinical Advantages" : "Warum eine Eiseninfusion statt Tabletten?"}
-        title={isEn ? "Targeted Replenishment with Maximum Bioavailability" : "Effektiver Ausgleich ohne Magen-Darm-Belastung"}
+        eyebrow={isEn ? "Why an Iron Infusion Instead of Tablets?" : "Warum eine Eiseninfusion statt Tabletten?"}
+        title={isEn ? "Iron Tablets and Iron Infusion Compared" : "Eisentabletten und Eiseninfusion im Vergleich"}
       >
         <Items
           cols={2}
           items={[
             {
-              title: "Eisentabletten (Oral): Häufige Probleme",
+              title: isEn ? "Iron Tablets (Oral): Common Problems" : "Eisentabletten (Oral): Häufige Probleme",
               cons: true,
-              points: [
-                "Nur 5 bis 10% des Eisens wird über den Darm tatsächlich aufgenommen.",
-                "Häufige Nebenwirkungen: Übelkeit, Magenbrennen, Verstopfung oder Durchfall.",
-                "Oft sind monatelange Einnahmen nötig, um nennenswerte Effekte zu erzielen.",
-              ],
+              points: isEn
+                ? [
+                    "Only 5 to 10% of the iron is actually absorbed through the bowel.",
+                    "Common side effects: nausea, heartburn, constipation or diarrhoea.",
+                    "They often have to be taken for months to achieve a noticeable effect.",
+                  ]
+                : [
+                    "Nur 5 bis 10% des Eisens wird über den Darm tatsächlich aufgenommen.",
+                    "Häufige Nebenwirkungen: Übelkeit, Magenbrennen, Verstopfung oder Durchfall.",
+                    "Oft sind monatelange Einnahmen nötig, um nennenswerte Effekte zu erzielen.",
+                  ],
             },
             {
-              title: "Ferinject-Kurzinfusion (Intravenös): Der moderne Standard",
-              points: [
-                "100% Bioverfügbarkeit: Gelangt direkt ins Blut zu den Bildungsstätten der roten Blutkörperchen.",
-                "Keinerlei Magenbeschwerden: Umgeht den Verdauungstrakt vollständig.",
-                "Schnelle Erholung: Speicher werden in 1–2 Sitzungen komplett aufgefüllt.",
-              ],
+              title: isEn ? "Iron Infusion (Intravenous): What You Should Know" : "Eiseninfusion (Intravenös): Das sollten Sie wissen",
+              points: isEn
+                ? [
+                    "The iron goes directly into the blood and bypasses the digestive tract.",
+                    "Side effects are possible, rarely also severe allergic reactions.",
+                    "You stay at least 30 minutes for observation. Plan about one hour.",
+                  ]
+                : [
+                    "Das Eisen gelangt direkt ins Blut und umgeht den Verdauungstrakt.",
+                    "Nebenwirkungen sind möglich, selten auch schwere allergische Reaktionen.",
+                    "Sie bleiben mindestens 30 Minuten zur Beobachtung. Planen Sie etwa eine Stunde ein.",
+                  ],
             },
           ]}
         />
@@ -241,13 +266,15 @@ export default async function EisenzentrumZuerichPage({
       <Section
         tint
         eyebrow={isEn ? "Locations & Access" : "Unsere Eisenzentren im Grossraum Zürich"}
-        title={isEn ? "Three Convenient Locations Across Zurich" : "Drei Standorte für Ihre Eisentherapie"}
+        title={isEn ? "Four Locations for Your Iron Therapy" : "Vier Standorte für Ihre Eisentherapie"}
       >
         <Places
+          cols={2}
           items={[
-            { id: "altstetten", title: "Zürich Altstetten", note: "Tram 2 / Bus 31 / Bahnhof Altstetten" },
-            { id: "duebendorf", title: "Dübendorf", note: "Bahnhof Dübendorf & Stettbach · Glattal / Zürich Nordost" },
-            { id: "seefeld", title: "Zürich Seefeld", note: "Tram 11, 15 Haltestelle Wildbachstrasse" },
+            { id: "altstetten", title: "Zürich Altstetten", note: ALTSTETTEN_TRAVEL[isEn ? "en" : "de"] },
+            { id: "duebendorf", title: "Dübendorf", note: isEn ? "Dübendorf & Stettbach stations · Glattal / north-east Zurich" : "Bahnhof Dübendorf & Stettbach · Glattal / Zürich Nordost" },
+            { id: "seefeld", title: "Zürich Seefeld", note: isEn ? "Tram 11, 15 to Wildbachstrasse" : "Tram 11, 15 Haltestelle Wildbachstrasse" },
+            { id: "wald", title: "Wald ZH (Praxis Felsenau)", note: isEn ? "Wald ZH station within walking distance · Zurich Oberland" : "Bahnhof Wald ZH in Gehdistanz · Zürcher Oberland" },
           ]}
         />
       </Section>
@@ -259,7 +286,7 @@ export default async function EisenzentrumZuerichPage({
       />
 
       <Cta
-        title={isEn ? "Feel Energetic Again. Book Your Iron Test." : "Schluss mit Müdigkeit: Ferritinspiegel jetzt prüfen lassen."}
+        title={isEn ? "Tired? Have Your Ferritin Level Checked." : "Müde? Lassen Sie Ihren Ferritinspiegel prüfen."}
         text={isEn
           ? "Book your blood test or infusion consultation online in just two minutes. We will gladly analyze your values."
           : "Sichern Sie sich Ihren Beratungstermin bequem online oder rufen Sie uns direkt an. Unser Ärzteteam berät Sie kompetent und persönlich."}
@@ -267,7 +294,7 @@ export default async function EisenzentrumZuerichPage({
           { label: isEn ? "Book Appointment Online" : "Online Termin buchen", book: true },
           { label: CENTRAL_PHONE, tel: CENTRAL_PHONE },
         ]}
-        note="Fachlich geprüft durch die Praxenleitung Jerumed · Schweizer Heilmittelgesetz-konform (HMG)"
+        note={isEn ? "Medically reviewed by the Jerumed practice management · Compliant with the Swiss Therapeutic Products Act (HMG)" : "Fachlich geprüft durch die Praxenleitung Jerumed · Schweizer Heilmittelgesetz-konform (HMG)"}
       />
     </>
   );

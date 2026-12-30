@@ -37,7 +37,6 @@ export async function generateMetadata({
     "Eichgutpraxis Winterthur",
     `${winterthur.address} Winterthur`,
     "Dipl. Arzt Awad Abuawad Winterthur",
-    "Ear wax removal Winterthur",
     "Hausarzt Winterthur",
   ];
 
@@ -88,7 +87,7 @@ export default async function AkutterminWinterthurPage({
         {
           question: "Which acute symptoms are treated?",
           answer:
-            "We treat sudden respiratory infections, high fever, acute stomach or bladder pain, minor wound suturing and care, tick bites, ear blockages (ear wax removal), and provide sick notes and rapid lab analyses.",
+            "We treat sudden respiratory infections, high fever, acute stomach or bladder pain, minor wound suturing and care, tick bites and ear pain, and provide sick notes and rapid lab analyses.",
         },
         {
           question: "How are the costs billed?",
@@ -110,7 +109,7 @@ export default async function AkutterminWinterthurPage({
         {
           question: "Welche akuten Beschwerden werden behandelt?",
           answer:
-            "Wir behandeln akute Infekte, Fieber, Blasenentzündungen, Schnitt- und Schürfwunden, Ohrenschmerzen & verstopfte Ohren (Ohrenspülung), Zeckenbisse, Rückenschmerzen sowie Arbeitsunfähigkeitszeugnisse (AUZ).",
+            "Wir behandeln akute Infekte, Fieber, Blasenentzündungen, Schnitt- und Schürfwunden, Ohrenschmerzen, Zeckenbisse und Rückenschmerzen und stellen Arbeitsunfähigkeitszeugnisse (AUZ) aus.",
         },
         {
           question: "Wie werden die Kosten abgerechnet?",
@@ -176,8 +175,8 @@ export default async function AkutterminWinterthurPage({
         title={isEn ? "Acute Appointment Winterthur –" : "Akuttermin Winterthur –"}
         accent={isEn ? "Eichgutpraxis" : "Eichgutpraxis Zentrum"}
         lead={isEn
-          ? `Acute symptoms? At Hausarztpraxis Winterthur (Eichgutpraxis, ${winterthur.address}) we look for an appointment as soon as possible, if possible on the same day. Primary care, wound care, laboratory & ear irrigation.`
-          : `Akute Beschwerden? In der Hausarztpraxis Winterthur (Eichgutpraxis, ${winterthur.address}) suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag. Hausärztliche Grundversorgung, Wundversorgung, Labor & Ohrenspülung.`}
+          ? `Acute symptoms? At Hausarztpraxis Winterthur (Eichgutpraxis, ${winterthur.address}) we look for an appointment as soon as possible, if possible on the same day. Primary care, wound care, laboratory & lung function tests.`
+          : `Akute Beschwerden? In der Hausarztpraxis Winterthur (Eichgutpraxis, ${winterthur.address}) suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag. Hausärztliche Grundversorgung, Wundversorgung, Labor & Lungenfunktion.`}
         actions={[
           { label: isEn ? "Book Appointment Online" : "Online Termin buchen", href: "/book-appointment" },
           { label: winterthur.phone, tel: winterthur.phone },
@@ -210,10 +209,10 @@ export default async function AkutterminWinterthurPage({
                 : "Rasche Abklärung von Atemwegsinfekten, Fieber, Blasenentzündungen und Magen-Darm-Beschwerden.",
             },
             {
-              title: isEn ? "Ear Wax Removal (Ohrenspülung)" : "Professionelle Ohrenreinigung",
+              title: isEn ? "Lung Function (Spirometry)" : "Lungenfunktion (Spirometrie)",
               text: isEn
-                ? "Gentle ear irrigation and wax removal for clogged ears, hearing loss, and ear pressure."
-                : "Schonende Ohrenspülung bei verstopften Gehörgängen, Druckgefühl und Hörminderung.",
+                ? "Lung function tests on site, for example for asthma and COPD."
+                : "Lungenfunktionsprüfung in der Praxis, zum Beispiel bei Asthma und COPD.",
             },
             {
               title: isEn ? "Wound Care & Minor Trauma" : "Wundversorgung & Kleinchirurgie",
@@ -243,7 +242,7 @@ export default async function AkutterminWinterthurPage({
         />
       </Section>
 
-      <Split side={<Photo id="abuawad" alt="Dipl. Arzt Awad Abuawad – Praktischer Arzt" />}>
+      <Split side={<Photo id="abuawad" alt={isEn ? "Dipl. Arzt Awad Abuawad – General Practitioner" : "Dipl. Arzt Awad Abuawad – Praktischer Arzt"} />}>
         <Block
           eyebrow={isEn ? "Your doctor in Winterthur" : "Ihr Arzt in Winterthur"}
           title="Dipl. Arzt Awad Abuawad"

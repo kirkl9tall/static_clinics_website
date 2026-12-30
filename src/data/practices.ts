@@ -23,6 +23,15 @@ export const serviceTable: { key: string; href: string; at: readonly PracticeId[
   { key: "longevity", href: "/services/longevity-naturheilmedizin", at: ["altstetten", "seefeld"] },
 ];
 
+/** Practices that offer a service of the table. */
+export const practicesWith = (key: string): PracticeId[] => [...serviceTable.find((row) => row.key === key)!.at];
+
+/** Directions to Altstetten: the only wording that is confirmed. The home page has the same text in messages/*.json. */
+export const ALTSTETTEN_TRAVEL = {
+  de: "Tram 2 und Bahnhof Altstetten in Gehdistanz",
+  en: "Tram 2 and Altstetten station within walking distance",
+};
+
 export const practiceOf = (id: PracticeId) => practices.find((p) => p.id === id)!;
 
 /** Seat of the company: the address of the UroHealth Center in Zug. */

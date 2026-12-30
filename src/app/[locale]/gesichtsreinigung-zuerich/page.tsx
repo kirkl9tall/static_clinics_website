@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Cta, Faq, Hero, Items, Places, Section } from "@/components/page/parts";
 import { JsonLd, breadcrumbSchema, faqPageSchema } from "@/components/seo/JsonLd";
 import { CENTRAL_PHONE } from "@/data/network";
-import { practiceOf } from "@/data/practices";
+import { ALTSTETTEN_TRAVEL, practiceOf } from "@/data/practices";
 import { intlPhone } from "@/lib/phone";
 
 export const dynamic = "force-dynamic";
@@ -155,7 +155,7 @@ export default async function GesichtsreinigungZuerichPage({
         },
         {
           title: "Enzyme & Fruit Acid Peels (AHA/BHA)",
-          desc: "Gentle medical exfoliation removing dead corneocytes, regulating hyperkeratosis, and refining uneven skin texture without irritation.",
+          desc: "Gentle medical exfoliation removing dead corneocytes, regulating hyperkeratosis, and refining uneven skin texture.",
           badge: "Exfoliation",
         },
         {
@@ -172,7 +172,7 @@ export default async function GesichtsreinigungZuerichPage({
         },
         {
           title: "Aquafacial & apparative Porenreinigung",
-          desc: "Sanfte Hydrodermabrasion mit Vakuum-Technologie: Entfernt Unreinheiten schmerzfrei und schleust zeitgleich feuchtigkeitsspendende Hyaluronsäure und Vitamine tief in die Haut ein.",
+          desc: "Sanfte Hydrodermabrasion mit Vakuum-Technologie: Entfernt Unreinheiten und schleust zeitgleich feuchtigkeitsspendende Hyaluronsäure und Vitamine tief in die Haut ein.",
           badge: "Modernste Technik",
         },
         {
@@ -229,7 +229,7 @@ export default async function GesichtsreinigungZuerichPage({
         {
           step: "03",
           title: "Tiefenreinigung & Ausreinigung",
-          desc: "Schmerzfreie, hygienische manuelle und apparative Ausreinigung aller Unreinheiten, Mitesser und überschüssigen Talgablagerungen.",
+          desc: "Hygienische manuelle und apparative Ausreinigung aller Unreinheiten, Mitesser und überschüssigen Talgablagerungen.",
         },
         {
           step: "04",
@@ -247,17 +247,17 @@ export default async function GesichtsreinigungZuerichPage({
     {
       id: "altstetten",
       title: "Hausarztpraxis Altstetten",
-      note: isEn ? "Central location at Lindenplatz / Altstetten" : "Zentral gelegen am Lindenplatz / Altstetten",
+      note: ALTSTETTEN_TRAVEL[isEn ? "en" : "de"],
     },
     {
       id: "seefeld",
       title: "Hausarztpraxis Seefeld / MedEsthec",
-      note: isEn ? "Zurich Seefeld (Kreis 8), near Tiefenbrunnen" : "Zürich Seefeld (Kreis 8), nahe Bahnhof Tiefenbrunnen",
+      note: isEn ? "Zurich Seefeld (district 8), near Tiefenbrunnen" : "Zürich Seefeld (Kreis 8), nahe Bahnhof Tiefenbrunnen",
     },
     {
       id: "duebendorf",
       title: "Hausarztpraxis Dübendorf",
-      note: isEn ? "Modern practice hub in Dübendorf Zentrum" : "Moderne Praxis im Zentrum von Dübendorf",
+      note: isEn ? "Modern practice in central Dübendorf" : "Moderne Praxis im Zentrum von Dübendorf",
     },
   ] as const;
 
@@ -265,18 +265,22 @@ export default async function GesichtsreinigungZuerichPage({
     "@context": "https://schema.org",
     "@type": "MedicalProcedure",
     "@id": `${BASE_URL}/de/${SLUG}#procedure`,
-    name: "Professionelle Gesichtsreinigung Zürich | Jerumed Ästhetik",
-    alternateName: [
-      "Tiefenreinigung Gesicht Zürich",
-      "Kosmetische Gesichtsbehandlung",
-      "Hautpflege und Gesichtsreinigung",
-      "Gesichtsreinigung Altstetten, Seefeld und Dübendorf",
-    ],
-    description:
-      "Professionelle Gesichtsreinigung und Tiefenreinigung des Gesichts in Zürich Altstetten, Seefeld und Dübendorf. Medizinisch fundierte kosmetische Behandlung für ein reines, frisches Hautbild.",
-    howPerformed:
-      "Dermatologische Hautanalyse, Porenöffnung, sterile Ausreinigung von Unreinheiten und Talg, Tiefenreinigung mit Aquafacial und Fruchtsäure, beruhigende Maske und abschliessender Lichtschutz.",
-    bodyLocation: "Gesicht",
+    name: isEn ? "Professional Facial Cleansing Zurich | Jerumed Aesthetics" : "Professionelle Gesichtsreinigung Zürich | Jerumed Ästhetik",
+    alternateName: isEn
+      ? ["Deep facial cleansing Zurich", "Cosmetic facial treatment", "Skin care and facial cleansing", "Facial cleansing Altstetten, Seefeld and Dübendorf"]
+      : [
+          "Tiefenreinigung Gesicht Zürich",
+          "Kosmetische Gesichtsbehandlung",
+          "Hautpflege und Gesichtsreinigung",
+          "Gesichtsreinigung Altstetten, Seefeld und Dübendorf",
+        ],
+    description: isEn
+      ? "Professional facial cleansing and deep pore cleansing in Zurich Altstetten, Seefeld and Dübendorf. Medically based cosmetic treatment for clear, fresh skin."
+      : "Professionelle Gesichtsreinigung und Tiefenreinigung des Gesichts in Zürich Altstetten, Seefeld und Dübendorf. Medizinisch fundierte kosmetische Behandlung für ein reines, frisches Hautbild.",
+    howPerformed: isEn
+      ? "Dermatological skin analysis, opening of the pores, sterile extraction of blemishes and sebum, deep cleansing with Aquafacial and fruit acid, soothing mask and final sun protection."
+      : "Dermatologische Hautanalyse, Porenöffnung, sterile Ausreinigung von Unreinheiten und Talg, Tiefenreinigung mit Aquafacial und Fruchtsäure, beruhigende Maske und abschliessender Lichtschutz.",
+    bodyLocation: isEn ? "Face" : "Gesicht",
     procedureType: "https://schema.org/NoninvasiveProcedure",
     provider: {
       "@type": "MedicalOrganization",
@@ -317,7 +321,7 @@ export default async function GesichtsreinigungZuerichPage({
 
       <Section
         tint
-        title={isEn ? "Actually Offered Treatment Methods & Technology" : "Tatsächlich angebotene Methoden der Gesichtsreinigung"}
+        title={isEn ? "Our Treatment Methods & Technology" : "Unsere Methoden der Gesichtsreinigung"}
         text={isEn
           ? "At Jerumed Aesthetics, we combine classical dermatological manual techniques with modern hydrodermabrasion and medical active ingredient systems to restore skin balance and purity."
           : "In den Praxen von Jerumed Ästhetik verbinden wir bewährte dermatologische Ausreinigungsmethoden mit modernen apparativen Verfahren und hochkonzentrierten Wirkstoffen. Wir behandeln verstopfte Poren, übermässigen Talg und müden Teint gezielt und schonend."}
@@ -331,7 +335,7 @@ export default async function GesichtsreinigungZuerichPage({
         title={isEn ? "The 5-Step Process for Clear & Glowing Skin" : "Der strukturierte Ablauf Ihrer Gesichtsreinigung"}
         text={isEn
           ? "Every session is customized to your individual skin condition, ensuring maximum pore clarity, relaxation, and protection."
-          : "Jede Sitzung wird präzise auf Ihre Hautbedürfnisse abgestimmt – hygienisch, schmerzarm und mit spürbarem Soforteffekt."}
+          : "Jede Sitzung wird präzise auf Ihre Hautbedürfnisse abgestimmt – hygienisch, schonend und mit spürbarem Soforteffekt."}
       >
         <Items level={4} items={steps.map((st) => ({ number: st.step, title: st.title, text: st.desc }))} />
       </Section>
@@ -365,7 +369,7 @@ export default async function GesichtsreinigungZuerichPage({
 
       <Section
         level={3}
-        title={isEn ? "Practice Locations: Gesichtsreinigung Altstetten, Seefeld & Dübendorf" : "Standorte: Gesichtsreinigung Altstetten, Seefeld und Dübendorf"}
+        title={isEn ? "Practice Locations: Facial Cleansing in Altstetten, Seefeld & Dübendorf" : "Standorte: Gesichtsreinigung Altstetten, Seefeld und Dübendorf"}
         text={isEn
           ? "Jerumed Aesthetics offers professional facial cleansing across 3 centrally located medical clinics in the greater Zurich area:"
           : "Unsere qualifizierten Behandlerinnen und Behandler empfangen Sie in modern ausgestatteten Behandlungsräumen an drei verkehrsgünstigen Standorten:"}

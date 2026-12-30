@@ -77,7 +77,7 @@
           "p1": "Altstetten hat das breiteste Angebot unserer fünf Praxen. Neben der Hausarztsprechstunde finden Sie hier die Kardiologie mit PD Dr. med. Mohammad Kassar und die Urologie mit Dr. med. Jamil Alsaaydeh.",
           "p2": "Labor, Ruhe- und Belastungs-EKG und Lungenfunktion sind in der Praxis. Verordnete Medikamente erhalten Sie nach dem Arztgespräch gleich aus der Praxisapotheke. Als einzige Jerumed-Praxis ist Altstetten von Montag bis Freitag jeden Tag geöffnet.",
           "focus": "Kardiologie, Urologie, Praxisapotheke, Eiseninfusionen, Ohrenspülung",
-          "travel": "Zürich Kreis 9. Tram 2 und Bahnhof Zürich Altstetten in Gehdistanz."
+          "travel": "Tram 2 und Bahnhof Altstetten in Gehdistanz."
         },
         "seefeld": {
           "title": "Hausarzt in Zürich-Seefeld",
@@ -194,7 +194,7 @@
     },
     "vision": {
       "title": "Unsere Vision",
-      "description": "Das vertrauenswürdigste und umfassendste Gesundheitsnetzwerk der Schweiz zu werden – neue Massstäbe für Patientenerlebnisse, klinische Qualität und integrierte Versorgung in jeder Region zu setzen."
+      "description": "Neue Massstäbe für Patientenerlebnisse, klinische Qualität und integrierte Versorgung in jeder Region zu setzen."
     },
     "values": {
       "badge": "Wofür wir stehen",
@@ -217,35 +217,6 @@
         "description": "Unser Netzwerkmodell gewährleistet nahtlose Koordination zwischen Spezialisten, Kliniken und Dienstleistungen in der ganzen Schweiz."
       }
     },
-    "timeline": {
-      "2008": {
-        "title": "Gründung der Hausarztpraxis Seefeld",
-        "description": "Eröffnung unserer ersten Praxis im Herzen von Zürich Seefeld – der Grundstein der Jerumed-Philosophie."
-      },
-      "2012": {
-        "title": "Erweiterung nach Dübendorf",
-        "description": "Umfassende Grundversorgung für die wachsende Gemeinde Dübendorf in modernen Räumlichkeiten."
-      },
-      "2015": {
-        "title": "Eröffnung Altstetten",
-        "description": "Ausweitung nach Zürich Altstetten mit eigener Apotheke und erweiterter Diagnostik."
-      },
-      "2018": {
-        "title": "Start von MedEsthec",
-        "description": "Einführung erstklassiger ästhetischer Medizindienstleistungen zur Ergänzung unseres klinischen Netzwerks."
-      },
-      "2020": {
-        "title": "Eröffnung der Winterthurer Praxis",
-        "description": "Kontinuierliches Wachstum – Erweiterung des Zugangs zu Qualitätsmedizin in Winterthur."
-      },
-      "2024": {
-        "title": "5 Praxen in der Schweiz",
-        "description": "Unser Netzwerk umfasst heute 5 Praxen in Zürich, Dübendorf, Winterthur und Wald ZH."
-      },
-      "badge": "Unsere Reise",
-      "title": "Eine Gesundheitsgeschichte schreiben",
-      "subtitle": "Wichtige Meilensteine im Wachstum des Praxen Jerumed-Netzwerks."
-    },
     "teamCta": {
       "title": "Die Menschen hinter unserer Medizin",
       "subtitle": "Unser Netzwerk ist nur so stark wie die engagierten Ärzte und Mitarbeitenden, die es jeden Tag zum Leben erwecken.",
@@ -261,7 +232,7 @@
       "badge": "Kontakt",
       "title": "Nehmen Sie",
       "titleHighlight": "Kontakt auf",
-      "subtitle": "Unser Team ist für Sie da. Schreiben Sie uns bei Fragen, Terminwünschen oder Feedback."
+      "subtitle": "Unser Team ist für Sie da. Schreiben Sie uns bei Fragen oder Feedback."
     },
     "info": {
       "phone": "Telefon",
@@ -354,7 +325,7 @@
       "beautyTreatments": {
         "name": "Ästhetische Medizin",
         "shortDescription": "Nicht-invasive und minimal-invasive Schönheitsbehandlungen bei MedEsthec – von Faltenbehandlung & Filler über Laser bis zu Körperformung und Vaginaler Verjüngung.",
-        "longDescription": "MedEsthec bietet ein umfassendes Spektrum ästhetisch-medizinischer Behandlungen unter erfahrener ärztlicher Aufsicht. Zu den Leistungen zählen: Hyaluronsäure-Filler (Lippen, Wangen, Jawline, Tränenrinne), Faltenbehandlung, RF-Microneedling & CO₂-Laser (SecretPro), Biorevitalisation & Skinbooster, Mesotherapie, Hylase-Korrektur, Endolifting, Sculptra & Biostimulatoren, Radiofrequenz SECTUM, Polynukleotide, permanente Laser-Haarentfernung, Vaginale Verjüngung sowie personalisierte DR. FIDEM DRIPs (Nährstoffinfusionen) und medizinische Hautpflege mit ZO® Skin Health.",
+        "longDescription": "MedEsthec bietet ein umfassendes Spektrum ästhetisch-medizinischer Behandlungen unter erfahrener ärztlicher Aufsicht. Zu den Leistungen zählen: Hyaluronsäure-Filler (Lippen, Wangen, Jawline, Tränenrinne), Faltenbehandlung, RF-Microneedling & CO₂-Laser (SecretPro), Biorevitalisation & Skinbooster, Mesotherapie, Filler-Korrektur, Endolifting, Sculptra & Biostimulatoren, Radiofrequenz SECTUM, Polynukleotide, permanente Laser-Haarentfernung, Vaginale Verjüngung sowie personalisierte DR. FIDEM DRIPs (Nährstoffinfusionen) und medizinische Hautpflege mit ZO® Skin Health.",
         "features": [
           "Hyaluronsäure-Filler",
           "Faltenbehandlung",
@@ -404,11 +375,11 @@
       },
       "ironTherapy": {
         "name": "Eisenzentrum & Eiseninfusionen",
-        "shortDescription": "Spezialisiertes Eisenzentrum in Zürich, Dübendorf & Seefeld – rasche Eiseninfusionen bei Müdigkeit, Erschöpfung und Eisenmangel.",
-        "longDescription": "Das Eisenzentrum von Praxen Jerumed ist Ihre erste Adresse für fundierte Diagnostik und rasche intravenöse Therapie von Eisenmangel (Ferinject) in Zürich Altstetten, Dübendorf und Seefeld. Schnelle Laborbefunde und wirksame Behandlung gegen chronische Erschöpfung.",
+        "shortDescription": "Spezialisiertes Eisenzentrum in Zürich Altstetten, Seefeld, Dübendorf & Wald ZH – Eiseninfusionen bei Eisenmangel.",
+        "longDescription": "Das Eisenzentrum von Praxen Jerumed ist Ihre erste Adresse für fundierte Diagnostik und Eiseninfusionen bei Eisenmangel in Zürich Altstetten, Seefeld, Dübendorf und Wald ZH. Nebenwirkungen sind möglich, selten auch schwere allergische Reaktionen. Nach der Infusion bleiben Sie mindestens 30 Minuten zur Beobachtung; planen Sie etwa eine Stunde ein.",
         "features": [
-          "Eisenzentrum Zürich & Dübendorf",
-          "Ärztliche Eiseninfusion (Ferinject)",
+          "Eisenzentrum Zürich, Dübendorf & Wald ZH",
+          "Ärztlich überwachte Eiseninfusion",
           "Ferritin & Labor Sofortanalyse",
           "Behandlung chronischer Müdigkeit",
           "Krankenkassen-anerkannt (KVG)"
@@ -416,13 +387,13 @@
       },
       "earCleaning": {
         "name": "Professionelle Ohrenreinigung & Ear Wax Removal",
-        "shortDescription": "Sanfte Ohrenspülung und professionelle Cerumen-Entfernung in Zürich, Dübendorf und Altstetten (Ear Wax Removal Zurich).",
-        "longDescription": "Verstopftes Ohr oder Hörminderung? Unsere Praxen in Dübendorf und Altstetten bieten professionelle Ohrenreinigung und schonende Ohrenspülung (Ear irrigation & wax removal) – schnell, schmerzfrei und hygienisch nach höchsten medizinischen Standards.",
+        "shortDescription": "Sanfte Ohrenspülung und professionelle Cerumen-Entfernung in Zürich Altstetten, Dübendorf und Wald ZH (Ear Wax Removal Zurich).",
+        "longDescription": "Verstopftes Ohr oder dumpfes Hören? Unsere Praxen in Dübendorf, Altstetten und Wald ZH bieten professionelle Ohrenreinigung und schonende Ohrenspülung (Ear irrigation & wax removal) – hygienisch nach höchsten medizinischen Standards. Bei plötzlichem Hörverlust lassen Sie sich bitte sofort ärztlich untersuchen.",
         "features": [
           "Ear Wax Removal Zurich",
           "Sanfte Ohrenspülung & Reinigung",
-          "Sofortige Hörbefreiung",
-          "Schmerzfrei & sicher",
+          "Untersuchung vor und nach der Spülung",
+          "Nur mit Termin",
           "Für Erwachsene & Kinder"
         ]
       },
@@ -439,9 +410,9 @@
         ]
       },
       "drivingFitness": {
-        "name": "Verkehrsmedizinische Untersuchungen – Stufe 1, 2 und 3",
-        "shortDescription": "Verkehrsmedizinische Fahreignungsuntersuchungen der Stufen 1, 2 und 3 für das Strassenverkehrsamt (StVA) an allen Jerumed-Standorten.",
-        "longDescription": "Die Jerumed-Praxen bieten verkehrsmedizinische Fahreignungsuntersuchungen der Stufen 1, 2 und 3 in Zürich-Altstetten, Zürich-Seefeld, Winterthur, Felsenau und Dübendorf an. Die Untersuchungen erfolgen durch entsprechend anerkannte Ärzte, darunter Dipl. Arzt Awad Abuawad und Dr. med. (RO) Saskia Rodriguez. Patientinnen und Patienten können ihren Termin am gewünschten Standort vereinbaren.",
+        "name": "Verkehrsmedizinische Untersuchungen – Stufen 1 bis 3",
+        "shortDescription": "Verkehrsmedizinische Fahreignungsuntersuchungen der Stufen 1 bis 3 für das Strassenverkehrsamt (StVA) an allen Jerumed-Standorten.",
+        "longDescription": "Die Jerumed-Praxen bieten verkehrsmedizinische Fahreignungsuntersuchungen der Stufen 1 bis 3 in Zürich-Altstetten, Zürich-Seefeld, Winterthur, Felsenau und Dübendorf an. Die Untersuchungen erfolgen durch entsprechend anerkannte Ärzte, darunter Dipl. Arzt Awad Abuawad und Dr. med. (RO) Saskia Rodriguez. Patientinnen und Patienten können ihren Termin am gewünschten Standort vereinbaren.",
         "features": [
           "Stufe 1: Senioren ab 75 Jahren (Kat. A, B)",
           "Stufe 2: Berufschauffeure (LKW, Bus, Taxi)",

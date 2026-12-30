@@ -96,7 +96,7 @@ export default async function AkutterminDuebendorfPage({
         {
           question: `How do I get to ${duebendorf.address} in Dübendorf?`,
           answer:
-            `Our clinic is located in central Dübendorf at ${duebendorf.address}. We are within 5 minutes walking distance from Dübendorf train station and conveniently connected to Bahnhof Stettbach via bus lines 759 and 760. Dedicated visitor parking spaces are available right at the building.`,
+            `Our clinic is located in central Dübendorf at ${duebendorf.address}. We are within 5 minutes walking distance from Dübendorf train station and conveniently connected to Stettbach station by bus. Dedicated visitor parking spaces are available right at the building.`,
         },
       ]
     : [
@@ -108,7 +108,7 @@ export default async function AkutterminDuebendorfPage({
         {
           question: "Welche akuten Beschwerden werden behandelt?",
           answer:
-            "Wir behandeln akute Infekte (Grippe, Angina, Bronchitis), Magen-Darm-Erkrankungen, Blasenentzündungen, akute Rückenschmerzen, Sportverletzungen, Prellungen, Schnitt- und Platzwunden (Wundnaht, Gewebekleber) sowie allergische Reaktionen und akute Hörminderungen (verstopftes Ohr).",
+            "Wir behandeln akute Infekte (Grippe, Angina, Bronchitis), Magen-Darm-Erkrankungen, Blasenentzündungen, akute Rückenschmerzen, Sportverletzungen, Prellungen, Schnitt- und Platzwunden (Wundnaht, Gewebekleber) sowie allergische Reaktionen und verstopfte Ohren (Ohrenschmalz).",
         },
         {
           question: "Wie werden die Kosten abgerechnet?",
@@ -123,7 +123,7 @@ export default async function AkutterminDuebendorfPage({
         {
           question: `Wie erreiche ich die Praxis an der ${duebendorf.address} in Dübendorf?`,
           answer:
-            `Die Praxis liegt im Herzen von Dübendorf an der ${duebendorf.address}. Vom Bahnhof Dübendorf erreichen Sie uns in ca. 5 Gehminuten. Vom Bahnhof Stettbach verkehren die Buslinien 759 und 760 direkt nach Dübendorf. Parkplätze für Besucher stehen unmittelbar vor der Praxis zur Verfügung.`,
+            `Die Praxis liegt im Herzen von Dübendorf an der ${duebendorf.address}. Sie liegt rund 5 Gehminuten vom Bahnhof Dübendorf (S9, S14). Vom Bahnhof Stettbach erreichen Sie uns mit dem Bus. Parkplätze für Besucher stehen unmittelbar vor der Praxis zur Verfügung.`,
         },
       ];
 
@@ -137,8 +137,9 @@ export default async function AkutterminDuebendorfPage({
     telephone: intlPhone(duebendorf.phone),
     email: duebendorf.email,
     image: `${BASE_URL}/praxen-jerumed.png`,
-    description:
-      `Hausarztpraxis in Dübendorf an der ${duebendorf.address}. Sprechstunde nur mit Termin, Akuttermine so rasch wie möglich. Labor, Wundversorgung und Eisenzentrum.`,
+    description: isEn
+      ? `Family practice in Dübendorf at ${duebendorf.address}. Consultations by appointment only, acute appointments as soon as possible. Laboratory, wound care and Iron Centre.`
+      : `Hausarztpraxis in Dübendorf an der ${duebendorf.address}. Sprechstunde nur mit Termin, Akuttermine so rasch wie möglich. Labor, Wundversorgung und Eisenzentrum.`,
     isAcceptingNewPatients: true,
     medicalSpecialty: "GeneralPractice",
     address: {
@@ -175,7 +176,7 @@ export default async function AkutterminDuebendorfPage({
       <JsonLd data={faqPageSchema(faqs)} />
 
       <Hero
-        eyebrow={`Dübendorf · ${duebendorf.address} (Zentrum Dübendorf)`}
+        eyebrow={`Dübendorf · ${duebendorf.address} (${isEn ? "central Dübendorf" : "Zentrum Dübendorf"})`}
         title={isEn ? "Acute Appointment" : "Akuttermin"}
         accent="Dübendorf"
         lead={isEn
@@ -194,7 +195,7 @@ export default async function AkutterminDuebendorfPage({
       <Section
         tint
         eyebrow={isEn ? "Acute & Primary Care in Dübendorf" : "Akut- & Hausarztleistungen Dübendorf"}
-        title={isEn ? "Fast Relief for Acute Complaints & Long-Term Healthcare" : "Schnelle Akuthilfe & ganzheitliche Medizin in Ihrer Nähe"}
+        title={isEn ? "Help with Acute Complaints & Long-Term Healthcare" : "Hilfe bei akuten Beschwerden & ganzheitliche Medizin in Ihrer Nähe"}
         text={isEn
           ? "Whether you need urgent wound stitches, rapid infection analysis, or a family doctor for your routine care: our Dübendorf practice is here for you – by appointment."
           : `Ob plötzliche Schnittverletzung, akuter Infekt mit hohem Fieber oder verlässliche Hausarztbetreuung: An der ${duebendorf.address} sind wir für Sie da – mit Termin.`}
@@ -206,35 +207,35 @@ export default async function AkutterminDuebendorfPage({
               text: isEn
                 ? "Consultation for flu-like infections, acute bronchitis, severe sore throats, gastrointestinal distress, urinary infections, and acute pain syndromes."
                 : "Behandlung akuter fieberhafter Infekte, Bronchitis, Mandelentzündungen, Magen-Darm-Erkrankungen, Blasenentzündungen und plötzlicher Schmerzzustände.",
-              points: ["Keine Überweisung nötig", isEn ? "If possible on the same day" : "Wenn möglich am selben Tag"],
+              points: [isEn ? "No referral needed" : "Keine Überweisung nötig", isEn ? "If possible on the same day" : "Wenn möglich am selben Tag"],
             },
             {
               title: isEn ? "Wound Care & Minor Surgery" : "Wundversorgung & Kleinchirurgie",
               text: isEn
                 ? "Sterile treatment of cuts, lacerations, burns, and abrasions. We perform wound stitching, tissue gluing, sterile dressing changes, and tetanus prophylaxis."
                 : "Fachgerechte Wundversorgung bei Schnittverletzungen, Platzwunden und Verbrennungen. Wir führen Wundnähte, Klammern, Gewebeklebung und Tetanus-Auffrischungen durch.",
-              points: ["Chirurgische Naht & Verbandwechsel", "Entfernung von Fremdkörpern"],
+              points: isEn ? ["Surgical stitches & dressing changes", "Removal of foreign bodies"] : ["Chirurgische Naht & Verbandwechsel", "Entfernung von Fremdkörpern"],
             },
             {
               title: isEn ? "Rapid On-Site Laboratory" : "Praxiseigenes Sofortlabor",
               text: isEn
                 ? "Point-of-care diagnostics with results available in 10-15 minutes: CRP (infection marker), full blood count, troponin (cardiac), D-dimer, urinalysis, and strep tests."
                 : "Sofortige Laborergebnisse innerhalb von 15 Minuten: CRP zur Unterscheidung von Viren und Bakterien, Blutbild, Troponin bei Herzbeschwerden, Urinstatus und Schnelltests.",
-              points: ["Gezielte Antibiotika-Entscheidung", "Sichere Ausschlussdiagnostik"],
+              points: isEn ? ["Targeted decisions on antibiotics", "Reliable exclusion diagnostics"] : ["Gezielte Antibiotika-Entscheidung", "Sichere Ausschlussdiagnostik"],
             },
             {
               title: isEn ? "Iron Centre (Eisenzentrum)" : "Eisenzentrum Dübendorf",
               text: isEn
-                ? "Ferritin blood level analysis and medically monitored intravenous iron infusions (Ferinject) for patients suffering from iron deficiency anemia, fatigue, and low vitality."
-                : "Schnelle Ferritin-Messung und ärztlich überwachte Eiseninfusionen (Ferinject) bei chronischer Müdigkeit, Antriebslosigkeit, Schwangerschaft und Eisenmangel.",
-              points: ["Rasche Wirkung gegen Erschöpfung", "Krankenkassen-anerkannt (KVG)"],
+                ? "Ferritin blood level analysis and medically monitored iron infusions for iron deficiency. Side effects are possible, rarely also severe allergic reactions."
+                : "Schnelle Ferritin-Messung und ärztlich überwachte Eiseninfusionen bei Eisenmangel. Nebenwirkungen sind möglich, selten auch schwere allergische Reaktionen.",
+              points: isEn ? ["Plan about one hour, including at least 30 minutes of observation", "Recognised by health insurance (KVG)"] : ["Etwa eine Stunde einplanen, davon mindestens 30 Minuten Beobachtung", "Krankenkassen-anerkannt (KVG)"],
             },
             {
               title: isEn ? "Professional Ear Wax Removal" : "Professionelle Ohrenreinigung",
               text: isEn
-                ? "Safe, gentle ear irrigation and cerumen extraction for blocked ears, sudden hearing loss, and ear pressure. Fast and painless procedure performed by experienced clinicians."
-                : "Sanfte Ohrenspülung und professionelle Cerumen-Entfernung bei verstopftem Gehörgang, Druckgefühl oder plötzlicher Hörminderung. Sicher und schmerzfrei.",
-              points: ["Sofortige Befreiung des Gehörgangs", "Für Erwachsene und Kinder"],
+                ? "Safe, gentle ear irrigation and cerumen extraction for blocked ears and ear pressure. If you have sudden hearing loss, please see a doctor immediately."
+                : "Sanfte Ohrenspülung und professionelle Cerumen-Entfernung bei verstopftem Gehörgang und Druckgefühl. Bei plötzlichem Hörverlust lassen Sie sich bitte sofort ärztlich untersuchen.",
+              points: isEn ? ["Examination before and after the irrigation", "For adults and children"] : ["Untersuchung vor und nach der Spülung", "Für Erwachsene und Kinder"],
             },
           ]}
         />
@@ -243,10 +244,10 @@ export default async function AkutterminDuebendorfPage({
       <Split
         side={
           <Visit
-            id="duebendorf" title="Hausarztpraxis Dübendorf" area="Zürich Glattal"
+            id="duebendorf" title="Hausarztpraxis Dübendorf" area={isEn ? "Zurich Glattal" : "Zürich Glattal"}
             hoursTitle={isEn ? "Opening hours:" : "Öffnungszeiten:"}
             note={isEn ? "Consultations by appointment only" : "Sprechstunde nur mit Termin"}
-            route="Google Maps Route öffnen"
+            route={isEn ? "Open route in Google Maps" : "Google Maps Route öffnen"}
           />
         }
       >
@@ -255,19 +256,25 @@ export default async function AkutterminDuebendorfPage({
           title={isEn ? `Centrally Located at ${duebendorf.address}` : `Zentral an der ${duebendorf.address} gelegen`}
           text={isEn
             ? "Our Dübendorf practice is located near the city center and offers optimal connections to public transit and major roads connecting Stettbach, Wallisellen, Schwerzenbach, and Zurich."
-            : `Unsere Praxis liegt zentral an der ${duebendorf.address} im Herzen von Dübendorf, gut erreichbar vom Bahnhof Dübendorf und schnellen Busverbindungen ab Stettbach erreichen Sie uns aus dem gesamten Glattal in wenigen Minuten.`}
+            : `Unsere Praxis liegt zentral an der ${duebendorf.address} im Herzen von Dübendorf. Sie ist vom Bahnhof Dübendorf und mit dem Bus ab Stettbach gut erreichbar.`}
         >
           <Facts
             items={[
               {
                 term: isEn ? "Public Transport:" : "Öffentlicher Verkehr:",
-                text: [
-                  "S-Bahn: Bahnhof Dübendorf (S9, S14) – nur ca. 5 Gehminuten",
-                  "Buslinien: 759, 760 (Haltestelle Leepünt / Stadthaus)",
-                  "Glattalbahn / Tram 12: Anbindung über Stettbach und Ringstrasse",
-                ],
+                text: isEn
+                  ? [
+                      "S-Bahn: Dübendorf station (S9, S14) – only about 5 minutes on foot",
+                      "Bus: Leepünt / Stadthaus stop",
+                      "Glattalbahn / tram 12: connection via Stettbach and Ringstrasse",
+                    ]
+                  : [
+                      "S-Bahn: Bahnhof Dübendorf (S9, S14) – rund 5 Gehminuten",
+                      "Bus: Haltestelle Leepünt / Stadthaus",
+                      "Glattalbahn / Tram 12: Anbindung über Stettbach und Ringstrasse",
+                    ],
               },
-              { term: isEn ? "Parking:" : "Parkplätze vor Ort:", text: `Besucherparkplätze befinden sich direkt beim Praxisgebäude an der ${duebendorf.address}.` },
+              { term: isEn ? "Parking:" : "Parkplätze vor Ort:", text: isEn ? `Visitor parking spaces are right at the building at ${duebendorf.address}.` : `Besucherparkplätze befinden sich direkt beim Praxisgebäude an der ${duebendorf.address}.` },
             ]}
           />
         </Block>
@@ -289,7 +296,7 @@ export default async function AkutterminDuebendorfPage({
           { label: isEn ? "Book appointment online" : "Termin online buchen", book: true },
           { label: duebendorf.phone, tel: duebendorf.phone },
         ]}
-        note="Fachlich geprüft durch die Praxenleitung Jerumed · Schweizer Heilmittelgesetz-konform (HMG)"
+        note={isEn ? "Medically reviewed by the Jerumed practice management · Compliant with the Swiss Therapeutic Products Act (HMG)" : "Fachlich geprüft durch die Praxenleitung Jerumed · Schweizer Heilmittelgesetz-konform (HMG)"}
       />
     </>
   );

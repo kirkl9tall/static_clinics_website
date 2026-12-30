@@ -161,7 +161,7 @@ export default async function HausarztWaldZhPage({
       <JsonLd data={faqPageSchema(faqs)} />
 
       <Hero
-        eyebrow="Praxis Felsenau · Wald ZH & Zürcher Oberland"
+        eyebrow={isEn ? "Praxis Felsenau · Wald ZH & Zurich Oberland" : "Praxis Felsenau · Wald ZH & Zürcher Oberland"}
         title={isEn ? "Family Doctor Wald ZH –" : "Hausarzt Wald ZH –"}
         accent="Praxis Felsenau"
         lead={isEn
@@ -217,8 +217,8 @@ export default async function HausarztWaldZhPage({
             {
               title: isEn ? "Driving Fitness Assessments" : "Fahreignungsabklärung (StVA)",
               text: isEn
-                ? "Medical driving fitness checks for senior drivers and Swiss authorities."
-                : "Fahrtauglichkeitsuntersuchungen für Senioren und das Strassenverkehrsamt Zürich.",
+                ? "Medical driving fitness assessments levels 1 to 3 for the road traffic office (StVA)."
+                : "Fahreignungsabklärungen der Stufen 1 bis 3 für das Strassenverkehrsamt Zürich.",
             },
             {
               title: isEn ? "Wound Care & Minor Surgery" : "Wundversorgung & Akutbehandlung",

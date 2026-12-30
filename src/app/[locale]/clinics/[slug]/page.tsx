@@ -271,7 +271,10 @@ export default async function ClinicPage({
     profile?.overview ?? t(`longDescriptions.${clinic.id}` as Parameters<typeof t>[0]);
 
   const isMedEsthec = clinic.id === "medesthec";
+  const hasParking = Boolean(profile?.transitAndArrival.drivingAndParking);
   const isPractice = clinic.category === "general-practice" && !clinic.isComingSoon;
+  // Only the five practices bill through basic insurance (KVG).
+  const hasKvg = isPractice;
 
   const clinicDoctors = getDoctorsByClinic(clinic.id);
   const otherClinics = clinics.filter((c) => c.id !== clinic.id).slice(0, 3);
@@ -282,7 +285,7 @@ export default async function ClinicPage({
         facilitiesTitle: "Medical Facilities & In-House Diagnostics",
         spectrumTitle: "Medical Spectrum & Specialized Care",
         journeyTitle: "Patient Journey & Consultation Flow",
-        insuranceTitle: "Swiss Health Insurance (KVG) & Billing",
+        insuranceTitle: hasKvg || isMedEsthec ? "Swiss Health Insurance (KVG) & Billing" : "Billing",
         transitTitle: "Location, Transit & Accessibility",
         publicTransit: "Public Transit",
         drivingParking: "Car & Parking",
@@ -304,8 +307,8 @@ export default async function ClinicPage({
         facilitiesTitle: "Medizinische Ausstattung & Praxislabor",
         spectrumTitle: "Leistungsspektrum & Spezialdisziplinen",
         journeyTitle: "Ablauf & Patientenaufnahme",
-        insuranceTitle: "Krankenkassen (KVG) & Abrechnung",
-        transitTitle: "Anreise, Parkplätze & Barrierefreiheit",
+        insuranceTitle: hasKvg || isMedEsthec ? "Krankenkassen (KVG) & Abrechnung" : "Abrechnung",
+        transitTitle: hasParking ? "Anreise, Parkplätze & Barrierefreiheit" : "Anreise & Barrierefreiheit",
         publicTransit: "Öffentlicher Verkehr",
         drivingParking: "Anfahrt & Parkmöglichkeiten",
         accessibility: "Barrierefreiheit",
@@ -328,7 +331,7 @@ export default async function ClinicPage({
 
   return (
     <>
-      <JsonLd data={clinicSchema(clinic, locale)} />
+      <JsonLd data={clinicSchema(isEn ? { ...clinic, description: t(`descriptions.${clinic.id}` as Parameters<typeof t>[0]) } : clinic, locale, hasKvg)} />
       {profile?.faqs && profile.faqs.length > 0 && <JsonLd data={faqPageSchema(profile.faqs)} />}
       <JsonLd
         data={breadcrumbSchema(locale, [
@@ -342,7 +345,7 @@ export default async function ClinicPage({
         eyebrow={clinic.isComingSoon ? `${clinic.city} · ${t("detail.comingSoon")}` : clinic.city}
         title={profile?.name ?? clinic.name}
         lead={description}
-        badges={[isMedEsthec ? ui.appointmentOnly : ui.appointmentNotice]}
+        badges={[hasKvg ? ui.appointmentNotice : ui.appointmentOnly]}
         actions={[...(isMedEsthec || isPractice ? [booking] : []), { label: clinic.phone, tel: clinic.phone }]}
       />
 
@@ -358,7 +361,7 @@ export default async function ClinicPage({
               </Box>
             )}
             <Box level={2} title={t("detail.contactInfo")}>
-              <address>{clinic.address}<br />{clinic.zip} {clinic.city}, {clinic.country}</address>
+              <address>{clinic.address}<br />{clinic.zip} {clinic.city}, {isEn ? clinic.country : "Schweiz"}</address>
               <BoxLinks
                 items={[
                   { label: clinic.phone, tel: clinic.phone },
@@ -397,7 +400,7 @@ export default async function ClinicPage({
             <Facts
               items={[
                 { term: `${ui.publicTransit}:`, text: profile.transitAndArrival.publicTransit },
-                { term: `${ui.drivingParking}:`, text: profile.transitAndArrival.drivingAndParking },
+                ...(profile.transitAndArrival.drivingAndParking ? [{ term: `${ui.drivingParking}:`, text: profile.transitAndArrival.drivingAndParking }] : []),
                 { term: `${ui.accessibility}:`, text: profile.transitAndArrival.accessibility },
               ]}
             />
