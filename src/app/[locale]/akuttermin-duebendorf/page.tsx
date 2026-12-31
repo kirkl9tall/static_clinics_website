@@ -247,6 +247,12 @@ export default async function AkutterminDuebendorfPage({
                 : "Sanfte Ohrenspülung und professionelle Cerumen-Entfernung bei verstopftem Gehörgang und Druckgefühl. Bei plötzlichem Hörverlust lassen Sie sich bitte sofort ärztlich untersuchen.",
               points: isEn ? ["Examination before and after the irrigation", "For adults and children"] : ["Untersuchung vor und nach der Spülung", "Für Erwachsene und Kinder"],
             },
+            {
+              title: isEn ? "ECG & Lung Function" : "EKG & Lungenfunktion",
+              text: isEn
+                ? "Heart check with ECG and lung function tests (spirometry) on site. The cardiologist PD Dr. med. Mohammad Kassar sees patients in Altstetten and Winterthur."
+                : "Herzuntersuchung mit EKG und Lungenfunktion (Spirometrie) in der Praxis. Der Kardiologe PD Dr. med. Mohammad Kassar empfängt Sie in Altstetten und Winterthur.",
+            },
           ]}
         />
       </Section>

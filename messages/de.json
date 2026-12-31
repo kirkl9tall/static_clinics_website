@@ -289,11 +289,11 @@
       },
       "cardiology": {
         "name": "Herzuntersuchung (EKG)",
-        "shortDescription": "Umfassende kardiologische Diagnostik – EKG, Belastungstest und Herzgesundheits-Check.",
-        "longDescription": "Unsere kardiologischen Leistungen umfassen EKG, Belastungsuntersuchungen und präventive Herzgesundheitschecks für eine optimale Herzgesundheit.",
+        "shortDescription": "Umfassende kardiologische Diagnostik – EKG, Belastungs-EKG (Altstetten und Dübendorf) und Herzgesundheits-Check.",
+        "longDescription": "Unsere kardiologischen Leistungen umfassen EKG, Belastungs-EKG (Altstetten und Dübendorf) und präventive Herzgesundheitschecks für eine optimale Herzgesundheit. EKG gibt es in allen fünf Praxen. Der Kardiologe PD Dr. med. Mohammad Kassar empfängt Sie in Altstetten und Winterthur.",
         "features": [
           "EKG",
-          "Belastungs-EKG",
+          "Belastungs-EKG (Altstetten und Dübendorf)",
           "Herzmonitoring",
           "Risikoabschätzung",
           "Prävention"
@@ -375,10 +375,10 @@
       },
       "ironTherapy": {
         "name": "Eisenzentrum & Eiseninfusionen",
-        "shortDescription": "Spezialisiertes Eisenzentrum in Zürich Altstetten, Seefeld, Dübendorf & Wald ZH – Eiseninfusionen bei Eisenmangel.",
-        "longDescription": "Das Eisenzentrum von Praxen Jerumed ist Ihre erste Adresse für fundierte Diagnostik und Eiseninfusionen bei Eisenmangel in Zürich Altstetten, Seefeld, Dübendorf und Wald ZH. Nebenwirkungen sind möglich, selten auch schwere allergische Reaktionen. Nach der Infusion bleiben Sie mindestens 30 Minuten zur Beobachtung; planen Sie etwa eine Stunde ein.",
+        "shortDescription": "Spezialisiertes Eisenzentrum in Zürich Altstetten, Seefeld, Dübendorf, Winterthur & Wald ZH – Eiseninfusionen bei Eisenmangel.",
+        "longDescription": "Das Eisenzentrum von Praxen Jerumed ist Ihre erste Adresse für fundierte Diagnostik und Eiseninfusionen bei Eisenmangel in Zürich Altstetten, Seefeld, Dübendorf, Winterthur und Wald ZH. Nebenwirkungen sind möglich, selten auch schwere allergische Reaktionen. Nach der Infusion bleiben Sie mindestens 30 Minuten zur Beobachtung; planen Sie etwa eine Stunde ein.",
         "features": [
-          "Eisenzentrum Zürich, Dübendorf & Wald ZH",
+          "Eisenzentrum in allen fünf Praxen",
           "Ärztlich überwachte Eiseninfusion",
           "Ferritin & Labor Sofortanalyse",
           "Behandlung chronischer Müdigkeit",
@@ -387,8 +387,8 @@
       },
       "earCleaning": {
         "name": "Professionelle Ohrenreinigung & Ear Wax Removal",
-        "shortDescription": "Sanfte Ohrenspülung und professionelle Cerumen-Entfernung in Zürich Altstetten, Dübendorf und Wald ZH (Ear Wax Removal Zurich).",
-        "longDescription": "Verstopftes Ohr oder dumpfes Hören? Unsere Praxen in Dübendorf, Altstetten und Wald ZH bieten professionelle Ohrenreinigung und schonende Ohrenspülung (Ear irrigation & wax removal) – hygienisch nach höchsten medizinischen Standards. Bei plötzlichem Hörverlust lassen Sie sich bitte sofort ärztlich untersuchen.",
+        "shortDescription": "Sanfte Ohrenspülung und professionelle Cerumen-Entfernung in Zürich Altstetten, Seefeld, Dübendorf, Winterthur und Wald ZH (Ear Wax Removal Zurich).",
+        "longDescription": "Verstopftes Ohr oder dumpfes Hören? Unsere Praxen in Dübendorf, Altstetten, Seefeld, Winterthur und Wald ZH bieten professionelle Ohrenreinigung und schonende Ohrenspülung (Ear irrigation & wax removal) – hygienisch nach höchsten medizinischen Standards. Bei plötzlichem Hörverlust lassen Sie sich bitte sofort ärztlich untersuchen.",
         "features": [
           "Ear Wax Removal Zurich",
           "Sanfte Ohrenspülung & Reinigung",

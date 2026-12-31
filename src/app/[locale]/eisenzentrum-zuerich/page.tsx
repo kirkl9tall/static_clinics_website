@@ -13,6 +13,7 @@ const SLUG = "eisenzentrum-zuerich";
 const altstetten = practiceOf("altstetten");
 const seefeld = practiceOf("seefeld");
 const duebendorf = practiceOf("duebendorf");
+const winterthur = practiceOf("winterthur");
 const wald = practiceOf("wald");
 
 export async function generateMetadata({
@@ -28,8 +29,8 @@ export async function generateMetadata({
     : "Eisenzentrum Zürich & Dübendorf – Eiseninfusionen";
 
   const description = isEn
-    ? "Iron center in Zurich Altstetten, Seefeld, Dübendorf & Wald ZH: Rapid ferritin blood test & iron infusions for iron deficiency. By appointment."
-    : "Eisenzentrum Zürich (Altstetten, Seefeld), Dübendorf & Wald ZH: Ferritin-Schnelltest & ärztliche Eiseninfusionen bei Eisenmangel. Nur mit Termin.";
+    ? "Iron center in Zurich Altstetten, Seefeld, Dübendorf, Winterthur & Wald ZH: Rapid ferritin blood test & iron infusions for iron deficiency. By appointment."
+    : "Eisenzentrum Zürich (Altstetten, Seefeld), Dübendorf, Winterthur & Wald ZH: Ferritin-Schnelltest & ärztliche Eiseninfusionen bei Eisenmangel. Nur mit Termin.";
 
   const keywords = isEn
     ? [
@@ -54,6 +55,7 @@ export async function generateMetadata({
         "Eisenzentrum Dübendorf",
         "Eiseninfusion Seefeld",
         "Eiseninfusion Altstetten",
+        "Eiseninfusion Winterthur",
         "Eiseninfusion Wald ZH",
       ];
 
@@ -119,7 +121,7 @@ export default async function EisenzentrumZuerichPage({
         {
           question: "At which Jerumed locations in Zurich can I receive an iron infusion?",
           answer:
-            `Iron infusions are offered at four practices: Zurich Altstetten (${altstetten.address}), Zurich Seefeld (${seefeld.address}), Dübendorf (${duebendorf.address}) and Wald ZH (Praxis Felsenau, ${wald.address}).`,
+            `Iron infusions are offered at all five practices: Zurich Altstetten (${altstetten.address}), Zurich Seefeld (${seefeld.address}), Dübendorf (${duebendorf.address}), Winterthur (${winterthur.address}) and Wald ZH (Praxis Felsenau, ${wald.address}).`,
         },
       ]
     : [
@@ -151,7 +153,7 @@ export default async function EisenzentrumZuerichPage({
         {
           question: "An welchen Standorten in Zürich kann ich eine Eiseninfusion erhalten?",
           answer:
-            `Wir bieten das spezialisierte Eisenzentrum an vier Standorten an: in Zürich Altstetten (${altstetten.address}), in Zürich Seefeld (${seefeld.address}), in Dübendorf (${duebendorf.address}) und in Wald ZH (Praxis Felsenau, ${wald.address}).`,
+            `Wir bieten das spezialisierte Eisenzentrum an fünf Standorten an: in Zürich Altstetten (${altstetten.address}), in Zürich Seefeld (${seefeld.address}), in Dübendorf (${duebendorf.address}), in Winterthur (${winterthur.address}) und in Wald ZH (Praxis Felsenau, ${wald.address}).`,
         },
       ];
 
@@ -161,8 +163,8 @@ export default async function EisenzentrumZuerichPage({
     "@id": `${BASE_URL}/de/${SLUG}#procedure`,
     name: isEn ? "Iron Centre & Iron Infusions Zurich – Praxen Jerumed" : "Eisenzentrum & Eiseninfusionen Zürich – Praxen Jerumed",
     description: isEn
-      ? "Diagnosis of iron deficiency and medically supervised iron infusions in Zurich Altstetten, Seefeld, Dübendorf and Wald ZH."
-      : "Spezialisierte Diagnostik von Eisenmangel und ärztlich überwachte Eiseninfusionen in Zürich Altstetten, Seefeld, Dübendorf und Wald ZH.",
+      ? "Diagnosis of iron deficiency and medically supervised iron infusions in Zurich Altstetten, Seefeld, Dübendorf, Winterthur and Wald ZH."
+      : "Spezialisierte Diagnostik von Eisenmangel und ärztlich überwachte Eiseninfusionen in Zürich Altstetten, Seefeld, Dübendorf, Winterthur und Wald ZH.",
     howPerformed: isEn
       ? "Blood sample for ferritin and transferrin analysis in the practice laboratory, followed by an iron infusion under medical supervision and at least 30 minutes of observation."
       : "Venöse Blutentnahme zur Ferritin- und Transferrin-Analyse im Praxislabor, anschliessend Eiseninfusion unter ärztlicher Aufsicht und mindestens 30 Minuten Beobachtung.",
@@ -188,12 +190,12 @@ export default async function EisenzentrumZuerichPage({
       <JsonLd data={faqPageSchema(faqs)} />
 
       <Hero
-        eyebrow={isEn ? "Iron Centre Zurich (Altstetten & Seefeld), Dübendorf & Wald ZH" : "Eisenzentrum Zürich (Altstetten & Seefeld), Dübendorf & Wald ZH"}
+        eyebrow={isEn ? "Iron Centre Zurich (Altstetten & Seefeld), Dübendorf, Winterthur & Wald ZH" : "Eisenzentrum Zürich (Altstetten & Seefeld), Dübendorf, Winterthur & Wald ZH"}
         title={isEn ? "Iron Infusion Clinic" : "Eisenzentrum Zürich:"}
         accent={isEn ? "Zurich & Dübendorf" : "Eiseninfusionen & Ferritinlabor"}
         lead={isEn
           ? "Tired, exhausted or lacking drive? Chronic exhaustion, morning tiredness, and brain fog can be caused by depleted iron stores. At Praxen Jerumed, we provide same-day ferritin laboratory tests and iron infusions under medical supervision. Consultations by appointment only."
-          : "Müde, erschöpft oder antriebslos? Eisenmangel gehört zu den häufigsten Ursachen chronischer Erschöpfung in der Schweiz – besonders bei Frauen, Sportlern und nach Infektionen. In unserem spezialisierten Eisenzentrum in Zürich, Dübendorf und Wald ZH bestimmen wir Ihren Ferritinspiegel sofort im Praxislabor und behandeln einen Eisenmangel, wenn nötig, mit ärztlich überwachten Eiseninfusionen. Sprechstunde nur mit Termin."}
+          : "Müde, erschöpft oder antriebslos? Eisenmangel gehört zu den häufigsten Ursachen chronischer Erschöpfung in der Schweiz – besonders bei Frauen, Sportlern und nach Infektionen. In unserem spezialisierten Eisenzentrum in Zürich, Dübendorf, Winterthur und Wald ZH bestimmen wir Ihren Ferritinspiegel sofort im Praxislabor und behandeln einen Eisenmangel, wenn nötig, mit ärztlich überwachten Eiseninfusionen. Sprechstunde nur mit Termin."}
         badges={isEn
           ? ["Recognised by health insurance (KVG)", "Same-Day Ferritin Blood Test", "Plan about one hour"]
           : ["Krankenkassen-anerkannt (KVG)", "Ferritin-Schnellanalyse vor Ort", "Etwa eine Stunde einplanen"]}
@@ -201,7 +203,7 @@ export default async function EisenzentrumZuerichPage({
           { label: isEn ? "Book Iron Consultation" : "Eisensprechstunde online buchen", book: true },
           { label: CENTRAL_PHONE, tel: CENTRAL_PHONE },
         ]}
-        info={isEn ? "Locations: Zurich Altstetten · Zurich Seefeld · Dübendorf · Wald ZH" : "Standorte: Zürich Altstetten · Zürich Seefeld · Dübendorf · Wald ZH"}
+        info={isEn ? "Locations: Zurich Altstetten · Zurich Seefeld · Dübendorf · Winterthur · Wald ZH" : "Standorte: Zürich Altstetten · Zürich Seefeld · Dübendorf · Winterthur · Wald ZH"}
       />
 
       <Section
@@ -266,7 +268,7 @@ export default async function EisenzentrumZuerichPage({
       <Section
         tint
         eyebrow={isEn ? "Locations & Access" : "Unsere Eisenzentren im Grossraum Zürich"}
-        title={isEn ? "Four Locations for Your Iron Therapy" : "Vier Standorte für Ihre Eisentherapie"}
+        title={isEn ? "Five Locations for Your Iron Therapy" : "Fünf Standorte für Ihre Eisentherapie"}
       >
         <Places
           cols={2}
@@ -274,6 +276,7 @@ export default async function EisenzentrumZuerichPage({
             { id: "altstetten", title: "Zürich Altstetten", note: ALTSTETTEN_TRAVEL[isEn ? "en" : "de"] },
             { id: "duebendorf", title: "Dübendorf", note: isEn ? "Dübendorf & Stettbach stations · Glattal / north-east Zurich" : "Bahnhof Dübendorf & Stettbach · Glattal / Zürich Nordost" },
             { id: "seefeld", title: "Zürich Seefeld", note: isEn ? "Tram 11, 15 to Wildbachstrasse" : "Tram 11, 15 Haltestelle Wildbachstrasse" },
+            { id: "winterthur", title: "Winterthur", note: isEn ? "A few minutes on foot from Winterthur main station" : "Wenige Gehminuten vom Hauptbahnhof Winterthur" },
             { id: "wald", title: "Wald ZH (Praxis Felsenau)", note: isEn ? "Wald ZH station within walking distance · Zurich Oberland" : "Bahnhof Wald ZH in Gehdistanz · Zürcher Oberland" },
           ]}
         />

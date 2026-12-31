@@ -21,7 +21,7 @@ const rooms: { category: string; clinic: string; label: Text }[] = [
   { category: "waiting", clinic: "MedEsthec", label: { de: "Lounge Seefeld", en: "Lounge in Seefeld" } },
   { category: "clinics", clinic: "Praxis Wald", label: { de: "Praxis Felsenau Wald", en: "Praxis Felsenau in Wald" } },
   { category: "treatment", clinic: "Praxis Winterthur", label: { de: "Notfall- & Wundversorgungsraum", en: "Acute & wound care room" } },
-  { category: "equipment", clinic: "Praxis Seefeld", label: { de: "Ruhe-EKG", en: "Resting ECG" } },
+  { category: "equipment", clinic: "Praxis Seefeld", label: { de: "Lungenfunktionsmessung", en: "Lung function test" } },
   { category: "laboratories", clinic: "Praxis Winterthur", label: { de: "Diagnostiklabor", en: "Diagnostic laboratory" } },
   { category: "waiting", clinic: "Praxis Dübendorf", label: { de: "Familien Wartezone", en: "Family waiting area" } },
   { category: "clinics", clinic: "MedEsthec", label: { de: "Seefeldstrasse 187", en: "Seefeldstrasse 187" } },

@@ -63,7 +63,7 @@ export const clinics: Clinic[] = [
     website: "https://www.praxis-seefeld.ch/",
     image: "/images/clinic-seefeld.webp",
     logo: "/jeru5.webp",
-    services: ["Allgemeinmedizin", "Eisenzentrum", "Vorsorgeuntersuchungen", "Frauengesundheit", "Labor & Blutwerte", "Hauseigene Apotheke", "Kleinchirurgie", "Ästhetische Medizin", "PRP Haare & Gesicht", "Gesichtsreinigung", "Gesichtsverjüngung & Anti-Aging"],
+    services: ["Allgemeinmedizin", "Eisenzentrum", "Vorsorgeuntersuchungen", "Frauengesundheit", "Labor & Blutwerte", "EKG & Spirometrie", "Ohrenreinigung & Spülung", "Longevity-Medizin", "Hauseigene Apotheke", "Kleinchirurgie", "Ästhetische Medizin", "PRP Haare & Gesicht", "Gesichtsreinigung", "Gesichtsverjüngung & Anti-Aging"],
     openingHours: schedule({
       Monday: HB_0830, Tuesday: HB_0830, Thursday: HB_0830, Friday: HB_0830,
     }),
@@ -86,7 +86,7 @@ export const clinics: Clinic[] = [
     website: "https://hausarztpraxis-duebendorf.ch/",
     image: "/images/clinic-duebendorf.webp",
     logo: "/jeru2.webp",
-    services: ["Allgemeinmedizin", "Akutsprechstunde", "Eisenzentrum", "Ohrenreinigung & Spülung", "Präventivmedizin", "Labor", "EKG & Spirometrie", "Hauseigene Apotheke", "Ästhetische Medizin", "PRP Haarbehandlung", "Professionelle Gesichtsreinigung", "Gesichtsverjüngung & Anti-Aging"],
+    services: ["Allgemeinmedizin", "Akutsprechstunde", "Eisenzentrum", "Ohrenreinigung & Spülung", "Präventivmedizin", "Labor", "EKG & Spirometrie", "Longevity-Medizin", "Hauseigene Apotheke", "Ästhetische Medizin", "PRP Haarbehandlung", "Professionelle Gesichtsreinigung", "Gesichtsverjüngung & Anti-Aging"],
     openingHours: schedule({
       Monday: HB_0900, Tuesday: HB_0900, Thursday: HB_0900, Saturday: HB_0900,
     }),
@@ -107,7 +107,7 @@ export const clinics: Clinic[] = [
     website: "https://praxis-altstetten.ch/",
     image: "/images/clinic-altstetten.webp",
     logo: "/jeru1.webp",
-    services: ["Allgemeinmedizin", "Akutsprechstunde", "Kardiologie", "Urologie", "Funktionsdiagnostik & EKG", "Hauseigene Apotheke", "Eisenzentrum", "Labor", "Impfungen & Reisemedizin", "Ästhetische Medizin", "PRP Haarbehandlung", "Professionelle Gesichtsreinigung", "Gesichtsverjüngung & Anti-Aging"],
+    services: ["Allgemeinmedizin", "Akutsprechstunde", "Kardiologie", "Urologie", "Funktionsdiagnostik & EKG", "Hauseigene Apotheke", "Eisenzentrum", "Ohrenreinigung & Spülung", "Spirometrie", "Longevity-Medizin", "Labor", "Impfungen & Reisemedizin", "Ästhetische Medizin", "PRP Haarbehandlung", "Professionelle Gesichtsreinigung", "Gesichtsverjüngung & Anti-Aging"],
     openingHours: schedule({
       Monday: HB_0830, Tuesday: HB_0830, Wednesday: HB_0830, Thursday: HB_0830, Friday: HB_0830,
       Saturday: { open: "", close: "", byArrangement: true },
@@ -131,7 +131,7 @@ export const clinics: Clinic[] = [
     website: "https://www.hausarztpraxis-winterthur.ch/",
     image: "/images/clinic-winterthur.webp",
     logo: "/jeru2.webp",
-    services: ["Allgemeinmedizin", "Akutsprechstunde", "Kardiologie", "Urologie", "Vorsorgeuntersuchungen", "Chronische Erkrankungen", "Labor", "EKG"],
+    services: ["Allgemeinmedizin", "Akutsprechstunde", "Kardiologie", "Urologie", "Vorsorgeuntersuchungen", "Chronische Erkrankungen", "Labor", "EKG & Spirometrie", "Eisenzentrum", "Ohrenreinigung & Spülung", "Longevity-Medizin"],
     openingHours: schedule({
       Monday: HB_0900, Tuesday: HB_0900, Thursday: HB_0900,
     }),
@@ -154,7 +154,7 @@ export const clinics: Clinic[] = [
     website: "https://praxis-felsenau.ch",
     image: "/images/clinic-wald.webp",
     logo: "/images/felsenau-logo.webp",
-    services: ["Allgemeinmedizin", "Akutsprechstunde", "Funktionsdiagnostik & EKG", "In-House Labor", "EKG & Spirometrie", "Eisenzentrum", "Fahreignungsabklärung", "Hauseigene Apotheke"],
+    services: ["Allgemeinmedizin", "Akutsprechstunde", "Funktionsdiagnostik & EKG", "In-House Labor", "EKG & Spirometrie", "Eisenzentrum", "Ohrenreinigung & Spülung", "Longevity-Medizin", "Fahreignungsabklärung", "Hauseigene Apotheke"],
     openingHours: schedule({
       Monday: h("09:00", "17:30"),
       Wednesday: h("09:00", "17:30"),

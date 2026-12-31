@@ -94,7 +94,7 @@ export default async function HausarztSeefeldPage({
         {
           question: `What medical services are available at ${seefeld.address}?`,
           answer:
-            "We offer comprehensive general medicine, women's health consultations, cervical cancer screening (Pap smears), blood laboratory tests, resting ECG, blood pressure management, preventive health checks, travel vaccinations, and intravenous iron infusions for iron deficiency.",
+            "We offer comprehensive general medicine, women's health consultations, cervical cancer screening (Pap smears), blood laboratory tests, resting ECG, lung function tests, ear irrigation, blood pressure management, preventive health checks, travel vaccinations, and intravenous iron infusions for iron deficiency.",
         },
         {
           question: "How do I reach the Seefeld clinic by public transit?",
@@ -126,7 +126,7 @@ export default async function HausarztSeefeldPage({
         {
           question: `Welche Schwerpunkte bietet die Praxis an der ${seefeld.address}?`,
           answer:
-            "Unser Leistungsspektrum umfasst die klassische Allgemeinmedizin, Frauengesundheit (gynäkologische Vorsorge, Abstriche), das spezialisierte Eisenzentrum mit Eiseninfusionen, praxiseigene Blutanalysen, EKG, Impfungen und umfassende Check-ups.",
+            "Unser Leistungsspektrum umfasst die klassische Allgemeinmedizin, Frauengesundheit (gynäkologische Vorsorge, Abstriche), das spezialisierte Eisenzentrum mit Eiseninfusionen, praxiseigene Blutanalysen, EKG, Lungenfunktion, Ohrenspülung, Impfungen und umfassende Check-ups.",
         },
         {
           question: "Wie erreiche ich die Praxis mit dem öffentlichen Verkehr?",
@@ -237,10 +237,10 @@ export default async function HausarztSeefeldPage({
               points: isEn ? ["Recognised by health insurance (KVG)", "Plan about one hour, including at least 30 minutes of observation"] : ["KVG-Krankenkassen-anerkannt", "Etwa eine Stunde einplanen, davon mindestens 30 Minuten Beobachtung"],
             },
             {
-              title: isEn ? "Laboratory & ECG on Site" : "Labor & EKG vor Ort",
+              title: isEn ? "Laboratory, ECG & Lung Function on Site" : "Labor, EKG & Lungenfunktion vor Ort",
               text: isEn
-                ? "Practice laboratory for fast blood values (inflammation marker CRP, blood sugar, cholesterol, ferritin), urine tests and resting ECG for cardiovascular checks."
-                : "Praxislabor für rasche Blutwerte (Entzündungsparameter CRP, Blutzucker, Cholesterin, Ferritin), Urindiagnostik sowie Ruhe-EKG zur Herz-Kreislauf-Kontrolle.",
+                ? "Practice laboratory for fast blood values (inflammation marker CRP, blood sugar, cholesterol, ferritin), urine tests, resting ECG for cardiovascular checks and lung function tests (spirometry). The cardiologist PD Dr. med. Mohammad Kassar sees patients in Altstetten and Winterthur."
+                : "Praxislabor für rasche Blutwerte (Entzündungsparameter CRP, Blutzucker, Cholesterin, Ferritin), Urindiagnostik, Ruhe-EKG zur Herz-Kreislauf-Kontrolle sowie Lungenfunktion (Spirometrie). Der Kardiologe PD Dr. med. Mohammad Kassar empfängt Sie in Altstetten und Winterthur.",
               points: isEn ? ["Immediate results during the consultation", "Reliable diagnosis"] : ["Sofortresultate in der Sprechstunde", "Verlässliche Diagnosestellung"],
             },
             {
@@ -256,6 +256,13 @@ export default async function HausarztSeefeldPage({
                 ? "Depending on the doctor, consultations are held in German, Arabic, English and Greek."
                 : "Je nach Arzt findet die Sprechstunde auf Deutsch, Arabisch, Englisch und Griechisch statt.",
               points: ["طبيب عربي في زيورخ", "English-speaking family doctor"],
+            },
+            {
+              title: isEn ? "Ear Irrigation" : "Ohrenspülung",
+              text: isEn
+                ? "Gentle ear irrigation for blocked ears and ear pressure. If you have sudden hearing loss, please see a doctor immediately."
+                : "Schonende Ohrenspülung bei verstopftem Gehörgang und Druckgefühl. Bei plötzlichem Hörverlust lassen Sie sich bitte sofort ärztlich untersuchen.",
+              points: isEn ? ["Examination before and after the irrigation", "For adults and children"] : ["Untersuchung vor und nach der Spülung", "Für Erwachsene und Kinder"],
             },
           ]}
         />

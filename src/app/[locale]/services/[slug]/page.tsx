@@ -22,24 +22,24 @@ const serviceMetaOverrides: Record<string, {
   "eisenmangel": {
     de: {
       title: "Eisenzentrum & Eiseninfusionen",
-      description: "Eisenzentrum Zürich Altstetten, Seefeld, Dübendorf & Wald ZH: Ferritin-Schnelltest und Eiseninfusionen bei Eisenmangel. Nur mit Termin. KVG.",
+      description: "Eisenzentrum Zürich Altstetten, Seefeld, Dübendorf, Winterthur & Wald ZH: Ferritin-Schnelltest und Eiseninfusionen bei Eisenmangel. Nur mit Termin. KVG.",
       keywords: ["Eiseninfusion Zürich", "Eisenzentrum", "Eisenzentrum Zürich", "Eisenklinik Schweiz", "Eisenmangel Spezialist", "Eisenzentrum in der Nähe", "Eisenzentrum Schweiz"]
     },
     en: {
       title: "Iron Centre & Iron Infusions",
-      description: "Iron Centre in Zurich Altstetten, Seefeld, Dübendorf & Wald ZH: Same-day ferritin blood tests & iron infusions. By appointment.",
+      description: "Iron Centre in Zurich Altstetten, Seefeld, Dübendorf, Winterthur & Wald ZH: Same-day ferritin blood tests & iron infusions. By appointment.",
       keywords: ["Iron infusion Zurich", "Iron deficiency clinic Switzerland", "Iron clinic Zurich", "Iron infusion Switzerland"]
     }
   },
   "ohrenspuelung": {
     de: {
       title: "Ohrenreinigung & Ohrenspülung",
-      description: "Sanfte Ohrenspülung & professionelle Cerumen-Entfernung in Zürich Altstetten, Dübendorf & Wald ZH bei verstopftem Ohr. Nur mit Termin.",
+      description: "Sanfte Ohrenspülung & professionelle Cerumen-Entfernung in Zürich Altstetten, Seefeld, Dübendorf, Winterthur & Wald ZH bei verstopftem Ohr. Nur mit Termin.",
       keywords: ["Ear wax removal Zurich", "Ear cleaning Zurich", "Professionelle Ohrenreinigung", "Ohrenspülung Zürich", "Ear syringing Zurich", "Blocked ear treatment Zurich", "Ohrenschmalz entfernen"]
     },
     en: {
       title: "Ear Wax Removal & Ear Cleaning",
-      description: "Gentle ear irrigation and professional ear wax removal in Zurich Altstetten, Dübendorf & Wald ZH for blocked ears. By appointment only.",
+      description: "Gentle ear irrigation and professional ear wax removal in Zurich Altstetten, Seefeld, Dübendorf, Winterthur & Wald ZH for blocked ears. By appointment only.",
       keywords: ["Ear wax removal Zurich", "Ear cleaning Zurich", "Ear irrigation Zurich", "Ear syringing Zurich", "Blocked ear treatment Zurich"]
     }
   },
@@ -70,12 +70,12 @@ const serviceMetaOverrides: Record<string, {
   "longevity-naturheilmedizin": {
     de: {
       title: "Longevity & Vitalitätstherapien",
-      description: "Longevity- und Naturheilprogramm in Zürich Altstetten: Vitalitätstherapien, Peptidtherapie, NAD+- & Glutathion-Infusionen. Jetzt buchen!",
+      description: "Longevity- und Naturheilprogramm in allen fünf Praxen Jerumed: Vitalitätstherapien, Peptidtherapie, NAD+- & Glutathion-Infusionen. Jetzt buchen!",
       keywords: ["Peptide therapy Switzerland", "Glutathione drip Zurich", "NAD+ Infusion Zürich", "Biorevitalisation Schweiz", "Longevity Medizin", "Naturheilmedizin Zürich"]
     },
     en: {
       title: "Longevity & Natural Medicine",
-      description: "Longevity program in Zurich: Vitality therapies, peptide therapy, NAD+ & glutathione IV drips for proactive health optimization.",
+      description: "Longevity program at all five Jerumed practices: Vitality therapies, peptide therapy, NAD+ & glutathione IV drips for proactive health optimization.",
       keywords: ["Peptide therapy Switzerland", "Glutathione drip Zurich", "NAD+ infusion Zurich", "Longevity medicine Switzerland"]
     }
   },
@@ -157,6 +157,9 @@ export default async function ServicePage({ params }: { readonly params: Promise
 
   const isEn = locale === "en";
   const isUrology = service.slug === "urologie";
+  const locationNote = service.slug !== "longevity-naturheilmedizin" ? undefined : isEn
+    ? "Not every therapy is available at every practice. Please ask when you make an appointment."
+    : "Nicht jede Therapie ist in jeder Praxis verfügbar. Bitte fragen Sie bei der Terminvereinbarung nach.";
 
   return (
     <>
@@ -207,7 +210,7 @@ export default async function ServicePage({ params }: { readonly params: Promise
 
       {service.slug === "fahreignung" && <DrivingFitness locale={isEn ? "en" : "de"} />}
 
-      <Section tint={service.slug !== "fahreignung"} title={t("detail.whereToFind")}>
+      <Section tint={service.slug !== "fahreignung"} title={t("detail.whereToFind")} text={locationNote}>
         <Items
           items={availableClinics.map((c) => ({
             title: c.shortName,

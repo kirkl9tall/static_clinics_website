@@ -236,6 +236,24 @@ export default async function HausarztWaldZhPage({
                 ? "Prompt treatment of cuts, minor burns, sprains, and acute infections."
                 : "Fachgerechte Wundversorgung, Verbandswechsel, Nähte und Behandlung kleinerer Verletzungen.",
             },
+            {
+              title: isEn ? "ECG & Lung Function" : "EKG & Lungenfunktion",
+              text: isEn
+                ? "Heart check with ECG and lung function tests (spirometry) on site. The cardiologist PD Dr. med. Mohammad Kassar sees patients in Altstetten and Winterthur."
+                : "Herzuntersuchung mit EKG und Lungenfunktion (Spirometrie) in der Praxis. Der Kardiologe PD Dr. med. Mohammad Kassar empfängt Sie in Altstetten und Winterthur.",
+            },
+            {
+              title: isEn ? "Iron Infusions" : "Eiseninfusionen",
+              text: isEn
+                ? "Ferritin test in the practice laboratory and medically supervised iron infusions for iron deficiency. Side effects are possible, rarely also severe allergic reactions. Plan about one hour, including at least 30 minutes of observation."
+                : "Ferritin-Messung im Praxislabor und ärztlich überwachte Eiseninfusionen bei Eisenmangel. Nebenwirkungen sind möglich, selten auch schwere allergische Reaktionen. Planen Sie etwa eine Stunde ein, davon mindestens 30 Minuten Beobachtung.",
+            },
+            {
+              title: isEn ? "Ear Irrigation" : "Ohrenspülung",
+              text: isEn
+                ? "Gentle ear irrigation for blocked ears and ear pressure. If you have sudden hearing loss, please see a doctor immediately."
+                : "Schonende Ohrenspülung bei verstopftem Gehörgang und Druckgefühl. Bei plötzlichem Hörverlust lassen Sie sich bitte sofort ärztlich untersuchen.",
+            },
           ]}
         />
       </Section>
