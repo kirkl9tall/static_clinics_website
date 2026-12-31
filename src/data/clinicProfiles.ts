@@ -28,7 +28,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "24-Stunden-Blutdruckmessung (ABDM) zur präzisen medikamentösen Blutdruckeinstellung",
         "Integrierte Hausapotheke für die direkte Aushändigung ärztlich verordneter Medikamente",
         "Eisenzentrum: Eiseninfusionen bei Ferritinmangel und chronischer Erschöpfung",
-        "Wundversorgungs- und Kleinchirurgieraum für Schnittverletzungen, Abszesse und Nahtentfernungen"
+        "Wundversorgungs- und Kleinchirurgieraum für Schnittverletzungen, Abszesse und Nahtentfernungen",
+        "Lungenfunktionsprüfung (Spirometrie) bei Asthma und chronischer Bronchitis (COPD)",
+        "Professionelle Ohrspülung und Otoskopie bei verstopften Gehörgängen",
+        "Longevity-Medizin: Beratung zu Prävention und gesundem Altern"
       ],
       medicalSpectrum: [
         {
@@ -74,6 +77,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           question: "Wie werden die Kosten abgerechnet?",
           answer: "Die ärztliche Behandlung wird über die Grundversicherung (KVG) nach TARDOC abgerechnet; Sie bezahlen Franchise und Selbstbehalt."
+        },
+        {
+          question: "Ist eine Herzuntersuchung mit EKG möglich?",
+          answer: "Ja, eine Herzuntersuchung mit EKG ist in der Praxis möglich. Der Kardiologe PD Dr. med. Mohammad Kassar empfängt Sie in den Praxen Altstetten und Winterthur."
         }
       ]
     },
@@ -87,7 +94,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "24-hour ambulatory blood pressure monitoring (ABPM) for precise hypertension management",
         "Fully licensed on-site pharmacy allowing immediate dispensing of prescribed medications",
         "Specialized Iron Centre providing monitored iron infusions for iron deficiency anemia",
-        "Dedicated minor surgery suite for acute wound closure, stitches, abscess drainage, and dressing changes"
+        "Dedicated minor surgery suite for acute wound closure, stitches, abscess drainage, and dressing changes",
+        "Lung function tests (spirometry), for example for asthma and COPD",
+        "Professional otoscopic ear cleaning and irrigation for blocked ears",
+        "Longevity medicine: advice on prevention and healthy ageing"
       ],
       medicalSpectrum: [
         {
@@ -133,6 +143,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           question: "How are the costs billed?",
           answer: "Medical treatment is billed through basic insurance (KVG / LAMal) under TARDOC; you pay your deductible and co-payment."
+        },
+        {
+          question: "Can I have a heart check with an ECG?",
+          answer: "Yes, a heart check with ECG is available at the practice. The cardiologist PD Dr. med. Mohammad Kassar sees patients at the Altstetten and Winterthur practices."
         }
       ]
     }
@@ -149,7 +163,9 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "Eisenzentrum: Eiseninfusionen bei nachgewiesenem Ferritinmangel",
         "Professionelle Ohrspülung und Otoskopie bei verstopften Gehörgängen",
         "Fahreignungsuntersuchungen für das Strassenverkehrsamt (Stufen 1 bis 3)",
-        "Hauseigene Praxisapotheke zur direkten Medikamentenabgabe"
+        "Hauseigene Praxisapotheke zur direkten Medikamentenabgabe",
+        "Lungenfunktionsprüfung (Spirometrie) bei Asthma und chronischer Bronchitis (COPD)",
+        "Longevity-Medizin: Beratung zu Prävention und gesundem Altern"
       ],
       medicalSpectrum: [
         {
@@ -192,6 +208,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           question: "Kann ich verordnete Medikamente direkt mitnehmen?",
           answer: "Ja. Verordnete Medikamente erhalten Sie nach der Konsultation direkt aus unserer Praxisapotheke."
+        },
+        {
+          question: "Ist eine Herzuntersuchung mit EKG möglich?",
+          answer: "Ja, eine Herzuntersuchung mit EKG ist in der Praxis möglich. Der Kardiologe PD Dr. med. Mohammad Kassar empfängt Sie in den Praxen Altstetten und Winterthur."
         }
       ]
     },
@@ -206,7 +226,9 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "Dedicated Iron Centre for monitored iron infusions",
         "Professional otoscopic ear cleaning and irrigation for blocked ears",
         "Driver fitness assessments for the road traffic office (levels 1 to 3)",
-        "In-house pharmacy for immediate on-site dispensing of prescribed medications"
+        "In-house pharmacy for immediate on-site dispensing of prescribed medications",
+        "Lung function tests (spirometry), for example for asthma and COPD",
+        "Longevity medicine: advice on prevention and healthy ageing"
       ],
       medicalSpectrum: [
         {
@@ -249,6 +271,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           question: "Can I collect my prescribed medications immediately?",
           answer: "Yes. After the consultation you receive prescribed medication directly from our practice pharmacy."
+        },
+        {
+          question: "Can I have a heart check with an ECG?",
+          answer: "Yes, a heart check with ECG is available at the practice. The cardiologist PD Dr. med. Mohammad Kassar sees patients at the Altstetten and Winterthur practices."
         }
       ]
     }
@@ -266,7 +292,9 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "Longevity- und Vitalstofftherapien (u.a. hochdosiertes Vitamin C, NAD+, Glutathion)",
         "Allergietests, Impfberatung und reisemedizinische Vorsorge",
         "Modernste digitale Praxisverwaltung mit kurzen Wartezeiten",
-        "Hauseigene Praxisapotheke zur direkten Medikamentenabgabe"
+        "Hauseigene Praxisapotheke zur direkten Medikamentenabgabe",
+        "Lungenfunktionsprüfung (Spirometrie) bei Asthma und chronischer Bronchitis (COPD)",
+        "Professionelle Ohrspülung und Otoskopie bei verstopften Gehörgängen"
       ],
       medicalSpectrum: [
         {
@@ -313,6 +341,14 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           question: "Kann ich verordnete Medikamente direkt mitnehmen?",
           answer: "Ja. Verordnete Medikamente erhalten Sie nach der Konsultation direkt aus unserer Praxisapotheke."
+        },
+        {
+          question: "Ist eine Herzuntersuchung mit EKG möglich?",
+          answer: "Ja, eine Herzuntersuchung mit EKG ist in der Praxis möglich. Der Kardiologe PD Dr. med. Mohammad Kassar empfängt Sie in den Praxen Altstetten und Winterthur."
+        },
+        {
+          question: "Bietet die Praxis Seefeld Ohrenspülungen an?",
+          answer: "Ja, wir führen professionelle Ohrenreinigungen und Ohrspülungen bei verstopften Gehörgängen direkt vor Ort durch. Bei plötzlichem Hörverlust lassen Sie sich bitte sofort ärztlich untersuchen."
         }
       ]
     },
@@ -328,7 +364,9 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "Longevity and cellular health therapies (high-dose Vitamin C, NAD+, Glutathione)",
         "Allergy testing, travel medicine, and immunization record verification",
         "Digital health record system ensuring minimal waiting times and coordinated care",
-        "In-house pharmacy for immediate on-site dispensing of prescribed medications"
+        "In-house pharmacy for immediate on-site dispensing of prescribed medications",
+        "Lung function tests (spirometry), for example for asthma and COPD",
+        "Professional otoscopic ear cleaning and irrigation for blocked ears"
       ],
       medicalSpectrum: [
         {
@@ -375,6 +413,14 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           question: "Can I collect my prescribed medications immediately?",
           answer: "Yes. After the consultation you receive prescribed medication directly from our practice pharmacy."
+        },
+        {
+          question: "Can I have a heart check with an ECG?",
+          answer: "Yes, a heart check with ECG is available at the practice. The cardiologist PD Dr. med. Mohammad Kassar sees patients at the Altstetten and Winterthur practices."
+        },
+        {
+          question: "Do you offer ear wax removal in Seefeld?",
+          answer: "Yes, our physicians perform gentle medical ear irrigation and cleaning for blocked ears. If you have sudden hearing loss, please see a doctor immediately."
         }
       ]
     }
@@ -389,7 +435,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "12-Kanal-Ruhe-EKG und Langzeit-Blutdruckmessung",
         "Lungenfunktionsprüfung (Spirometrie) bei Asthma und chronischer Bronchitis (COPD)",
         "Ambulante Wundversorgung, Verbände und kleinchirurgische Eingriffe",
-        "Fahreignungsuntersuchungen für das Strassenverkehrsamt (StVA Zürich, Stufen 1 bis 3)"
+        "Fahreignungsuntersuchungen für das Strassenverkehrsamt (StVA Zürich, Stufen 1 bis 3)",
+        "Eisenzentrum: Eiseninfusionen bei nachgewiesenem Ferritinmangel",
+        "Professionelle Ohrspülung und Otoskopie bei verstopften Gehörgängen",
+        "Longevity-Medizin: Beratung zu Prävention und gesundem Altern"
       ],
       medicalSpectrum: [
         {
@@ -403,6 +452,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           title: "Chronikerbetreuung & Lungenfunktion",
           description: "Strukturierte Betreuung bei Bluthochdruck, Diabetes, Asthma und COPD inklusive Spirometrie und individueller Medikamentenabstimmung."
+        },
+        {
+          title: "Eisenzentrum & Infusionstherapie",
+          description: "Gezielte Diagnose von Eisenmangel und Erschöpfung mit anschliessender Eiseninfusion unter ärztlicher Aufsicht. Nebenwirkungen sind möglich, selten auch schwere allergische Reaktionen."
         }
       ],
       patientJourney: "Sie buchen Ihren Termin online oder telefonisch. Bei akuten Beschwerden suchen wir einen Termin so rasch wie möglich, wenn möglich am selben Tag. Bringen Sie bitte Ihre Krankenkassenkarte mit. In Winterthur gibt es keine Praxisapotheke. Sie erhalten nach der Konsultation ein Rezept.",
@@ -432,6 +485,18 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           question: "Gibt es in Winterthur eine Praxisapotheke?",
           answer: "In Winterthur gibt es keine Praxisapotheke. Sie erhalten nach der Konsultation ein Rezept."
+        },
+        {
+          question: "Ist eine Herzuntersuchung mit EKG möglich?",
+          answer: "Ja, eine Herzuntersuchung mit EKG ist in der Praxis möglich. Der Kardiologe PD Dr. med. Mohammad Kassar empfängt Sie in den Praxen Altstetten und Winterthur."
+        },
+        {
+          question: "Wie läuft eine Eiseninfusion in Winterthur ab?",
+          answer: "Nach einer Blutentnahme zur Bestimmung Ihres Ferritinwerts wird die Eiseninfusion unter ärztlicher Aufsicht verabreicht. Danach bleiben Sie mindestens 30 Minuten zur Beobachtung. Planen Sie etwa eine Stunde ein. Nebenwirkungen sind möglich, selten auch schwere allergische Reaktionen."
+        },
+        {
+          question: "Bietet die Praxis Winterthur Ohrenspülungen an?",
+          answer: "Ja, wir führen professionelle Ohrenreinigungen und Ohrspülungen bei verstopften Gehörgängen direkt vor Ort durch. Bei plötzlichem Hörverlust lassen Sie sich bitte sofort ärztlich untersuchen."
         }
       ]
     },
@@ -444,7 +509,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "12-lead resting ECG and 24-hour ambulatory blood pressure monitoring",
         "Spirometry lung function testing for asthma, allergies, and COPD",
         "Outpatient wound management, surgical sutures, and dressing changes",
-        "Driver fitness assessments levels 1 to 3 for the road traffic office (StVA)"
+        "Driver fitness assessments levels 1 to 3 for the road traffic office (StVA)",
+        "Dedicated Iron Centre for monitored iron infusions",
+        "Professional otoscopic ear cleaning and irrigation for blocked ears",
+        "Longevity medicine: advice on prevention and healthy ageing"
       ],
       medicalSpectrum: [
         {
@@ -458,6 +526,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           title: "Chronic Care & Respiratory Testing",
           description: "Coordinated care for hypertension, diabetes, and respiratory conditions with on-site spirometry and personalized medical management."
+        },
+        {
+          title: "Iron Centre Infusion Therapy",
+          description: "Accurate ferritin blood tests followed by supervised iron infusions for iron deficiency. Side effects are possible, rarely also severe allergic reactions."
         }
       ],
       patientJourney: "Book your appointment online or by phone. For acute symptoms we look for an appointment as soon as possible, if possible on the same day. Please have your Swiss health insurance card ready at check-in. There is no practice pharmacy in Winterthur. You receive a prescription after the consultation.",
@@ -487,6 +559,18 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           question: "Is there a practice pharmacy in Winterthur?",
           answer: "There is no practice pharmacy in Winterthur. You receive a prescription after the consultation."
+        },
+        {
+          question: "Can I have a heart check with an ECG?",
+          answer: "Yes, a heart check with ECG is available at the practice. The cardiologist PD Dr. med. Mohammad Kassar sees patients at the Altstetten and Winterthur practices."
+        },
+        {
+          question: "How does the iron infusion process work in Winterthur?",
+          answer: "Following a confirmatory ferritin blood test, the iron infusion is given under medical supervision. Afterwards you stay for at least 30 minutes for observation. Please plan about one hour. Side effects are possible, rarely also severe allergic reactions."
+        },
+        {
+          question: "Do you offer ear wax removal in Winterthur?",
+          answer: "Yes, our physicians perform gentle medical ear irrigation and cleaning for blocked ears. If you have sudden hearing loss, please see a doctor immediately."
         }
       ]
     }
@@ -503,7 +587,8 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "Eisenzentrum & Infusionstherapie bei Ferritinmangel und Erschöpfung",
         "Fahreignungsabklärungen Stufen 1 bis 3 (StVA)",
         "Sanfte Gehörgangsreinigung & professionelle Ohrenspülung",
-        "Hauseigene Praxisapotheke zur direkten Medikamentenabgabe"
+        "Hauseigene Praxisapotheke zur direkten Medikamentenabgabe",
+        "Longevity-Medizin: Beratung zu Prävention und gesundem Altern"
       ],
       medicalSpectrum: [
         {
@@ -520,7 +605,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           title: "Eisenzentrum & Vitalstoffinfusionen",
-          description: "Diagnostik und gezielte intravenöse Infusionstherapie bei Eisenmangelanämie, chronischer Müdigkeit und Vitaminmangel."
+          description: "Diagnostik und gezielte intravenöse Infusionstherapie bei Eisenmangelanämie, chronischer Müdigkeit und Vitaminmangel. Danach bleiben Sie mindestens 30 Minuten zur Beobachtung. Nebenwirkungen sind möglich, selten auch schwere allergische Reaktionen."
         },
         {
           title: "Chronikerbetreuung & Seniorenmedizin",
@@ -549,7 +634,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           question: "Welche Diagnostik gibt es direkt vor Ort?",
-          answer: "Die Praxis Felsenau verfügt über Praxislabor und EKG vor Ort. Röntgen: Abklärung & Zuweisung."
+          answer: "Die Praxis Felsenau verfügt über Praxislabor, EKG und Lungenfunktion vor Ort. Röntgen: Abklärung & Zuweisung."
         },
         {
           question: "Führen Sie Fahreignungsabklärungen durch?",
@@ -562,6 +647,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           question: "Kann ich verordnete Medikamente direkt mitnehmen?",
           answer: "Ja. Verordnete Medikamente erhalten Sie nach der Konsultation direkt aus unserer Praxisapotheke."
+        },
+        {
+          question: "Ist eine Herzuntersuchung mit EKG möglich?",
+          answer: "Ja, eine Herzuntersuchung mit EKG ist in der Praxis möglich. Der Kardiologe PD Dr. med. Mohammad Kassar empfängt Sie in den Praxen Altstetten und Winterthur."
         }
       ]
     },
@@ -576,7 +665,8 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         "Iron Centre: Rapid ferritin diagnosis & iron infusions",
         "Driver fitness assessments levels 1 to 3 (StVA)",
         "Gentle ear irrigation & professional ear wax removal",
-        "In-house pharmacy for immediate on-site dispensing of prescribed medications"
+        "In-house pharmacy for immediate on-site dispensing of prescribed medications",
+        "Longevity medicine: advice on prevention and healthy ageing"
       ],
       medicalSpectrum: [
         {
@@ -593,7 +683,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           title: "Iron Centre & Vital Infusions",
-          description: "Expert diagnostic workup and physician-supervised intravenous iron infusions for chronic fatigue and ferritin depletion."
+          description: "Expert diagnostic workup and physician-supervised intravenous iron infusions for chronic fatigue and ferritin depletion. Afterwards you stay for at least 30 minutes for observation. Side effects are possible, rarely also severe allergic reactions."
         },
         {
           title: "Chronic Disease & Senior Care",
@@ -622,7 +712,7 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         },
         {
           question: "Which diagnostics are available on site?",
-          answer: "Praxis Felsenau has a laboratory and ECG on site. X-ray: assessment & referral."
+          answer: "Praxis Felsenau has a laboratory, ECG and lung function tests on site. X-ray: assessment & referral."
         },
         {
           question: "Do you conduct official senior driver fitness exams?",
@@ -635,6 +725,10 @@ export const clinicProfiles: Record<string, { de: LocalizedClinicProfile; en: Lo
         {
           question: "Can I collect my prescribed medications immediately?",
           answer: "Yes. After the consultation you receive prescribed medication directly from our practice pharmacy."
+        },
+        {
+          question: "Can I have a heart check with an ECG?",
+          answer: "Yes, a heart check with ECG is available at the practice. The cardiologist PD Dr. med. Mohammad Kassar sees patients at the Altstetten and Winterthur practices."
         }
       ]
     }

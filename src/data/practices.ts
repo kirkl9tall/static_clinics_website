@@ -14,13 +14,13 @@ export const serviceTable: { key: string; href: string; at: readonly PracticeId[
   { key: "lab", href: "/services/labor", at: PRACTICE_IDS },
   { key: "ecg", href: "/services/herzuntersuchung", at: PRACTICE_IDS },
   { key: "traffic", href: "/services/fahreignung", at: PRACTICE_IDS },
-  { key: "iron", href: "/eisenzentrum-zuerich", at: ["altstetten", "seefeld", "duebendorf", "wald"] },
-  { key: "lung", href: "/services/lungenuntersuchung", at: ["altstetten", "duebendorf", "winterthur", "wald"] },
-  { key: "ear", href: "/ohrenreinigung-zuerich", at: ["altstetten", "duebendorf", "wald"] },
+  { key: "iron", href: "/eisenzentrum-zuerich", at: PRACTICE_IDS },
+  { key: "lung", href: "/services/lungenuntersuchung", at: PRACTICE_IDS },
+  { key: "ear", href: "/ohrenreinigung-zuerich", at: PRACTICE_IDS },
   { key: "pharmacy", href: "/services/apotheke", at: ["altstetten", "seefeld", "duebendorf", "wald"] },
   { key: "cardiology", href: "/team/dr-kassar", at: ["altstetten", "winterthur"] },
   { key: "urology", href: "/services/urologie", at: ["altstetten", "winterthur"] },
-  { key: "longevity", href: "/services/longevity-naturheilmedizin", at: ["altstetten", "seefeld"] },
+  { key: "longevity", href: "/services/longevity-naturheilmedizin", at: PRACTICE_IDS },
 ];
 
 /** Practices that offer a service of the table. */

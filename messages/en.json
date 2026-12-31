@@ -289,11 +289,11 @@
       },
       "cardiology": {
         "name": "Heart Examination (ECG)",
-        "shortDescription": "Comprehensive cardiological diagnostics – ECG, stress tests, and heart health checks.",
-        "longDescription": "Our cardiological services include ECG, stress tests, and preventive heart health checks for optimal cardiac health.",
+        "shortDescription": "Comprehensive cardiological diagnostics – ECG, exercise ECG (Altstetten and Dübendorf), and heart health checks.",
+        "longDescription": "Our cardiological services include ECG, exercise ECG (Altstetten and Dübendorf), and preventive heart health checks for optimal cardiac health. ECG is available at all five practices. The cardiologist PD Dr. med. Mohammad Kassar sees patients in Altstetten and Winterthur.",
         "features": [
           "ECG",
-          "Stress ECG",
+          "Exercise ECG (Altstetten and Dübendorf)",
           "Heart Monitoring",
           "Risk Assessment",
           "Prevention"
@@ -375,10 +375,10 @@
       },
       "ironTherapy": {
         "name": "Iron Centre & Iron Infusions",
-        "shortDescription": "Specialized Iron Centre in Zurich Altstetten, Seefeld, Dübendorf & Wald ZH – iron infusions for iron deficiency.",
-        "longDescription": "The Praxen Jerumed Iron Centre is your primary destination for comprehensive diagnosis and iron infusions for iron deficiency in Zurich Altstetten, Seefeld, Dübendorf and Wald ZH. Side effects are possible, rarely also severe allergic reactions. After the infusion you stay for at least 30 minutes for observation; please plan about one hour.",
+        "shortDescription": "Specialized Iron Centre in Zurich Altstetten, Seefeld, Dübendorf, Winterthur & Wald ZH – iron infusions for iron deficiency.",
+        "longDescription": "The Praxen Jerumed Iron Centre is your primary destination for comprehensive diagnosis and iron infusions for iron deficiency in Zurich Altstetten, Seefeld, Dübendorf, Winterthur and Wald ZH. Side effects are possible, rarely also severe allergic reactions. After the infusion you stay for at least 30 minutes for observation; please plan about one hour.",
         "features": [
-          "Iron Centre Zurich, Dübendorf & Wald ZH",
+          "Iron Centre at all five practices",
           "Medically supervised iron infusion",
           "Ferritin Same-Day Lab Analysis",
           "Chronic Fatigue Treatment",
@@ -387,8 +387,8 @@
       },
       "earCleaning": {
         "name": "Professional Ear Wax Removal & Ear Cleaning",
-        "shortDescription": "Gentle ear irrigation and professional cerumen removal in Zurich Altstetten, Dübendorf and Wald ZH (Ear Wax Removal Zurich).",
-        "longDescription": "Suffering from a blocked ear or muffled hearing? Our practices in Dübendorf, Altstetten and Wald ZH provide professional ear cleaning and gentle ear irrigation (ear syringing & wax removal), performed to the highest medical hygiene standards. If you have sudden hearing loss, please see a doctor immediately.",
+        "shortDescription": "Gentle ear irrigation and professional cerumen removal in Zurich Altstetten, Seefeld, Dübendorf, Winterthur and Wald ZH (Ear Wax Removal Zurich).",
+        "longDescription": "Suffering from a blocked ear or muffled hearing? Our practices in Dübendorf, Altstetten, Seefeld, Winterthur and Wald ZH provide professional ear cleaning and gentle ear irrigation (ear syringing & wax removal), performed to the highest medical hygiene standards. If you have sudden hearing loss, please see a doctor immediately.",
         "features": [
           "Ear Wax Removal Zurich",
           "Gentle Ear Irrigation & Cleaning",

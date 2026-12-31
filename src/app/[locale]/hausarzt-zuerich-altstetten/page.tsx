@@ -250,6 +250,13 @@ export default async function HausarztAltstettenPage({
                 : "Direkte Abgabe aller verordneten Medikamente direkt nach dem Arztgespräch. Sie erhalten Antibiotika, Schmerzmittel und Dauermedikation sofort vor Ort mit.",
               points: isEn ? ["Billed directly to your health insurance", "Personal advice on taking your medication"] : ["Direkte Abrechnung mit der Krankenkasse", "Persönliche Einnahmeberatung"],
             },
+            {
+              title: isEn ? "Ear Irrigation" : "Ohrenspülung",
+              text: isEn
+                ? "Gentle ear irrigation for blocked ears and ear pressure. If you have sudden hearing loss, please see a doctor immediately."
+                : "Schonende Ohrenspülung bei verstopftem Gehörgang und Druckgefühl. Bei plötzlichem Hörverlust lassen Sie sich bitte sofort ärztlich untersuchen.",
+              points: isEn ? ["Examination before and after the irrigation", "For adults and children"] : ["Untersuchung vor und nach der Spülung", "Für Erwachsene und Kinder"],
+            },
           ]}
         />
       </Section>

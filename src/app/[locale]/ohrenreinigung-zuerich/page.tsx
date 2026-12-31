@@ -10,6 +10,8 @@ const BASE_URL = "https://praxen-jerumed.ch";
 const SLUG = "ohrenreinigung-zuerich";
 
 const altstetten = practiceOf("altstetten");
+const seefeld = practiceOf("seefeld");
+const winterthur = practiceOf("winterthur");
 const wald = practiceOf("wald");
 const duebendorf = practiceOf("duebendorf");
 
@@ -26,8 +28,8 @@ export async function generateMetadata({
     : "Ohrenreinigung & Ohrenspülung Zürich & Dübendorf";
 
   const description = isEn
-    ? "Professional ear wax removal & gentle ear cleaning in Zurich Altstetten, Dübendorf & Wald ZH. Medical care for blocked ears. Book online!"
-    : "Professionelle Ohrenreinigung & sanfte Ohrenspülung in Zürich Altstetten, Dübendorf & Wald ZH. Ärztliche Cerumen-Entfernung. Jetzt buchen!";
+    ? "Professional ear wax removal & gentle ear cleaning in Zurich Altstetten, Seefeld, Dübendorf, Winterthur & Wald ZH. Medical care for blocked ears. Book online!"
+    : "Professionelle Ohrenreinigung & sanfte Ohrenspülung in Zürich Altstetten, Seefeld, Dübendorf, Winterthur & Wald ZH. Ärztliche Cerumen-Entfernung. Jetzt buchen!";
 
   const keywords = isEn
     ? [
@@ -118,7 +120,7 @@ export default async function OhrenreinigungZuerichPage({
         {
           question: "Where can I receive professional ear wax removal in Zurich?",
           answer:
-            `We offer professional ear cleaning at three practices: in Dübendorf (${duebendorf.address}), in Zurich Altstetten (${altstetten.address}) and in Wald ZH (Praxis Felsenau, ${wald.address}). Consultations are by appointment only.`,
+            `We offer professional ear cleaning at all five practices: in Dübendorf (${duebendorf.address}), in Zurich Altstetten (${altstetten.address}), in Zurich Seefeld (${seefeld.address}), in Winterthur (${winterthur.address}) and in Wald ZH (Praxis Felsenau, ${wald.address}). Consultations are by appointment only.`,
         },
       ]
     : [
@@ -150,7 +152,7 @@ export default async function OhrenreinigungZuerichPage({
         {
           question: "An welchen Standorten in Zürich wird die Ohrenreinigung angeboten?",
           answer:
-            `Wir bieten die professionelle Ohrenspülung und Cerumen-Entfernung in der Hausarztpraxis Dübendorf (${duebendorf.address}), in der Hausarztpraxis Zürich Altstetten (${altstetten.address}) und in der Praxis Felsenau in Wald ZH (${wald.address}) an. Sprechstunde nur mit Termin.`,
+            `Wir bieten die professionelle Ohrenspülung und Cerumen-Entfernung in der Hausarztpraxis Dübendorf (${duebendorf.address}), in der Hausarztpraxis Zürich Altstetten (${altstetten.address}), in der Hausarztpraxis Seefeld (${seefeld.address}), in der Hausarztpraxis Winterthur (${winterthur.address}) und in der Praxis Felsenau in Wald ZH (${wald.address}) an. Sprechstunde nur mit Termin.`,
         },
       ];
 
@@ -160,8 +162,8 @@ export default async function OhrenreinigungZuerichPage({
     "@id": `${BASE_URL}/de/${SLUG}#procedure`,
     name: isEn ? "Professional Ear Wax Removal & Ear Irrigation Zurich" : "Professionelle Ohrenreinigung & Ohrenspülung (Ear Wax Removal Zurich)",
     description: isEn
-      ? "Medical examination of the ear canal (otoscopy) and gentle irrigation to remove ear wax plugs in Zurich Altstetten, Dübendorf and Wald ZH."
-      : "Ärztliche Gehörgangsspiegelung (Otoskopie) und schonende Spülung zur Entfernung von Ohrenschmalzpfropfen in Zürich Altstetten, Dübendorf und Wald ZH.",
+      ? "Medical examination of the ear canal (otoscopy) and gentle irrigation to remove ear wax plugs in Zurich Altstetten, Seefeld, Dübendorf, Winterthur and Wald ZH."
+      : "Ärztliche Gehörgangsspiegelung (Otoskopie) und schonende Spülung zur Entfernung von Ohrenschmalzpfropfen in Zürich Altstetten, Seefeld, Dübendorf, Winterthur und Wald ZH.",
     howPerformed: isEn
       ? "Otoscopic inspection, then gentle irrigation with body-temperature water or micro-suction according to medical quality standards."
       : "Otoskopische Inspektion, anschliessend sanfte Spülung mit körperwarmem Wasser oder Mikrosaugung nach medizinischen Qualitätsstandards.",
@@ -191,8 +193,8 @@ export default async function OhrenreinigungZuerichPage({
         title={isEn ? "Professional Ear Wax Removal" : "Professionelle Ohrenreinigung &"}
         accent={isEn ? "Zurich & Dübendorf" : "Ohrenspülung Zürich"}
         lead={isEn
-          ? "Blocked ear, uncomfortable ear pressure, or muffled sounds after showering or bathing? At Praxen Jerumed in Zurich Altstetten, Dübendorf and Wald ZH, our physicians perform gentle ear irrigation and cerumen extraction. Consultations by appointment only."
-          : "Verstopftes Ohr, unangenehmes Druckgefühl oder dumpfes Hören nach dem Duschen oder Baden? Ein festsitzender Ohrenschmalzpfropf (Cerumen obturans) lässt sich mit Hausmitteln selten lösen. In unseren Praxen in Dübendorf, Zürich Altstetten und Wald ZH führen erfahrene Ärztinnen und Ärzte eine schonende Ohrenspülung durch. Sprechstunde nur mit Termin."}
+          ? "Blocked ear, uncomfortable ear pressure, or muffled sounds after showering or bathing? At Praxen Jerumed in Zurich Altstetten, Seefeld, Dübendorf, Winterthur and Wald ZH, our physicians perform gentle ear irrigation and cerumen extraction. Consultations by appointment only."
+          : "Verstopftes Ohr, unangenehmes Druckgefühl oder dumpfes Hören nach dem Duschen oder Baden? Ein festsitzender Ohrenschmalzpfropf (Cerumen obturans) lässt sich mit Hausmitteln selten lösen. In unseren Praxen in Dübendorf, Zürich Altstetten, Seefeld, Winterthur und Wald ZH führen erfahrene Ärztinnen und Ärzte eine schonende Ohrenspülung durch. Sprechstunde nur mit Termin."}
         notice={isEn ? "If you have sudden hearing loss, please see a doctor immediately." : "Bei plötzlichem Hörverlust lassen Sie sich bitte sofort ärztlich untersuchen."}
         badges={isEn
           ? ["Recognised by health insurance (KVG)", "Fast 15-Minute Procedure", "Gentle irrigation"]
@@ -252,6 +254,14 @@ export default async function OhrenreinigungZuerichPage({
               hours: isEn ? "By appointment only" : "Sprechstunde nur mit Termin",
             },
             {
+              id: "seefeld", title: "Hausarztpraxis Zürich Seefeld", area: isEn ? "district 8" : "Kreis 8", note: isEn ? "Tram 11, 15 to Wildbachstrasse" : "Tram 11, 15 Haltestelle Wildbachstrasse",
+              hours: isEn ? "By appointment only" : "Sprechstunde nur mit Termin",
+            },
+            {
+              id: "winterthur", title: "Hausarztpraxis Winterthur", note: isEn ? "A few minutes on foot from Winterthur main station" : "Wenige Gehminuten vom Hauptbahnhof Winterthur",
+              hours: isEn ? "By appointment only" : "Sprechstunde nur mit Termin",
+            },
+            {
               id: "wald", title: "Praxis Felsenau Wald ZH", area: isEn ? "Zurich Oberland" : "Zürcher Oberland", note: isEn ? "Wald ZH station within walking distance" : "Bahnhof Wald ZH in Gehdistanz",
               hours: isEn ? "By appointment only" : "Sprechstunde nur mit Termin",
             },
@@ -268,8 +278,8 @@ export default async function OhrenreinigungZuerichPage({
       <Cta
         title={isEn ? "Blocked Ear? Book an Appointment." : "Verstopftes Ohr? Heute noch Termin sichern."}
         text={isEn
-          ? "Call us or book your appointment online. Our practices in Dübendorf, Altstetten and Wald ZH will be glad to help."
-          : "Rufen Sie uns an oder buchen Sie Ihren Termin online. Unsere Praxen in Dübendorf, Altstetten und Wald ZH helfen Ihnen schnell und unkompliziert."}
+          ? "Call us or book your appointment online. Our practices in Dübendorf, Altstetten, Seefeld, Winterthur and Wald ZH will be glad to help."
+          : "Rufen Sie uns an oder buchen Sie Ihren Termin online. Unsere Praxen in Dübendorf, Altstetten, Seefeld, Winterthur und Wald ZH helfen Ihnen schnell und unkompliziert."}
         actions={[
           { label: isEn ? "Book Appointment Online" : "Online Termin buchen", book: true },
           { label: `${duebendorf.phone} (Dübendorf)`, tel: duebendorf.phone },
