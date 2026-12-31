@@ -212,8 +212,8 @@ export function serviceSchema(
                 "@type": "Offer",
                 name: isEn ? "Traffic medicine examination level 2" : "Verkehrsmedizinische Untersuchung Stufe 2",
                 description: isEn
-                  ? "Periodic medical fitness examination of the 2nd medical group for professional drivers (lorry cat. C/C1, bus cat. D/D1, taxi BPT, ambulance) under the Road Traffic Act (SVG)."
-                  : "Periodische verkehrsmedizinische Eignungsprüfung der 2. medizinischen Gruppe für Berufschauffeure (LKW Kat. C/C1, Bus Kat. D/D1, Taxi BPT, Ambulanz) gemäss SVG.",
+                  ? "Periodic medical fitness examination of the 2nd medical group for professional drivers (lorry cat. C/C1, bus cat. D/D1, taxi BPT, ambulance) under the Road Traffic Act (SVG): every 5 years, from age 50 every 3 years, from age 75 every 2 years."
+                  : "Periodische verkehrsmedizinische Eignungsprüfung der 2. medizinischen Gruppe für Berufschauffeure (LKW Kat. C/C1, Bus Kat. D/D1, Taxi BPT, Ambulanz) gemäss SVG: alle 5 Jahre, ab 50 Jahren alle 3 Jahre, ab 75 Jahren alle 2 Jahre.",
                 category: isEn ? "Traffic medicine" : "Verkehrsmedizin",
                 url: `${BASE_URL}/${locale}/services/${service.slug}`,
                 priceCurrency: "CHF",
@@ -222,8 +222,8 @@ export function serviceSchema(
                 "@type": "Offer",
                 name: isEn ? "Traffic medicine examination level 3" : "Verkehrsmedizinische Untersuchung Stufe 3",
                 description: isEn
-                  ? "Specialised assessment for pre-existing conditions (heart, diabetes, stroke, epilepsy) and requirements set by the authorities after a licence withdrawal."
-                  : "Spezialisierte verkehrsmedizinische Abklärung bei Vorerkrankungen (Herz, Diabetes, Schlaganfall, Epilepsie) und behördliche Auflagen nach Führerausweisentzug.",
+                  ? "Medical examination for pre-existing conditions (heart, diabetes, stroke, epilepsy) and requirements set by the authorities after a licence withdrawal. Depending on the authority's order, a level 4 examination is necessary."
+                  : "Ärztliche Untersuchung bei Vorerkrankungen (Herz, Diabetes, Schlaganfall, Epilepsie) und behördlichen Auflagen nach Führerausweisentzug. Je nach Verfügung ist eine Untersuchung der Stufe 4 nötig.",
                 category: isEn ? "Traffic medicine" : "Verkehrsmedizin",
                 url: `${BASE_URL}/${locale}/services/${service.slug}`,
                 priceCurrency: "CHF",
@@ -252,8 +252,8 @@ export function serviceSchema(
                 "@type": "Offer",
                 name: isEn ? "Medical examination for the driving licence" : "Ärztliche Untersuchung für den Führerausweis",
                 description: isEn
-                  ? "Medical fitness examination for issuing, renewing or regaining a driving licence with Dipl. Arzt Awad Abuawad and Dr. med. (RO) Saskia Rodriguez."
-                  : "Offizielle ärztliche Eignungsuntersuchung zur Erteilung, Verlängerung oder Wiedererteilung des Führerausweises bei Dipl. Arzt Awad Abuawad und Dr. med. (RO) Saskia Rodriguez.",
+                  ? "Medical fitness examination for the driving licence by recognised doctors, including Dipl. Arzt Awad Abuawad and Dr. med. (RO) Saskia Rodriguez. The authority decides on the driving licence."
+                  : "Ärztliche Eignungsuntersuchung für den Führerausweis durch anerkannte Ärztinnen und Ärzte, darunter Dipl. Arzt Awad Abuawad und Dr. med. (RO) Saskia Rodriguez. Über den Führerausweis entscheidet die Behörde.",
                 category: isEn ? "Traffic medicine" : "Verkehrsmedizin",
                 url: `${BASE_URL}/${locale}/services/${service.slug}`,
                 priceCurrency: "CHF",

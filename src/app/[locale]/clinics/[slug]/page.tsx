@@ -393,6 +393,15 @@ export default async function ClinicPage({
         ) : (
           <Block title={t("detail.services")}><Checks items={clinic.services.map(term)} /></Block>
         )}
+        {isPractice && (
+          <Block
+            level={3}
+            title={isEn ? "Medical Examination for the Driving Licence" : "Untersuchung für den Führerausweis"}
+            text={isEn ? "Driving fitness examinations levels 1 to 3 for the road traffic office. By appointment only." : "Fahreignungsuntersuchungen der Stufen 1 bis 3 für das Strassenverkehrsamt. Nur mit Termin."}
+          >
+            <BoxLinks items={[{ label: isEn ? "Levels, documents and procedure" : "Stufen, Unterlagen und Ablauf", href: "/services/fahreignung" }]} />
+          </Block>
+        )}
         {profile?.patientJourney && <Block level={3} title={ui.journeyTitle} text={profile.patientJourney} />}
         {profile?.insuranceAndBilling && <Block level={3} title={ui.insuranceTitle} text={profile.insuranceAndBilling} />}
         {profile?.transitAndArrival && (
