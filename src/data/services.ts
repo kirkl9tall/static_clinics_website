@@ -156,7 +156,7 @@ export const services: Service[] = [
     category: "general",
     image: "/images/service-driving.webp",
     clinicIds: practicesWith("traffic"),
-    features: ["Stufen 1 bis 3", "Senioren ab 75 & Berufschauffeure", "Behördliche Auflagen & Vorerkrankungen", "Strassenverkehrsamt-konform (StVA)", "Anerkannte Verkehrsmediziner"],
+    features: ["Stufen 1 bis 3", "Senioren ab 75 & Berufschauffeure", "Behördliche Auflagen & Vorerkrankungen", "Strassenverkehrsamt-konform (StVA)", "Anerkannte Ärztinnen und Ärzte"],
   },
 ];
 

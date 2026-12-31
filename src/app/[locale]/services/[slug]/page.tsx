@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import DrivingFitness from "@/components/page/driving-fitness";
-import { Block, Box, BoxLinks, Checks, Hero, Items, Section, Split } from "@/components/page/parts";
+import { drivingFitnessFaqs, drivingFitnessShort } from "@/data/drivingFitness";
+import { Actions, Block, Box, BoxLinks, Checks, Facts, Faq, Hero, Items, Section, Split } from "@/components/page/parts";
 import { services, getServiceBySlug } from "@/data/services";
 import { clinics } from "@/data/clinics";
-import { JsonLd, serviceSchema, breadcrumbSchema } from "@/components/seo/JsonLd";
+import { JsonLd, serviceSchema, breadcrumbSchema, faqPageSchema } from "@/components/seo/JsonLd";
 import { getTranslations } from "next-intl/server";
 import { fullAddress } from "@/lib/address";
 import { messageKey } from "@/lib/message-key";
@@ -99,7 +100,7 @@ const serviceMetaOverrides: Record<string, {
     },
     en: {
       title: "Traffic Medicine Assessments – Levels 1 to 3",
-      description: "Traffic medicine driving fitness assessments levels 1 to 3 in Zurich-Altstetten, Seefeld, Winterthur, Felsenau & Dübendorf. Recognized doctors.",
+      description: "Traffic medicine driving fitness assessments levels 1 to 3 in Zurich-Altstetten, Seefeld, Winterthur, Felsenau & Dübendorf. Recognised doctors.",
       keywords: ["Traffic medicine assessments", "Driving fitness assessment Zurich", "Medical fitness to drive Switzerland", "StVA examination"]
     }
   }
@@ -157,6 +158,9 @@ export default async function ServicePage({ params }: { readonly params: Promise
 
   const isEn = locale === "en";
   const isUrology = service.slug === "urologie";
+  const isDriving = service.slug === "fahreignung";
+  const short = drivingFitnessShort[isEn ? "en" : "de"];
+  const drivingFaqs = drivingFitnessFaqs[isEn ? "en" : "de"];
   const locationNote = service.slug !== "longevity-naturheilmedizin" ? undefined : isEn
     ? "Not every therapy is available at every practice. Please ask when you make an appointment."
     : "Nicht jede Therapie ist in jeder Praxis verfügbar. Bitte fragen Sie bei der Terminvereinbarung nach.";
@@ -169,6 +173,8 @@ export default async function ServicePage({ params }: { readonly params: Promise
         { name: t("hero.titleHighlight"), path: "/services" },
         { name: name, path: `/services/${service.slug}` },
       ])} />
+
+      {isDriving && <JsonLd data={faqPageSchema(drivingFaqs)} />}
 
       <Hero eyebrow={t(`categories.${service.category}`)} title={name} lead={shortDescription} />
 
@@ -192,6 +198,12 @@ export default async function ServicePage({ params }: { readonly params: Promise
           </>
         }
       >
+        {isDriving && (
+          <Block title={short.title}>
+            <Facts items={short.facts} />
+            <Actions items={[{ label: short.book, book: true }]} />
+          </Block>
+        )}
         <Block title={t("detail.about")} text={longDescription} />
         <Block title={t("detail.included")}><Checks items={features} /></Block>
         {isUrology && (
@@ -208,9 +220,14 @@ export default async function ServicePage({ params }: { readonly params: Promise
         )}
       </Split>
 
-      {service.slug === "fahreignung" && <DrivingFitness locale={isEn ? "en" : "de"} />}
+      {isDriving && (
+        <>
+          <DrivingFitness locale={isEn ? "en" : "de"} />
+          <Faq title={isEn ? "Frequently Asked Questions" : "Häufige Fragen"} items={drivingFaqs} />
+        </>
+      )}
 
-      <Section tint={service.slug !== "fahreignung"} title={t("detail.whereToFind")} text={locationNote}>
+      <Section tint title={t("detail.whereToFind")} text={locationNote}>
         <Items
           items={availableClinics.map((c) => ({
             title: c.shortName,
@@ -224,7 +241,7 @@ export default async function ServicePage({ params }: { readonly params: Promise
         />
       </Section>
 
-      <Section tint={service.slug === "fahreignung"} title={t("detail.related")}>
+      <Section title={t("detail.related")}>
         <Items
           items={relatedServices.map((rel) => ({
             title: t(`items.${messageKey(rel.id)}.name`),
